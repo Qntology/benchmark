@@ -11,3 +11,5 @@
 - 2026-12-21 — `src/benchloop` 소스(manifest·loop card·ledger CLI) 및 suite DESIGN 문서 추가.
 - 2026-12-21 — Python↔Rust JSONL 브리지(`JsonLineProcess`, `PremiumDiscountBridge`) + 라우팅 매트릭스 구현.
   실제 `cmd_app_status` probe는 응답 성공했으나 app `ready:false` (storage os error 5).
+- 2026-12-21 — suite별 task 대조·검증: `contracts/task_route_validation_v1.json`,
+  `scripts/validate_task_routes.py`, adapter spec 3종, `LogisCenterBridge`/`LouisVisionBridge` 클라이언트 추가.

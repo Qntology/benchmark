@@ -12,6 +12,7 @@
     "premium-discount": {
       "kind": "rust",
       "head": "63e2e35",
+      "adapter_spec": "contracts/adapters/premium_discount_v1.json",
       "capabilities": ["app_jsonl", "embedding_submit_search", "sds_verdict", "distill_heads"],
       "entrypoints": [
         {
@@ -33,12 +34,14 @@
     "louis-vision": {
       "kind": "rust",
       "head": "3225c8a",
+      "adapter_spec": "contracts/adapters/louis_vision_v1.json",
       "capabilities": ["gemma_embed_core", "vision_pyramid", "embed_scorer"],
       "entrypoints": []
     },
     "logis-center": {
       "kind": "rust",
       "head": "dfda01a3",
+      "adapter_spec": "contracts/adapters/logis_center_v1.json",
       "capabilities": ["embedding_wrapper", "search_scope", "document_perforation", "lang_route", "doc_vision"],
       "entrypoints": []
     },

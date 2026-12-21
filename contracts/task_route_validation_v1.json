@@ -1,0 +1,121 @@
+{
+  "schema": "benchmark_task_route_validation_v1",
+  "reviewed_at": "2026-12-21",
+  "method": "static desk-check: task catalog text vs routing matrix; no benchmark score claimed",
+  "suites": {
+    "mind2web2": {
+      "task_count": 10,
+      "instruction_available": 10,
+      "runtime_validated": false,
+      "candidate_route_ids": ["MW2-PY-01", "MW2-RUST-01", "MW2-RUST-02", "MW2-RUST-03"],
+      "samples": [
+        {
+          "task_id": "ad_patent",
+          "task_excerpt": "Find three U.S. patents or patent applications in the field of autonomous driving",
+          "route_ids": ["MW2-RUST-01", "MW2-RUST-02"],
+          "reason": "multi-source search + long documents"
+        },
+        {
+          "task_id": "buy_monitor",
+          "task_excerpt": "Find at least 5 models and a minimum of 3 websites to purchase online for each model",
+          "route_ids": ["MW2-RUST-01", "MW2-RUST-02"],
+          "reason": "many candidate pages; scope ranking + excerpt selection"
+        },
+        {
+          "task_id": "find_parks",
+          "task_excerpt": "I am planning a trip from Dayton, Ohio to Notre Dame, Indiana ... visit a state park",
+          "route_ids": ["MW2-RUST-01", "MW2-RUST-02"],
+          "reason": "geographic constraint search + source attribution"
+        },
+        {
+          "task_id": "llava_commit",
+          "task_excerpt": "Identify the first commit ... that added support for the LLaVA model",
+          "route_ids": ["MW2-RUST-01"],
+          "reason": "repository/code search; snippet selection"
+        },
+        {
+          "task_id": "yu_lineage",
+          "task_excerpt": "Identify the academic lineage of Prof. Yu Su ... tracing his doctoral advisor",
+          "route_ids": ["MW2-RUST-01", "MW2-RUST-02"],
+          "reason": "multi-hop people/source search + long text evidence"
+        }
+      ],
+      "notes": "10 dev descriptions reviewed. Full 130 task set is HF gated. Distill routes LE-07/08 are training-time, not per-task scorer."
+    },
+    "online-mind2web": {
+      "task_count": 300,
+      "instruction_available": 300,
+      "runtime_validated": false,
+      "candidate_route_ids": ["OMW-PY-01", "OMW-RUST-01", "OMW-RUST-02", "OMW-RUST-03"],
+      "samples": [
+        {
+          "task_id": "b7258ee05d75e6c50673a59914db412e",
+          "task_excerpt": "Find the store location and hours of the closest Gamestop to zip code 90028",
+          "route_ids": ["OMW-RUST-01", "OMW-RUST-02"],
+          "reason": "map/list page + screenshot state"
+        },
+        {
+          "task_id": "ade4c09ad3fdb1607209750924cd232f",
+          "task_excerpt": "Compare available plans for the AeroAPI on Flightaware",
+          "route_ids": ["OMW-RUST-01", "OMW-RUST-03"],
+          "reason": "comparison over long page text"
+        },
+        {
+          "task_id": "824eb7bb0ef1ce40bfd49c12182d9428",
+          "task_excerpt": "Get the lowest priced women's plus size one piece swimsuit ... on Kohls",
+          "route_ids": ["OMW-RUST-01", "OMW-RUST-02"],
+          "reason": "filter/sort list; screenshot state"
+        },
+        {
+          "task_id": "92a3d4236f167af4afdc08876a902ba6",
+          "task_excerpt": "Find a 2022 Tesla Model 3 on CarMax",
+          "route_ids": ["OMW-RUST-01", "OMW-RUST-02"],
+          "reason": "listing page with filters and cards"
+        },
+        {
+          "task_id": "b320c68bffc1f3c7f2a8dc9d5478fb27",
+          "task_excerpt": "Find a walkthrough for the game The Legend of Zelda: Breath of the Wild on ign",
+          "route_ids": ["OMW-RUST-01", "OMW-RUST-03"],
+          "reason": "search result selection + article text"
+        }
+      ],
+      "notes": "300/300 instructions present. All 300 share the same candidate route set; samples are desk-check only. Full dataset is HF gated."
+    },
+    "osworld-v2.1": {
+      "task_count": 108,
+      "instruction_available": 0,
+      "runtime_validated": false,
+      "candidate_route_ids": ["OSW-PY-01", "OSW-RUST-01", "OSW-RUST-02", "OSW-RUST-03"],
+      "samples": [],
+      "notes": "Only task ids + sha256 + offline flag are public. Task class instructions/evaluators are gated; no VM. Task-level instruction match is not possible yet."
+    },
+    "osworld-local": {
+      "task_count": 7,
+      "instruction_available": 7,
+      "runtime_validated": false,
+      "candidate_route_ids": ["OSWL-PY-01", "OSWL-RUST-01", "OSWL-RUST-02"],
+      "samples": [
+        {"task_id": "OSWL-01", "task_excerpt": "evaluation submit and status transition", "route_ids": ["OSWL-RUST-01", "OSWL-RUST-02"]},
+        {"task_id": "OSWL-02", "task_excerpt": "offline queue and reconnect flush", "route_ids": ["OSWL-RUST-01"]},
+        {"task_id": "OSWL-03", "task_excerpt": "local and merged search ordering", "route_ids": ["OSWL-RUST-01", "OSWL-RUST-02"]},
+        {"task_id": "OSWL-04", "task_excerpt": "QR login session persistence", "route_ids": ["OSWL-RUST-01"]},
+        {"task_id": "OSWL-05", "task_excerpt": "missing model guidance and error", "route_ids": ["OSWL-RUST-01", "OSWL-RUST-02"]},
+        {"task_id": "OSWL-06", "task_excerpt": "UI evaluation submit flow", "route_ids": ["OSWL-RUST-01", "OSWL-RUST-02"]},
+        {"task_id": "OSWL-07", "task_excerpt": "Tauri window IPC and session restore", "route_ids": ["OSWL-RUST-01"]}
+      ],
+      "notes": "Unofficial local scenarios (official:false). premium-discount app is the primary Rust project here. OSWL-01 runtime is blocked by app storage error."
+    },
+    "minecraft": {
+      "task_count": 12,
+      "instruction_available": 12,
+      "runtime_validated": false,
+      "candidate_route_ids": ["MC-PY-01", "MC-RUST-01", "MC-RUST-02", "MC-RUST-03"],
+      "samples": [
+        {"task_id": "MC-01", "task_excerpt": "voxel_frame_hud_slot_canonicalization_via_k10_perforation_without_oracle_reads", "route_ids": ["MC-RUST-01"]},
+        {"task_id": "MC-02", "task_excerpt": "night_cave_glare_readability_gate_blocks_vlm_and_mints_unforgeable_admission", "route_ids": ["MC-RUST-01"]},
+        {"task_id": "MC-03", "task_excerpt": "viewpoint_rotation_translation_checkpoint_identity_sticky_and_pfgw_reassignment", "route_ids": ["MC-RUST-01"]}
+      ],
+      "notes": "Design only (not_claimed). Axis strings are available; no executable harness."
+    }
+  }
+}

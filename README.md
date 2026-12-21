@@ -87,8 +87,11 @@
 - [docs/PYTHON_RUST_BRIDGE_DESIGN.md](docs/PYTHON_RUST_BRIDGE_DESIGN.md) — `benchbridge_v1` JSONL 프로토콜,
   suite별 연결, 라우팅 매트릭스, 다중 Rust 프로젝트 매칭.
 - `contracts/project_routing_v1.json` — suite × lever → project → interface → status.
+- `contracts/task_route_validation_v1.json` — task 샘플 ↔ route 정적 매칭.
+- `contracts/adapters/` — 프로젝트별 JSONL adapter 명령 명세(구현/예정).
 - `src/benchloop/bridge/` — `JsonLineProcess`, `PremiumDiscountBridge`, routing loader.
 - `python -m benchloop routes <suite>` / `python -m benchloop routes --lever LE-04`
+- [docs/TASK_LEVEL_BRIDGE_PLAN.md](docs/TASK_LEVEL_BRIDGE_PLAN.md) — suite별 task 대조·상세 계획·검증.
 
 ## 빠른 시작 (Windows PowerShell)
 
@@ -96,6 +99,7 @@
 python -m benchloop status
 python -m benchloop ledger verify
 python -m benchloop routes osworld-local
+python scripts/validate_task_routes.py
 ```
 
 소스 설치·테스트는 `pyproject.toml`과 `tests/` 참조.

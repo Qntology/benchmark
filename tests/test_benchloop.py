@@ -9,8 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop.bridge.premium_discount import PremiumDiscountBridge  # noqa: E402
+from benchloop.bridge.logis_center import LogisCenterBridge  # noqa: E402
+from benchloop.bridge.louis_vision import LouisVisionBridge  # noqa: E402
 from benchloop.bridge.process import BridgeTimeout, JsonLineProcess  # noqa: E402
 from benchloop.bridge.routing import find_routes, load_routing, suite_routes, validate_routing  # noqa: E402
+from benchloop.bridge.specs import ADAPTER_FILES, load_adapter_spec, validate_adapter_spec  # noqa: E402
 from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
@@ -137,6 +140,34 @@ class TestBridge(unittest.TestCase):
             any(route["project"] == "premium-discount" and route["interface"] == "jsonl_stdin" for route in oswl)
         )
         self.assertTrue(find_routes("osworld-local", lever="LE-04"))
+
+    def test_adapter_specs(self):
+        for project in ADAPTER_FILES:
+            spec = load_adapter_spec(project)
+            self.assertEqual(validate_adapter_spec(spec), [], project)
+            self.assertEqual(spec["project"], project)
+
+    def test_planned_adapter_clients(self):
+        fixture = Path(__file__).with_name("fake_jsonl_child.py")
+        logis = LogisCenterBridge(
+            binary=sys.executable, extra_args=("-u", str(fixture)), default_timeout=10
+        )
+        logis.start()
+        try:
+            response = logis.search_scope("query", top_k=3)
+            self.assertEqual(response["result"], {"query": "query", "top_k": 3})
+        finally:
+            logis.close()
+
+        vision = LouisVisionBridge(
+            binary=sys.executable, extra_args=("-u", str(fixture)), default_timeout=10
+        )
+        vision.start()
+        try:
+            response = vision.embed_text("hello")
+            self.assertEqual(response["result"], {"text": "hello", "role": "document"})
+        finally:
+            vision.close()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "schema": "benchbridge_adapter_v1",
+  "project": "premium-discount",
+  "head": "63e2e35",
+  "transport": "jsonl_stdin",
+  "status": "implemented",
+  "binary_default": "../premium-discount/target/debug/premium-discount-app.exe",
+  "binary_env": "BENCH_PREMIUM_DISCOUNT_BIN",
+  "python_class": "benchloop.bridge.premium_discount.PremiumDiscountBridge",
+  "commands": [
+    {"cmd": "cmd_app_status", "args": {}, "status": "implemented"},
+    {"cmd": "cmd_submit_evaluation", "args": {"text": "string", "cc": "string", "bcc": "string?"}, "status": "implemented"},
+    {"cmd": "cmd_search_local", "args": {"query": "string", "top_k": "int"}, "status": "implemented"},
+    {"cmd": "cmd_search_merged", "args": {"query": "string", "top_k": "int"}, "status": "implemented"},
+    {"cmd": "cmd_sync_cache", "args": {"since": "int"}, "status": "implemented"},
+    {"cmd": "cmd_flush_outbox", "args": {}, "status": "implemented"}
+  ]
+}
