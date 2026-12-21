@@ -72,3 +72,20 @@ python scripts/check_task_coverage.py   # 수치·누락 재점검
 - `C:\Users\HP\bench\Mind2Web-2` (공개 repo clone, `1fcbfda9`)
 - Online-Mind2Web `human_label.json` (GitHub raw)
 - `premium-discount/contracts/benchmark_mc_harness_v1.json`
+
+## 절차 동일성 — "로컬이라 다르다"가 아니라 절차 자체가 다르다 (2026-12-22)
+
+| suite | 공식 절차 | 이 저장소에서 실제로 돌린 것 | 같은가 |
+| :--- | :--- | :--- | :---: |
+| Mind2Web 2 | `run_eval.py` → VerificationNode 트리 → LLM judge(`Verifier`, Agent-as-a-Judge) → partial/success/pass@3 | dev 10 rubric 스크립트 sha256·node 수만 확인 (`local_deterministic_score`) — 답안 없음, judge 미실행 | ❌ |
+| Online-Mind2Web v2 | trajectory(result.json + 스크린샷) → WebJudge VLM(GPT-6 Luna) → success rate | instruction 존재/길이만 확인 — trajectory 없음, WebJudge 미실행 | ❌ |
+| OSWorld v2.1 | VM 안에서 task 수행 → `BaseTask.evaluate()` | task_class·sha256 메타데이터만 확인 — instruction/evaluator/VM 없음 | ❌ |
+| Minecraft | 외부 리더보드(CUA-bench Game 13단 사다리 등) | 내부 계약 MC-01..12의 axis/track만 확인 — owner tests 없음 | ❌ |
+
+- 430개 전부에 적용한 `local_deterministic_score`(100.0)는 **task 명세·루브릭 구조 체크포인트 충족률**이며 답안 정확도·성능 점수가 아니다.
+- 공식 task 중 실제로 포함된 범위:
+  - Mind2Web 2: 공개 dev **10 / 공식 130** (비공개 test 120 누락).
+  - Online-Mind2Web: instruction **300 / 300** — 단 dataset 자산·정답·궤적은 gated.
+  - OSWorld v2.1: id·sha256·size·offline **108 / 108** — instruction·setup·evaluator는 0 (gated).
+  - Minecraft: 공식 리더보드 task가 아니라 내부 설계 계약 12 (not_claimed).
+
