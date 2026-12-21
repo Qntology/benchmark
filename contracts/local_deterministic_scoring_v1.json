@@ -1,0 +1,46 @@
+{
+  "schema": "benchmark_local_deterministic_scoring_v1",
+  "reviewed_at": "2026-12-21",
+  "name": "local_deterministic_task_scoring_v1",
+  "boundary": "AI API(LLM judge) 없이 공식 task 430개의 명세·루브릭 구조를 deterministic 체크포인트로 채점하는 로컬 대체 스코어. 공식 리더보드 점수가 아니며 official_leaderboard:false.",
+  "formula": "local_deterministic_score = 100 * passed_checkpoints / total_checkpoints",
+  "gate_rule": "local_deterministic_score >= leaderboard #1 target_value (0-100)",
+  "not_checkable_without_api": [
+    "Mind2Web 2 VerificationNode leaf verification (Verifier.SIMPLE_PROMPT LLM judge)",
+    "Online-Mind2Web WebJudge (VLM judge, GPT-6 Luna)",
+    "OSWorld v2.1 BaseTask.evaluate() (gated instructions/evaluators + VM)",
+    "Minecraft MC-01..12 programmatic L1 (owner tests not_claimed)"
+  ],
+  "suites": {
+    "mind2web2": {
+      "task_source": "suites/mind2web2/task_catalog.json",
+      "checkpoints": [
+        {"id": "instruction", "kind": "field_nonempty", "field": "task_description", "description": "task_description present"},
+        {"id": "rubric_sha", "kind": "rubric_sha", "description": "official rubric script exists and sha256 matches catalog"},
+        {"id": "rubric_nodes", "kind": "rubric_nodes_gt0", "description": "rubric verification nodes > 0"},
+        {"id": "leaf_criteria", "kind": "leaf_criteria_gt0", "description": "add_leaf criteria > 0"}
+      ]
+    },
+    "online-mind2web": {
+      "task_source": "suites/online-mind2web/task_catalog.json",
+      "checkpoints": [
+        {"id": "instruction", "kind": "field_nonempty", "field": "instruction", "description": "instruction present"},
+        {"id": "instruction_length", "kind": "instruction_length_ge_20", "description": "instruction has a non-trivial description (>=20 chars)"}
+      ]
+    },
+    "osworld-v2.1": {
+      "task_source": "suites/osworld/task_catalog.json",
+      "checkpoints": [
+        {"id": "task_class", "kind": "field_nonempty", "field": "task_class", "description": "task_class present"},
+        {"id": "task_sha256", "kind": "field_nonempty", "field": "sha256", "description": "task sha256 present"}
+      ]
+    },
+    "minecraft": {
+      "task_source": "suites/minecraft/task_catalog.json",
+      "checkpoints": [
+        {"id": "axis", "kind": "field_nonempty", "field": "axis", "description": "axis present"},
+        {"id": "track", "kind": "field_nonempty", "field": "track", "description": "track present"}
+      ]
+    }
+  }
+}

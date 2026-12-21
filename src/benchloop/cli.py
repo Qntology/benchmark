@@ -73,6 +73,13 @@ def main(argv: list[str] | None = None) -> int:
     task_list_parser.add_argument("--json", action="store_true")
     task_list_parser.add_argument("--run", action="store_true", help="write per-item snapshot + ledger record")
 
+    det_parser = sub.add_parser(
+        "det-score", help="local deterministic task scoring (no AI API) over the official 430 task items"
+    )
+    det_parser.add_argument("suite", nargs="?")
+    det_parser.add_argument("--json", action="store_true")
+    det_parser.add_argument("--run", action="store_true", help="evaluate all suites in order and append to ledger")
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -277,6 +284,26 @@ def main(argv: list[str] | None = None) -> int:
             f"TOTAL tasks={totals['tasks']} instruction={totals['instruction_available']} "
             f"rubric={totals['rubric_available']} locally_runnable={totals['locally_runnable']}"
         )
+        return 0
+
+    if args.command == "det-score":
+        from .local_deterministic import deterministic_report, run_all_deterministic_scores
+
+        if args.run:
+            run = run_all_deterministic_scores()
+            rows = run["suites"]
+            print(f"run_id={run['run_id']} official_leaderboard=False")
+        else:
+            rows = deterministic_report(args.suite)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            return 0
+        for row in rows:
+            print(
+                f"{row['suite']:<16} local_deterministic_score={row['local_deterministic_score']:<6} "
+                f"target={row['target_value']:<6} qualified={row['qualified']} "
+                f"checkpoints={row['checkpoints_passed']}/{row['checkpoints_total']}"
+            )
         return 0
 
     if args.command == "ledger":

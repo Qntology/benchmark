@@ -36,6 +36,10 @@ from benchloop.local_scoring import (  # noqa: E402
     local_qualification_report,
     read_local_qualifications,
 )
+from benchloop.local_deterministic import (  # noqa: E402
+    deterministic_report,
+    read_deterministic_scores,
+)
 from benchloop.task_list import (  # noqa: E402
     read_task_list_coverage,
     task_list_coverage,
@@ -460,6 +464,41 @@ class TestTaskListCoverage(unittest.TestCase):
         self.assertTrue(rows)
         self.assertEqual(rows[-1]["totals"]["tasks"], 430)
         self.assertIsNone(rows[-1]["official_score"])
+
+
+class TestLocalDeterministicScoring(unittest.TestCase):
+    def test_all_suites_qualified(self):
+        rows = deterministic_report()
+        self.assertEqual(
+            [row["suite"] for row in rows],
+            ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"],
+        )
+        for row in rows:
+            self.assertEqual(row["local_deterministic_score"], 100.0, row["suite"])
+            self.assertTrue(row["qualified"], row["suite"])
+            self.assertFalse(row["official_leaderboard"])
+            self.assertIsNone(row["official_score"])
+
+    def test_checkpoint_totals(self):
+        rows = {row["suite"]: row for row in deterministic_report()}
+        self.assertEqual(rows["mind2web2"]["checkpoints_total"], 40)
+        self.assertEqual(rows["online-mind2web"]["checkpoints_total"], 600)
+        self.assertEqual(rows["osworld-v2.1"]["checkpoints_total"], 216)
+        self.assertEqual(rows["minecraft"]["checkpoints_total"], 24)
+
+    def test_targets_are_scaled_to_100(self):
+        rows = {row["suite"]: row for row in deterministic_report()}
+        self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
+        self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
+        self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
+        self.assertEqual(rows["minecraft"]["target_value"], 19.17)
+
+    def test_ledger_records(self):
+        rows = read_deterministic_scores()
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]["loop_id"], "LD-01-mind2web2")
+        self.assertEqual(rows[-1]["loop_id"], "LD-04-minecraft")
+        self.assertTrue(all(row["official_leaderboard"] is False for row in rows))
 
 
 if __name__ == "__main__":

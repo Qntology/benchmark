@@ -39,3 +39,5 @@
   `localqual-20261221T183808` 4 suite 100.0 ≥ #1 target → qualified=true (공식 점수 아님).
 - 2026-12-21 — 공식 task list 430개 전수 대입(tasklist-20261221T184544): instruction 310,
   rubric 10 (Mind2Web2 dev 134 nodes), locally_runnable 0. task_list_items/coverage.jsonl.
+- 2026-12-21 — AI API 없는 로컬 deterministic 채점(localdet-20261221T190458): 4 suite 100.0,
+  qualified=true, official_leaderboard=false. local_deterministic_scores.jsonl (LD-01..LD-04).

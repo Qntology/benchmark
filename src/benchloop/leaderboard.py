@@ -64,6 +64,24 @@ def _best_official(suite: str, results: list[dict[str, Any]] | None = None) -> d
     return best
 
 
+def target_value_100(suite: str) -> float:
+    """Leaderboard #1 target on a 0-100 scale (same scale as local scores).
+
+    - mind2web2 success_rate 0.305 -> 30.5
+    - online-mind2web average_sr 75.3 -> 75.3
+    - osworld-v2.1: strictest of binaryAccuracy 44.33 and partialScore 77.67 -> 77.67
+    - minecraft milestone_score_pct 19.17 -> 19.17
+    """
+    target = load_targets()["suites"][suite]
+    leader = target["leader"]
+    value = float(leader["value"])
+    if target.get("metric_unit") == "fraction":
+        value *= 100.0
+    if suite == "osworld-v2.1":
+        value = max(value, float(leader.get("partialScore", value)))
+    return round(value, 2)
+
+
 def leaderboard_report(suite: str | None = None) -> list[dict[str, Any]]:
     targets = load_targets()["suites"]
     names = [suite] if suite else [name for name in LEADERBOARD_ORDER if name in targets]

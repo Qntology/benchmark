@@ -5,6 +5,7 @@
 > 항목별로 로컬 채점 가능 여부를 기록한다.
 >
 > **공식 점수는 아직 `null`이다.** 여기서 만든 것은 점수가 아니라 **task-level 커버리지**다.
+> 이 430개에 deterministic 체크포인트 채점을 적용한 것은 `docs/LOCAL_DETERMINISTIC_SCORING.md`.
 
 ## 0. 한눈에
 

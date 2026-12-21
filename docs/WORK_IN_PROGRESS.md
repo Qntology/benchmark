@@ -1,6 +1,6 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
-## 현재 상태 (18:48 KST)
+## 현재 상태 (19:05 KST)
 
 - **CUDA dev 빌드 완료** — `premium-discount/target/debug/premium-discount-app.exe`
   (325,596,672 B, `--features cuda`, `PD_DEVICE=cuda`, 빌드 10m 30s).
@@ -32,6 +32,10 @@
   instruction 310 · rubric 10 (Mind2Web2 dev, 134 nodes) · locally_runnable 0.
   `ledger/task_list_items.jsonl` (430줄) · `ledger/task_list_coverage.jsonl`.
   task-level 공식 점수는 아직 null (OPENAI_API_KEY·trajectory·gated instruction·VM 차단).
+- **AI API 없는 로컬 deterministic 채점** — `localdet-20261221T190458`.
+  `local_deterministic_score=100.0` (checkpoints 40 · 600 · 216 · 24), qualified=true,
+  `official_leaderboard:false`. `ledger/local_deterministic_scores.jsonl` (`LD-01` … `LD-04`).
+  공식 LLM judge(Verifier/WebJudge) 대신 task 명세·루브릭 구조 체크포인트만 채점.
 
 ## 이번에 추가한 것
 
@@ -44,7 +48,8 @@
 - `scripts/build_nn_scenario_registry.py`, `scripts/run_benchmark_procedures.py`.
 - `src/benchloop/cli.py` — `nn list|verify`, `procedure [--run]`.
 - `ledger/procedure_runs.jsonl` · `ledger/task_results.jsonl` · `ledger/loop_cards.jsonl`.
-- tests: 39 tests OK (N:N·procedure·leaderboard·local qualification·task-list).
+- tests: 43 tests OK (+local deterministic scoring).
+- `docs/LOCAL_DETERMINISTIC_SCORING.md`, `src/benchloop/local_deterministic.py`, `scripts/run_local_deterministic_scoring.py`.
 - `docs/OFFICIAL_TASK_LIST_COVERAGE.md`, `src/benchloop/task_list.py`, `scripts/run_task_list_coverage.py`.
 - `docs/LOCAL_SCORING_DESIGN.md`, `src/benchloop/local_scoring.py`, `scripts/run_local_qualification.py`.
 - `docs/LEADERBOARD_TARGETS.md`, `src/benchloop/leaderboard.py`, `scripts/run_leaderboard_loops.py`.

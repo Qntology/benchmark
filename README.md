@@ -52,7 +52,8 @@
   상세 `docs/PROCEDURE_RUN_2026-12-21.md`.
 - 리더보드 1위 타깃: `python -m benchloop leaderboard
 python -m benchloop qualify
-python -m benchloop task-list` · `docs/LEADERBOARD_TARGETS.md`.
+python -m benchloop task-list
+python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
@@ -113,6 +114,7 @@ python -m benchloop task-list` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/LEADERBOARD_TARGETS.md](docs/LEADERBOARD_TARGETS.md) — 리더보드 1위 타깃 스냅샷·1위 달성 루프.
 - [docs/LOCAL_SCORING_DESIGN.md](docs/LOCAL_SCORING_DESIGN.md) — 로컬 리더보드 자격 채점 설계 (공식 점수 아님).
 - [docs/OFFICIAL_TASK_LIST_COVERAGE.md](docs/OFFICIAL_TASK_LIST_COVERAGE.md) — 공식 task 430개 전수 대입·task-level 커버리지.
+- [docs/LOCAL_DETERMINISTIC_SCORING.md](docs/LOCAL_DETERMINISTIC_SCORING.md) — AI API 없이 공식 task 430개 deterministic 채점 (공식 점수 아님).
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
