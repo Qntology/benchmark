@@ -5,7 +5,10 @@
     hash `905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115`).
 - `task_results.jsonl` — per-task 결과 (schema: `contracts/task_result.schema.json`).
   - 2026-12-21: `oswl01-20261221T170145` error(stack overflow) → `oswl01-20261221T170303` passed.
-- `procedure_runs.jsonl` — suite별 순차 절차 실행 기록 (`benchproc-20261221T170656`).
+- `procedure_runs.jsonl` — suite별 순차 절차 실행 기록
+  (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261221T171403` 최신).
+- `nn_test_runs.jsonl` — N:N 소유 cargo/validator 실행 기록 (CNN 8 · CL-SD 42 ·
+  CN3+CL-OVF · LV-VNN 18 PASS; SD-NN selfcheck FAIL 1 known gap).
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

@@ -73,6 +73,7 @@ peer-coadaptation audit, durable ballot ledger, and canary rollback."
 - 소유 테스트 44개, 파일 20+개 (`premium-discount-vision-eval`, `premium-discount-sds`,
   `premium-discount-distill`, `premium-discount-nav`, `premium-discount-quant`, `apps/core` …).
 - `python contracts/check_closed_loop_contracts.py` → `verified_cases: 10, status: PASS`.
+- `--run-cargo` 실행: `cargo_tests_executed: 42`, status PASS (2026-12-21).
 
 ### 2.3 CL-OVF — `contracts/course_overfit_isolation_v1.json` (8)
 
@@ -84,6 +85,7 @@ DOM-01..18 · CN4 게이트 0..11 전수 매핑. 8개 케이스 모두
 
 `CN3-TEAM-01..08` + `CN3-81..88` (메타코스 CN3-01..20과 ID 비충돌).
 `check_team_distill_contracts_v3.py` → `verified_team_cases: 16, status: PASS`.
+`--run-cargo` 실행: `cargo_executed: true`, status PASS (2026-12-21).
 
 **owner path drift 2건** (계약의 `path`가 실제 테스트 위치와 다름 — 케이스 자체는 존재):
 
@@ -120,6 +122,8 @@ owners 24개는 `planned_test`(louis-vision 6 · premium-discount 18)이며 **�
 `chain = LV-VNN-01..18` (순서 고정). `holdout_policy: sealed_external_release_only`.
 `python contracts/check_vision_nn_distill_v1.py` → `[PASS] 18 cases, 6 surfaces, 5 meta-domains,
 DOM-01..18, CN4 0..11, total_eligible_ess & wire invariants verified`.
+`--pd-root .. --run-tests` 실행 → `[PASS] Tier 0 air-gap + all 18 owning Rust & Python
+closed-loop tests passed.` (2026-12-21).
 
 소유 테스트 18개: `crates/lv-screen/src/vision_course_nn.rs` 8 ·
 `tools/distill/ess_guarded_knots_ties.py` 7 · premium-discount
@@ -213,9 +217,12 @@ Layer A(전처리) 6 · Layer B(검색) 8 · Layer C(E2E) 5. 실저장소 TempDi
 | CNN 계약 | `python premium-discount/contracts/check_course_nn_guard_v1.py` | PASS — cases 4, owner_tests 8 |
 | CNN 소유 cargo 테스트 | `... check_course_nn_guard_v1.py --run-cargo` | PASS — `cargo_tests_executed: 8` (전부 passed) |
 | CL-SD 계약 | `python premium-discount/contracts/check_closed_loop_contracts.py` | PASS — cases 10 |
+| CL-SD 소유 cargo 테스트 | `... check_closed_loop_contracts.py --run-cargo` | PASS — `cargo_tests_executed: 42` |
 | CN3+CL-OVF 계약 | `python premium-discount/contracts/check_team_distill_contracts_v3.py` | PASS — team 16, overfit 8 |
+| CN3+CL-OVF 소유 cargo 테스트 | `... check_team_distill_contracts_v3.py --run-cargo` | PASS — `cargo_executed: true` |
 | AC 계약(v2) | `python premium-discount/contracts/check_scenario_contracts_v2.py` | exit 0 — 43 v2 owner tests checked |
 | LV-VNN 계약 | `python louis-vision/contracts/check_vision_nn_distill_v1.py` | PASS — 18 cases |
+| LV-VNN 소유 테스트 | `... check_vision_nn_distill_v1.py --pd-root .. --run-tests` | PASS — Tier 0 air-gap + 18/18 owner tests |
 | SD-NN diag selfcheck | `python logis-center/SyntheticData/nn/selfcheck.py --split diag` | **PASS 253 · FAIL 1 · NEEDS-APP 6** |
 | owner 테스트 존재 스캔 | `python -m benchloop nn verify` | 레지스트리 기준 (아래 6절) |
 

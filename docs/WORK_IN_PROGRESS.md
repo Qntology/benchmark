@@ -14,6 +14,8 @@
   mind2web2 blocked → online-mind2web blocked → osworld-v2.1 blocked →
   osworld-local executed → minecraft design_only.
 - **N:N 레지스트리** — `python -m benchloop nn verify` OK (8 families, WARN 2 = CN3 path drift).
+- **N:N 소유 cargo 테스트** — CNN 8 · CL-SD 42 · CN3+CL-OVF(cargo_executed) · LV-VNN 18
+  (Tier 0 air-gap 포함) 전부 PASS.
 
 ## 이번에 추가한 것
 

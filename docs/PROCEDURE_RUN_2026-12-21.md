@@ -41,7 +41,12 @@ nn registry ok (8 families)
 WARN 2건은 알려진 owner path drift다(테스트는 다른 파일에 존재, `docs/NN_TEST_SCENARIOS.md` §2.4).
 
 추가 실행: `check_course_nn_guard_v1.py --run-cargo` → `cargo_tests_executed: 8`, status PASS
-(CNN-36/43/44/48 소유 테스트 8개 전부 passed). 나머지 N:N 계약의 cargo 실행은 하지 않았다.
+(CNN-36/43/44/48 소유 테스트 8개 전부 passed).
+`check_closed_loop_contracts.py --run-cargo` → `cargo_tests_executed: 42`, status PASS.
+`check_team_distill_contracts_v3.py --run-cargo` → `cargo_executed: true`, status PASS
+(CN3 16 + CL-OVF 8). `check_vision_nn_distill_v1.py --pd-root .. --run-tests` →
+`[PASS] Tier 0 air-gap + all 18 owning Rust & Python closed-loop tests passed.`
+나머지 N:N 계약(AC 등)의 cargo 실행은 하지 않았다. 기록: `ledger/nn_test_runs.jsonl`.
 
 ## 3. OSWorld-local OSWL-01 — 실행 상세
 
