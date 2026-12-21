@@ -63,6 +63,7 @@ class TestManifests(unittest.TestCase):
         osworld = load_catalog("osworld-v2.1")
         self.assertEqual(osworld["task_count"], 108)
         self.assertEqual(osworld["offline_count"], 82)
+        self.assertEqual(len(osworld.get("offline_tasks", [])), 82)
 
 
 class TestLoopCard(unittest.TestCase):

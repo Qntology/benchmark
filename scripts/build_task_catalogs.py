@@ -71,6 +71,7 @@ def build_osworld() -> None:
             },
             "task_count": len(tasks),
             "offline_count": len(off),
+            "offline_tasks": sorted(off_set),
             "hash_manifest_sha256": hashlib.sha256(hash_path.read_bytes()).hexdigest(),
             "tasks": tasks,
         },

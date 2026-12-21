@@ -73,6 +73,14 @@
 - Docker/VM은 **환경(VM 이미지·스냅샷)** 이며 task 목록이 아니다. task 정의는 repo/HF dataset에 있다.
 - task catalog는 `python -m benchloop tasks <suite> --limit N`으로 조회한다.
 
+## 임베딩 · 합성 증류 · 피라미드 로직
+
+- [docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md](docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md) —
+  세 프로젝트의 멀티모달 임베딩(`google/embeddinggemma-2`, 768d/MRL 256d) 사용법,
+  합성 증류 헤드, 피라미드 용어 분해, 벤치마크 시나리오 매칭, 정합성 체크.
+- [docs/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md](docs/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md) — 정렬 계획·Phase.
+- [docs/TASK_COVERAGE_CHECK.md](docs/TASK_COVERAGE_CHECK.md) — task catalog 커버리지 재점검.
+
 ## 빠른 시작 (Windows PowerShell)
 
 ```powershell
