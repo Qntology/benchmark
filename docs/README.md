@@ -23,6 +23,8 @@
 | `CONVERSATION_JUDGE_PROTOCOL.md` | LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜 |
 | `PRIVATE_TEST_PROCEDURE_RESEARCH.md` | private test 생성 절차 리서치 — 공식 private test는 우리가 만들 수 없음 |
 | `LOCAL_DIFFICULTY_CALIBRATION.md` | 공식 난이도 분포를 로컬 subset·가중 replay에 반영한 보정 결과 |
+| `DATASET_REVIEW_2026-12-22.md` | 실행 전 데이터셋 검수 — Mind2Web2 dev-4, Online-Mind2Web 173→158 라벨, OSWorld/MC 경계 |
+| `MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md` | 난이도 보정 public dev-4 로컬 실행 — conversation judge 4/4 pass (공식 아님) |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

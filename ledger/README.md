@@ -20,13 +20,27 @@
   (`localdet-20261221T190458`, `LD-01-mind2web2` … `LD-04-minecraft`): 100.0 vs #1 target,
   qualified:true, `official_leaderboard:false`.
 - `conversation_judgments.jsonl` — 이 대화에서 내린 공식 rubric leaf 판정 + 공식 aggregation
-  (CJ-20261222-01..09: dev 3 task × 예시 답안 3개 = 9 판정).
-- `conversation_judge_summary.jsonl` — 위 9 판정 요약 (`cjsummary-20261222T053545`):
-  partial 0.5593 · success_rate 0.3333 · pass3 0.6667 (dev-3, conversation judge, 공식 아님).
+  (CJ-20261222-01..09: dev 3 task × 예시 답안 3개 = 9 판정;
+  CJ-20261222-10..13: 난이도 보정 dev-4 × deepseek-harness 답안 1개 = 4 판정, 모두 1.0).
+- `conversation_judge_summary.jsonl` — 위 판정 요약. 예시 답안 9개
+  (`cjsummary-20261222T053545`: partial 0.5593 · success 0.3333 · pass3 0.6667),
+  그리고 보정 dev-4 (`cjsummary-20261221T223320`: 1.0/1.0/1.0, 공식 아님).
 - `difficulty_calibration.jsonl` — 공식 난이도 기준 로컬 보정 리포트
   (`difficulty-20261221T214611`): Online-Mind2Web 173과제 공식 분포 가중 replay
   평균 오차 2.59pp · Mind2Web2 복잡도 일치 4과제 · OSWorld 집계/공개 showcase.
   전부 `official_leaderboard:false`, `official_score:null`.
+- `dataset_reviews.jsonl` — 실행 전 데이터셋 검수
+  (`datasetreview-20261221T221400`). Online-Mind2Web 173 라벨 중 의미가 달라진
+  15개를 제외한 reviewed subset 158개(easy 66/medium 80/hard 12), 공개 baseline
+  replay 평균 오차 3.52pp. Mind2Web2 dev-4 7/7 검사 통과. 공식 점수 아님.
+- `leaderboard_rechecks.jsonl` — 2026-12-22 라이브 1위 재확인
+  (`lbrecheck-20261221T221543`): Mind2Web2 QUEST-35B 0.305 ·
+  Online-Mind2Web MolmoWeb2 75.3 · OSWorld v2.1 Claude Opus 5 max 44.33/77.67 ·
+  Minecraft GPT-6 Astra 19.17. 스냅샷과 모두 일치.
+- `local_benchmark_runs.jsonl` — 난이도 보정 public dev-4 로컬 실행
+  (`mw2local-20261221T223320`): conversation judge 4/4 pass,
+  partial/success/pass3 = 1.0 vs #1 target 0.60/0.305/0.454.
+  `state: local_subset_target_met_not_official`, `official_score:null`.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

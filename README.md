@@ -58,6 +58,13 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   공식 83:143:74로 가중 replay(평균 오차 2.59pp) · Mind2Web2 rubric 복잡도 일치 4과제
   (52.25 nodes/33.5 leaves/3.75 depth vs 공식 50/34/4) · OSWorld 집계 시간대+공개 showcase 9.
   `python -m benchloop difficulty` · `docs/LOCAL_DIFFICULTY_CALIBRATION.md` (공식 점수 아님).
+- **데이터셋 검수 → 로컬 실행 (2026-12-22)**: Online-Mind2Web 자동 라벨 173개를
+  수동 대조해 의미가 달라진 15개를 제외, reviewed 158개(easy 66/medium 80/hard 12).
+  Mind2Web2 dev-4 검수 7/7 통과. 이어서 `11c95b6`의 public dev-4에서
+  conversation judge로 partial 1.0 · success 1.0 · pass3 1.0 vs #1 target
+  0.60/0.305/0.454. **로컬 subset만 통과, 공식 점수 아님** (`official_score:null`,
+  `state:local_subset_target_met_not_official`). 공식 our_best는 여전히 null.
+  `docs/DATASET_REVIEW_2026-12-22.md` · `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 - Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
@@ -122,6 +129,8 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜.
 - [docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md](docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md) — private test 생성 절차 리서치.
 - [docs/LOCAL_DIFFICULTY_CALIBRATION.md](docs/LOCAL_DIFFICULTY_CALIBRATION.md) — 공식 테스트 난이도를 로컬 subset·가중 replay에 반영한 보정 결과.
+- [docs/DATASET_REVIEW_2026-12-22.md](docs/DATASET_REVIEW_2026-12-22.md) — 실행 전 데이터셋 검수 (Online-Mind2Web 173→158, Mind2Web2 dev-4, 경계).
+- [docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md) — 난이도 보정 dev-4 로컬 실행 (conversation judge, 공식 아님).
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
@@ -134,6 +143,7 @@ python -m benchloop nn verify
 python -m benchloop procedure
 python -m benchloop leaderboard
 python -m benchloop difficulty
+python -m benchloop dataset-review
 python -m benchloop routes osworld-local
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py

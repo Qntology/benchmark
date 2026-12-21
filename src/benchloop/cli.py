@@ -91,6 +91,18 @@ def main(argv: list[str] | None = None) -> int:
         "--run", action="store_true", help="append the local calibration report to ledger"
     )
 
+    review_parser = sub.add_parser(
+        "dataset-review",
+        help="review the difficulty-calibrated local datasets before running (NOT an official score)",
+    )
+    review_parser.add_argument(
+        "suite", nargs="?", choices=["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"]
+    )
+    review_parser.add_argument("--json", action="store_true")
+    review_parser.add_argument(
+        "--run", action="store_true", help="append the dataset review record to ledger"
+    )
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -368,6 +380,31 @@ def main(argv: list[str] | None = None) -> int:
                     f"{name:<16} milestones={row['milestone_steps']} "
                     f"status={row['internal_contract_status']} official_score=None"
                 )
+        return 0
+
+    if args.command == "dataset-review":
+        from .dataset_review import dataset_review_report, run_dataset_review
+
+        if args.run:
+            report = run_dataset_review()
+            print(f"run_id={report['run_id']} official_leaderboard=False")
+        else:
+            report = dataset_review_report(args.suite)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        for name, row in report["suites"].items():
+            summary = row["check_summary"]
+            print(
+                f"{name:<16} verdict={row['verdict']:<45} "
+                f"local_tasks={row['local_task_count']:<3} "
+                f"checks={summary['passed']}/{summary['total']} "
+                f"failed={summary['failed']} skipped={summary['skipped']}"
+            )
+            for check in row["checks"]:
+                if check["passed"] is not True:
+                    mark = "SKIP" if check["passed"] is None else "FAIL"
+                    print(f"  {mark} {check['id']}: {check['detail']}")
         return 0
 
     if args.command == "ledger":

@@ -91,3 +91,17 @@
 - 점수 계산: `src/benchloop/conversation_judge.py::conversation_judge_summary`
   (partial=mean root score, success=perfect answer 비율, pass3=perfect answer가 있는 task 비율).
 
+## 7. 난이도 보정 dev-4 로컬 실행 (2026-12-22)
+
+- 데이터셋 검수 후 `11c95b6`의 rubric-complexity-matched public dev 4과제
+  (`llava_commit`, `ad_patent`, `animation_movies`, `nyc_sport_event`)에
+  deepseek-harness 답안 1개씩 생성.
+- official VerificationNode tree skeleton: `suites/mind2web2/rubric_trees_probe.json`.
+- 판정 `CJ-20261222-10..13`: **4과제 모두 root score 1.0** (leaf 26/26, 36/36,
+  48/48, 24/24 pass). 요약 `cjsummary-20261221T223320`:
+  partial 1.0 · success 1.0 · pass3 1.0 (target 0.60/0.305/0.454).
+- 로컬 run `mw2local-20261221T223320`, `ledger/local_benchmark_runs.jsonl`,
+  `state:local_subset_target_met_not_official`, `official_score:null`.
+- **경계**: 공개 dev 4/10, 답안 1개/task (pass3=success), 답안 작성자가 공개
+  rubric 열람, 심판은 이 대화. 공식 리더보드 점수 아님.
+  `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.

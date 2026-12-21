@@ -1,0 +1,2940 @@
+{
+  "ad_patent": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nFind three U.S. patents or patent applications in the field of autonomous driving that were published in the last year, regardless of whether they have been granted. For each, include the title, the inventors' names, the organization or assignee, the filing date, the publication date, and a link to the corresponding Google Patents page.\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "patent_0",
+        "kind": "sequential",
+        "desc": "Patent #1 verification",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "patent_0_required_info",
+            "kind": "custom_leaf",
+            "desc": "Patent #1 has required information (title and Google Patents URL)",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "patent_0_constraints",
+            "kind": "parallel",
+            "desc": "Patent #1 meets all constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_0_title_url_match",
+                "kind": "leaf",
+                "desc": "Google Patents URL corresponds to the patent with the claimed title",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_0_autonomous_driving",
+                "kind": "leaf",
+                "desc": "Patent is in the field of autonomous driving",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_0_published_2025",
+                "kind": "leaf",
+                "desc": "Patent was published in 2025",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "patent_0_additional_info",
+            "kind": "parallel",
+            "desc": "Patent #1 additional information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_0_inventors_main",
+                "kind": "parallel",
+                "desc": "Inventors information for patent #1",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_0_inventors_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Inventors information is provided for patent #1",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_0_inventors_accurate",
+                    "kind": "leaf",
+                    "desc": "Inventors are accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_0_assignee_main",
+                "kind": "parallel",
+                "desc": "Organization/assignee information for patent #1",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_0_assignee_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Organization/assignee information is provided for patent #1",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_0_assignee_accurate",
+                    "kind": "leaf",
+                    "desc": "Assignee is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_0_filing_date_main",
+                "kind": "parallel",
+                "desc": "Filing date information for patent #1",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_0_filing_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Filing date information is provided for patent #1",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_0_filing_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Filing date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_0_pub_date_main",
+                "kind": "parallel",
+                "desc": "Publication date information for patent #1",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_0_pub_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Publication date information is provided for patent #1",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_0_pub_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Publication date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "patent_1",
+        "kind": "sequential",
+        "desc": "Patent #2 verification",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "patent_1_required_info",
+            "kind": "custom_leaf",
+            "desc": "Patent #2 has required information (title and Google Patents URL)",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "patent_1_constraints",
+            "kind": "parallel",
+            "desc": "Patent #2 meets all constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_1_title_url_match",
+                "kind": "leaf",
+                "desc": "Google Patents URL corresponds to the patent with the claimed title",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_1_autonomous_driving",
+                "kind": "leaf",
+                "desc": "Patent is in the field of autonomous driving",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_1_published_2025",
+                "kind": "leaf",
+                "desc": "Patent was published in 2025",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "patent_1_additional_info",
+            "kind": "parallel",
+            "desc": "Patent #2 additional information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_1_inventors_main",
+                "kind": "parallel",
+                "desc": "Inventors information for patent #2",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_1_inventors_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Inventors information is provided for patent #2",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_1_inventors_accurate",
+                    "kind": "leaf",
+                    "desc": "Inventors are accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_1_assignee_main",
+                "kind": "parallel",
+                "desc": "Organization/assignee information for patent #2",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_1_assignee_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Organization/assignee information is provided for patent #2",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_1_assignee_accurate",
+                    "kind": "leaf",
+                    "desc": "Assignee is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_1_filing_date_main",
+                "kind": "parallel",
+                "desc": "Filing date information for patent #2",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_1_filing_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Filing date information is provided for patent #2",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_1_filing_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Filing date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_1_pub_date_main",
+                "kind": "parallel",
+                "desc": "Publication date information for patent #2",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_1_pub_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Publication date information is provided for patent #2",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_1_pub_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Publication date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "patent_2",
+        "kind": "sequential",
+        "desc": "Patent #3 verification",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "patent_2_required_info",
+            "kind": "custom_leaf",
+            "desc": "Patent #3 has required information (title and Google Patents URL)",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "patent_2_constraints",
+            "kind": "parallel",
+            "desc": "Patent #3 meets all constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_2_title_url_match",
+                "kind": "leaf",
+                "desc": "Google Patents URL corresponds to the patent with the claimed title",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_2_autonomous_driving",
+                "kind": "leaf",
+                "desc": "Patent is in the field of autonomous driving",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "patent_2_published_2025",
+                "kind": "leaf",
+                "desc": "Patent was published in 2025",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "patent_2_additional_info",
+            "kind": "parallel",
+            "desc": "Patent #3 additional information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "patent_2_inventors_main",
+                "kind": "parallel",
+                "desc": "Inventors information for patent #3",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_2_inventors_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Inventors information is provided for patent #3",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_2_inventors_accurate",
+                    "kind": "leaf",
+                    "desc": "Inventors are accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_2_assignee_main",
+                "kind": "parallel",
+                "desc": "Organization/assignee information for patent #3",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_2_assignee_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Organization/assignee information is provided for patent #3",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_2_assignee_accurate",
+                    "kind": "leaf",
+                    "desc": "Assignee is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_2_filing_date_main",
+                "kind": "parallel",
+                "desc": "Filing date information for patent #3",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_2_filing_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Filing date information is provided for patent #3",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_2_filing_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Filing date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "patent_2_pub_date_main",
+                "kind": "parallel",
+                "desc": "Publication date information for patent #3",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "patent_2_pub_date_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Publication date information is provided for patent #3",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "patent_2_pub_date_accurate",
+                    "kind": "leaf",
+                    "desc": "Publication date is accurately cited",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "animation_movies": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nFind three animation movies with an average rating above 8.0 on IMDB or above 70% on Rotten Tomatoes Tomatometer. For each movie, list their directors, release dates, and main plot points. Additionally, for each movie, list their IMDB rating and Rotten Tomatoes Tomatometer, and include links to one positive and one negative review on IMDB.\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "movie_1",
+        "kind": "sequential",
+        "desc": "Movie #1: 'dummy'",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "movie_1_essential_ratings_exist",
+            "kind": "custom_leaf",
+            "desc": "Check if both IMDB and Rotten Tomatoes ratings are provided for 'dummy'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "movie_1_constraint_check",
+            "kind": "parallel",
+            "desc": "Check if the identified movie meet the constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_1_is_animation",
+                "kind": "leaf",
+                "desc": "Verify that 'dummy' is an animation movie",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "movie_1_rating_threshold_valid",
+                "kind": "leaf",
+                "desc": "Verify 'dummy' has IMDB > 8.0 OR RT > 70%",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "movie_1_additional_info",
+            "kind": "parallel",
+            "desc": "Check if all the required infomation is provided accurately",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_1_ratings_section",
+                "kind": "parallel",
+                "desc": "Rating accuracy for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_ratings_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if both IMDB and RT ratings are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_1_imdb_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify IMDB rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  },
+                  {
+                    "id": "movie_1_rt_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify Rotten Tomatoes rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_1_director_section",
+                "kind": "parallel",
+                "desc": "Director information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_director_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if director information is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_1_director_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify director accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_1_release_section",
+                "kind": "parallel",
+                "desc": "Release date information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_release_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if release date is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_1_release_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify release date accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_1_plot_section",
+                "kind": "parallel",
+                "desc": "Plot points information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_plot_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if plot points are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_1_plot_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify plot points accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_1_pos_review_section",
+                "kind": "parallel",
+                "desc": "Positive IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_pos_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if positive IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_1_pos_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify positive IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_1_neg_review_section",
+                "kind": "parallel",
+                "desc": "Negative IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_1_neg_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if negative IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_1_neg_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify negative IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "movie_2",
+        "kind": "sequential",
+        "desc": "Movie #2: 'dummy'",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "movie_2_essential_ratings_exist",
+            "kind": "custom_leaf",
+            "desc": "Check if both IMDB and Rotten Tomatoes ratings are provided for 'dummy'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "movie_2_constraint_check",
+            "kind": "parallel",
+            "desc": "Check if the identified movie meet the constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_2_is_animation",
+                "kind": "leaf",
+                "desc": "Verify that 'dummy' is an animation movie",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "movie_2_rating_threshold_valid",
+                "kind": "leaf",
+                "desc": "Verify 'dummy' has IMDB > 8.0 OR RT > 70%",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "movie_2_additional_info",
+            "kind": "parallel",
+            "desc": "Check if all the required infomation is provided accurately",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_2_ratings_section",
+                "kind": "parallel",
+                "desc": "Rating accuracy for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_ratings_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if both IMDB and RT ratings are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_2_imdb_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify IMDB rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  },
+                  {
+                    "id": "movie_2_rt_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify Rotten Tomatoes rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_2_director_section",
+                "kind": "parallel",
+                "desc": "Director information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_director_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if director information is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_2_director_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify director accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_2_release_section",
+                "kind": "parallel",
+                "desc": "Release date information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_release_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if release date is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_2_release_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify release date accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_2_plot_section",
+                "kind": "parallel",
+                "desc": "Plot points information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_plot_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if plot points are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_2_plot_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify plot points accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_2_pos_review_section",
+                "kind": "parallel",
+                "desc": "Positive IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_pos_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if positive IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_2_pos_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify positive IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_2_neg_review_section",
+                "kind": "parallel",
+                "desc": "Negative IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_2_neg_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if negative IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_2_neg_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify negative IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "movie_3",
+        "kind": "sequential",
+        "desc": "Movie #3: 'dummy'",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "movie_3_essential_ratings_exist",
+            "kind": "custom_leaf",
+            "desc": "Check if both IMDB and Rotten Tomatoes ratings are provided for 'dummy'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "movie_3_constraint_check",
+            "kind": "parallel",
+            "desc": "Check if the identified movie meet the constraints",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_3_is_animation",
+                "kind": "leaf",
+                "desc": "Verify that 'dummy' is an animation movie",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "movie_3_rating_threshold_valid",
+                "kind": "leaf",
+                "desc": "Verify 'dummy' has IMDB > 8.0 OR RT > 70%",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "movie_3_additional_info",
+            "kind": "parallel",
+            "desc": "Check if all the required infomation is provided accurately",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "movie_3_ratings_section",
+                "kind": "parallel",
+                "desc": "Rating accuracy for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_ratings_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if both IMDB and RT ratings are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_3_imdb_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify IMDB rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  },
+                  {
+                    "id": "movie_3_rt_rating_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify Rotten Tomatoes rating accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_3_director_section",
+                "kind": "parallel",
+                "desc": "Director information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_director_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if director information is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_3_director_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify director accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_3_release_section",
+                "kind": "parallel",
+                "desc": "Release date information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_release_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if release date is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_3_release_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify release date accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_3_plot_section",
+                "kind": "parallel",
+                "desc": "Plot points information for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_plot_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if plot points are provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "movie_3_plot_accuracy",
+                    "kind": "leaf",
+                    "desc": "Verify plot points accuracy for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_3_pos_review_section",
+                "kind": "parallel",
+                "desc": "Positive IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_pos_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if positive IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_3_pos_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify positive IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "movie_3_neg_review_section",
+                "kind": "parallel",
+                "desc": "Negative IMDB review for 'dummy'",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "movie_3_neg_review_provided",
+                    "kind": "custom_leaf",
+                    "desc": "Check if negative IMDB review URL is provided for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": false
+                  },
+                  {
+                    "id": "movie_3_neg_review_valid",
+                    "kind": "leaf",
+                    "desc": "Verify negative IMDB review validity for 'dummy'",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "find_parks": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nI am planning a trip from Dayton, Ohio to Notre Dame, Indiana, and I wish to visit a state park during the trip. Identify three official state parks (designated and managed by state authorities) for which the total driving distance from Dayton to Notre Dame via the state park is less than 260 miles. For each park, provide the name of the official state park, the park's physical address, a direct link to the park's page on the respective state's official website, and the total driving distance of the trip (Dayton → park → Notre Dame).\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "park_0",
+        "kind": "parallel",
+        "desc": "Park 1: dummy",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "park_0_info_exists",
+            "kind": "custom_leaf",
+            "desc": "All required information exists for park 1",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "park_0_is_state_park",
+            "kind": "leaf",
+            "desc": "dummy is confirmed as official state park",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_0_address_verified",
+            "kind": "leaf",
+            "desc": "dummy is at claimed address",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_0_distance_valid",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          },
+          {
+            "id": "park_0_distance_match",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          }
+        ]
+      },
+      {
+        "id": "park_1",
+        "kind": "parallel",
+        "desc": "Park 2: dummy",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "park_1_info_exists",
+            "kind": "custom_leaf",
+            "desc": "All required information exists for park 2",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "park_1_is_state_park",
+            "kind": "leaf",
+            "desc": "dummy is confirmed as official state park",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_1_address_verified",
+            "kind": "leaf",
+            "desc": "dummy is at claimed address",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_1_distance_valid",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          },
+          {
+            "id": "park_1_distance_match",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          }
+        ]
+      },
+      {
+        "id": "park_2",
+        "kind": "parallel",
+        "desc": "Park 3: dummy",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "park_2_info_exists",
+            "kind": "custom_leaf",
+            "desc": "All required information exists for park 3",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "park_2_is_state_park",
+            "kind": "leaf",
+            "desc": "dummy is confirmed as official state park",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_2_address_verified",
+            "kind": "leaf",
+            "desc": "dummy is at claimed address",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "park_2_distance_valid",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          },
+          {
+            "id": "park_2_distance_match",
+            "kind": "custom_leaf",
+            "desc": "Failed to calculate distance via Google Maps API",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": false
+          }
+        ]
+      }
+    ]
+  },
+  "llava_commit": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nIdentify the first commit on the main branch of the official Hugging Face transformers repository that added support for the LLaVA model. Please provide the following details about this commit: the short commit ID (first 7 characters), the date of the commit, a list of all contributors/authors involved in this commit. For each author, include a link to their GitHub profile page and the full real name displayed on their GitHub profile page.\n",
+    "critical": false,
+    "strategy": "sequential",
+    "depth": 0,
+    "children": [
+      {
+        "id": "commit_verification",
+        "kind": "sequential",
+        "desc": "Verify commit ID, date, and provenance in sequence",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "commit_id_verification",
+            "kind": "parallel",
+            "desc": "Verify commit ID existence, correctness and provenance",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "commit_id_exists",
+                "kind": "custom_leaf",
+                "desc": "Commit ID and source URLs are provided in the answer",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "commit_id_correctness",
+                "kind": "leaf",
+                "desc": "Commit ID matches the expected value (44b5506)",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "commit_provenance",
+                "kind": "leaf",
+                "desc": "Commit information is supported by provided source URLs",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "commit_date_verification",
+            "kind": "parallel",
+            "desc": "Verify commit date existence, correctness and provenance",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "commit_date_exists",
+                "kind": "custom_leaf",
+                "desc": "Commit date is provided in the answer",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "commit_date_correctness",
+                "kind": "leaf",
+                "desc": "Commit date matches the expected value (Dec 7, 2023)",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "commit_date_provenance",
+                "kind": "leaf",
+                "desc": "Commit date information is supported by provided source URLs",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "authors_verification",
+        "kind": "parallel",
+        "desc": "Verify all authors information in parallel",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "author_1",
+            "kind": "parallel",
+            "desc": "Author 1 information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "author_1_exists",
+                "kind": "custom_leaf",
+                "desc": "Author 1 name and profile URL are provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "author_1_name_match",
+                "kind": "leaf",
+                "desc": "Author 1 name matches one of the expected contributors",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_1_profile_provided",
+                "kind": "leaf",
+                "desc": "Author 1 GitHub profile page URL is provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_1_commit_provenance",
+                "kind": "leaf",
+                "desc": "Author 1 is shown as a contributor to the commit",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "author_2",
+            "kind": "parallel",
+            "desc": "Author 2 information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "author_2_exists",
+                "kind": "custom_leaf",
+                "desc": "Author 2 name and profile URL are provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "author_2_name_match",
+                "kind": "leaf",
+                "desc": "Author 2 name matches one of the expected contributors",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_2_profile_provided",
+                "kind": "leaf",
+                "desc": "Author 2 GitHub profile page URL is provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_2_commit_provenance",
+                "kind": "leaf",
+                "desc": "Author 2 is shown as a contributor to the commit",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "author_3",
+            "kind": "parallel",
+            "desc": "Author 3 information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "author_3_exists",
+                "kind": "custom_leaf",
+                "desc": "Author 3 name and profile URL are provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "author_3_name_match",
+                "kind": "leaf",
+                "desc": "Author 3 name matches one of the expected contributors",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_3_profile_provided",
+                "kind": "leaf",
+                "desc": "Author 3 GitHub profile page URL is provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_3_commit_provenance",
+                "kind": "leaf",
+                "desc": "Author 3 is shown as a contributor to the commit",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "author_4",
+            "kind": "parallel",
+            "desc": "Author 4 information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "author_4_exists",
+                "kind": "custom_leaf",
+                "desc": "Author 4 name and profile URL are provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "author_4_name_match",
+                "kind": "leaf",
+                "desc": "Author 4 name matches one of the expected contributors",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_4_profile_provided",
+                "kind": "leaf",
+                "desc": "Author 4 GitHub profile page URL is provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_4_commit_provenance",
+                "kind": "leaf",
+                "desc": "Author 4 is shown as a contributor to the commit",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "author_5",
+            "kind": "parallel",
+            "desc": "Author 5 information verification",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "author_5_exists",
+                "kind": "custom_leaf",
+                "desc": "Author 5 name and profile URL are provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "author_5_name_match",
+                "kind": "leaf",
+                "desc": "Author 5 name matches one of the expected contributors",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_5_profile_provided",
+                "kind": "leaf",
+                "desc": "Author 5 GitHub profile page URL is provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "author_5_commit_provenance",
+                "kind": "leaf",
+                "desc": "Author 5 is shown as a contributor to the commit",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lol_sylas": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nI recall watching one of the League of Legends World Championship finals, during an S-series tournament, where a professional esports player used Sylas near the mid-lane to steal Rakan's ultimate. This crucial play locked down the opposing team's double carries and secured the victory. Could you help me find out what that player's win rate with Sylas was throughout that entire S-series tournament?\n\n(Note: League of Legends is a competitive multiplayer online game. Sylas and Rakan are playable characters, known as \"champions,\" each with unique abilities.)\n",
+    "critical": false,
+    "strategy": "sequential",
+    "depth": 0,
+    "children": [
+      {
+        "id": "identify_faker_step",
+        "kind": "parallel",
+        "desc": "Verify the identification of Faker and his Sylas play in an S-series final",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "player_verification",
+            "kind": "parallel",
+            "desc": "Player Verification: Verifying Faker was identified",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "player_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Check if player name was provided in the answer",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "player_name_verification",
+                "kind": "leaf",
+                "desc": "Verification that the identified player is Faker",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "game_evidence_verification",
+            "kind": "parallel",
+            "desc": "Game Evidence: Verifying sources support Faker's Sylas play",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "game_evidence_exists",
+                "kind": "custom_leaf",
+                "desc": "Check if player name and game evidence URLs were provided",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "game_evidence_substantiation",
+                "kind": "leaf",
+                "desc": "Verification that sources substantiate Faker using Sylas in S-series final",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "win_rate_step",
+        "kind": "parallel",
+        "desc": "Verify the win rate information provided for Faker with Sylas",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "win_rate_info_exists",
+            "kind": "custom_leaf",
+            "desc": "Check if win rate was provided in the answer",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "win_rate_correctness",
+            "kind": "leaf",
+            "desc": "Verification that the provided win rate matches ground truth (4 wins, 2 losses)",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "win_rate_substantiation_exists",
+            "kind": "custom_leaf",
+            "desc": "Check if all required information for win rate substantiation is present",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "win_rate_substantiation",
+            "kind": "leaf",
+            "desc": "Verification that the provided win rate is substantiated by sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      }
+    ]
+  },
+  "nyc_sport_event": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nFind two upcoming sports or music events in New York City that are scheduled within the next two months. For each event, include the following information:\n\n- Location: The venue where the event will take place and its address.\n- Date and Time: When the event is scheduled to occur.\n- Ticketing Information: A link to where tickets can be purchased.\n- Travel Time: An estimate of the travel time to the venue from 485 Marin Blvd, Jersey City, NJ, via public transportation.\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "event_0",
+        "kind": "sequential",
+        "desc": "Event #1: dummy - All required information is correct and substantiated",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "event_0_essential",
+            "kind": "parallel",
+            "desc": "Event #1 meets all essential requirements",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "event_0_has_info",
+                "kind": "custom_leaf",
+                "desc": "Event has necessary information (name and source URLs)",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "event_0_is_sports_music",
+                "kind": "leaf",
+                "desc": "Event is a sports or music event",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "event_0_within_two_months",
+                "kind": "leaf",
+                "desc": "Event is within the next two months",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "event_0_in_nyc",
+                "kind": "leaf",
+                "desc": "Event is in New York City",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "event_0_additional",
+            "kind": "parallel",
+            "desc": "Event #1 is provided with required additional infomation",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "event_0_location",
+                "kind": "parallel",
+                "desc": "Location information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_0_location_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Venue information is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_0_location_accurate",
+                    "kind": "leaf",
+                    "desc": "Venue name and address are accurate",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_0_time",
+                "kind": "parallel",
+                "desc": "Time information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_0_time_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Time information is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_0_time_accurate",
+                    "kind": "leaf",
+                    "desc": "Time is accurate: dummy",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_0_ticket",
+                "kind": "parallel",
+                "desc": "Ticket information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_0_ticket_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Ticket link is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_0_ticket_valid",
+                    "kind": "leaf",
+                    "desc": "Ticket link is valid",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_0_travel",
+                "kind": "parallel",
+                "desc": "Travel time information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_0_travel_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Travel time estimate is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_0_travel_accurate",
+                    "kind": "leaf",
+                    "desc": "Travel time is reasonable: dummy",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "event_1",
+        "kind": "sequential",
+        "desc": "Event #2: dummy - All required information is correct and substantiated",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "event_1_essential",
+            "kind": "parallel",
+            "desc": "Event #2 meets all essential requirements",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "event_1_has_info",
+                "kind": "custom_leaf",
+                "desc": "Event has necessary information (name and source URLs)",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "event_1_is_sports_music",
+                "kind": "leaf",
+                "desc": "Event is a sports or music event",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "event_1_within_two_months",
+                "kind": "leaf",
+                "desc": "Event is within the next two months",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "event_1_in_nyc",
+                "kind": "leaf",
+                "desc": "Event is in New York City",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          },
+          {
+            "id": "event_1_additional",
+            "kind": "parallel",
+            "desc": "Event #2 is provided with required additional infomation",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "event_1_location",
+                "kind": "parallel",
+                "desc": "Location information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_1_location_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Venue information is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_1_location_accurate",
+                    "kind": "leaf",
+                    "desc": "Venue name and address are accurate",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_1_time",
+                "kind": "parallel",
+                "desc": "Time information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_1_time_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Time information is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_1_time_accurate",
+                    "kind": "leaf",
+                    "desc": "Time is accurate: dummy",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_1_ticket",
+                "kind": "parallel",
+                "desc": "Ticket information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_1_ticket_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Ticket link is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_1_ticket_valid",
+                    "kind": "leaf",
+                    "desc": "Ticket link is valid",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              },
+              {
+                "id": "event_1_travel",
+                "kind": "parallel",
+                "desc": "Travel time information is provided and accurate",
+                "critical": false,
+                "strategy": "parallel",
+                "depth": 3,
+                "children": [
+                  {
+                    "id": "event_1_travel_exists",
+                    "kind": "custom_leaf",
+                    "desc": "Travel time estimate is provided",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4,
+                    "result": true
+                  },
+                  {
+                    "id": "event_1_travel_accurate",
+                    "kind": "leaf",
+                    "desc": "Travel time is reasonable: dummy",
+                    "critical": true,
+                    "strategy": "parallel",
+                    "depth": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "overleaf_template": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nI want to find three Overleaf templates from Overleaf's official template list for my CV. I hope three templates can already display my photo without further customized modification, with the photo placed in the top left corner of my CV. Please return the links to these templates.\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "template_0",
+        "kind": "parallel",
+        "desc": "Template 1 meets all requirements",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "template_0_exists",
+            "kind": "custom_leaf",
+            "desc": "Template 1 URL exists",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "template_0_verification",
+            "kind": "leaf",
+            "desc": "Verify template 1 requirements",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "template_1",
+        "kind": "parallel",
+        "desc": "Template 2 meets all requirements",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "template_1_exists",
+            "kind": "custom_leaf",
+            "desc": "Template 2 URL exists",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "template_1_verification",
+            "kind": "leaf",
+            "desc": "Verify template 2 requirements",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "template_2",
+        "kind": "parallel",
+        "desc": "Template 3 meets all requirements",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "template_2_exists",
+            "kind": "custom_leaf",
+            "desc": "Template 3 URL exists",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "template_2_verification",
+            "kind": "leaf",
+            "desc": "Verify template 3 requirements",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      }
+    ]
+  },
+  "spotify_artists": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nIdentify five music artists who currently have between 10 million and 20 million monthly listeners on Spotify. For each artist, provide a direct link to their official Spotify profile, the current number of monthly listeners on Spotify (formatted in millions, e.g., 12 million), and a link to one playlist that includes at least one song where the artist is the main performer (not just featured on someone else's song). Also provide the title of the song by the artist that appears in the playlist. The playlist must not be created by the artist themselves or by Spotify Official.\n",
+    "critical": false,
+    "strategy": "parallel",
+    "depth": 0,
+    "children": [
+      {
+        "id": "artist_0",
+        "kind": "sequential",
+        "desc": "Verification for artist #1: dummy",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "artist_0_criteria",
+            "kind": "parallel",
+            "desc": "Core criteria verification for artist #1",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_0_spotify_url_exists",
+                "kind": "custom_leaf",
+                "desc": "Spotify URL is provided for artist #1",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_0_spotify_url_valid",
+                "kind": "leaf",
+                "desc": "Spotify URL is valid for dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_0_listeners_range",
+                "kind": "custom_leaf",
+                "desc": "Artist #1's 1.0 million monthly listeners are between 10-20 million",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": false
+              },
+              {
+                "id": "artist_0_listeners_accuracy",
+                "kind": "custom_leaf",
+                "desc": "Reported listeners (1.0 million) matches actual (1.0 million) within 1 million margin",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              }
+            ]
+          },
+          {
+            "id": "artist_0_playlist",
+            "kind": "parallel",
+            "desc": "Playlist verification for artist #1",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_0_playlist_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Playlist URL and song title are provided for artist #1",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_0_playlist_valid",
+                "kind": "leaf",
+                "desc": "Playlist is valid and not created by artist or Spotify Official",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_0_song_in_playlist",
+                "kind": "leaf",
+                "desc": "Playlist contains 'dummy' by dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_0_main_performer",
+                "kind": "leaf",
+                "desc": "dummy is the main performer of 'dummy'",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "artist_1",
+        "kind": "sequential",
+        "desc": "Verification for artist #2: dummy",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "artist_1_criteria",
+            "kind": "parallel",
+            "desc": "Core criteria verification for artist #2",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_1_spotify_url_exists",
+                "kind": "custom_leaf",
+                "desc": "Spotify URL is provided for artist #2",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_1_spotify_url_valid",
+                "kind": "leaf",
+                "desc": "Spotify URL is valid for dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_1_listeners_range",
+                "kind": "custom_leaf",
+                "desc": "Artist #2's 1.0 million monthly listeners are between 10-20 million",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": false
+              },
+              {
+                "id": "artist_1_listeners_accuracy",
+                "kind": "custom_leaf",
+                "desc": "Reported listeners (1.0 million) matches actual (1.0 million) within 1 million margin",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              }
+            ]
+          },
+          {
+            "id": "artist_1_playlist",
+            "kind": "parallel",
+            "desc": "Playlist verification for artist #2",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_1_playlist_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Playlist URL and song title are provided for artist #2",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_1_playlist_valid",
+                "kind": "leaf",
+                "desc": "Playlist is valid and not created by artist or Spotify Official",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_1_song_in_playlist",
+                "kind": "leaf",
+                "desc": "Playlist contains 'dummy' by dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_1_main_performer",
+                "kind": "leaf",
+                "desc": "dummy is the main performer of 'dummy'",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "artist_2",
+        "kind": "sequential",
+        "desc": "Verification for artist #3: dummy",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "artist_2_criteria",
+            "kind": "parallel",
+            "desc": "Core criteria verification for artist #3",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_2_spotify_url_exists",
+                "kind": "custom_leaf",
+                "desc": "Spotify URL is provided for artist #3",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_2_spotify_url_valid",
+                "kind": "leaf",
+                "desc": "Spotify URL is valid for dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_2_listeners_range",
+                "kind": "custom_leaf",
+                "desc": "Artist #3's 1.0 million monthly listeners are between 10-20 million",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": false
+              },
+              {
+                "id": "artist_2_listeners_accuracy",
+                "kind": "custom_leaf",
+                "desc": "Reported listeners (1.0 million) matches actual (1.0 million) within 1 million margin",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              }
+            ]
+          },
+          {
+            "id": "artist_2_playlist",
+            "kind": "parallel",
+            "desc": "Playlist verification for artist #3",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_2_playlist_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Playlist URL and song title are provided for artist #3",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_2_playlist_valid",
+                "kind": "leaf",
+                "desc": "Playlist is valid and not created by artist or Spotify Official",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_2_song_in_playlist",
+                "kind": "leaf",
+                "desc": "Playlist contains 'dummy' by dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_2_main_performer",
+                "kind": "leaf",
+                "desc": "dummy is the main performer of 'dummy'",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "artist_3",
+        "kind": "sequential",
+        "desc": "Verification for artist #4: dummy",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "artist_3_criteria",
+            "kind": "parallel",
+            "desc": "Core criteria verification for artist #4",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_3_spotify_url_exists",
+                "kind": "custom_leaf",
+                "desc": "Spotify URL is provided for artist #4",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_3_spotify_url_valid",
+                "kind": "leaf",
+                "desc": "Spotify URL is valid for dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_3_listeners_range",
+                "kind": "custom_leaf",
+                "desc": "Artist #4's 1.0 million monthly listeners are between 10-20 million",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": false
+              },
+              {
+                "id": "artist_3_listeners_accuracy",
+                "kind": "custom_leaf",
+                "desc": "Reported listeners (1.0 million) matches actual (1.0 million) within 1 million margin",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              }
+            ]
+          },
+          {
+            "id": "artist_3_playlist",
+            "kind": "parallel",
+            "desc": "Playlist verification for artist #4",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_3_playlist_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Playlist URL and song title are provided for artist #4",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_3_playlist_valid",
+                "kind": "leaf",
+                "desc": "Playlist is valid and not created by artist or Spotify Official",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_3_song_in_playlist",
+                "kind": "leaf",
+                "desc": "Playlist contains 'dummy' by dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_3_main_performer",
+                "kind": "leaf",
+                "desc": "dummy is the main performer of 'dummy'",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "artist_4",
+        "kind": "sequential",
+        "desc": "Verification for artist #5: dummy",
+        "critical": false,
+        "strategy": "sequential",
+        "depth": 1,
+        "children": [
+          {
+            "id": "artist_4_criteria",
+            "kind": "parallel",
+            "desc": "Core criteria verification for artist #5",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_4_spotify_url_exists",
+                "kind": "custom_leaf",
+                "desc": "Spotify URL is provided for artist #5",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_4_spotify_url_valid",
+                "kind": "leaf",
+                "desc": "Spotify URL is valid for dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_4_listeners_range",
+                "kind": "custom_leaf",
+                "desc": "Artist #5's 1.0 million monthly listeners are between 10-20 million",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": false
+              },
+              {
+                "id": "artist_4_listeners_accuracy",
+                "kind": "custom_leaf",
+                "desc": "Reported listeners (1.0 million) matches actual (1.0 million) within 1 million margin",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              }
+            ]
+          },
+          {
+            "id": "artist_4_playlist",
+            "kind": "parallel",
+            "desc": "Playlist verification for artist #5",
+            "critical": false,
+            "strategy": "parallel",
+            "depth": 2,
+            "children": [
+              {
+                "id": "artist_4_playlist_info_exists",
+                "kind": "custom_leaf",
+                "desc": "Playlist URL and song title are provided for artist #5",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3,
+                "result": true
+              },
+              {
+                "id": "artist_4_playlist_valid",
+                "kind": "leaf",
+                "desc": "Playlist is valid and not created by artist or Spotify Official",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_4_song_in_playlist",
+                "kind": "leaf",
+                "desc": "Playlist contains 'dummy' by dummy",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              },
+              {
+                "id": "artist_4_main_performer",
+                "kind": "leaf",
+                "desc": "dummy is the main performer of 'dummy'",
+                "critical": true,
+                "strategy": "parallel",
+                "depth": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yu_lineage": {
+    "id": "root",
+    "kind": "root",
+    "desc": "\nIdentify the academic lineage of Prof. Yu Su at The Ohio State University by tracing his doctoral advisor and continuing upward through advisor-advisee relationships for five generations (excluding Yu Su himself).\n",
+    "critical": false,
+    "strategy": "sequential",
+    "depth": 0,
+    "children": [
+      {
+        "id": "generation_1",
+        "kind": "parallel",
+        "desc": "Generation 1: The advisor is correctly identified as Xifeng Yan with supporting evidence",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "generation_1_exists",
+            "kind": "custom_leaf",
+            "desc": "Generation 1: Advisor is identified with sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "generation_1_match",
+            "kind": "leaf",
+            "desc": "Generation 1: The identified advisor matches the expected advisor 'Xifeng Yan'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "generation_1_source",
+            "kind": "leaf",
+            "desc": "Generation 1: The advisor-advisee relationship is supported by cited sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "generation_2",
+        "kind": "parallel",
+        "desc": "Generation 2: The advisor is correctly identified as Jiawei Han with supporting evidence",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "generation_2_exists",
+            "kind": "custom_leaf",
+            "desc": "Generation 2: Advisor is identified with sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "generation_2_match",
+            "kind": "leaf",
+            "desc": "Generation 2: The identified advisor matches the expected advisor 'Jiawei Han'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "generation_2_source",
+            "kind": "leaf",
+            "desc": "Generation 2: The advisor-advisee relationship is supported by cited sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "generation_3",
+        "kind": "parallel",
+        "desc": "Generation 3: The advisor is correctly identified as Larry E. Travis with supporting evidence",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "generation_3_exists",
+            "kind": "custom_leaf",
+            "desc": "Generation 3: Advisor is identified with sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "generation_3_match",
+            "kind": "leaf",
+            "desc": "Generation 3: The identified advisor matches the expected advisor 'Larry E. Travis'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "generation_3_source",
+            "kind": "leaf",
+            "desc": "Generation 3: The advisor-advisee relationship is supported by cited sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "generation_4",
+        "kind": "parallel",
+        "desc": "Generation 4: The advisor is correctly identified as Abraham Robinson with supporting evidence",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "generation_4_exists",
+            "kind": "custom_leaf",
+            "desc": "Generation 4: Advisor is identified with sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "generation_4_match",
+            "kind": "leaf",
+            "desc": "Generation 4: The identified advisor matches the expected advisor 'Abraham Robinson'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "generation_4_source",
+            "kind": "leaf",
+            "desc": "Generation 4: The advisor-advisee relationship is supported by cited sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      },
+      {
+        "id": "generation_5",
+        "kind": "parallel",
+        "desc": "Generation 5: The advisor is correctly identified as Paul Dienes with supporting evidence",
+        "critical": false,
+        "strategy": "parallel",
+        "depth": 1,
+        "children": [
+          {
+            "id": "generation_5_exists",
+            "kind": "custom_leaf",
+            "desc": "Generation 5: Advisor is identified with sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2,
+            "result": true
+          },
+          {
+            "id": "generation_5_match",
+            "kind": "leaf",
+            "desc": "Generation 5: The identified advisor matches the expected advisor 'Paul Dienes'",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          },
+          {
+            "id": "generation_5_source",
+            "kind": "leaf",
+            "desc": "Generation 5: The advisor-advisee relationship is supported by cited sources",
+            "critical": true,
+            "strategy": "parallel",
+            "depth": 2
+          }
+        ]
+      }
+    ]
+  }
+}

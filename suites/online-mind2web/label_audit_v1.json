@@ -1,0 +1,155 @@
+{
+  "schema": "online_mind2web_label_audit_v1",
+  "reviewed_at": "2026-12-22",
+  "scope": "manual semantic review of all 173 recovered reference-length labels in difficulty_catalog.json",
+  "method": "All 173 instruction/source-task pairs were compared. 120 pairs were identical after punctuation/whitespace normalisation. Of 53 pairs with token differences, 38 were typo, synonym or website-name paraphrases; 15 changed a constraint, entity, quantity, time window or ranking criterion and are rejected. Rejected labels are not used for the reviewed local subset.",
+  "counts": {
+    "labeled_in_catalog": 173,
+    "accepted": 158,
+    "rejected": 15,
+    "unlabeled": 127
+  },
+  "accepted_distribution": {
+    "easy": 66,
+    "medium": 80,
+    "hard": 12
+  },
+  "rejected": [
+    {
+      "task_id": "d1970c16271496cbbe166ecbecc0a1d8",
+      "difficulty": "hard",
+      "reference_length": 13,
+      "match_score": 0.8382,
+      "reason": "origin country changed (Italy -> United States); adds age and location constraints",
+      "instruction": "I'm 25 and located in Texas. Shop for 2020 made dry red wine made in United States priced between 15-20 dollars and add 5 bottles to the cart.",
+      "source_task": "Shop for 2020 made dry red wine made in Italy priced between 15-20 dollars and add 5 bottles to the cart."
+    },
+    {
+      "task_id": "005be9dd91c95669d6ddde9ae667125c",
+      "difficulty": "easy",
+      "reference_length": 3,
+      "match_score": 0.8462,
+      "reason": "context changed (flight Japan->Iran -> Qatar Airways economy class)",
+      "instruction": "Find the weight of baggage allowance for economy class on Qatar Airways.",
+      "source_task": "Find the weight of baggage allowance for economy class on a flight from Japan to Iran."
+    },
+    {
+      "task_id": "28e7574e7bd6d14f36d2988a5ef2bd23",
+      "difficulty": "hard",
+      "reference_length": 12,
+      "match_score": 0.8664,
+      "reason": "occupation and industry changed (chef and head cook / hotel and food -> chef / accommodation and food services)",
+      "instruction": "Get a part-time job within 5 miles of Moscow, Idaho in the accommodation and food services industry, as a chef, and show jobs for corporate only.",
+      "source_task": "Get a part-time job within 5 miles of Moscow, Idaho in the hotel and food industry, as a chef and head cook, and show jobs for corporate only."
+    },
+    {
+      "task_id": "905cb53061c33aa2d77e485fe1fca516",
+      "difficulty": "hard",
+      "reference_length": 11,
+      "match_score": 0.8667,
+      "reason": "insurance filter changed (Medicare -> Blue Medicare Advantage)",
+      "instruction": "Browse dermatologists within 10 miles of zip code 10019 and filter by only those who accept Blue Medicare Advantage.",
+      "source_task": "Browse dermatologists 10 miles near zip code 10019 and filter by only those who accept Medicare"
+    },
+    {
+      "task_id": "26a0e5c21c145dd8448aa92f35bec5ea",
+      "difficulty": "easy",
+      "reference_length": 3,
+      "match_score": 0.8673,
+      "reason": "location constraint added (Columbus, OH)",
+      "instruction": "Browse optometrists who offer telehealth services in Columbus, OH.",
+      "source_task": "Browse optometrists who offer telehealth services"
+    },
+    {
+      "task_id": "8244409b2c82043f966cad05f9afe132",
+      "difficulty": "hard",
+      "reference_length": 13,
+      "match_score": 0.88,
+      "reason": "location changed (Jackson, Michigan -> New York, NY)",
+      "instruction": "Find the best Audiologist within 50 miles of New York, NY, with a rating of 4 and above.",
+      "source_task": "Find the best Audiologist within 50 miles of Jackson, Michigan, with a rating of 4 and above."
+    },
+    {
+      "task_id": "871e7771cecb989972f138ecc373107b",
+      "difficulty": "easy",
+      "reference_length": 3,
+      "match_score": 0.898,
+      "reason": "requested attribute changed (hours of sun -> weather)",
+      "instruction": "Find the weather for Vancouver, British Columbia for the next seven days.",
+      "source_task": "Find the hours of sun for Vancouver, British Columbia for the next seven days."
+    },
+    {
+      "task_id": "43a1ca251f11c6b0bdd0379766cc49e6",
+      "difficulty": "medium",
+      "reference_length": 8,
+      "match_score": 0.8989,
+      "reason": "appointment window changed (within 2 weeks -> tomorrow)",
+      "instruction": "Find a neurosurgeon who is over 50 years old and has an appointment available tomorrow.",
+      "source_task": "Find a neurosurgeon who is over 50 years old and has an appointment available within 2 weeks."
+    },
+    {
+      "task_id": "7fff82864f21ddeccf4104a220892824",
+      "difficulty": "medium",
+      "reference_length": 10,
+      "match_score": 0.9133,
+      "reason": "ranking criterion changed (best reviewed -> lowest)",
+      "instruction": "Find the lowest 27\"-32\" Samsung or LG computer monitors nearby which have 4k, IPS display.",
+      "source_task": "Find best reviewed 27\"-32\" Samsung or LG computer monitors nearby which have 4k, IPS display"
+    },
+    {
+      "task_id": "84ef883a37af638c3bcf7561f28ce80a",
+      "difficulty": "hard",
+      "reference_length": 12,
+      "match_score": 0.9249,
+      "reason": "interior colour changed (red -> black)",
+      "instruction": "Find the cheapest used hatchback car listing in Madison which has black interiors with a heated seat option and premium sound system.",
+      "source_task": "Find a cheapest hatchback car listing in Madison which has red interiors with heated seat option and premium sound system."
+    },
+    {
+      "task_id": "cad62d2be0c53f08a416457486b3db23",
+      "difficulty": "easy",
+      "reference_length": 5,
+      "match_score": 0.9333,
+      "reason": "animal filter changed (pets -> dogs)",
+      "instruction": "Search for adoptable dogs near 21122 zip code.",
+      "source_task": "Search for adoptable pets near 21122 zip code."
+    },
+    {
+      "task_id": "8ae510355d978424f490798f900bfa2c",
+      "difficulty": "medium",
+      "reference_length": 9,
+      "match_score": 0.9402,
+      "reason": "city changed (Chicago -> Melbourne)",
+      "instruction": "Show me the shared rooms in any university in Melbourne that has a private bathroom wifi, and gas included in the bills.",
+      "source_task": "Show me the shared rooms in any university in chicago that has a private bathroom wifi, and gas included in the bills"
+    },
+    {
+      "task_id": "987bad7c6d4726d64232a8a1c3386888",
+      "difficulty": "hard",
+      "reference_length": 11,
+      "match_score": 0.9548,
+      "reason": "model year and max price changed (2013/$4000 -> 2011/$30000)",
+      "instruction": "Find the seller info and seller's notes about the used car model 2011 BMW 135 with a max price of $30000.",
+      "source_task": "Find the seller info and seller's notes about used car model 2013  BMW 135 with a max price of $4000"
+    },
+    {
+      "task_id": "a5c87cc1c94a090c9a8dc2c8b6a125d0",
+      "difficulty": "hard",
+      "reference_length": 15,
+      "match_score": 0.963,
+      "reason": "time window changed (last 24 hours -> past hour)",
+      "instruction": "Find the SO2 air quality over the past hour for Maine North, County Cork, Ireland.",
+      "source_task": "Find the SO2 air quality over the last 24 hours for Maine North, County Cork, Ireland."
+    },
+    {
+      "task_id": "4464a8421f8bc8786524a499258dfad3",
+      "difficulty": "hard",
+      "reference_length": 12,
+      "match_score": 0.9717,
+      "reason": "RAM changed (12GB -> 16GB)",
+      "instruction": "Check the specifications of the best-selling HP FHD laptop with 16 GB RAM and core i7 running on Windows 11.",
+      "source_task": "Check the speccification of the best selling HP FHD laptop with 12gb ram and core i7 running on windows 11"
+    }
+  ],
+  "reviewed_scope_note": "Rejected labels remain in difficulty_catalog.json as the original automatic calibration snapshot. dataset_review.py applies this audit overlay to build the reviewed local subset."
+}

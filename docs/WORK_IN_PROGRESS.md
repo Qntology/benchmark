@@ -1,5 +1,12 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
+> **2026-12-22 추가**: 데이터셋 검수(`datasetreview-20261221T221400`) →
+> 난이도 보정 public dev-4 로컬 실행(`mw2local-20261221T223320`) 완료.
+> conversation judge 4/4 pass, partial/success/pass3 = 1.0 vs #1 target
+> 0.60/0.305/0.454. **로컬 subset 결과, 공식 점수 아님** — official our_best는
+> 여전히 null. 상세 `docs/DATASET_REVIEW_2026-12-22.md`,
+> `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+
 ## 현재 상태 (19:05 KST)
 
 - **CUDA dev 빌드 완료** — `premium-discount/target/debug/premium-discount-app.exe`

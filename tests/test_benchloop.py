@@ -556,13 +556,22 @@ class TestConversationJudge(unittest.TestCase):
         self.assertEqual(stats, {"leaves": 6, "passed": 3, "failed": 3})
 
     def test_all_example_answers_judged(self):
-        rows = read_judgments()
+        rows = [
+            row
+            for row in read_judgments()
+            if row["task_id"] in {"overleaf_template", "yu_lineage", "lol_sylas"}
+        ]
         self.assertEqual(len(rows), 9)
         self.assertEqual(len({row["judgment_id"] for row in rows}), 9)
         self.assertEqual({row["task_id"] for row in rows}, {"overleaf_template", "yu_lineage", "lol_sylas"})
 
     def test_summary_metrics(self):
-        summary = conversation_judge_summary()
+        example_rows = [
+            row
+            for row in read_judgments()
+            if row["task_id"] in {"overleaf_template", "yu_lineage", "lol_sylas"}
+        ]
+        summary = conversation_judge_summary(example_rows)
         self.assertEqual(summary["judgments"], 9)
         self.assertEqual(summary["tasks"], 3)
         self.assertAlmostEqual(summary["partial_completion"], 0.5593, places=4)

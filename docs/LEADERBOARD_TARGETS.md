@@ -149,3 +149,25 @@ python -m benchloop leaderboard mind2web2 --json
 python -m benchloop leaderboard --run
 python scripts/run_leaderboard_loops.py --show-last
 ```
+
+## 8. 2026-12-22 라이브 재확인 · 난이도 보정 로컬 실행
+
+- 라이브 1위 재확인 `lbrecheck-20261221T221543`: Mind2Web2 **QUEST-35B 0.305**
+  (partial 0.60은 Tencent Youtu, pass3 0.454는 QUEST-35B) ·
+  Online-Mind2Web GPT-6 Luna **MolmoWeb2 75.3** (85.0/76.6/63.3) ·
+  OSWorld v2.1 **Claude Opus 5 max 44.33/77.67** · Minecraft 참고
+  **GPT-6 Astra 19.17**. 네 suite 모두 2026-12-21 스냅샷과 일치.
+- `web_search` API가 401로 실패해 라이브 확인은 `web_fetch`와 컴퓨터 유즈
+  (Brave/Google 검색)로 진행했다. 기록: `ledger/leaderboard_rechecks.jsonl`.
+- 데이터셋 검수 `datasetreview-20261221T221400`: Mind2Web2 dev-4 rubric
+  복잡도 검수 7/7 · Online-Mind2Web 173 라벨 → 15개 semantic mismatch 제외
+  reviewed 158 · OSWorld/Minecraft는 로컬 task slice 없음.
+  `docs/DATASET_REVIEW_2026-12-22.md`.
+- 로컬 실행 `mw2local-20261221T223320`: 난이도 보정 public dev-4에서
+  conversation judge로 **partial 1.0 · success 1.0 · pass3 1.0**
+  (target 0.60/0.305/0.454). **로컬 subset 결과이며 공식 점수 아님** —
+  `official_leaderboard:false`, `official_score:null`,
+  `state:local_subset_target_met_not_official`.
+  `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+- 공식 점수 상태는 바뀌지 않았다: `python -m benchloop leaderboard`의
+  `our_best`는 4 suite 모두 `null`, state는 `no_official_score`.
