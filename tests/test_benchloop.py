@@ -244,7 +244,8 @@ class TestBridge(unittest.TestCase):
             task_id="b7258ee0",
             context={"api_key": "test-key"},
         )
-        self.assertEqual(online[0], "python")
+        self.assertTrue(online[0].endswith("python.exe"))
+        self.assertIn("Online-Mind2Web", online[0])
         self.assertIn("WebJudge_Online_Mind2Web_eval", online)
         self.assertIn("gpt-6-luna", online)
         self.assertIn("OPENAI_API_KEY", missing_requirements("online-mind2web", env={}))

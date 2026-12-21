@@ -125,7 +125,9 @@
 - **Online-Mind2Web 공식 WebJudge scorer 등록** — repo `OSU-NLP-Group/Online-Mind2Web`
   (commit `1a8db93`, `C:\Users\HP\bench\Online-Mind2Web`)의
   `src/run.py --mode WebJudge_Online_Mind2Web_eval`을 `official_scorer_v1.json`에 등록.
-  `judge_model` 기본값 `gpt-6-luna`, `env_required: [OPENAI_API_KEY]`.
+  `judge_model` 기본값 `gpt-6-luna`, `env_required: [OPENAI_API_KEY]`. `.venv` 생성 후
+  requirements(openai 1.68.2·backoff 2.2.1·Pillow 11.1.0) 설치, `src/run.py --help` OK.
+  command는 `C:\Users\HP\bench\Online-Mind2Web\.venv\Scripts\python.exe` 사용.
   `scorer.render_scorer_command`가 `defaults`·`context` placeholder를 지원.
 - procedure 재실행 `benchproc-20261221T181227`: online-mind2web blocked 이유가
   `missing OPENAI_API_KEY (WebJudge GPT-6 Luna)`로 갱신됨.

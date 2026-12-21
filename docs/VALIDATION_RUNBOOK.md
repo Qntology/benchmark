@@ -96,6 +96,7 @@ run_official_scorer("mind2web2", agent_name="pd_local", task_id="ad_patent")
   (o4-mini 퇴역 → GPT-6 Luna 권장), `env_required: [OPENAI_API_KEY]`,
   status `blocked_gated`.
 - dataset `osunlp/Online-Mind2Web` gated.
+- `.venv` + requirements 설치 완료, `src/run.py --help` OK (2026-12-21).
 - `python -m benchloop leaderboard`로 1위 타깃(75.3, MolmoWeb2) 대비 gap 확인.
 
 ## 4. OSWorld v2.1 — 공식
