@@ -1,0 +1,24 @@
+{
+  "suite": "osworld-v2.1",
+  "order": 3,
+  "status": "not_started",
+  "scoring_mode": "native_official",
+  "upstream": {
+    "repo": "https://github.com/xlang-ai/OSWorld-V2",
+    "tag": "osworld-v2.1",
+    "commit": null
+  },
+  "eval_reference_date": "2026-12-21",
+  "requirements": {
+    "min_vcpu": 12,
+    "min_ram_gb": 28,
+    "disk_gb": 130,
+    "kvm": true,
+    "worker8_vcpu": 40,
+    "worker8_ram_gb": 56
+  },
+  "blockers": [
+    "needs x86_64 Linux + KVM host (laptop cannot)",
+    "needs 31 self-hosted web apps + GitLab + gated assets"
+  ]
+}

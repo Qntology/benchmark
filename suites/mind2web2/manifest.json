@@ -1,0 +1,37 @@
+{
+  "suite": "mind2web2",
+  "order": 1,
+  "status": "dev_pilot_ready",
+  "scoring_mode": "native_official",
+  "upstream": {
+    "repo": "https://github.com/OSU-NLP-Group/Mind2Web-2",
+    "commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "commit_date": "2026-02-17",
+    "local_checkout": "~/bench/Mind2Web-2"
+  },
+  "dataset": {
+    "hf_repo": "osunlp/Mind2Web-2",
+    "revision": "54f5b2546c30b86812d9564f4800c0c6f77deb45",
+    "gated": "auto",
+    "access": "blocked_unauthenticated_401"
+  },
+  "eval_reference_date": "2026-12-21",
+  "environment": {
+    "wsl": "Ubuntu 26.04.1",
+    "python": "3.14.4 (uv)",
+    "patchright": "chromium 156.0.8078.4"
+  },
+  "counts": {
+    "dev_eval_scripts": 10,
+    "example_answer_tasks": 3
+  },
+  "requirements": {
+    "min_vcpu": 4,
+    "min_ram_gb": 8,
+    "recommended_ram_gb": 16
+  },
+  "blockers": [
+    "HF dataset gated (401 unauthenticated)",
+    "no LLM API key / local judge not built"
+  ]
+}

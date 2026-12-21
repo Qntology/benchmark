@@ -1,0 +1,22 @@
+{
+  "suite": "online-mind2web",
+  "order": 2,
+  "status": "not_started",
+  "scoring_mode": "native_official",
+  "upstream": {
+    "repo": "https://github.com/OSU-NLP-Group/Online-Mind2Web",
+    "commit": null
+  },
+  "dataset": {
+    "hf_repo": "osunlp/Online-Mind2Web",
+    "revision": null
+  },
+  "eval_reference_date": "2026-12-21",
+  "requirements": {
+    "min_vcpu": 4,
+    "min_ram_gb": 16,
+    "worker8_vcpu": 16,
+    "worker8_ram_gb": 32
+  },
+  "notes": "online-mind2web-v2 schema; WebJudge; live web; min spec from design doc"
+}
