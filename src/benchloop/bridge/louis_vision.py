@@ -36,3 +36,6 @@ class LouisVisionBridge(JsonLineProcess):
 
     def embed_score(self, anchors: dict[str, Any], candidate: str, *, timeout: float | None = None) -> dict[str, Any]:
         return self.call("bench_embed_score", {"anchors": anchors, "candidate": candidate}, timeout=timeout)
+
+    def perforate_text(self, text: str, max_ratio: float = 0.65, *, timeout: float | None = None) -> dict[str, Any]:
+        return self.call("bench_perforate_text", {"text": text, "max_ratio": max_ratio}, timeout=timeout)

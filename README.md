@@ -97,6 +97,9 @@
 - [docs/HARNESS_LOOP_WIRING.md](docs/HARNESS_LOOP_WIRING.md) — 결과 → Rust 프로젝트 변경 → 재평가 → ledger 선순환.
 - [docs/WORK_IN_PROGRESS.md](docs/WORK_IN_PROGRESS.md) — 현재 진행 중인 빌드·검증 상태와 다음 작업 방향.
 - [docs/VALIDATION_RUNBOOK.md](docs/VALIDATION_RUNBOOK.md) — suite별 실제 검증 순서·명령·성공 기준.
+- [docs/PROJECT_BENCHMARK_CROSSCHECK.md](docs/PROJECT_BENCHMARK_CROSSCHECK.md) — 프로젝트 × 벤치마크 교차 체크.
+- [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
+- [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
 ## 빠른 시작 (Windows PowerShell)
 

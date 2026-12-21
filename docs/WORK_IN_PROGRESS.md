@@ -72,7 +72,19 @@
   - 서버 로그: saves 3, vector_len 768, norm≈1, bcc 보존, profanity 미전송
 - `make_runnable_copy` mtime 비교 추가
 - `docs/VALIDATION_RUNBOOK.md` — suite별 검증 순서·명령·성공 기준
+- `docs/PROJECT_BENCHMARK_CROSSCHECK.md` — suite × Rust 프로젝트 교차 매트릭스
+- `docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md` — louis-vision 담당 task·어댑터 계약·검증 계획
+- `docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md` — logis-center 검색·천공·lang_route·검증 계획
+- `scripts/validate_project_benchmark_matrix.py` — Rust-route coverage 교차 검증
 - tests: 20 tests OK
+
+### 빌드 없이 끝낸 교차 체크 (2026-12-21)
+
+- task-level Rust-route coverage: mind2web2 10/10, online-mind2web 300/300,
+  osworld-local 7/7, minecraft 12/12, osworld-v2.1 0/108 (gated).
+- logis-center는 OSWorld-local·Minecraft에 배선하지 않음(해당 없음).
+- louis-vision adapter spec에 `bench_perforate_text` 추가.
+- `python scripts/validate_project_benchmark_matrix.py` OK.
 
 ## 바로 다음 단계
 

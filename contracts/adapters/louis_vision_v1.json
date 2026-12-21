@@ -11,6 +11,7 @@
     {"cmd": "bench_capabilities", "args": {}, "status": "planned", "lever_ids": []},
     {"cmd": "bench_embed_text", "args": {"text": "string", "role": "string"}, "status": "planned", "lever_ids": ["LE-03", "LE-04"]},
     {"cmd": "bench_embed_image", "args": {"path": "string", "role": "string"}, "status": "planned", "lever_ids": ["LE-01"]},
-    {"cmd": "bench_embed_score", "args": {"anchors": "object", "candidate": "string"}, "status": "planned", "lever_ids": ["LE-01", "LE-09"]}
+    {"cmd": "bench_embed_score", "args": {"anchors": "object", "candidate": "string"}, "status": "planned", "lever_ids": ["LE-01", "LE-09"]},
+    {"cmd": "bench_perforate_text", "args": {"text": "string", "max_ratio": "float"}, "status": "planned", "lever_ids": ["LE-03"]}
   ]
 }

@@ -29,5 +29,5 @@ class LogisCenterBridge(JsonLineProcess):
     def search_scope(self, query: str, top_k: int = 5, *, timeout: float | None = None) -> dict[str, Any]:
         return self.call("bench_search_scope", {"query": query, "top_k": top_k}, timeout=timeout)
 
-    def perforate_text(self, text: str, query: str, *, timeout: float | None = None) -> dict[str, Any]:
-        return self.call("bench_perforate_text", {"text": text, "query": query}, timeout=timeout)
+    def perforate_text(self, text: str, max_ratio: float = 0.65, *, timeout: float | None = None) -> dict[str, Any]:
+        return self.call("bench_perforate_text", {"text": text, "max_ratio": max_ratio}, timeout=timeout)

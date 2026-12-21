@@ -10,6 +10,6 @@
   "commands": [
     {"cmd": "bench_capabilities", "args": {}, "status": "planned", "lever_ids": []},
     {"cmd": "bench_search_scope", "args": {"query": "string", "top_k": "int"}, "status": "planned", "lever_ids": ["LE-04"]},
-    {"cmd": "bench_perforate_text", "args": {"text": "string", "query": "string"}, "status": "planned", "lever_ids": ["LE-03"]}
+    {"cmd": "bench_perforate_text", "args": {"text": "string", "max_ratio": "float"}, "status": "planned", "lever_ids": ["LE-03"]}
   ]
 }

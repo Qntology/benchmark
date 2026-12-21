@@ -166,6 +166,8 @@ class TestBridge(unittest.TestCase):
         try:
             response = logis.search_scope("query", top_k=3)
             self.assertEqual(response["result"], {"query": "query", "top_k": 3})
+            response = logis.perforate_text("hello")
+            self.assertEqual(response["result"], {"text": "hello", "max_ratio": 0.65})
         finally:
             logis.close()
 
@@ -176,6 +178,8 @@ class TestBridge(unittest.TestCase):
         try:
             response = vision.embed_text("hello")
             self.assertEqual(response["result"], {"text": "hello", "role": "document"})
+            response = vision.perforate_text("hello")
+            self.assertEqual(response["result"], {"text": "hello", "max_ratio": 0.65})
         finally:
             vision.close()
 
