@@ -1,4 +1,4 @@
-﻿# Qntology/benchmark (private)
+# Qntology/benchmark (private)
 
 비공개 벤치마크 루프 엔지니어링 저장소.
 실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 → 4) Minecraft**.
@@ -46,7 +46,7 @@
 
 | 경로 | 내용 |
 | :--- | :--- |
-| `docs/` | 설계 문서 스냅샷(원본: `benchmark/`) |
+| `docs/` | 설계 문서 스냅샷(원본: `_benchmark/`) |
 | `suites/<name>/manifest.json` | 핀·상태·채점 모드 |
 | `suites/<name>/README.md` | 진행 메모·다음 작업 |
 | `contracts/` | 루프 카드 스키마(제안) |
