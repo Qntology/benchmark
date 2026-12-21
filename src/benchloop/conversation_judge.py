@@ -112,3 +112,37 @@ def read_judgments(path: Path | str | None = None) -> list[dict[str, Any]]:
     if not source.exists():
         return []
     return [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def conversation_judge_summary(judgments: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Aggregate conversation judgments in the Mind2Web 2 leaderboard shape.
+
+    partial_completion = mean root score over all answers
+    success_rate       = fraction of answers with root score 1.0
+    pass3              = fraction of tasks with at least one perfect answer
+
+    This is a conversation-judged dev subset — NOT the official leaderboard score.
+    """
+    rows = judgments if judgments is not None else read_judgments()
+    if not rows:
+        return {"judgments": 0, "tasks": 0, "partial_completion": None, "success_rate": None, "pass3": None}
+    scores = [float(row.get("score", 0.0)) for row in rows]
+    by_task: dict[str, list[float]] = {}
+    for row in rows:
+        by_task.setdefault(str(row.get("task_id")), []).append(float(row.get("score", 0.0)))
+    return {
+        "judgments": len(rows),
+        "tasks": len(by_task),
+        "partial_completion": round(sum(scores) / len(scores), 4),
+        "success_rate": round(sum(1 for s in scores if s >= 1.0) / len(scores), 4),
+        "pass3": round(sum(1 for v in by_task.values() if max(v) >= 1.0) / len(by_task), 4),
+        "per_task": {
+            task: {
+                "answers": len(values),
+                "mean": round(sum(values) / len(values), 4),
+                "max": max(values),
+            }
+            for task, values in by_task.items()
+        },
+        "official_leaderboard": False,
+    }

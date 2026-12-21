@@ -62,3 +62,32 @@
 - `docs/OFFICIAL_TASK_LIST_COVERAGE.md` — 430 task 커버리지
 - `docs/LOCAL_DETERMINISTIC_SCORING.md` — deterministic 체크포인트 점수(별도)
 - `python -m benchloop qualify` / `det-score` 와 별개의 트랙이다.
+
+## 6. 예시 답안 9개 전체 판정 (2026-12-22)
+
+| judgment | task | answer | score | success |
+| :--- | :--- | :--- | ---: | :---: |
+| CJ-20261222-01 | overleaf_template | answer_1 | 0.0 | false |
+| CJ-20261222-02 | overleaf_template | answer_2 | 0.0 | false |
+| CJ-20261222-03 | overleaf_template | answer_3 | 0.3333 | false |
+| CJ-20261222-04 | yu_lineage | answer_1 | 0.6 | false |
+| CJ-20261222-05 | yu_lineage | answer_2 | 0.6 | false |
+| CJ-20261222-06 | yu_lineage | answer_3 | 1.0 | true |
+| CJ-20261222-07 | lol_sylas | answer_1 | 1.0 | true |
+| CJ-20261222-08 | lol_sylas | answer_2 | 1.0 | true |
+| CJ-20261222-09 | lol_sylas | answer_3 | 0.5 | false |
+
+요약 (`ledger/conversation_judge_summary.jsonl`, `cjsummary-20261222T053545`):
+
+| metric | dev-3 대화 판정 | 리더보드 #1 target | 통과 |
+| :--- | ---: | ---: | :---: |
+| partial_completion | 0.5593 | 0.60 | ❌ |
+| success_rate | 0.3333 | 0.305 | ✅ |
+| pass3 | 0.6667 | 0.454 | ✅ |
+
+- `success_rate`·`pass3`는 이 dev-3 표본에서 #1 수치를 넘고 `partial_completion`은 0.60에 못 미친다.
+- **공식 리더보드 점수가 아니다**: 공개 dev 3 task × 예시 답안 3개 = 9 판정뿐이며,
+  판정자도 이 대화다. 공식 130 task 중 120 private test는 gated, 나머지 dev 7 task는 답안이 없다.
+- 점수 계산: `src/benchloop/conversation_judge.py::conversation_judge_summary`
+  (partial=mean root score, success=perfect answer 비율, pass3=perfect answer가 있는 task 비율).
+

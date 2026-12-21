@@ -32,8 +32,10 @@
   instruction 310 · rubric 10 (Mind2Web2 dev, 134 nodes) · locally_runnable 0.
   `ledger/task_list_items.jsonl` (430줄) · `ledger/task_list_coverage.jsonl`.
   task-level 공식 점수는 아직 null (OPENAI_API_KEY·trajectory·gated instruction·VM 차단).
-- **Conversation judge** — `CJ-20261222-01`: `overleaf_template` answer_1 공식 rubric 판정
-  (이 대화에서 leaf 6개 중 3 pass → score 0.0). `ledger/conversation_judgments.jsonl`.
+- **Conversation judge** — `CJ-20261222-01..09`: 공개 dev 3 task(`overleaf_template`·`yu_lineage`·
+  `lol_sylas`) × 예시 답안 3개 = 9 판정 완료. partial 0.5593 · success_rate 0.3333 · pass3 0.6667
+  (vs #1 target 0.60 / 0.305 / 0.454 → success·pass3 초과, partial 미달).
+  `ledger/conversation_judgments.jsonl` · `conversation_judge_summary.jsonl`.
   `src/benchloop/conversation_judge.py`, `docs/CONVERSATION_JUDGE_PROTOCOL.md`.
 - **AI API 없는 로컬 deterministic 채점** — `localdet-20261221T190458`.
   `local_deterministic_score=100.0` (checkpoints 40 · 600 · 216 · 24), qualified=true,
@@ -51,7 +53,7 @@
 - `scripts/build_nn_scenario_registry.py`, `scripts/run_benchmark_procedures.py`.
 - `src/benchloop/cli.py` — `nn list|verify`, `procedure [--run]`.
 - `ledger/procedure_runs.jsonl` · `ledger/task_results.jsonl` · `ledger/loop_cards.jsonl`.
-- tests: 48 tests OK (+conversation judge).
+- tests: 50 tests OK (+conversation judge 9 판정·summary).
 - `docs/LOCAL_DETERMINISTIC_SCORING.md`, `src/benchloop/local_deterministic.py`, `scripts/run_local_deterministic_scoring.py`.
 - `docs/OFFICIAL_TASK_LIST_COVERAGE.md`, `src/benchloop/task_list.py`, `scripts/run_task_list_coverage.py`.
 - `docs/LOCAL_SCORING_DESIGN.md`, `src/benchloop/local_scoring.py`, `scripts/run_local_qualification.py`.

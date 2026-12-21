@@ -43,3 +43,5 @@
   qualified=true, official_leaderboard=false. local_deterministic_scores.jsonl (LD-01..LD-04).
 - 2026-12-22 — Conversation judge 프로토콜 + 첫 판정 CJ-20261222-01 (overleaf_template answer_1,
   공식 rubric leaf 3/6 pass → score 0.0). Overleaf preview 이미지로 사진 top-right 확인.
+- 2026-12-22 — Conversation judge 9 판정 완료(CJ-01..09, dev 3 task × 예시 답안 3개):
+  partial 0.5593 · success_rate 0.3333 · pass3 0.6667 (cjsummary-20261222T053545, 공식 아님).

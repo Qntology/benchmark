@@ -37,6 +37,7 @@ from benchloop.local_scoring import (  # noqa: E402
     read_local_qualifications,
 )
 from benchloop.conversation_judge import (  # noqa: E402
+    conversation_judge_summary,
     read_judgments,
     score_tree,
     tree_leaf_stats,
@@ -553,6 +554,21 @@ class TestConversationJudge(unittest.TestCase):
         self.assertFalse(first["success"])
         stats = tree_leaf_stats(first["tree"])
         self.assertEqual(stats, {"leaves": 6, "passed": 3, "failed": 3})
+
+    def test_all_example_answers_judged(self):
+        rows = read_judgments()
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(len({row["judgment_id"] for row in rows}), 9)
+        self.assertEqual({row["task_id"] for row in rows}, {"overleaf_template", "yu_lineage", "lol_sylas"})
+
+    def test_summary_metrics(self):
+        summary = conversation_judge_summary()
+        self.assertEqual(summary["judgments"], 9)
+        self.assertEqual(summary["tasks"], 3)
+        self.assertAlmostEqual(summary["partial_completion"], 0.5593, places=4)
+        self.assertAlmostEqual(summary["success_rate"], 0.3333, places=4)
+        self.assertAlmostEqual(summary["pass3"], 0.6667, places=4)
+        self.assertFalse(summary["official_leaderboard"])
 
 
 if __name__ == "__main__":

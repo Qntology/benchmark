@@ -20,7 +20,9 @@
   (`localdet-20261221T190458`, `LD-01-mind2web2` … `LD-04-minecraft`): 100.0 vs #1 target,
   qualified:true, `official_leaderboard:false`.
 - `conversation_judgments.jsonl` — 이 대화에서 내린 공식 rubric leaf 판정 + 공식 aggregation
-  (`CJ-20261222-01`: overleaf_template answer_1 → score 0.0, 3/6 leaves pass).
+  (CJ-20261222-01..09: dev 3 task × 예시 답안 3개 = 9 판정).
+- `conversation_judge_summary.jsonl` — 위 9 판정 요약 (`cjsummary-20261222T053545`):
+  partial 0.5593 · success_rate 0.3333 · pass3 0.6667 (dev-3, conversation judge, 공식 아님).
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 
