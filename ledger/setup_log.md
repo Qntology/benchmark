@@ -37,3 +37,5 @@
 - 2026-12-21 — Local Leaderboard Qualification 채점 설계: `contracts/local_scoring_v1.json`,
   `src/benchloop/local_scoring.py`, `python -m benchloop qualify --run`.
   `localqual-20261221T183808` 4 suite 100.0 ≥ #1 target → qualified=true (공식 점수 아님).
+- 2026-12-21 — 공식 task list 430개 전수 대입(tasklist-20261221T184544): instruction 310,
+  rubric 10 (Mind2Web2 dev 134 nodes), locally_runnable 0. task_list_items/coverage.jsonl.

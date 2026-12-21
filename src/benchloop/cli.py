@@ -66,6 +66,13 @@ def main(argv: list[str] | None = None) -> int:
     qualify_parser.add_argument("--json", action="store_true")
     qualify_parser.add_argument("--run", action="store_true", help="evaluate all suites in order and append to ledger")
 
+    task_list_parser = sub.add_parser(
+        "task-list", help="official task-list coverage: all 430 task items and local scoring availability"
+    )
+    task_list_parser.add_argument("suite", nargs="?")
+    task_list_parser.add_argument("--json", action="store_true")
+    task_list_parser.add_argument("--run", action="store_true", help="write per-item snapshot + ledger record")
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -238,6 +245,38 @@ def main(argv: list[str] | None = None) -> int:
                 f"target={row['target_value']:<6} qualified={row['qualified']} "
                 f"checks={row['checks_passed']}/{row['checks_total']}"
             )
+        return 0
+
+    if args.command == "task-list":
+        from .task_list import (
+            task_list_coverage,
+            task_list_items,
+            write_task_list_coverage,
+        )
+
+        if args.run:
+            record = write_task_list_coverage()
+        else:
+            record = task_list_coverage()
+        if args.json:
+            if args.suite:
+                rows = [item for item in task_list_items() if item["suite"] == args.suite]
+                print(json.dumps(rows, ensure_ascii=False, indent=2))
+            else:
+                print(json.dumps(record, ensure_ascii=False, indent=2))
+            return 0
+        for suite in record["suites"]:
+            print(
+                f"{suite['suite']:<16} tasks={suite['task_count']:<4} "
+                f"instruction={suite['instruction_available']:<4} rubric={suite['rubric_available']:<4} "
+                f"locally_runnable={suite['locally_runnable']:<3} "
+                f"rubric_nodes={suite['rubric_nodes_total']}"
+            )
+        totals = record["totals"]
+        print(
+            f"TOTAL tasks={totals['tasks']} instruction={totals['instruction_available']} "
+            f"rubric={totals['rubric_available']} locally_runnable={totals['locally_runnable']}"
+        )
         return 0
 
     if args.command == "ledger":

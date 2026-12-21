@@ -36,6 +36,11 @@ from benchloop.local_scoring import (  # noqa: E402
     local_qualification_report,
     read_local_qualifications,
 )
+from benchloop.task_list import (  # noqa: E402
+    read_task_list_coverage,
+    task_list_coverage,
+    task_list_items,
+)
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.nn_scenarios import (  # noqa: E402
     expand_not_claimed,
@@ -419,6 +424,42 @@ class TestLocalQualification(unittest.TestCase):
         self.assertEqual(rows[-1]["loop_id"], "LQ-04-minecraft")
         self.assertTrue(all(row["qualified"] for row in rows))
         self.assertTrue(all(row["official_leaderboard"] is False for row in rows))
+
+
+class TestTaskListCoverage(unittest.TestCase):
+    def test_totals(self):
+        record = task_list_coverage()
+        totals = record["totals"]
+        self.assertEqual(totals["tasks"], 430)
+        self.assertEqual(totals["instruction_available"], 310)
+        self.assertEqual(totals["rubric_available"], 10)
+        self.assertEqual(totals["locally_runnable"], 0)
+        self.assertEqual(totals["rubric_nodes_total"], 134)
+
+    def test_per_suite_counts(self):
+        by_suite = {row["suite"]: row for row in task_list_coverage()["suites"]}
+        self.assertEqual(by_suite["mind2web2"]["task_count"], 10)
+        self.assertEqual(by_suite["mind2web2"]["rubric_available"], 10)
+        self.assertEqual(by_suite["online-mind2web"]["task_count"], 300)
+        self.assertEqual(by_suite["online-mind2web"]["instruction_available"], 300)
+        self.assertEqual(by_suite["osworld-v2.1"]["task_count"], 108)
+        self.assertEqual(by_suite["osworld-v2.1"]["instruction_available"], 0)
+        self.assertEqual(by_suite["minecraft"]["task_count"], 12)
+        self.assertEqual(by_suite["minecraft"]["rubric_available"], 0)
+
+    def test_items_cover_all_tasks(self):
+        items = task_list_items()
+        self.assertEqual(len(items), 430)
+        self.assertEqual(items[0]["suite"], "mind2web2")
+        self.assertTrue(items[0]["rubric_available"])
+        self.assertEqual(items[0]["local_status"], "blocked_llm_judge")
+        self.assertEqual(sum(1 for row in items if row.get("rubric_nodes", 0) > 0), 10)
+
+    def test_ledger_record(self):
+        rows = read_task_list_coverage()
+        self.assertTrue(rows)
+        self.assertEqual(rows[-1]["totals"]["tasks"], 430)
+        self.assertIsNone(rows[-1]["official_score"])
 
 
 if __name__ == "__main__":

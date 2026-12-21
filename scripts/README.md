@@ -30,5 +30,6 @@ python scripts\run_benchmark_procedures.py     # 4+1 suite 순차 precondition �
   suite별 runtime precondition. blocked는 이유를 남기고 점수를 만들지 않는다.
 - `run_leaderboard_loops.py` — 리더보드 1위 타깃 대비 gap을 `ledger/leaderboard_loops.jsonl`에 기록.
 - `run_local_qualification.py` — 로컬 리더보드 자격 채점(공식 아님) → `ledger/local_qualifications.jsonl`.
+- `run_task_list_coverage.py` — 공식 task 430개 전수 대입 → `ledger/task_list_items.jsonl`·`task_list_coverage.jsonl`.
 - OSWorld-local 실행: `python scripts\run_osworld_local_scenario01.py --device cuda`.
 - 검증: `python -m benchloop nn verify`, `python -m benchloop procedure`.

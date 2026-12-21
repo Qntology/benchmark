@@ -1,5 +1,8 @@
 # Local Leaderboard Qualification — 로컬 채점 설계 (2026-12-21)
 
+> **먼저**: 이 점수는 **harness 전제조건** 체크다 — 공식 task 항목(430개)을 대입한
+> task-level 점수가 아니다. 공식 task list 전수 대입은 `docs/OFFICIAL_TASK_LIST_COVERAGE.md`.
+>
 > **경계**: 이것은 **공식 리더보드 점수가 아니다.**
 > 공식 점수는 `ledger/task_results.jsonl`의 `official:true` 행만 인정한다
 > (`docs/SCORING_POLICY.md`). 이 문서의 `local_qualification_score`는

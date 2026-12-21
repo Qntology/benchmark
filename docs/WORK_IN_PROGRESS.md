@@ -1,6 +1,6 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
-## 현재 상태 (18:40 KST)
+## 현재 상태 (18:48 KST)
 
 - **CUDA dev 빌드 완료** — `premium-discount/target/debug/premium-discount-app.exe`
   (325,596,672 B, `--features cuda`, `PD_DEVICE=cuda`, 빌드 10m 30s).
@@ -28,6 +28,10 @@
   `localqual-20261221T183808`: 4 suite local_qualification_score 100.0 vs #1 target,
   qualified=true, checks 8/8 · 7/7 · 5/5 · 6/6. **공식 점수 아님** (`official_leaderboard:false`).
   `ledger/local_qualifications.jsonl` (`LQ-01-mind2web2` … `LQ-04-minecraft`).
+- **공식 task list 430개 전수 대입** — `tasklist-20261221T184544`.
+  instruction 310 · rubric 10 (Mind2Web2 dev, 134 nodes) · locally_runnable 0.
+  `ledger/task_list_items.jsonl` (430줄) · `ledger/task_list_coverage.jsonl`.
+  task-level 공식 점수는 아직 null (OPENAI_API_KEY·trajectory·gated instruction·VM 차단).
 
 ## 이번에 추가한 것
 
@@ -40,7 +44,8 @@
 - `scripts/build_nn_scenario_registry.py`, `scripts/run_benchmark_procedures.py`.
 - `src/benchloop/cli.py` — `nn list|verify`, `procedure [--run]`.
 - `ledger/procedure_runs.jsonl` · `ledger/task_results.jsonl` · `ledger/loop_cards.jsonl`.
-- tests: 35 tests OK (N:N·procedure·leaderboard·local qualification).
+- tests: 39 tests OK (N:N·procedure·leaderboard·local qualification·task-list).
+- `docs/OFFICIAL_TASK_LIST_COVERAGE.md`, `src/benchloop/task_list.py`, `scripts/run_task_list_coverage.py`.
 - `docs/LOCAL_SCORING_DESIGN.md`, `src/benchloop/local_scoring.py`, `scripts/run_local_qualification.py`.
 - `docs/LEADERBOARD_TARGETS.md`, `src/benchloop/leaderboard.py`, `scripts/run_leaderboard_loops.py`.
 

@@ -13,6 +13,9 @@
   타깃 스냅샷은 `contracts/leaderboard_targets_v1.json`.
 - `local_qualifications.jsonl` — 로컬 리더보드 자격 채점 4 suite (`localqual-20261221T183808`).
   `local_qualification_score=100` vs leaderboard #1 target, `qualified:true`, `official_leaderboard:false`.
+- `task_list_items.jsonl` — 공식 task 430개 항목별 레코드 (instruction/rubric 가용성·blocked 사유).
+- `task_list_coverage.jsonl` — 공식 task list 커버리지 aggregate (`tasklist-20261221T184544`):
+  430 tasks · instruction 310 · rubric 10 (134 nodes) · locally_runnable 0.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 
