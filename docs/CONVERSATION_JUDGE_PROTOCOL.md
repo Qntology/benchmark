@@ -1,0 +1,64 @@
+# Conversation Judge Protocol — LLM 판단을 이 대화에서 하는 방식 (2026-12-22)
+
+> AI API(LLM judge) 호출 대신, **이 대화의 assistant가 판정자**가 되는 방식.
+> 공식 rubric tree(VerificationNode)의 leaf 판정을 대화에서 내리고,
+> 공식 aggregation(gate-then-average / sequential)으로 점수를 계산한다.
+> **공식 리더보드 점수는 아니다** — 공식 심판은 API 호출(o4-mini 등)이다.
+
+## 1. 왜
+
+- 공식 Mind2Web 2 채점은 `Verifier.SIMPLE_PROMPT` 로 **LLM 심판**을 호출한다.
+- API 키가 없어 공식 심판을 못 돌린다.
+- 대신 **같은 rubric tree·같은 aggregation** 을 쓰고, leaf 판정만 이 대화에서 한다.
+- 판정에는 근거가 필요하다: 공식 task 설명, answer, rubric leaf, 그리고 `web_fetch`로
+  가져온 페이지·미리보기 이미지.
+
+## 2. 절차
+
+1. **rubric 추출** — official `eval_scripts/dev_set/<task>.py` 의 VerificationNode 트리
+   (leaf desc, critical, strategy).
+2. **answer** — `answers/<agent>/<task>/answer_*.md` (현재 예시 답안만 있음).
+3. **대화 판정** — 각 leaf 마다 `pass`/`fail` + `reason` + `evidence_urls`.
+   (예: Overleaf 템플릿 preview 이미지를 읽어 사진 위치 확인.)
+4. **aggregation** — `src/benchloop/conversation_judge.py::score_tree` 가 공식
+   `VerificationNode.compute_score` 와 동일하게 계산:
+   - leaf: pass=1.0, fail=0.0
+   - sequential: 첫 <1.0 이후 자식은 skip(0)
+   - gate-then-average: critical 자식 중 <1.0 → 0.0; critical만 있으면 1.0; 아니면 soft 평균
+5. **기록** — `ledger/conversation_judgments.jsonl` 한 줄 = 한 판정
+   (`judgment_id`, `task_id`, `answer`, `judge`, `tree`, `score`, `success`, `created_at`).
+
+## 3. 첫 판정 — `CJ-20261222-01`
+
+- task: `overleaf_template`, answer: `answers/example/overleaf_template/answer_1.md`
+- rubric: `eval_scripts/dev_set/overleaf_template.py` (official, sha256 일치)
+- tree: root(PARALLEL) → template_0..2 (PARALLEL) → 각각
+  `template_i_exists`(critical) · `template_i_verification`(critical)
+
+| template | exists | verification | 근거 |
+| :--- | :---: | :---: | :--- |
+| ModernCV (`sttkgjcysttn`) | pass | **fail** | 공식 템플릿 + `\photo` 명령 있음. 그러나 preview 사진이 **top-right** |
+| AltaCV (`trgqjpwnmtgv`) | pass | **fail** | 소스에 `\photoR` 활성·`\photoL` 주석. preview 사진 **top-right** |
+| Marissa Mayer AltaCV (`gtqfpbwncfvp`) | pass | **fail** | preview 사진 **top-right** |
+
+- leaf 6개 중 3 pass / 3 fail → template 3개 모두 critical gate fail →
+  **score 0.0, success false**.
+- 근거: Overleaf 공식 preview 이미지(2026-12-22 이 대화에서 다운로드·열람):
+  ModernCV `published_ver/48484.jpeg`, AltaCV/ Marissa Mayer preview.
+  AltaCV 페이지 소스: `\photoR{2.8cm}{Globe_High}` 활성, `% \photoL{...}` 주석.
+
+## 4. 경계
+
+- 이 점수는 **이 대화 심판의 판정**이지 공식 리더보드 점수가 아니다
+  (`official_leaderboard:false`, 공식 `ledger/task_results.jsonl`의 `official:true` 행과 분리).
+- 판정자는 이 대화의 assistant이며, 공식 심판(o4-mini 등)과 다르다.
+- 대화 판정이므로 100% 재현 가능한 자동 채점은 아니다 (근거·reason 기록).
+- 공식 130 task 중 공개 dev 10만 answer/rubric이 있고, 그중 예시 답안은 3 task 뿐이다.
+
+## 5. 재현 / 파일
+
+- `src/benchloop/conversation_judge.py` — `score_tree`, `append_judgment`, `read_judgments`
+- `ledger/conversation_judgments.jsonl` — 판정 기록
+- `docs/OFFICIAL_TASK_LIST_COVERAGE.md` — 430 task 커버리지
+- `docs/LOCAL_DETERMINISTIC_SCORING.md` — deterministic 체크포인트 점수(별도)
+- `python -m benchloop qualify` / `det-score` 와 별개의 트랙이다.

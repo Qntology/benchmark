@@ -41,3 +41,5 @@
   rubric 10 (Mind2Web2 dev 134 nodes), locally_runnable 0. task_list_items/coverage.jsonl.
 - 2026-12-21 — AI API 없는 로컬 deterministic 채점(localdet-20261221T190458): 4 suite 100.0,
   qualified=true, official_leaderboard=false. local_deterministic_scores.jsonl (LD-01..LD-04).
+- 2026-12-22 — Conversation judge 프로토콜 + 첫 판정 CJ-20261222-01 (overleaf_template answer_1,
+  공식 rubric leaf 3/6 pass → score 0.0). Overleaf preview 이미지로 사진 top-right 확인.

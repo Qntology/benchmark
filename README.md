@@ -115,6 +115,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/LOCAL_SCORING_DESIGN.md](docs/LOCAL_SCORING_DESIGN.md) — 로컬 리더보드 자격 채점 설계 (공식 점수 아님).
 - [docs/OFFICIAL_TASK_LIST_COVERAGE.md](docs/OFFICIAL_TASK_LIST_COVERAGE.md) — 공식 task 430개 전수 대입·task-level 커버리지.
 - [docs/LOCAL_DETERMINISTIC_SCORING.md](docs/LOCAL_DETERMINISTIC_SCORING.md) — AI API 없이 공식 task 430개 deterministic 채점 (공식 점수 아님).
+- [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 

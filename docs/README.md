@@ -20,6 +20,7 @@
 | `LOCAL_SCORING_DESIGN.md` | Local Leaderboard Qualification — 로컬 채점 설계 (공식 점수 아님) |
 | `OFFICIAL_TASK_LIST_COVERAGE.md` | 공식 task 430개 전수 대입 — task-level 커버리지·차단 사유 |
 | `LOCAL_DETERMINISTIC_SCORING.md` | AI API 없이 공식 task 430개 deterministic 체크포인트 채점 (공식 아님) |
+| `CONVERSATION_JUDGE_PROTOCOL.md` | LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜 |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

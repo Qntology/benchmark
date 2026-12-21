@@ -36,6 +36,11 @@ from benchloop.local_scoring import (  # noqa: E402
     local_qualification_report,
     read_local_qualifications,
 )
+from benchloop.conversation_judge import (  # noqa: E402
+    read_judgments,
+    score_tree,
+    tree_leaf_stats,
+)
 from benchloop.local_deterministic import (  # noqa: E402
     deterministic_report,
     read_deterministic_scores,
@@ -499,6 +504,55 @@ class TestLocalDeterministicScoring(unittest.TestCase):
         self.assertEqual(rows[0]["loop_id"], "LD-01-mind2web2")
         self.assertEqual(rows[-1]["loop_id"], "LD-04-minecraft")
         self.assertTrue(all(row["official_leaderboard"] is False for row in rows))
+
+
+class TestConversationJudge(unittest.TestCase):
+    def test_leaf(self):
+        self.assertEqual(score_tree({"verdict": "pass"}), 1.0)
+        self.assertEqual(score_tree({"verdict": "fail"}), 0.0)
+
+    def test_critical_gate(self):
+        tree = {
+            "strategy": "parallel",
+            "children": [
+                {"critical": True, "verdict": "pass"},
+                {"critical": True, "verdict": "fail"},
+                {"critical": False, "verdict": "pass"},
+            ],
+        }
+        self.assertEqual(score_tree(tree), 0.0)
+
+    def test_soft_average(self):
+        tree = {
+            "strategy": "parallel",
+            "children": [
+                {"critical": False, "verdict": "pass"},
+                {"critical": False, "verdict": "fail"},
+            ],
+        }
+        self.assertEqual(score_tree(tree), 0.5)
+
+    def test_sequential_short_circuit(self):
+        tree = {
+            "strategy": "sequential",
+            "children": [
+                {"critical": False, "verdict": "pass"},
+                {"critical": False, "verdict": "fail"},
+                {"critical": False, "verdict": "pass"},
+            ],
+        }
+        self.assertAlmostEqual(score_tree(tree), 1.0 / 3.0)
+
+    def test_conversation_judgment_ledger(self):
+        rows = read_judgments()
+        self.assertTrue(rows)
+        first = rows[0]
+        self.assertEqual(first["judgment_id"], "CJ-20261222-01")
+        self.assertEqual(first["task_id"], "overleaf_template")
+        self.assertEqual(first["score"], 0.0)
+        self.assertFalse(first["success"])
+        stats = tree_leaf_stats(first["tree"])
+        self.assertEqual(stats, {"leaves": 6, "passed": 3, "failed": 3})
 
 
 if __name__ == "__main__":
