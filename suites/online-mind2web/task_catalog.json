@@ -1,0 +1,1213 @@
+{
+  "suite": "online-mind2web",
+  "source": {
+    "repo": "https://github.com/OSU-NLP-Group/Online-Mind2Web",
+    "commit": "1a8db93168d5d7870402b7f453160e1c557153c8",
+    "path": "data/evaluation_results/online_mind2web_evaluation_results/human_label.json",
+    "fetched_at": "2026-12-21"
+  },
+  "note": "task_id + confirmed_task from public human_label.json; full dataset osunlp/Online-Mind2Web is gated",
+  "task_count": 300,
+  "tasks": [
+    {
+      "id": "b7258ee05d75e6c50673a59914db412e",
+      "instruction": "Find the store location and hours of the closest Gamestop to zip code 90028 and set it as the home store on Gamestop."
+    },
+    {
+      "id": "ade4c09ad3fdb1607209750924cd232f",
+      "instruction": "Compare available plans for the AeroAPI on Flightaware."
+    },
+    {
+      "id": "fb7b4f784cfde003e2548fdf4e8d6b4f",
+      "instruction": "Open the page with an overview of the submission of releases on Discogs."
+    },
+    {
+      "id": "824eb7bb0ef1ce40bfd49c12182d9428",
+      "instruction": "Get the lowest priced women's plus size one piece swimsuit in color black with a customer rating of at least 5 on Kohls."
+    },
+    {
+      "id": "046138801a05ddf56ad94e8672942496",
+      "instruction": "Find discussions of the community and open one with the most replies on Flightaware."
+    },
+    {
+      "id": "92a3d4236f167af4afdc08876a902ba6",
+      "instruction": "Find a 2022 Tesla Model 3 on CarMax."
+    },
+    {
+      "id": "48c73f3f53e2611c4a1052457c1033db",
+      "instruction": "Get the report from the final environmental impact statement for the Jamaica Bus Depot expansion on new.mta.info."
+    },
+    {
+      "id": "8f2611047de227a2ca8bda13f6e2e5fb",
+      "instruction": "Find the used 2012-2013 Honda Crosstour with the lowest mileage for under $25,000 near zip code 49102 on CarGurus."
+    },
+    {
+      "id": "b320c68bffc1f3c7f2a8dc9d5478fb27",
+      "instruction": "Find a walkthrough for the game \"The Legend of Zelda: Breath of the Wild\" on ign."
+    },
+    {
+      "id": "aa4b5cb7114fcc138ade82b4b9716d24",
+      "instruction": "Find an editor's choice review with a score of 10 in the boardgame category on ign."
+    },
+    {
+      "id": "005be9dd91c95669d6ddde9ae667125c",
+      "instruction": "Find the weight of baggage allowance for economy class on Qatar Airways."
+    },
+    {
+      "id": "323bd85e3559655d89e5496b951a25e8",
+      "instruction": "Tell me information about what identification I need to bring on my trip on Amtrak."
+    },
+    {
+      "id": "123e8c2fc453f55fadd1d0b9aaf94df4",
+      "instruction": "Browse used Audi cars made before 2015 and sort by lowest price on KBB."
+    },
+    {
+      "id": "56f8890a837c49f7df766b9c981646f3",
+      "instruction": "Show crazy credits for the movie \" Prometheus\" on IMDb."
+    },
+    {
+      "id": "644a856c3897665e475e0dce50bf217d",
+      "instruction": "Find a pair of wireless headphones on Amazon with active noise canceling for $100 or less and add them to the cart."
+    },
+    {
+      "id": "62f1626ce249c31098854f8b38bdd6cf",
+      "instruction": "Find Playstation 5 digital edition on gamestop."
+    },
+    {
+      "id": "561693d6eec7bbfba3fefe9e4b26decb",
+      "instruction": "Browse Marriott Bonvoy credit cards on Marriott."
+    },
+    {
+      "id": "b7a9a6b5d451164c09bbd27b670bc2ae",
+      "instruction": "Show me the list of Men's Blazers, Black, Size M on Uniqlo."
+    },
+    {
+      "id": "bfa2de159be6978acf2702be31a2eeeb",
+      "instruction": "Show me the options for a roundtrip leaving from Las Vegas on flexible dates on the interactive map on united."
+    },
+    {
+      "id": "4091bdd3fa64a5b0d912bc08eaf9c824",
+      "instruction": "Find the list of neighborhood maps for Brooklyn on new.mta.info."
+    },
+    {
+      "id": "79f0bd7df6e685f30f20025cc6755c0a",
+      "instruction": "Find me the cheapest external Hard Drive for an Xbox One on GameStop."
+    },
+    {
+      "id": "6ebde509dca8f15c0fa1bd74f071e8d6",
+      "instruction": "Search for a job in Miami, Florida, in Human Resources on target."
+    },
+    {
+      "id": "34ccd15a8ea8fd3895af83f5ccf62369",
+      "instruction": "Find out what to do when I lose an item on a bus on us.megabus."
+    },
+    {
+      "id": "c698ff3fc0f6cbce39947c597ab5749b",
+      "instruction": "Browse the page with event planning tips on Eventbrite."
+    },
+    {
+      "id": "b6d10e9bd19b4009a02dea0e98f4e1ae",
+      "instruction": "Check the current standings for MLS on Fox Sports."
+    },
+    {
+      "id": "d71be72aa25c3eab8eea47a0e60382e2",
+      "instruction": "Find technical specs for the latest Macbook Air on Apple."
+    },
+    {
+      "id": "0b51b4fa0295ae80ccd176ebdad6fff6",
+      "instruction": "Search for a red Toyota Corolla from model years 2018 to 2023 on CarMax."
+    },
+    {
+      "id": "3f312ae3efc3c3e90ababe050dd4e7ae",
+      "instruction": "Find the current NFL standings for the AFC East division on NFL.com and go to the page on which team is in first place."
+    },
+    {
+      "id": "95cad96f2e43f3c0d8efad1331c77c8c",
+      "instruction": "View the list of the Most Popular TV on rotten tomatoes."
+    },
+    {
+      "id": "bf3b311cc8dce16d3de844f4b5875dfd",
+      "instruction": "Compare Apple watches and  learn more about the ultra version on apple."
+    },
+    {
+      "id": "b64f938af842f6a1b4489d0e49a785a7",
+      "instruction": "Get the frozen vegan cheese pizza between 5 to 10 USD on Target."
+    },
+    {
+      "id": "5e1b8254c123c80178cc28e0afdb14f0",
+      "instruction": "Find a help page about buying tickets on seatgeek."
+    },
+    {
+      "id": "f27c0a7b8b0bb33d37698dff227fc8d7",
+      "instruction": "Browse used Mercedes-Benz cars from model years 2004 to 2012 on KBB and sort by highest price."
+    },
+    {
+      "id": "8fdec8eeffd3491e6526cc78c028120b",
+      "instruction": "See Nissan and Honda cars for sale near Kentwood, MI 49512 on CarMax."
+    },
+    {
+      "id": "7b182a5087347d494b48a29dbc0f1d3e",
+      "instruction": "Find a shelter or rescue group near zip code 90011."
+    },
+    {
+      "id": "828c2d98616a9478d5864d847d5a1b28",
+      "instruction": "Browse the list of Civil Division forms."
+    },
+    {
+      "id": "608c595eec271fa5dc03506923519994",
+      "instruction": "Calculate a FedEx Ground shipping rate for a 3-pound package from zip code 10019 to zip code 90028."
+    },
+    {
+      "id": "a7a73c8fa75441fc76df9746c327bdd6",
+      "instruction": "Estimate the cost of a photographer in 07055 for a 4-hour project."
+    },
+    {
+      "id": "cfafe3771369d1d261e9f7ecd44c296d",
+      "instruction": "Find the highest-rated dealer for Cadillac with a rating above 4 stars within 20 miles of zip 60606."
+    },
+    {
+      "id": "bbbc243b4f18a7a897f0bc84e11d293f",
+      "instruction": "Find out how many assists Chris Paul has been averaging in the current season."
+    },
+    {
+      "id": "816851ff92ff0219acf4364dcc2c4692",
+      "instruction": "Search for boys' infant pajamas below $40."
+    },
+    {
+      "id": "8244409b2c82043f966cad05f9afe132",
+      "instruction": "Find the best Audiologist within 50 miles of New York, NY, with a rating of 4 and above."
+    },
+    {
+      "id": "e7301bb694871429bf2eb36c3a72186c",
+      "instruction": "Find baby shoes priced under $20 with a 5-star rating."
+    },
+    {
+      "id": "905cb53061c33aa2d77e485fe1fca516",
+      "instruction": "Browse dermatologists within 10 miles of zip code 10019 and filter by only those who accept Blue Medicare Advantage."
+    },
+    {
+      "id": "fcf4952d2a1d80ea505c555c3c3b54e7",
+      "instruction": "Find the cheapest used  8-cylinder bmw made between 2005-2015 and priced from 25,000 to  50,000 dollars with mileage less than 50,000 miles or less."
+    },
+    {
+      "id": "3c1ffc3f494e423b3c434c79e35da8f3",
+      "instruction": "Find 12 Monkeys community and view the latest posts mentioning James Cole."
+    },
+    {
+      "id": "26a0e5c21c145dd8448aa92f35bec5ea",
+      "instruction": "Browse optometrists who offer telehealth services in Columbus, OH."
+    },
+    {
+      "id": "070c907d34a4ce71dfdbea38f9c5d4d8",
+      "instruction": "Find a dentist who specializes in pediatric dentistry and is located near zip code 90210 (within 5-mile distance)."
+    },
+    {
+      "id": "43a1ca251f11c6b0bdd0379766cc49e6",
+      "instruction": "Find a neurosurgeon who is over 50 years old and has an appointment available tomorrow."
+    },
+    {
+      "id": "b3f8bd9198d9d157e0848109563c4b23",
+      "instruction": "Find a permanent job in Logistics within 20 miles of New York, zip 11005, in the middle-income range for a high school diploma holder."
+    },
+    {
+      "id": "20a460a8fe1971b84411c5b1e6ac4186",
+      "instruction": "Show theatre events for Las Vegas and select one."
+    },
+    {
+      "id": "db1ffb5e60578597d1c3aa3c389ac7b1",
+      "instruction": "Search for smart TVs with a screen size of 55 to 65 inches and filter the results to show only those that have an LED display."
+    },
+    {
+      "id": "7be8cd8dba885cddd9af5320f49bc41b",
+      "instruction": "Find roofing contractors within 5 miles of zip code 10002."
+    },
+    {
+      "id": "239a29bde438fe44fe17fe1390ef1634",
+      "instruction": "Find me a gluten-free diet to lose weight for a pregnant woman."
+    },
+    {
+      "id": "9f1cba613830ca1c6a58f9498c06e679",
+      "instruction": "Find a premier real estate agent in St Augustine, FL."
+    },
+    {
+      "id": "75146b7b67388b9244e0f21a1527c022",
+      "instruction": "Find a male senior boxer near zip code 90028."
+    },
+    {
+      "id": "59b7b990b4828bc305ab0d7ed6071b55",
+      "instruction": "Get owner-financing homesite land for sale in New Mexico, Luna County,  listed in the last 30 days, and contact the cheapest per acre land seller."
+    },
+    {
+      "id": "9c97bab9c2abfb90a426cbe9addae8d0",
+      "instruction": "Check the details of order 12345 with email 12345@gmail.com."
+    },
+    {
+      "id": "871e7771cecb989972f138ecc373107b",
+      "instruction": "Find the weather for Vancouver, British Columbia for the next seven days."
+    },
+    {
+      "id": "b69eb4de621e9e265676daac44938f3f",
+      "instruction": "Find an adult husky near zip code 10019."
+    },
+    {
+      "id": "9bb63ad0e38d5691a618932a8b31c05a",
+      "instruction": "Look for reviews of a Nest Hello Video Doorbell and filter by 1-star ratings."
+    },
+    {
+      "id": "8ae510355d978424f490798f900bfa2c",
+      "instruction": "Show me the shared rooms in any university in Melbourne that has a private bathroom wifi, and gas included in the bills."
+    },
+    {
+      "id": "4c186c6ed888d0c8d4cf4adb39443080",
+      "instruction": "Find a medium Devin Booker jersey and add it to the shopping cart."
+    },
+    {
+      "id": "2fc51dd3febd447f0fdcdabca8d944ce",
+      "instruction": "Locate a self-storage unit near zip code 60538 that can fit about a dorm room full of items and is climate-controlled."
+    },
+    {
+      "id": "eb323dc584156d0eb3a2b90bb8c4b791",
+      "instruction": "Find the latest 2 bed and 1.5+ bath apartment listing for rent in New York."
+    },
+    {
+      "id": "87f4c5128e36cdb9366a138a7b61bb00",
+      "instruction": "View the speakers that are bluetooth and wireless and filter the results to only show models that are on sale and cost less than $50."
+    },
+    {
+      "id": "354b4ddf048815f8fd4163d0d7e1aaa3",
+      "instruction": "Browse marketing jobs and filter by Bachelor's Degree education level."
+    },
+    {
+      "id": "e4e097222d13a2560db6f6892612dab6",
+      "instruction": "Search for a young spayed male dog cared for by a private owner within 50 miles of zip 33109."
+    },
+    {
+      "id": "f389398d2eeb29e5571e00439c57eb76",
+      "instruction": "Find the latest climate news."
+    },
+    {
+      "id": "8ea6c3a2ea3f59150619935261a76d19",
+      "instruction": "Find a staffed FedEx location near zip code 10019 to return a package."
+    },
+    {
+      "id": "c1d6ea6f2196d25782cc3646ff3090db",
+      "instruction": "Create a list of drip coffee makers that are on sale and within $25-60 and have a black finish."
+    },
+    {
+      "id": "2dd41b1d0e8f389d0683f4a4627abfe6",
+      "instruction": "Show houses for sale in Maryland with a maximum price of $60,000."
+    },
+    {
+      "id": "f2097f92a10d42a842c14179f422311e",
+      "instruction": "Add a $50 Uber gift card to the cart."
+    },
+    {
+      "id": "85b284c18d7e78c9b5a9e074e7aa3b98",
+      "instruction": "View the cheapest apartment available for students at the University of Leeds with bills that include WIFI and cleaning services."
+    },
+    {
+      "id": "853afd530c72f4b00ffc32ae854efaf8",
+      "instruction": "Show me the wind flow map for Belo Horizonte."
+    },
+    {
+      "id": "c09721cc937d4dcfb391a0bc2c574b28",
+      "instruction": "Find the next available date for Albion Basin."
+    },
+    {
+      "id": "4c572a627b53b0f9a734ab37f21819b8",
+      "instruction": "Browse apartments with at least 2 bedrooms and 2 bathrooms and a max price of $4000 per month."
+    },
+    {
+      "id": "301f267f421b93045874726183e8f722",
+      "instruction": "Find healthy savory vegan snack recipes which can be cooked within 5 minutes and contain a high level of protein."
+    },
+    {
+      "id": "4f903626f632586fe4728d6664947bab",
+      "instruction": "Find press releases by the antitrust division in 2022."
+    },
+    {
+      "id": "3ec0f6138d37fadcb989347a6088ec45",
+      "instruction": "Open the page to learn more about how to get accredited."
+    },
+    {
+      "id": "2207bb4f21786690cfed20b37253fb8b",
+      "instruction": "Check the current wind speed in Calgary, Alberta."
+    },
+    {
+      "id": "9c04b71bb8db6cf8e743b2290cbc8797",
+      "instruction": "Find a UPS drop-off point near Miami Florida."
+    },
+    {
+      "id": "4e0f5561a76478da87995dee00b09572",
+      "instruction": "Show me the monthly weather forecast for Florida City."
+    },
+    {
+      "id": "7562d9b4e4829a44245aafce2e1f62db",
+      "instruction": "Find the nearest location to zip code 54620 that offers size 4 P.O. Boxes."
+    },
+    {
+      "id": "bd1e3770b7181f6fce9c35e18caa9785",
+      "instruction": "Browse service listings for a solar panel installer and hide duplicates."
+    },
+    {
+      "id": "330cd04c773ac498f51afa4665461ec8",
+      "instruction": "Browse couches for sale, sort by cheapest, and search in titles only."
+    },
+    {
+      "id": "ec78d3a635e417bc2a80d03ca93d7165",
+      "instruction": "What are the benefits and financial support a single person living in England, over the state pension age, unemployed, with no health conditions, or caring for someone with one, can get?"
+    },
+    {
+      "id": "a0a18ca6a3529f3e97c771aadd42d3a0",
+      "instruction": "Add a men's T-shirt that is in large size with a stripe pattern, short sleeve, and under the Best Sellers group to the cart."
+    },
+    {
+      "id": "82eb3bfedd78456a0230b389f4e7a938",
+      "instruction": "Open the XRP yearly chart."
+    },
+    {
+      "id": "e7f6cca9a8875f98fee3b711ead3a444",
+      "instruction": "Find the comments made by the user Separate-Camp7202."
+    },
+    {
+      "id": "75a1b5dcd2c28508a971d98d51fe5767",
+      "instruction": "Open the reviews of a recipe with beef sirloin."
+    },
+    {
+      "id": "c03ee2be3d73556ab789c0ad1cbd3451",
+      "instruction": "Find a dog groomer for nail trimming within 100 miles of zip 10005 and message the owner of the top one."
+    },
+    {
+      "id": "05483c50cc9b04c8ac44c574758fb2bd",
+      "instruction": "Look for the best rated BBB accredited charity near 12023."
+    },
+    {
+      "id": "a172a5d9ffaf5ef02bd550ec4fe24e6d",
+      "instruction": "Browse the natural products database."
+    },
+    {
+      "id": "7e1047f4803237f319c004f7a7f6bccb",
+      "instruction": "Discover the trade-in value of my Intel 7th generation i3 Windows 10, HP laptop in fair condition,  which has 8 GB memory and can be powered on, proceed for the in-store trade-in."
+    },
+    {
+      "id": "f2be37a9a60fbc25b6b11cf622d17352",
+      "instruction": "Find obedience trials in state of New York during the month of May."
+    },
+    {
+      "id": "e24662008c3be5d56f986f232fcec447",
+      "instruction": "Find the stock price for WWE over the last month."
+    },
+    {
+      "id": "0170ca95038b05fa58d463fe627ac605",
+      "instruction": "Check if a visa is required to work in the UK for longer than 6 months in Healthcare as an American citizen."
+    },
+    {
+      "id": "b3a7da968de13bbdcaed12ffe4993df6",
+      "instruction": "Compare the breeds Afghan Hound, Akita and Azawakh."
+    },
+    {
+      "id": "515f2e5811cfdd5e0e669e40f17886d8",
+      "instruction": "Search for a new internal M2 Samsung SSD drive between $25 and $200."
+    },
+    {
+      "id": "4d3157aab34b54e5f0c4b965dfe930f3",
+      "instruction": "Show me community posts about pregnancy fever from the past 30 days."
+    },
+    {
+      "id": "e4e19e04286f644d747d8c5a79d17fac",
+      "instruction": "Find the Drug Interaction Report for Viagra and alcohol."
+    },
+    {
+      "id": "cad62d2be0c53f08a416457486b3db23",
+      "instruction": "Search for adoptable dogs near 21122 zip code."
+    },
+    {
+      "id": "9ef1a8972f375db59c0e6329e11b7939",
+      "instruction": "Find Farms land in Wilkes County, NC with the lowest price."
+    },
+    {
+      "id": "a11ecdff735b51372d536c866011af6f",
+      "instruction": "Explore courses related to Psychology."
+    },
+    {
+      "id": "7fff82864f21ddeccf4104a220892824",
+      "instruction": "Find the lowest 27\"-32\" Samsung or LG computer monitors nearby which have 4k, IPS display."
+    },
+    {
+      "id": "50d91eabde542906937ab4c5b6f8f23a",
+      "instruction": "Calculate Pregnancy Weight Gain for a 5-week pregnancy with a 169lb weight before pregnancy and a 175lb after pregnancy with a 5.6ft height."
+    },
+    {
+      "id": "dcd26e662a616d373ddd339747c6ce5b",
+      "instruction": "Take a weight management quiz to find a motivating article for a non-exercising, mostly eating out and can't control portions and cravings, and who has a strong support system, enjoys traveling, loves family time and cooking."
+    },
+    {
+      "id": "eb2db4b769c145dbe6ba4f74f3e0de98",
+      "instruction": "Find an energetic hairless dog with medium barking."
+    },
+    {
+      "id": "c0fa2c0e622971955cabf5bcf7b777e8",
+      "instruction": "Search for rentals in Corning, CA with a maximum price of $1500."
+    },
+    {
+      "id": "ce616721ce9aeda69890fbccb29677a6",
+      "instruction": "Calculate the price to ship a large flat-rate box from 77449 to 77084 at the first available date and time."
+    },
+    {
+      "id": "9d09bc948462db032bac98968b11b008",
+      "instruction": "Find NHL events occurring in Boston."
+    },
+    {
+      "id": "29526b17a32485742b5ab63507e99417",
+      "instruction": "Browse Humira dosage information."
+    },
+    {
+      "id": "d7c955b47af68e01766fa86d0bee08a7",
+      "instruction": "Add Elevate at Chicago, IL, to favorites and show a virtual tour."
+    },
+    {
+      "id": "9d090a15c214eb070d9caa8a034d03c1",
+      "instruction": "Find the lowest-priced Student housing near Liverpool International College which has been priced between 100 to 300 pounds and has a private bathroom."
+    },
+    {
+      "id": "5916018d1cad999881018cac1216a692",
+      "instruction": "Find a personal trainer service at 10040 for a 25-year-old client aiming to build muscle."
+    },
+    {
+      "id": "0059adc6b12a3822305deb68929b2de8",
+      "instruction": "Find support services jobs in Bentonville, in the state of Arkansas."
+    },
+    {
+      "id": "07bdc595306729a028ba06cc7451a80a",
+      "instruction": "Select a high speed train ticket with a departure time before 23:00  from Shanghai to Beijing."
+    },
+    {
+      "id": "64b76158720a69e4a5c31a55d54928bf",
+      "instruction": "Compare two pescatarian diets for eating healthier."
+    },
+    {
+      "id": "e3ab665e01e7632ce33ac1aeca14aff6",
+      "instruction": "Find the next available dates for Alley Creek Camp."
+    },
+    {
+      "id": "2d5a7f95f951a26838289dfd629ae850",
+      "instruction": "Find a list of houses for sale in zip code 85747 with a private pool."
+    },
+    {
+      "id": "26810ed9c123a62992e3eed31db3c5ee",
+      "instruction": "Show daily weather for New York City."
+    },
+    {
+      "id": "c181f903ec1107b850032c17cad88393",
+      "instruction": "Help me identify a white round pill with 123 written on it."
+    },
+    {
+      "id": "ef289e34a2f59a707cb07e2a6229ff03",
+      "instruction": "Compare the Acura CL 2003 with the ILX 2022."
+    },
+    {
+      "id": "84f806c7fc15576673915f195efa72df",
+      "instruction": "Find a nationwide nearest animal shelter for birds around zip 10012."
+    },
+    {
+      "id": "be9e7dca1222714571ef3d7d59d2a41c",
+      "instruction": "Find out the cold and flu forecast and today's air quality in Champaign, IL."
+    },
+    {
+      "id": "11abb668c751dd56bb41f296a8bb3a13",
+      "instruction": "Find a store near zip 30010 that provides authorized Apple services for imacs and make this one my store."
+    },
+    {
+      "id": "207e933d1bba815bcb58664b5d82c085",
+      "instruction": "Find Ohio City apartments with parking, a fitness center, and an elevator."
+    },
+    {
+      "id": "29b7372d5a3884a2ba831af2d117af3c",
+      "instruction": "Browse the first top news of Microsoft stock on Google Finance."
+    },
+    {
+      "id": "5c00e9561eae94789443f405525a5869",
+      "instruction": "Find the recommended dosage for Vivitrol."
+    },
+    {
+      "id": "2532fd402d3c741b79894e6ff2269f53",
+      "instruction": "find electricians near 10203."
+    },
+    {
+      "id": "9829f3087ab1f9c8eba6b6dd2b831d25",
+      "instruction": "Play the latest video from NBA TV."
+    },
+    {
+      "id": "783ce6a3499fa7cf25bc12f8f0ecbbbb",
+      "instruction": "Find Florida internship programs in the Mayo Clinic College of Medicine and Science."
+    },
+    {
+      "id": "6db4a0e346976f2729ba9afcd3208941",
+      "instruction": "Look up tracking information for shipment #3023858502."
+    },
+    {
+      "id": "1fc28d91d25ccd1c6ba268101326a654",
+      "instruction": "Find the 5-day price chart for Bitcoin."
+    },
+    {
+      "id": "255bf27c43fd3f9254d6b81a5f36d3a9",
+      "instruction": "Look for the largest hunting land for auction in Kansas high plain region with mineral rights posted in the last seven days."
+    },
+    {
+      "id": "a8b9edd598561d2de901864d5f40fe67",
+      "instruction": "Calculate the shipping cost for 4 pound package from Texas to New York."
+    },
+    {
+      "id": "a6f0434ce6aff5f9b03681241b03ad82",
+      "instruction": "Find the closing stock price for Tesla on March 17, 2023."
+    },
+    {
+      "id": "415bf9da6f3db3a735ecbba3b0c76c15",
+      "instruction": "Find the nearest vet within 50 miles of zip 75228."
+    },
+    {
+      "id": "8103786e0e5976ebf961bd062d5f39cd",
+      "instruction": "Find possible causes for the symptoms of chest pain which is sharp which is accompanied by anxiety."
+    },
+    {
+      "id": "92160852a6bbbc165cee4e14ab0b1d59",
+      "instruction": "Find the shipping cost of a Common medium-sized box in flat-rate shipping and compare it with other parcel services."
+    },
+    {
+      "id": "502e864440283214e0180645015f568b",
+      "instruction": "Check permit availability for a group of 4 in Brooks Camp, Katmai National Park on May 22."
+    },
+    {
+      "id": "7680a920359cb1a508fbddb001b98167",
+      "instruction": "See the prediction about the girl child's height, whose current height at seven years is 4 feet and whose weight is 55 lbs, her mother is 5 feet 2, and her father is 5 feet 8."
+    },
+    {
+      "id": "07ec4a12cba8090e2dc524d558ac7675",
+      "instruction": "Check drug interaction for melatonin and Folate Forte."
+    },
+    {
+      "id": "987bad7c6d4726d64232a8a1c3386888",
+      "instruction": "Find the seller info and seller's notes about the used car model 2011 BMW 135 with a max price of $30000."
+    },
+    {
+      "id": "15be05973fba714e490cd9c884e4f072",
+      "instruction": "Find the procedure to get the license for Athletic Trainer."
+    },
+    {
+      "id": "3adeea7627f4343069f38adae40f73d0",
+      "instruction": "Within 25 Miles of 96817, find a nursing home that accepts medicare."
+    },
+    {
+      "id": "c94551d2b18f9ad0ab31b0bd98ca42e3",
+      "instruction": "Find cats available for adoption within 10 miles of zip code 94587, Young or adult-age cats, sorted by Oldest Addition."
+    },
+    {
+      "id": "4e801ba102dfaf22c7cf7a126b107609",
+      "instruction": "Find Linux platform software developers in 10080 who master the Python language and Java language with web interface project type."
+    },
+    {
+      "id": "39c388cdc468688c8139cc2bb5157c13",
+      "instruction": "Calculate the estimated car loan payment amount for an average credit-rated person for a 15,000-dollar car with a down payment of 2000 dollars and loan tenure of 48 months in zip 65215 and shop for the lowest-priced car."
+    },
+    {
+      "id": "c8d7f2aa7eb5dd074c48c9f76f8659ad",
+      "instruction": "Show Teen Driver Safety program information."
+    },
+    {
+      "id": "fd787623166785d84093565bf945fd24",
+      "instruction": "Check the interaction between Novolin N and Novolin R."
+    },
+    {
+      "id": "c3307a70bb12ebf56cc9ec926b368f15",
+      "instruction": "Find the interactions between Eulexin and hepatic dysfunction."
+    },
+    {
+      "id": "9586827ad04ee2362f4f0076bf0f0468",
+      "instruction": "Find the side effects of taking Montelukast."
+    },
+    {
+      "id": "34992feb69eb8e788faa06868b365c49",
+      "instruction": "Submit a request for vehicle registration renewal with title number X123456 and last 4 digits of VIN is 1234."
+    },
+    {
+      "id": "47b93b9e649eadeb8d96a6e3df715c2d",
+      "instruction": "Show me Diagnoses & Treatment for Female infertility."
+    },
+    {
+      "id": "3443e9c3151fef19a3c3a45eb2c13640",
+      "instruction": "Search for the ovulation calculator and enter Mar 1 as the first date of the period and calculate the date of ovulation and pregnancy test day."
+    },
+    {
+      "id": "6b5be1764692d1dc8f17dc4375b2daa8",
+      "instruction": "Show me historical data for EUR/USD."
+    },
+    {
+      "id": "16200f51d63f0a47a58fa17acd49e368",
+      "instruction": "Find a recipe that includes eggplant and mushrooms."
+    },
+    {
+      "id": "c2153fc053112e89c2f103869c4d6890",
+      "instruction": "Find a house cleaning service in 10001 on a weekly basis."
+    },
+    {
+      "id": "5e4e89c9b6fdaee7a41aca5601b82e04",
+      "instruction": "Identify a pill with a pink color and oval shape with 894 5 number on it."
+    },
+    {
+      "id": "60cbbbd58eb9d28b053aef945f464228",
+      "instruction": "Look up if the phone number 555555555 is a scam."
+    },
+    {
+      "id": "8f80e64e44e1fada018997b2fe869683",
+      "instruction": "What are the top posts of all time on Reddit?"
+    },
+    {
+      "id": "65c4030f22fb6eb101acfee4825f1318",
+      "instruction": "Find a female MD Cardiologist in Jacksonville, Florida."
+    },
+    {
+      "id": "6ca20f1da01edeb49a7a42c816d8c6fe",
+      "instruction": "Find the Eligibility to get the child benefit and How it works and how to claim"
+    },
+    {
+      "id": "2e4e21cf1449c6894b17d571c47b77ea",
+      "instruction": "Find an English bulldog near zip code 90028 that was cared for by a private owner."
+    },
+    {
+      "id": "1df24ec81137386d6476bcf343a79012",
+      "instruction": "Search for NordicTrack with the lowest price."
+    },
+    {
+      "id": "4639a54f3ab549864fd8d60b7398b1e1",
+      "instruction": "Find a white female kitten within 35 miles of zip 77494."
+    },
+    {
+      "id": "9af05e392cf3f5a8ff17aa764ba5bda6",
+      "instruction": "Get a quote from C and above-rated solar energy equipment company within 10 miles of Miami, Florida."
+    },
+    {
+      "id": "627f7a18d85f29a687234f1ade4585c2",
+      "instruction": "Find the current league leader in total blocked shots."
+    },
+    {
+      "id": "0b838cd54f826c59c71f600c56b89a11",
+      "instruction": "Find all the locations for the second-best-rated used car dealer less than 5 miles from New York."
+    },
+    {
+      "id": "5dec0e6620849459f29e6465982c597e",
+      "instruction": "Search for 33 to 49inch Qled gaming monitor with a 240hz refresh rate that is within $1000 to $2000."
+    },
+    {
+      "id": "52efbab520734ef9bf7c09ba0f62cdc8",
+      "instruction": "Find the app for iOS."
+    },
+    {
+      "id": "b1ce968a361e1088ce8d2ade6c2c9af0",
+      "instruction": "Find young cats in Seattle and show off the newest additions."
+    },
+    {
+      "id": "23204728192da9f73197a613d9681c18",
+      "instruction": "What are the Symptoms and causes of fever?"
+    },
+    {
+      "id": "a69d2934fe54fef165490a5a2d95bf38",
+      "instruction": "Show me recipes for pancakes with wheat and without beetroot."
+    },
+    {
+      "id": "e9f4dfc67e0e6aa37f05f7cc5aa7428c",
+      "instruction": "Browse pediatricians near zip code 90028 who specialize in Internal Medicine and have a rating of at least 4 stars."
+    },
+    {
+      "id": "2218042362d8fae73756eb309848c2b2",
+      "instruction": "Compare Audi A7 with Audi A6, both made in 2023, and hide similarities."
+    },
+    {
+      "id": "ba2a469af584f16da93ce6a7430cf7e5",
+      "instruction": "Search for a beginner’s course in computer science that includes advertisement skills."
+    },
+    {
+      "id": "26784156ae9859a0dd6c5920eb106f91",
+      "instruction": "calculate and search rent for a $6000 monthly income with 30% rent budget near 90012 area."
+    },
+    {
+      "id": "47e314cc452c540524ffb7cf520285a3",
+      "instruction": "Find the park that offers the cheapest paddling permits."
+    },
+    {
+      "id": "271b36efd4346721b5542488ff997042",
+      "instruction": "Browse 8K Samsung TVs that are open box."
+    },
+    {
+      "id": "6b2cfae0ef25c73d1224b6ab74cb8b63",
+      "instruction": "Find Devin Booker's highest-scoring points per game playoff run."
+    },
+    {
+      "id": "0a54069a0ef542e571d1fee7f39c93d5",
+      "instruction": "Browse senior spayed/neutered dogs near zip code 90028."
+    },
+    {
+      "id": "4e3f6a538cc1f7321cfc50260db9545d",
+      "instruction": "Look up the current temperature for zip code 10019."
+    },
+    {
+      "id": "f00e7accfb4a5e09680bdb326e6274ad",
+      "instruction": "Check the hourly forecast for Boston."
+    },
+    {
+      "id": "6174e5ddd40cfbdc33ee1502f40bac39",
+      "instruction": "Find a day-use park that offers horseback riding near Nashville."
+    },
+    {
+      "id": "547f5729c59d5d12a457a3ebb74c31c6",
+      "instruction": "Search for 3 bedroom condos with 2 bathrooms within $1500- $2500 range in NYC."
+    },
+    {
+      "id": "0b2623e9fa5cea997f76490bcbc5220f",
+      "instruction": "Find a list of shorthaired dogs available for adoption within 100 miles of zip code 94587 that are good with kids and cats, and have been on Petfinder for over 30 days."
+    },
+    {
+      "id": "3ae28b3c440efe87dc700480b78ac608",
+      "instruction": "Find the closest 5-star rated dentist to zip code 98011."
+    },
+    {
+      "id": "0632e496d37badee0350dad358f047c5",
+      "instruction": "Browse recipes for gluten-free chocolate chip cookies that can be made without nuts."
+    },
+    {
+      "id": "aafd1fddea1558466ac6133934d35156",
+      "instruction": "Find a Single-Family House for Rent in Houston, TX with 1 bed."
+    },
+    {
+      "id": "246d654fab7c31d9651007e39e75f74f",
+      "instruction": "Open the most helpful 5-star reviews of Alpine Ridge."
+    },
+    {
+      "id": "690d7b4a285fdb1e9dabf973bf46ae4d",
+      "instruction": "Browse iPhone X for sale that is in good condition, has a max price of 400, and searches in titles only."
+    },
+    {
+      "id": "c43a7dccf5c44f7b45a821e712dd1970",
+      "instruction": "Take a newsletter subscription with my email id (buckeye.foobar@gmail.com) for Allergies and asthma, Anxiety and depression, nutrition, diabetes, breast cancer, and migraine with email id."
+    },
+    {
+      "id": "d5c34bf39eb6096ae5d439325cde4d32",
+      "instruction": "Find a DMV center in Richmond."
+    },
+    {
+      "id": "180ed2ec377ef3a4af9035a21522091a",
+      "instruction": "Find the way to give a gift to UM-Dearborn."
+    },
+    {
+      "id": "c521933dad9c0ef9f1dfa2f38b8e4405",
+      "instruction": "See the monthly forecast for Atlanta, GA."
+    },
+    {
+      "id": "9b5dfe54a1c14c5c6336bae7374c3bb5",
+      "instruction": "Find a UPS Access Point near SPRING, TX and services provided by them."
+    },
+    {
+      "id": "c073ac1bcf40f84c599affc97edbc396",
+      "instruction": "Search for the cheapest apartment in Detroit for a student."
+    },
+    {
+      "id": "73d08420706ae205a9c5be28b6d4e80f",
+      "instruction": "Show me the rules and cancellation for Alley Spring."
+    },
+    {
+      "id": "0a0fa834ce41b5297c6474293383759d",
+      "instruction": "What are the onboard activities of the highest-rated Regent Seven Seas Cruise ship based on Costco member reviews?"
+    },
+    {
+      "id": "a13e4231a3d6a7000c622c56448d97ba",
+      "instruction": "Find an Airbnb in Cleveland for three nights. The check-in date is the day after tomorrow. We have 2 adults, 2 kids, and 1 pet. The budget is $100 to $300 per night. Essential amenities include free parking, a washer, and a gym."
+    },
+    {
+      "id": "bb518416a786fdb9b9bbf0c78515595e",
+      "instruction": "Browse the class schedule of graduate-level computer science courses."
+    },
+    {
+      "id": "b99c02965196d51e80ac7539e33f335b",
+      "instruction": "Please find graduate-level computer science courses scheduled on Tuesdays starting time from 2:00 to 6:00 PM in the Fall 2023 semester."
+    },
+    {
+      "id": "27fa3ac20745d3d35e89fae157f63069",
+      "instruction": "Browse the class schedule of graduate-level chemistry courses on Monday afternoons in the winter of 2023."
+    },
+    {
+      "id": "b4aa7315e31dfcdc52baf7771be260c9",
+      "instruction": "Find the HGX H100 driver for Ubuntu 22.04 on AMD64 CPU."
+    },
+    {
+      "id": "442a450e696a96085257db6297891a4d",
+      "instruction": "Using a calculator to determine how much I can have in my 401(k) account at retirement, if I work from age 22 to 65, with an annual rate of return of 3%, annual employee contributions of $8,000, and annual employer contributions of $8,000."
+    },
+    {
+      "id": "9ed3827266b3b804f485859c3d00401e",
+      "instruction": "If I'm 30, plan to retire at 65, and can save $300/month, with a 3% annual return, 13% current tax rate, and 24% retirement tax rate, show the comparison chart between Traditional and Roth IRA."
+    },
+    {
+      "id": "c801d1c951f59297f526bab84fa86c6e",
+      "instruction": "Browse the latest negative reviews from players with over 100 hours of playtime for the game that won the 2023 VR Game of the Year Award."
+    },
+    {
+      "id": "7c09c2c7c87cf6bb1138701eb54284ea",
+      "instruction": "Find the comments for the most popular news in the past month under the Quantum Physics topic."
+    },
+    {
+      "id": "afcebfed28bea091d58f49ea6cb8194b",
+      "instruction": "Find the most reviewed gluten-free multivitamins from CVS Health Brand under $15."
+    },
+    {
+      "id": "64345c365f544375357c7b67917f08a0",
+      "instruction": "Look for the newest refrigerator that is 34-36 inches wide, priced between $1,000 and $2,000, and has a customer review rating of 4 stars or higher."
+    },
+    {
+      "id": "ab6ee3b83aab6cd283320f5e01003cff",
+      "instruction": "Find the tech specs of the MacBook Pro 16-inch introduced in November 2023."
+    },
+    {
+      "id": "33bd2cdcea4fcc42a09a8a1e4e5841c6",
+      "instruction": "Add a 5-piece Tenders Combo to my bag with Sweet Corn as the side, Sweet Tea as the drink, and both Honey BBQ and Honey Mustard sauces. Select the store closest to Zip code 10001 for pick-up tomorrow at 12:00 PM."
+    },
+    {
+      "id": "47186fac8e7c7277af01144644eb4e0b",
+      "instruction": "What is the ownership cost of the first car in the list \"top buys 2025\"?"
+    },
+    {
+      "id": "fa9adb815b85d259f943d81874a052e5",
+      "instruction": "Browse a user homepage that reposted the top song from the Top 50 Rock chart."
+    },
+    {
+      "id": "b922508886ded315c9835457a6eb43ea",
+      "instruction": "Browse tenured/tenure-track faculty positions in Computer Sciences & Technology in California."
+    },
+    {
+      "id": "5d542a7ec1fa142ba73cc87d970caf39",
+      "instruction": "Find the most cited publication at the 2022 CVPR main conference."
+    },
+    {
+      "id": "864244b6969e0f8733b0eb1ca06cd51f",
+      "instruction": "Find the race time for who wins the first place in the last race of the 2023 Formula 1 (F1)."
+    },
+    {
+      "id": "01abae9608f2d8752a83e08f136f720c",
+      "instruction": "Show me the code for the company that is the top mover in the Cboe Europe Technology Sector Index (BEPTEC) as of the latest market close."
+    },
+    {
+      "id": "da8f3823a827c7d3a492f383808e7912",
+      "instruction": "Find and open the earliest press release."
+    },
+    {
+      "id": "8689af4d33ce00bf2cdd8987d3bbfd86",
+      "instruction": "Add the cheapest certified refurbished iPad Air with 256GB of storage in any shade of blue to my bag."
+    },
+    {
+      "id": "78f397336b6fd1cbba0127db7a8cd502",
+      "instruction": "Browse the upcoming SuperBike events taking place in Italy."
+    },
+    {
+      "id": "3dca7cbe7d086619d837ff9f5312cebc",
+      "instruction": "Can you show me products under the category path 'Automotive' -> 'Car Jack', with an additional filter for the color pink?"
+    },
+    {
+      "id": "b962927dfe03bf2274a54381127ed433",
+      "instruction": "Find the best-selling vinyl record by an artist from New York City in the classical music genre."
+    },
+    {
+      "id": "78baf9dbe7c3532f7d7ef4cc22a7f065",
+      "instruction": "Find the most popular digital trends report in the Finance & Insurance industry within the region of China."
+    },
+    {
+      "id": "c7c07ec10c668625a21ba64165d719bb",
+      "instruction": "Find the total monthly price for four prepaid unlimited lines without autopay discounts."
+    },
+    {
+      "id": "512fd4deab099b8dc0dcfc0ec48a3c63",
+      "instruction": "Identify the open issue with the most comments in the first trending open-source repository this week."
+    },
+    {
+      "id": "d9d8b7d84a3f8d057e368254fe8d65e2",
+      "instruction": "Find the first commit submitted by NielsRogge to the official repository of the SAM2 model."
+    },
+    {
+      "id": "157f4a79d55e8fa3fd55ba772ba40fbc",
+      "instruction": "Find the most popular blue Lilo & Stitch toys."
+    },
+    {
+      "id": "62c8d970b3d13891f355911e5a8f4030",
+      "instruction": "Find the top game listed in the Steam Deck's top-played list over the past year. Then, browse reviews for that game from players who have played over 100 hours and primarily use a Steam Deck."
+    },
+    {
+      "id": "11857213ca01510f12813740afd59918",
+      "instruction": "Add the most top-selling Adidas men's basketball shoe in red, size 10 to my cart."
+    },
+    {
+      "id": "47bfe8a7e0e4e7efc837287b407fbe90",
+      "instruction": "Compare the first and second most popular smartphones manufactured by Xiaomi and show the comparison chart."
+    },
+    {
+      "id": "bb314cb80f0f8489135cbf59074d11e2",
+      "instruction": "Open the page for the first Best Paper Award video recording of talks from ICLR 2016."
+    },
+    {
+      "id": "1aeca99e6a60b0e3aefb3ef212bdce79",
+      "instruction": "Find full-time legal occupation jobs in San Diego County with a minimum salary of $4,000+ per month."
+    },
+    {
+      "id": "d730f4ff450da1bd60a836163736ef6a",
+      "instruction": "Find the best-selling GORE-TEX men's hiking shoe priced between $100.00 and $199.99 with a rating of 4 stars or higher, and show its most helpful comment."
+    },
+    {
+      "id": "fe33894188d20d7469f37a9fd855e7ff",
+      "instruction": "Find me Python 3.9 packages on PyPI that are designed for the Web Environment, licensed under MIT, have a stable production status, and are intended for developers."
+    },
+    {
+      "id": "71f8de1834599fba443f40dbbfab8edd",
+      "instruction": "Search for papers related to reinforcement learning under the topics of computer science and mathematics on arxiv, with recent submission dates between September 2024 and January 2025."
+    },
+    {
+      "id": "c8c1ff115879b3afd14280beb1559b13",
+      "instruction": "Find the latest Doraemon video in MP4 format that is over 20 minutes long and has a medium file size."
+    },
+    {
+      "id": "d4fb78b7e74508cd3b33f01cf9200997",
+      "instruction": "Show the figure comparing Occupational Fatalities Trends between Ohio and New York."
+    },
+    {
+      "id": "0e42c3a73f2aece1f854e0ba55b7c8b0",
+      "instruction": "Find a gas station in Manhattan, NY with a rating above 4.0, and sort the user reviews by the lowest rating."
+    },
+    {
+      "id": "96afb3c51146b0c2a9c55f039a5ea6d6",
+      "instruction": "Find the most frequent word that rhymes with \"thought\" and has three syllables."
+    },
+    {
+      "id": "59912927c1fddee6ded8a49986896bc2",
+      "instruction": "Look for the most useful reviews of the highest-rated anti-reflective TVs with screen sizes from 55\" to 64\" and prices ranging from $300 to $1500."
+    },
+    {
+      "id": "e43cbc8a0bf9e999884928d11006f894",
+      "instruction": "Browse the list of things to do in Miami that have a rating of 9+ (wonderful), last between 1 to 4 hours per session, cost under $100 per person, and are available for booking between next Monday and next Friday."
+    },
+    {
+      "id": "1b867afecf072cb877ebfa4069263746",
+      "instruction": "Display the figure comparing unemployment trends among women in Illinois and Michigan."
+    },
+    {
+      "id": "c3a333968fc3c43d7f2688f425a0d633",
+      "instruction": "Find the cheapest certified pre-owned Porsche 911 with a model year of 2019 or newer, within a 200-mile radius of ZIP code 97007."
+    },
+    {
+      "id": "bb5d90e6f2fbc0ae146f7c1998c2b4a1",
+      "instruction": "Find the most viewed TED talk on the topic of robots that lasts between 12 and 18 minutes."
+    },
+    {
+      "id": "c577a14301a725e09ccd269a3e0b271e",
+      "instruction": "Return the page for the highest-rated red wine from Oregon under $40 that pairs well with either mushrooms or veal."
+    },
+    {
+      "id": "c6c9dc6079677cef594cec2fa6b16602",
+      "instruction": "Add the cheapest black sofa with at least three seats, a leather finish, and at least four stars to my cart."
+    },
+    {
+      "id": "c39d6c245f8243993e707d54d2f4acec",
+      "instruction": "Browse the final skin in the list for the champion Ahri."
+    },
+    {
+      "id": "b2f4fde2fce122a93c7b578086cb0585",
+      "instruction": "Find the cheapest hotel + flight + car package from New York to San Francisco, departing tomorrow and returning on the fourth day from departure, for two adults and a six-year-old child. The package should be one room with free breakfast and spa access."
+    },
+    {
+      "id": "d02d236836924919f35f2438d9ed2374",
+      "instruction": "Browse the top 250 movies and find one movie that is available on AMC+."
+    },
+    {
+      "id": "3621b099326c7aebd2e2dac6be3b52d1",
+      "instruction": "Open the profile page of the leader of the Nvidia Learning and Perception Lab."
+    },
+    {
+      "id": "f27b393bbd2082f92b566270c4b74fe6",
+      "instruction": "Find a large van for sale from the year 2024 or newer with up to 10,000 miles."
+    },
+    {
+      "id": "ba01ea557b73f864c35ebba0dd6f3cb2",
+      "instruction": "Find the top-rated hotel in Manhattan, NY, suitable for 4 guests, and identify the fastest public transportation option from the hotel to LGA airport."
+    },
+    {
+      "id": "7abdceee212151f187ee1a1744c57606",
+      "instruction": "Can you show me the page with the filing fee for a self-petitioned I-140 application?"
+    },
+    {
+      "id": "0e5536aaad9d3462b06cf725e6ed535a",
+      "instruction": "Show me the page with average wait times for U.S. citizens arriving at Raleigh-Durham International Airport on 2025-03-12."
+    },
+    {
+      "id": "bc2ce7f206045dd2d322e5695a947219",
+      "instruction": "Estimate the federal income tax I would owe on $158,500 of taxable income in ZIP code 97007, filing as single."
+    },
+    {
+      "id": "7e6993f2c5cd72c44809024f0bc85dc1",
+      "instruction": "Create a meme with a frog as the background and leave the only text with \"Enjoy your life\"."
+    },
+    {
+      "id": "a48e2f1ee8d87eaeea56fe5e730427e6",
+      "instruction": "Pass the first trending chess puzzle."
+    },
+    {
+      "id": "dd44c665cec1e9c929a4c5f074e7844a",
+      "instruction": "Find parking near the San Francisco Museum of Modern Art from June 18, 1:00 PM to 5:00 PM. I'm driving a Ford F-150 and need a garage that allows in-and-out privileges. If there are multiple options, show me the details of the one with the lowest price."
+    },
+    {
+      "id": "99daaed9a83c266341d28aa40067d376",
+      "instruction": "Find the most popular board game on the 'The Hotness' list that has a rating above 7.5 and is suitable for 2 players."
+    },
+    {
+      "id": "7072d09436972a5d5fe7476e3e9f1559",
+      "instruction": "Show me the comparison of the first two personal credit cards that do not charge foreign transaction fees."
+    },
+    {
+      "id": "662ae0f2d3ac851dbcdd245f908277e3",
+      "instruction": "What is the second stop among the best stops along the road trip from Yellowstone National Park to Las Vegas?"
+    },
+    {
+      "id": "2c20d87a046fadcb6ff07ee877bfbf37",
+      "instruction": "Open the form 8843 for tax year 2022."
+    },
+    {
+      "id": "753f372c189d3b306623cb0c65b50320",
+      "instruction": "Compare the U.S. ETP Odd Lot Rate (%) between Quartile 1 and Quartile 4, viewing quartiles by price, and display the chart with a logarithmic scale on the vertical axis."
+    },
+    {
+      "id": "733f1d8bf79d5bc2240c5357f928ffff",
+      "instruction": "Find the cheapest travel deal or discount to Thailand that lasts more than 10 days, departs in next month, and show the total price."
+    },
+    {
+      "id": "f05e87c5b92d9869e08806103c1c15a1",
+      "instruction": "Find all startup companies from the 2022 and 2023 Y Combinator batches that are based in France and currently have job openings."
+    },
+    {
+      "id": "3ef64f34eae59c9fac7ee9a4f18b4a0c",
+      "instruction": "Find and open an animal learning course on YouTube Kids for my 6-year-old without login in. As a parent born in 1992, I would prefer not to enable search."
+    },
+    {
+      "id": "f158345f8489e0d1d91e28768c39bca1",
+      "instruction": "Estimate the total cost (with basic support) of using 5 million input tokens and 5 million output tokens each for GPT-4o and GPT-4o Mini, both deployed in the US/EU Data Zones under Standard (On-Demand) in the East US region."
+    },
+    {
+      "id": "1ab384fb3a791edfb410213cc6b82151",
+      "instruction": "Show me the result of a proton emission decay for a Beryllium nucleus with 6 protons and 4 neutrons in the simulation."
+    },
+    {
+      "id": "1223b07536a87e0170ff87cbbebd1d3c",
+      "instruction": "Complete a multiplication quiz on https://www.coolmath4kids.com/, covering multiplication facts for 11-12. The quiz should consist of 10 questions, with unlimited time allowed for each. The goal is to achieve a perfect score of 10 out of 10."
+    },
+    {
+      "id": "461ab9b0c7b20ac5f912704480979c65",
+      "instruction": "Find the NYSE Rule 605 Market Center Files data for July 2024."
+    },
+    {
+      "id": "a96fca87a17d792644e736d1d10d3cbe",
+      "instruction": "View the pricing plan for 'Business'. Specifically, we have 100 users. We need a 1PB storage quota and a 50 TB transfer quota."
+    },
+    {
+      "id": "2c8ef01a92c71ba9ef2e59bb17eea2b3",
+      "instruction": "Add an Apple Mac studio with the largest absolute discount to my cart."
+    },
+    {
+      "id": "3084bc225219fcb73dc1cb0f97276c1c",
+      "instruction": "Get quotes for a package weighing 10 lbs with dimensions of 2 inches in length, width, and height, being shipped from Long Beach, 90802 to Portland, 97201."
+    },
+    {
+      "id": "949dc965a6c23a95663b3bc2ca2c3a8a",
+      "instruction": "Find UA or AA flights from London to New York that arrive between 8:00 PM and 11:00 PM on FlightAware."
+    },
+    {
+      "id": "636b07af4dd97c1793733db1fd1b90b8",
+      "instruction": "Filter handbags to evening bags that are blue, and polyester and cost less than $100."
+    },
+    {
+      "id": "38203be65401943aea2179c4c680059a",
+      "instruction": "Check the status of bus S92 for any disruptions on new.mta.info."
+    },
+    {
+      "id": "cf757a775fa1224acfc7998489e199a8",
+      "instruction": "Find a flight from Dublin to anywhere under $100 tomorrow on Ryanair."
+    },
+    {
+      "id": "d8e2a81fa621ce4737e5ea85671b630e",
+      "instruction": "Search for regular weekday jobs around 14810 that I can start within a week or two."
+    },
+    {
+      "id": "63d6866fc000fcb1f153e07604bd1395",
+      "instruction": "What are the Nearby Attractions from the cheapest attraction in Hong Kong?"
+    },
+    {
+      "id": "199be0b54a436daee74247971fc684ee",
+      "instruction": "Add a Macy's E-Gift Card worth $50 from Shak to my cart, with the birthday wish message \"Happy birthday, wish you many more years to come\", addressed to christene (christenson@gmail.com)."
+    },
+    {
+      "id": "c00437fd76a7a83b57f3dc4e5dbc41f8",
+      "instruction": "Check the most recent full-time medical health and safety jobs, requiring 1-3 years of industry experience available in the US."
+    },
+    {
+      "id": "fc53ddd3421411a41c1020a3fdc84ec4",
+      "instruction": "I want to purchase an open-box Samsung Galaxy S25 Plus in excellent condition and trade in a gray Galaxy S20 5G (Verizon), with a perfect screen, in good condition. How much would it cost?"
+    },
+    {
+      "id": "9d46ccb915eff39ee1ae1e7328f5f20d",
+      "instruction": "Get a quote for the fastest shipping available for 5 lbs with dimensions of 4 inches in length, width, and height from New York, NY 10001, USA to Truckee, California 96162, USA."
+    },
+    {
+      "id": "d1970c16271496cbbe166ecbecc0a1d8",
+      "instruction": "I'm 25 and located in Texas. Shop for 2020 made dry red wine made in United States priced between 15-20 dollars and add 5 bottles to the cart."
+    },
+    {
+      "id": "7211af65d266402f99499053924262e9",
+      "instruction": "View the most recent job posting for a full-time pharmacy position in the US."
+    },
+    {
+      "id": "4464a8421f8bc8786524a499258dfad3",
+      "instruction": "Check the specifications of the best-selling HP FHD laptop with 16 GB RAM and core i7 running on Windows 11."
+    },
+    {
+      "id": "f707d765bca668830745d20807d7bee6",
+      "instruction": "Show me the list of young female English Spot rabbits available for adoption in Chicago, IL, within 50 miles."
+    },
+    {
+      "id": "d392e154c1c6ffbb26e2331c3afafc67",
+      "instruction": "Add a $100 Best Buy gift card for a birthday to my cart."
+    },
+    {
+      "id": "a5c87cc1c94a090c9a8dc2c8b6a125d0",
+      "instruction": "Find the SO2 air quality over the past hour for Maine North, County Cork, Ireland."
+    },
+    {
+      "id": "367d843c640637745e8fafa741cca13b",
+      "instruction": "Find a condo for rent in Houston, TX, with a monthly rent of no more than 30% of an income of $8000. The condo should have a minimum area of 600 square feet, and the move-in date is the 1st of next month."
+    },
+    {
+      "id": "84ef883a37af638c3bcf7561f28ce80a",
+      "instruction": "Find the cheapest used hatchback car listing in Madison which has black interiors with a heated seat option and premium sound system."
+    },
+    {
+      "id": "d9a8689393effeed75ea0866e44e1def",
+      "instruction": "Find the address and phone of the Office of the Inspector General (OIG)."
+    },
+    {
+      "id": "1bc154377120ec15b18dbabdba49c741",
+      "instruction": "Book 4 tickets in the upper for any Kevin Hart show in New York in the next three months and view ticket prices with estimated fees."
+    },
+    {
+      "id": "28e7574e7bd6d14f36d2988a5ef2bd23",
+      "instruction": "Get a part-time job within 5 miles of Moscow, Idaho in the accommodation and food services industry, as a chef, and show jobs for corporate only."
+    },
+    {
+      "id": "1c3b747ae12ccee895745f82e3f2ef8a",
+      "instruction": "Identify the ongoing competition that offers the highest prize and find the code that received the most votes in that competition."
+    },
+    {
+      "id": "d1807551297ac60ecaaabbd2a2ed301a",
+      "instruction": "Find the No.1 children's hospital in the California that specializes in Neonatology."
+    }
+  ]
+}

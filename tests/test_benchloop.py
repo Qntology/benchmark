@@ -12,6 +12,7 @@ from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.scenarios import load_scenarios  # noqa: E402
+from benchloop.tasks import catalog_counts, load_catalog  # noqa: E402
 
 
 def sample_card(**overrides):
@@ -53,6 +54,15 @@ class TestManifests(unittest.TestCase):
         scenarios = load_scenarios()
         self.assertEqual(len(scenarios), 7)
         self.assertEqual(scenarios[0]["id"], "OSWL-01")
+
+    def test_task_catalogs(self):
+        self.assertEqual(
+            catalog_counts(),
+            {"mind2web2": 10, "online-mind2web": 300, "osworld-v2.1": 108, "minecraft": 12},
+        )
+        osworld = load_catalog("osworld-v2.1")
+        self.assertEqual(osworld["task_count"], 108)
+        self.assertEqual(osworld["offline_count"], 82)
 
 
 class TestLoopCard(unittest.TestCase):

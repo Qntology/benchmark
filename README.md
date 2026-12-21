@@ -59,6 +59,20 @@
 | `suites/<name>/DESIGN.md` | 벤치마크별 설계 |
 | `scripts/` | Windows PowerShell 셋업·재현 스크립트 |
 
+## Task catalogs — 실제 벤치마크 테스트 시나리오
+
+| suite | catalog | 개수 | 비고 |
+| :--- | :--- | ---: | :--- |
+| Mind2Web 2 | `suites/mind2web2/task_catalog.json` | 10 | 공개 dev eval script의 TASK_DESCRIPTION. 전체는 HF gated |
+| Online-Mind2Web v2 | `suites/online-mind2web/task_catalog.json` | 300 | 공개 `human_label.json`의 task_id + confirmed_task |
+| OSWorld v2.1 | `suites/osworld/task_catalog.json` | 108 | task_class명·sha256·size·offline 여부(offline 82) |
+| OSWorld v1 legacy | `suites/osworld/legacy_examples_index.json` | 369 | 공개 evaluation_examples JSON 인덱스. **v2.1 task class 아님** |
+| Minecraft | `suites/minecraft/task_catalog.json` | 12 | MC-01..12 (설계만, not_claimed) |
+
+- OSWorld v2.1의 108개 task class는 공개 GitHub가 아니라 gated HF `xlangai/osworld_v2_tasks`에 있다. 공개 repo에는 task hash manifest와 ID 목록만 있다.
+- Docker/VM은 **환경(VM 이미지·스냅샷)** 이며 task 목록이 아니다. task 정의는 repo/HF dataset에 있다.
+- task catalog는 `python -m benchloop tasks <suite> --limit N`으로 조회한다.
+
 ## 빠른 시작 (Windows PowerShell)
 
 ```powershell

@@ -9,6 +9,7 @@ from .ledger import append_card, read_cards, verify_chain
 from .loopcard import validate_loop_card
 from .manifest import load_manifests, suite_status, validate_manifest
 from .scenarios import load_scenarios
+from .tasks import CATALOGS, load_catalog
 
 
 def _reconfigure_stdout() -> None:
@@ -25,6 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("status", help="show suite manifest status")
     sub.add_parser("validate", help="validate all suite manifests")
     sub.add_parser("scenarios", help="list OSWorld-local scenarios")
+    tasks_parser = sub.add_parser("tasks", help="list official task catalog entries for a suite")
+    tasks_parser.add_argument("suite", choices=sorted(CATALOGS))
+    tasks_parser.add_argument("--limit", type=int, default=10)
 
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
@@ -55,6 +59,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "scenarios":
         for scenario in load_scenarios():
             print(f"{scenario['id']}  {scenario.get('status', ''):<8} {scenario.get('title', '')}")
+        return 0
+
+    if args.command == "tasks":
+        catalog = load_catalog(args.suite)
+        tasks = catalog.get("tasks", [])
+        print(f"{args.suite}: {len(tasks)} tasks")
+        for task in tasks[: args.limit]:
+            label = (
+                task.get("instruction")
+                or task.get("task_description")
+                or task.get("axis")
+                or task.get("task_class")
+                or ""
+            )
+            print(f"{task.get('id')}  {str(label)[:140]}")
         return 0
 
     if args.command == "ledger":

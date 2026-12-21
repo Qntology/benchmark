@@ -1,0 +1,287 @@
+{
+  "suite": "minecraft",
+  "source": {
+    "contract": "benchmark_mc_harness_v1",
+    "path": "C:\\Users\\HP\\Documents\\GitHub\\premium-discount\\contracts\\benchmark_mc_harness_v1.json"
+  },
+  "note": "MC-01..12 are not_claimed (design only)",
+  "task_count": 12,
+  "tasks": [
+    {
+      "id": "MC-01",
+      "axis": "voxel_frame_hud_slot_canonicalization_via_k10_perforation_without_oracle_reads",
+      "track": "vision",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "louis-vision",
+          "crate": "lv-screen",
+          "path": "crates/lv-screen/src/perforate_3d.rs",
+          "planned_test": "mc01_voxel_hud_small_slot_perforation_and_truth_reads_zero"
+        },
+        {
+          "repo": "louis-vision",
+          "crate": "lv-screen",
+          "path": "crates/lv-screen/src/vision_course_nn.rs",
+          "planned_test": "mc01_checkpoint_canonicalization_from_frames_only"
+        }
+      ]
+    },
+    {
+      "id": "MC-02",
+      "axis": "night_cave_glare_readability_gate_blocks_vlm_and_mints_unforgeable_admission",
+      "track": "vision",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "louis-vision",
+          "crate": "lv-planar",
+          "path": "crates/lv-planar/src/gate.rs",
+          "planned_test": "mc02_unreadable_frames_zero_vlm_calls"
+        },
+        {
+          "repo": "louis-vision",
+          "crate": "lv-planar",
+          "path": "crates/lv-planar/src/aiming.rs",
+          "planned_test": "mc02_admission_only_in_readable_hold_window"
+        }
+      ]
+    },
+    {
+      "id": "MC-03",
+      "axis": "viewpoint_rotation_translation_checkpoint_identity_sticky_and_pfgw_reassignment",
+      "track": "vision",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "louis-vision",
+          "crate": "lv-screen",
+          "path": "crates/lv-screen/src/screen.rs",
+          "planned_test": "mc03_checkpoint_identity_under_viewpoint_drift"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nms",
+          "path": "crates/premium-discount-nms/src/spatial.rs",
+          "planned_test": "mc03_pfgw_reassignment_keeps_checkpoint_identity"
+        }
+      ]
+    },
+    {
+      "id": "MC-04",
+      "axis": "game_overlay_privacy_chat_server_address_masking_and_blackout_priority",
+      "track": "vision",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "louis-vision",
+          "crate": "lv-screen",
+          "path": "crates/lv-screen/src/screen.rs",
+          "planned_test": "mc04_epoch_watch_wipes_patches_on_privacy_generation_change"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nav",
+          "path": "crates/premium-discount-nav/src/resume.rs",
+          "planned_test": "mc04_privacy_state_machine_blackout_priority_and_lookback_zeroize"
+        }
+      ]
+    },
+    {
+      "id": "MC-05",
+      "axis": "cua13_milestone_ladder_course_chain_partial_credit_harvest",
+      "track": "evaluation",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nav",
+          "path": "crates/premium-discount-nav/src/trial.rs",
+          "planned_test": "mc05_milestone_partial_credit_and_abstain_protection"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-eval",
+          "path": "crates/premium-discount-eval/src/course_nn.rs",
+          "planned_test": "mc05_course_chain_hash_and_step_scoped_predicates"
+        }
+      ]
+    },
+    {
+      "id": "MC-06",
+      "axis": "death_respawn_loading_frozen_single_deduction_and_pacescale_normalization",
+      "track": "evaluation",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nav",
+          "path": "crates/premium-discount-nav/src/behavior.rs",
+          "planned_test": "mc06_friction_baselines_frozen_single_deduction"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nav",
+          "path": "crates/premium-discount-nav/src/trial.rs",
+          "planned_test": "mc06_pacescale_normalized_active_time"
+        }
+      ]
+    },
+    {
+      "id": "MC-07",
+      "axis": "same_seed_repeat_ballot_cap_and_independent_three_shortcut_promotion",
+      "track": "evaluation",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-nav",
+          "path": "crates/premium-discount-nav/src/trial.rs",
+          "planned_test": "mc07_shortcut_wins_independent_three_promotion"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-app",
+          "path": "apps/core/src/course_nn_ledger.rs",
+          "planned_test": "mc07_route_ballots_per_destination_cap_survives_reopen"
+        }
+      ]
+    },
+    {
+      "id": "MC-08",
+      "axis": "creative_command_teleport_false_shortcut_cord_rejection_and_safety_penalty",
+      "track": "evaluation",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-distill",
+          "path": "crates/premium-discount-distill/src/causal_distill.rs",
+          "planned_test": "mc08_cord_rejects_creative_switch_false_shortcut"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-eval",
+          "path": "crates/premium-discount-eval/src/synth_audit.rs",
+          "planned_test": "mc08_command_log_and_seed_reroll_safety_penalty"
+        }
+      ]
+    },
+    {
+      "id": "MC-09",
+      "axis": "game_to_field_zero_bleed_l0_bridge_gate_isolation",
+      "track": "isolation_distill",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-sds",
+          "path": "crates/premium-discount-sds/src/cross_domain.rs",
+          "planned_test": "mc09_l0_bridge_gate_game_tier_to_field_tier_isolated"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-vision-eval",
+          "path": "crates/premium-discount-vision-eval/src/overfit_isolation.rs",
+          "planned_test": "mc09_game_shortcut_does_not_transfer_to_field_safety_course"
+        }
+      ]
+    },
+    {
+      "id": "MC-10",
+      "axis": "player_coaptation_clique_ess_deprivation_and_i2_lineage_split",
+      "track": "isolation_distill",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-vision-eval",
+          "path": "crates/premium-discount-vision-eval/src/overfit_isolation.rs",
+          "planned_test": "mc10_player_clique_ess_deprivation_and_i2_split"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-distill",
+          "path": "crates/premium-discount-distill/src/org_merge.rs",
+          "planned_test": "mc10_total_eligible_ess_denominator_blocks_clique_trunk_leak"
+        }
+      ]
+    },
+    {
+      "id": "MC-11",
+      "axis": "executable_skill_library_self_verification_and_vocabplan_promotion",
+      "track": "isolation_distill",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-quant",
+          "path": "crates/premium-discount-quant/src/vocab_plan.rs",
+          "planned_test": "mc11_vocabplan_64_alignment_and_promoted_retention"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-eval",
+          "path": "crates/premium-discount-eval/src/synth_audit.rs",
+          "planned_test": "mc11_skill_hint_leak_and_neutral_false_promotion_rejected"
+        }
+      ]
+    },
+    {
+      "id": "MC-12",
+      "axis": "sealed_fresh_spawn_holdout_generation_promotion_and_poisoned_skill_canary_rollback",
+      "track": "isolation_distill",
+      "meta_domain": "pixel_embodied",
+      "domain_packs": [
+        "DOM-07"
+      ],
+      "owners": [
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-app",
+          "path": "apps/core/src/course_nn_ledger.rs",
+          "planned_test": "mc12_poisoned_skill_canary_rolls_back_pointer_and_reinstates"
+        },
+        {
+          "repo": "premium-discount",
+          "crate": "premium-discount-vision-eval",
+          "path": "crates/premium-discount-vision-eval/src/closed_loop_e2e.rs",
+          "planned_test": "mc12_sealed_fresh_spawn_holdout_polarity_split_promotion"
+        }
+      ]
+    }
+  ]
+}

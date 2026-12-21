@@ -1,0 +1,83 @@
+{
+  "suite": "mind2web2",
+  "source": {
+    "repo": "https://github.com/OSU-NLP-Group/Mind2Web-2",
+    "commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "path": "eval_scripts/dev_set",
+    "fetched_at": "2026-12-21"
+  },
+  "scope": "public dev set only (10); full dataset gated on HF osunlp/Mind2Web-2",
+  "task_count": 10,
+  "tasks": [
+    {
+      "id": "ad_patent",
+      "task_description": "Find three U.S. patents or patent applications in the field of autonomous driving that were published in the last year, regardless of whether they have been granted. For each, include the title, the inventors' names, the organization or assignee, the filing date, the publication date, and a link to the corresponding Google Patents page.",
+      "script": "eval_scripts/dev_set/ad_patent.py",
+      "script_sha256": "a0bc36d96669cdc8e5756f2bc4ba541ae82c9763485924387266421efdd3d8a2",
+      "example_answers": false
+    },
+    {
+      "id": "animation_movies",
+      "task_description": "Find three animation movies with an average rating above 8.0 on IMDB or above 70% on Rotten Tomatoes Tomatometer. For each movie, list their directors, release dates, and main plot points. Additionally, for each movie, list their IMDB rating and Rotten Tomatoes Tomatometer, and include links to one positive and one negative review on IMDB.",
+      "script": "eval_scripts/dev_set/animation_movies.py",
+      "script_sha256": "3188196dda7f2dd59f59541de9323baf14a356c5befaa3ca8ae009efe8c9b7b1",
+      "example_answers": false
+    },
+    {
+      "id": "buy_monitor",
+      "task_description": "I'm interested in buying a 34'' curved monitor. Find at least 5 models and a minimum of 3 websites to purchase online for each model. For each website, please provide the link to the specific purchasing page along with its price.",
+      "script": "eval_scripts/dev_set/buy_monitor.py",
+      "script_sha256": "88a0484eb4be24128f167336af85f81ecf20879b7fdc3c491b9049447d25d595",
+      "example_answers": false
+    },
+    {
+      "id": "find_parks",
+      "task_description": "I am planning a trip from Dayton, Ohio to Notre Dame, Indiana, and I wish to visit a state park during the trip. Identify three official state parks (designated and managed by state authorities) for which the total driving distance from Dayton to Notre Dame via the state park is less than 260 miles. For each park, provide the name of the official state park, the park's physical address, a direct link to the park's page on the respective state's official website, and the total driving distance of the trip (Dayton → park → Notre Dame).",
+      "script": "eval_scripts/dev_set/find_parks.py",
+      "script_sha256": "ecfc2c5687a400bed8ee6a60db1f6ef83a9b3aaf822b603d2c076b9ac0175b96",
+      "example_answers": false
+    },
+    {
+      "id": "llava_commit",
+      "task_description": "Identify the first commit on the main branch of the official Hugging Face transformers repository that added support for the LLaVA model. Please provide the following details about this commit: the short commit ID (first 7 characters), the date of the commit, a list of all contributors/authors involved in this commit. For each author, include a link to their GitHub profile page and the full real name displayed on their GitHub profile page.",
+      "script": "eval_scripts/dev_set/llava_commit.py",
+      "script_sha256": "e65483bd5d82f5fdc0dbe01550da7c66e2ab593bfc77362decdbb4916a11ddaf",
+      "example_answers": false
+    },
+    {
+      "id": "lol_sylas",
+      "task_description": "I recall watching one of the League of Legends World Championship finals, during an S-series tournament, where a professional esports player used Sylas near the mid-lane to steal Rakan's ultimate. This crucial play locked down the opposing team's double carries and secured the victory. Could you help me find out what that player's win rate with Sylas was throughout that entire S-series tournament?\n\n(Note: League of Legends is a competitive multiplayer online game. Sylas and Rakan are playable characters, known as \"champions,\" each with unique abilities.)",
+      "script": "eval_scripts/dev_set/lol_sylas.py",
+      "script_sha256": "fe876e0e804cd199bc43fe8c9bd1d014b0d64be81f23e70b2eae966604df91cf",
+      "example_answers": true
+    },
+    {
+      "id": "nyc_sport_event",
+      "task_description": "Find two upcoming sports or music events in New York City that are scheduled within the next two months. For each event, include the following information:\n\n- Location: The venue where the event will take place and its address.\n- Date and Time: When the event is scheduled to occur.\n- Ticketing Information: A link to where tickets can be purchased.\n- Travel Time: An estimate of the travel time to the venue from 485 Marin Blvd, Jersey City, NJ, via public transportation.",
+      "script": "eval_scripts/dev_set/nyc_sport_event.py",
+      "script_sha256": "495ea2748fa759f437c469f99beb03f700a26c9fc98eb9554a343c4fa5e1882b",
+      "example_answers": false
+    },
+    {
+      "id": "overleaf_template",
+      "task_description": "I want to find three Overleaf templates from Overleaf's official template list for my CV. I hope three templates can already display my photo without further customized modification, with the photo placed in the top left corner of my CV. Please return the links to these templates.",
+      "script": "eval_scripts/dev_set/overleaf_template.py",
+      "script_sha256": "58358bf8ff29467a241aed8da35b60e6abd2dc81a0a57ded430e5498528cbe30",
+      "example_answers": true
+    },
+    {
+      "id": "spotify_artists",
+      "task_description": "Identify five music artists who currently have between 10 million and 20 million monthly listeners on Spotify. For each artist, provide a direct link to their official Spotify profile, the current number of monthly listeners on Spotify (formatted in millions, e.g., 12 million), and a link to one playlist that includes at least one song where the artist is the main performer (not just featured on someone else's song). Also provide the title of the song by the artist that appears in the playlist. The playlist must not be created by the artist themselves or by Spotify Official.",
+      "script": "eval_scripts/dev_set/spotify_artists.py",
+      "script_sha256": "55915966f39652c412f1adabaacb132ed774e8f17c75aaa8c1a82afaeed8ef5d",
+      "example_answers": false
+    },
+    {
+      "id": "yu_lineage",
+      "task_description": "Identify the academic lineage of Prof. Yu Su at The Ohio State University by tracing his doctoral advisor and continuing upward through advisor-advisee relationships for five generations (excluding Yu Su himself).",
+      "script": "eval_scripts/dev_set/yu_lineage.py",
+      "script_sha256": "2b58c3d4300b8aeb45f998cc8a0365a0438a570712f48d3a4c321e42dc2d9334",
+      "example_answers": true
+    }
+  ]
+}
