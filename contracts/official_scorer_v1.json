@@ -1,0 +1,57 @@
+{
+  "schema": "benchmark_official_scorer_v1",
+  "reviewed_at": "2026-12-21",
+  "suites": {
+    "mind2web2": {
+      "entrypoint": "run_eval.py",
+      "repo": "OSU-NLP-Group/Mind2Web-2",
+      "commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+      "cwd": "C:\\Users\\HP\\bench\\Mind2Web-2",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "run_eval.py",
+        "--agent_name",
+        "{agent_name}",
+        "--task_id",
+        "{task_id}"
+      ],
+      "env_required": ["OPENAI_API_KEY"],
+      "status": "blocked_gated",
+      "notes": "Answer file must exist at answers/<agent_name>/<task_id>/answer_1.md. LLM judge is required."
+    },
+    "online-mind2web": {
+      "entrypoint": null,
+      "repo": "OSU-NLP-Group/Online-Mind2Web",
+      "command": null,
+      "env_required": [],
+      "status": "not_started",
+      "notes": "WebJudge official scorer; command not verified because dataset/repo setup is not started."
+    },
+    "osworld-v2.1": {
+      "entrypoint": "Task.evaluate()",
+      "repo": "xlang-ai/OSWorld-V2",
+      "command": null,
+      "env_required": [],
+      "status": "blocked_gated",
+      "notes": "Official task classes are gated (xlangai/osworld_v2_tasks); no-VM track does not run them."
+    },
+    "osworld-local": {
+      "entrypoint": "benchloop internal_scenario",
+      "repo": "benchloop",
+      "command": null,
+      "env_required": [],
+      "status": "available_internal",
+      "notes": "Not official OSWorld; use scripts/run_osworld_local_scenario01.py. official:false / internal_scenario."
+    },
+    "minecraft": {
+      "entrypoint": null,
+      "repo": "Qntology/premium-discount contracts/benchmark_mc_harness_v1.json",
+      "command": null,
+      "env_required": [],
+      "status": "design_only",
+      "notes": "programmatic L1, design only."
+    }
+  }
+}

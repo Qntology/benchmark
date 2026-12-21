@@ -95,6 +95,8 @@
 - [docs/TASK_LEVEL_BRIDGE_PLAN.md](docs/TASK_LEVEL_BRIDGE_PLAN.md) — suite별 task 대조·상세 계획·검증.
 - [docs/CAPABILITY_MATCHING.md](docs/CAPABILITY_MATCHING.md) — capability taxonomy·프로젝트별 적합 task 매칭.
 - [docs/HARNESS_LOOP_WIRING.md](docs/HARNESS_LOOP_WIRING.md) — 결과 → Rust 프로젝트 변경 → 재평가 → ledger 선순환.
+- [docs/WORK_IN_PROGRESS.md](docs/WORK_IN_PROGRESS.md) — 현재 진행 중인 빌드·검증 상태와 다음 작업 방향.
+- [docs/VALIDATION_RUNBOOK.md](docs/VALIDATION_RUNBOOK.md) — suite별 실제 검증 순서·명령·성공 기준.
 
 ## 빠른 시작 (Windows PowerShell)
 

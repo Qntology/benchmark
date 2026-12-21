@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop.bridge.premium_discount import PremiumDiscountBridge  # noqa: E402
+from benchloop.bridge.premium_discount import PremiumDiscountBridge, make_runnable_copy  # noqa: E402
 from benchloop.bridge.logis_center import LogisCenterBridge  # noqa: E402
 from benchloop.bridge.louis_vision import LouisVisionBridge  # noqa: E402
 from benchloop.bridge.process import BridgeTimeout, JsonLineProcess  # noqa: E402
@@ -21,6 +21,9 @@ from benchloop.capabilities import (  # noqa: E402
 )
 from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
 from benchloop.loop_plan import build_loop_plan  # noqa: E402
+from benchloop.loop_record import build_loop_card, evaluate_gate  # noqa: E402
+from benchloop.results import append_result, read_results  # noqa: E402
+from benchloop.scorer import load_scorer_registry, missing_requirements, render_scorer_command  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.scenarios import load_scenarios  # noqa: E402
@@ -132,10 +135,11 @@ class TestBridge(unittest.TestCase):
             proc.close()
 
     def test_premium_discount_env(self):
-        bridge = PremiumDiscountBridge(binary="fake.exe", model_dir="model", data_dir="data")
+        bridge = PremiumDiscountBridge(binary="fake.exe", model_dir="model", data_dir="data", device="cuda")
         self.assertEqual(bridge.env["PD_MODEL_DIR"], "model")
         self.assertEqual(bridge.env["PD_DATA_DIR"], "data")
         self.assertEqual(bridge.env["PD_SERVER_URL"], "http://127.0.0.1:18787")
+        self.assertEqual(bridge.env["PD_DEVICE"], "cuda")
 
     def test_routing_matrix(self):
         routing = load_routing()
@@ -188,6 +192,60 @@ class TestBridge(unittest.TestCase):
         self.assertIn("LE-04", plan["levers"])
         self.assertIn("LE-03", plan["levers"])
         self.assertEqual(plan["owner_layers"], ["OBS"])
+
+    def test_results_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "task_results.jsonl"
+            append_result({"run_id": "r1", "status": "passed"}, path)
+            append_result({"run_id": "r2", "status": "failed"}, path)
+            self.assertEqual([row["run_id"] for row in read_results(path)], ["r1", "r2"])
+
+    def test_make_runnable_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "fake.exe"
+            src.write_bytes(b"exe")
+            dst = make_runnable_copy(src, dest_dir=Path(tmp) / "bin")
+            self.assertTrue(dst.exists())
+            self.assertEqual(dst.read_bytes(), b"exe")
+
+    def test_scorer_registry(self):
+        registry = load_scorer_registry()
+        self.assertEqual(set(registry["suites"]), set(load_manifests()))
+        command = render_scorer_command("mind2web2", agent_name="pd_local", task_id="ad_patent")
+        self.assertEqual(
+            command,
+            ["uv", "run", "python", "run_eval.py", "--agent_name", "pd_local", "--task_id", "ad_patent"],
+        )
+        self.assertIn("OPENAI_API_KEY", missing_requirements("mind2web2", env={}))
+        with self.assertRaises(ValueError):
+            render_scorer_command("online-mind2web", agent_name="x", task_id="y")
+
+    def test_loop_record(self):
+        result = {
+            "run_id": "oswl01-test",
+            "suite": "osworld-local",
+            "task_id": "OSWL-01",
+            "route_id": "OSWL-RUST-01",
+            "project": "premium-discount",
+            "lever_ids": ["LE-13"],
+            "owner_layer": "HARNESS",
+            "status": "passed",
+            "score": 1.0,
+            "metric": "internal_scenario_pass",
+            "scoring_mode": "internal_scenario",
+        }
+        card = build_loop_card(
+            result,
+            loop_id="TEST-L01",
+            hypothesis="h",
+            changed_component="c",
+            situation_topology="t",
+            gate_result="promoted",
+        )
+        self.assertEqual(validate_loop_card(card), [])
+        self.assertEqual(card["project"], "premium-discount")
+        self.assertEqual(evaluate_gate(0.0, 0.0), "rejected")
+        self.assertEqual(evaluate_gate(0.0, 0.5), "promoted")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Qntology/benchmark/contracts/task_result.schema.json",
+  "title": "benchmark_task_result_v1",
+  "type": "object",
+  "required": ["run_id", "suite", "task_id", "route_id", "project", "status", "created_at"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "suite": {"type": "string"},
+    "task_id": {"type": "string"},
+    "route_id": {"type": "string"},
+    "project": {"type": "string"},
+    "lever_ids": {"type": "array", "items": {"type": "string"}},
+    "owner_layer": {"type": "string"},
+    "capability_tags": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["passed", "failed", "error", "blocked"]},
+    "score": {"type": ["number", "null"]},
+    "metric": {"type": ["string", "null"]},
+    "scoring_mode": {"type": "string"},
+    "official": {"type": "boolean"},
+    "details": {"type": "object"},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}
