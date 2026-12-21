@@ -13,3 +13,5 @@
   실제 `cmd_app_status` probe는 응답 성공했으나 app `ready:false` (storage os error 5).
 - 2026-12-21 — suite별 task 대조·검증: `contracts/task_route_validation_v1.json`,
   `scripts/validate_task_routes.py`, adapter spec 3종, `LogisCenterBridge`/`LouisVisionBridge` 클라이언트 추가.
+- 2026-12-21 — capability taxonomy·task capability tag·route capability tag 추가, `benchloop match`/`plan` CLI,
+  `validate_capability_routes.py`, harness loop wiring 문서·계약 추가.

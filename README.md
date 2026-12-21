@@ -91,7 +91,10 @@
 - `contracts/adapters/` — 프로젝트별 JSONL adapter 명령 명세(구현/예정).
 - `src/benchloop/bridge/` — `JsonLineProcess`, `PremiumDiscountBridge`, routing loader.
 - `python -m benchloop routes <suite>` / `python -m benchloop routes --lever LE-04`
+- `python -m benchloop match <suite> --task <task_id>` / `python -m benchloop plan <suite> <task_id>`
 - [docs/TASK_LEVEL_BRIDGE_PLAN.md](docs/TASK_LEVEL_BRIDGE_PLAN.md) — suite별 task 대조·상세 계획·검증.
+- [docs/CAPABILITY_MATCHING.md](docs/CAPABILITY_MATCHING.md) — capability taxonomy·프로젝트별 적합 task 매칭.
+- [docs/HARNESS_LOOP_WIRING.md](docs/HARNESS_LOOP_WIRING.md) — 결과 → Rust 프로젝트 변경 → 재평가 → ledger 선순환.
 
 ## 빠른 시작 (Windows PowerShell)
 
@@ -100,6 +103,7 @@ python -m benchloop status
 python -m benchloop ledger verify
 python -m benchloop routes osworld-local
 python scripts/validate_task_routes.py
+python scripts/validate_capability_routes.py
 ```
 
 소스 설치·테스트는 `pyproject.toml`과 `tests/` 참조.

@@ -6,9 +6,11 @@ import sys
 from pathlib import Path
 
 from .bridge.routing import load_routing, validate_routing
+from .capabilities import routes_for_task, suite_task_ids, task_capability_tags
 from .ledger import append_card, read_cards, verify_chain
 from .loopcard import validate_loop_card
 from .manifest import load_manifests, suite_status, validate_manifest
+from .loop_plan import build_loop_plan
 from .scenarios import load_scenarios
 from .tasks import CATALOGS, load_catalog
 
@@ -34,6 +36,13 @@ def main(argv: list[str] | None = None) -> int:
     routes_parser.add_argument("suite", nargs="?")
     routes_parser.add_argument("--lever")
     routes_parser.add_argument("--project")
+    match_parser = sub.add_parser("match", help="show task capability tags and matching routes")
+    match_parser.add_argument("suite")
+    match_parser.add_argument("--task")
+    match_parser.add_argument("--limit", type=int, default=5)
+    plan_parser = sub.add_parser("plan", help="draft a loop plan for one task")
+    plan_parser.add_argument("suite")
+    plan_parser.add_argument("task_id")
 
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
@@ -102,6 +111,21 @@ def main(argv: list[str] | None = None) -> int:
                     f"{route['id']:<10} {route['project']:<16} {route.get('role', ''):<32} "
                     f"{levers:<12} {route.get('status', '')}"
                 )
+        return 0
+
+    if args.command == "match":
+        ids = [args.task] if args.task else suite_task_ids(args.suite)
+        for task_id in ids[: args.limit]:
+            tags = task_capability_tags(args.suite, task_id)
+            routes = routes_for_task(args.suite, task_id)
+            print(f"{task_id}  tags={','.join(tags)}")
+            for route in routes:
+                levers = ",".join(route.get("lever_ids", [])) or "-"
+                print(f"  {route['id']}  {route['project']:<16} {levers:<12} {route.get('status', '')}")
+        return 0
+
+    if args.command == "plan":
+        print(json.dumps(build_loop_plan(args.suite, args.task_id), ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "ledger":

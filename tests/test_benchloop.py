@@ -14,7 +14,13 @@ from benchloop.bridge.louis_vision import LouisVisionBridge  # noqa: E402
 from benchloop.bridge.process import BridgeTimeout, JsonLineProcess  # noqa: E402
 from benchloop.bridge.routing import find_routes, load_routing, suite_routes, validate_routing  # noqa: E402
 from benchloop.bridge.specs import ADAPTER_FILES, load_adapter_spec, validate_adapter_spec  # noqa: E402
+from benchloop.capabilities import (  # noqa: E402
+    load_capability_taxonomy,
+    routes_for_task,
+    task_capability_tags,
+)
 from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
+from benchloop.loop_plan import build_loop_plan  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.scenarios import load_scenarios  # noqa: E402
@@ -168,6 +174,20 @@ class TestBridge(unittest.TestCase):
             self.assertEqual(response["result"], {"text": "hello", "role": "document"})
         finally:
             vision.close()
+
+    def test_capability_matching(self):
+        self.assertIn("vision", load_capability_taxonomy()["capabilities"])
+        self.assertEqual(task_capability_tags("mind2web2", "ad_patent"), ["nl_search", "doc_preprocess"])
+        ids = {route["id"] for route in routes_for_task("mind2web2", "ad_patent")}
+        self.assertTrue({"MW2-RUST-01", "MW2-RUST-02"} <= ids)
+        oswl_ids = {route["id"] for route in routes_for_task("osworld-local", "OSWL-03")}
+        self.assertIn("OSWL-RUST-02", oswl_ids)
+
+    def test_loop_plan(self):
+        plan = build_loop_plan("mind2web2", "ad_patent")
+        self.assertIn("LE-04", plan["levers"])
+        self.assertIn("LE-03", plan["levers"])
+        self.assertEqual(plan["owner_layers"], ["OBS"])
 
 
 if __name__ == "__main__":

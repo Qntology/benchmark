@@ -1,0 +1,30 @@
+{
+  "schema": "benchmark_capability_taxonomy_v1",
+  "reviewed_at": "2026-12-21",
+  "capabilities": {
+    "nl_search": {"definition": "자연어 질의 → 검색 스코프·랭킹·근거 선택"},
+    "vision": {"definition": "스크린샷·이미지·영상·공간 이해, ROI·키프레임"},
+    "doc_preprocess": {"definition": "문서 파싱·천공·긴 문맥 선택"},
+    "llm_task_decomposition": {"definition": "LLM 판단을 여러 단계로 분해·라우팅 (logis-center lang_route)"},
+    "sds_verdict": {"definition": "SDS 판정·마찰 크레딧·route marks"},
+    "distill": {"definition": "합성 증류 코퍼스·학생 헤드"},
+    "app_e2e": {"definition": "앱 e2e 워크플로·상태 전이"},
+    "robot_simulation": {"definition": "로봇·게임 시뮬레이션 제어·환경 어댑터"},
+    "harness": {"definition": "벤치마크 루프·채점·원장"},
+    "official_scorer": {"definition": "upstream Python 공식 채점기"},
+    "unclassified": {"definition": "gated 등으로 아직 분류 불가"}
+  },
+  "project_capabilities": {
+    "premium-discount": ["app_e2e", "nl_search", "vision", "sds_verdict", "distill"],
+    "louis-vision": ["nl_search", "vision", "doc_preprocess"],
+    "logis-center": ["nl_search", "vision", "doc_preprocess", "llm_task_decomposition"],
+    "benchloop": ["harness"],
+    "upstream-python": ["official_scorer"]
+  },
+  "notes": [
+    "이 표는 '각 프로젝트가 어떤 능력의 원천인가'이며, 실제 task 매칭은 route.capability_tags로 판정한다.",
+    "nl_search는 자연어 문서/평가 검색·랭킹을 뜻한다. 라이브 웹 브라우징 자체를 대체하지 않는다.",
+    "vision은 스크린샷·이미지·공간을 뜻하며, 문서 텍스트 전처리는 doc_preprocess로 분리한다.",
+    "llm_task_decomposition은 logis-center의 lang_route 단계 분해에만 붙인다."
+  ]
+}

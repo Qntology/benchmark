@@ -5,15 +5,26 @@
     "protocol": "benchbridge_v1",
     "transport": "stdin/stdout JSON Lines",
     "python_side": "benchloop (Python)",
-    "rust_side": ["premium-discount", "louis-vision", "logis-center"],
-    "implemented": ["premium-discount.app_jsonl"]
+    "rust_side": [
+      "premium-discount",
+      "louis-vision",
+      "logis-center"
+    ],
+    "implemented": [
+      "premium-discount.app_jsonl"
+    ]
   },
   "projects": {
     "premium-discount": {
       "kind": "rust",
       "head": "63e2e35",
       "adapter_spec": "contracts/adapters/premium_discount_v1.json",
-      "capabilities": ["app_jsonl", "embedding_submit_search", "sds_verdict", "distill_heads"],
+      "capabilities": [
+        "app_jsonl",
+        "embedding_submit_search",
+        "sds_verdict",
+        "distill_heads"
+      ],
       "entrypoints": [
         {
           "name": "app_jsonl",
@@ -35,23 +46,42 @@
       "kind": "rust",
       "head": "3225c8a",
       "adapter_spec": "contracts/adapters/louis_vision_v1.json",
-      "capabilities": ["gemma_embed_core", "vision_pyramid", "embed_scorer"],
+      "capabilities": [
+        "gemma_embed_core",
+        "vision_pyramid",
+        "embed_scorer"
+      ],
       "entrypoints": []
     },
     "logis-center": {
       "kind": "rust",
       "head": "dfda01a3",
       "adapter_spec": "contracts/adapters/logis_center_v1.json",
-      "capabilities": ["embedding_wrapper", "search_scope", "document_perforation", "lang_route", "doc_vision"],
+      "capabilities": [
+        "embedding_wrapper",
+        "search_scope",
+        "document_perforation",
+        "lang_route",
+        "doc_vision"
+      ],
       "entrypoints": []
     },
     "benchloop": {
       "kind": "python",
-      "capabilities": ["harness", "task_catalog", "loop_card", "ledger", "jsonl_bridge"]
+      "capabilities": [
+        "harness",
+        "task_catalog",
+        "loop_card",
+        "ledger",
+        "jsonl_bridge"
+      ]
     },
     "upstream-python": {
       "kind": "python",
-      "capabilities": ["official_eval", "official_scorer"]
+      "capabilities": [
+        "official_eval",
+        "official_scorer"
+      ]
     }
   },
   "suites": {
@@ -63,38 +93,60 @@
           "id": "MW2-PY-01",
           "project": "upstream-python",
           "role": "official_agent_as_a_judge",
-          "lever_ids": ["LE-09", "LE-13"],
+          "lever_ids": [
+            "LE-09",
+            "LE-13"
+          ],
           "owner_layer": "SCORE",
           "interface": "subprocess",
           "status": "blocked_gated",
-          "note": "run_eval.py + VerificationNode; dataset gated"
+          "note": "run_eval.py + VerificationNode; dataset gated",
+          "capability_tags": [
+            "official_scorer"
+          ]
         },
         {
           "id": "MW2-RUST-01",
           "project": "logis-center",
           "role": "retrieval_scope_and_search",
-          "lever_ids": ["LE-04"],
+          "lever_ids": [
+            "LE-04"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "nl_search"
+          ]
         },
         {
           "id": "MW2-RUST-02",
           "project": "louis-vision",
           "role": "document_perforation_and_embedding",
-          "lever_ids": ["LE-03"],
+          "lever_ids": [
+            "LE-03"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "doc_preprocess"
+          ]
         },
         {
           "id": "MW2-RUST-03",
           "project": "premium-discount",
           "role": "synthetic_distill_corpus_and_heads",
-          "lever_ids": ["LE-07", "LE-08"],
+          "lever_ids": [
+            "LE-07",
+            "LE-08"
+          ],
           "owner_layer": "DISTILL",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "distill"
+          ]
         }
       ]
     },
@@ -106,37 +158,58 @@
           "id": "OMW-PY-01",
           "project": "upstream-python",
           "role": "webjudge_official_scorer",
-          "lever_ids": ["LE-09"],
+          "lever_ids": [
+            "LE-09"
+          ],
           "owner_layer": "SCORE",
           "interface": "subprocess",
-          "status": "blocked_gated"
+          "status": "blocked_gated",
+          "capability_tags": [
+            "official_scorer"
+          ]
         },
         {
           "id": "OMW-RUST-01",
           "project": "louis-vision",
           "role": "screenshot_embedding_and_keyframe",
-          "lever_ids": ["LE-01"],
+          "lever_ids": [
+            "LE-01"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "vision"
+          ]
         },
         {
           "id": "OMW-RUST-02",
           "project": "premium-discount",
           "role": "sds_verdict_and_route_marks",
-          "lever_ids": ["LE-05", "LE-06"],
+          "lever_ids": [
+            "LE-05",
+            "LE-06"
+          ],
           "owner_layer": "SCORE",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "sds_verdict"
+          ]
         },
         {
           "id": "OMW-RUST-03",
           "project": "logis-center",
           "role": "long_text_perforation",
-          "lever_ids": ["LE-03"],
+          "lever_ids": [
+            "LE-03"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "doc_preprocess"
+          ]
         }
       ]
     },
@@ -148,37 +221,58 @@
           "id": "OSW-PY-01",
           "project": "upstream-python",
           "role": "official_task_class_evaluator",
-          "lever_ids": ["LE-13"],
+          "lever_ids": [
+            "LE-13"
+          ],
           "owner_layer": "SCORE",
           "interface": "python_task_class",
-          "status": "blocked_gated"
+          "status": "blocked_gated",
+          "capability_tags": [
+            "official_scorer"
+          ]
         },
         {
           "id": "OSW-RUST-01",
           "project": "louis-vision",
           "role": "vision_roi_and_keyframe",
-          "lever_ids": ["LE-01"],
+          "lever_ids": [
+            "LE-01"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "vision"
+          ]
         },
         {
           "id": "OSW-RUST-02",
           "project": "premium-discount",
           "role": "sds_verdict_and_route_marks",
-          "lever_ids": ["LE-05", "LE-06"],
+          "lever_ids": [
+            "LE-05",
+            "LE-06"
+          ],
           "owner_layer": "SCORE",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "sds_verdict"
+          ]
         },
         {
           "id": "OSW-RUST-03",
           "project": "logis-center",
           "role": "document_perforation",
-          "lever_ids": ["LE-03"],
+          "lever_ids": [
+            "LE-03"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "doc_preprocess"
+          ]
         }
       ]
     },
@@ -190,29 +284,47 @@
           "id": "OSWL-PY-01",
           "project": "benchloop",
           "role": "scenario_runner_and_internal_scorer",
-          "lever_ids": ["LE-12", "LE-13"],
+          "lever_ids": [
+            "LE-12",
+            "LE-13"
+          ],
           "owner_layer": "HARNESS",
           "interface": "python",
-          "status": "planned"
+          "status": "planned",
+          "capability_tags": [
+            "harness"
+          ]
         },
         {
           "id": "OSWL-RUST-01",
           "project": "premium-discount",
           "role": "app_under_test",
-          "lever_ids": ["LE-12"],
+          "lever_ids": [
+            "LE-12"
+          ],
           "owner_layer": "ACT",
           "interface": "jsonl_stdin",
           "status": "implemented",
-          "note": "PremiumDiscountBridge: cmd_app_status / cmd_submit_evaluation / cmd_search_local / cmd_search_merged / cmd_sync_cache / cmd_flush_outbox"
+          "note": "PremiumDiscountBridge: cmd_app_status / cmd_submit_evaluation / cmd_search_local / cmd_search_merged / cmd_sync_cache / cmd_flush_outbox",
+          "capability_tags": [
+            "app_e2e"
+          ]
         },
         {
           "id": "OSWL-RUST-02",
           "project": "louis-vision",
           "role": "embedding_core_shared_dependency",
-          "lever_ids": ["LE-03", "LE-04"],
+          "lever_ids": [
+            "LE-03",
+            "LE-04"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "implemented_shared_dependency"
+          "status": "implemented_shared_dependency",
+          "capability_tags": [
+            "nl_search",
+            "doc_preprocess"
+          ]
         }
       ]
     },
@@ -224,39 +336,62 @@
           "id": "MC-PY-01",
           "project": "upstream-python",
           "role": "minecraft_env_adapter",
-          "lever_ids": ["LE-12"],
+          "lever_ids": [
+            "LE-12"
+          ],
           "owner_layer": "ACT",
           "interface": "python",
-          "status": "design_only"
+          "status": "design_only",
+          "capability_tags": [
+            "robot_simulation"
+          ]
         },
         {
           "id": "MC-RUST-01",
           "project": "louis-vision",
           "role": "vision_spatial_pyramid",
-          "lever_ids": ["LE-01"],
+          "lever_ids": [
+            "LE-01"
+          ],
           "owner_layer": "OBS",
           "interface": "rust_library",
-          "status": "design_only"
+          "status": "design_only",
+          "capability_tags": [
+            "vision"
+          ]
         },
         {
           "id": "MC-RUST-02",
           "project": "premium-discount",
           "role": "sds_verdict_and_route_marks",
-          "lever_ids": ["LE-05", "LE-06"],
+          "lever_ids": [
+            "LE-05",
+            "LE-06"
+          ],
           "owner_layer": "SCORE",
           "interface": "rust_library",
-          "status": "design_only"
+          "status": "design_only",
+          "capability_tags": [
+            "sds_verdict"
+          ]
         },
         {
           "id": "MC-RUST-03",
           "project": "premium-discount",
           "role": "distill_heads",
-          "lever_ids": ["LE-08"],
+          "lever_ids": [
+            "LE-08"
+          ],
           "owner_layer": "DISTILL",
           "interface": "rust_library",
-          "status": "design_only"
+          "status": "design_only",
+          "capability_tags": [
+            "distill"
+          ]
         }
       ]
     }
-  }
+  },
+  "capability_taxonomy": "contracts/capability_taxonomy_v1.json",
+  "task_capability_tags": "contracts/task_capability_tags_v1.json"
 }

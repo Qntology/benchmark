@@ -1,0 +1,19 @@
+{
+  "schema": "benchmark_loop_wiring_v1",
+  "reviewed_at": "2026-12-21",
+  "flow": ["result", "capability_tags", "route", "lever", "rust_change", "reeval", "gate", "ledger"],
+  "owner_layer_projects": {
+    "OBS": ["louis-vision", "logis-center"],
+    "SCORE": ["premium-discount"],
+    "ACT": ["premium-discount", "benchloop"],
+    "DISTILL": ["premium-discount"],
+    "HARNESS": ["benchloop"]
+  },
+  "rules": [
+    "한 loop card는 lever_ids 1개만 가진다.",
+    "primary_metric은 공식 scorer의 지표명이어야 한다.",
+    "official 트랙은 upstream Python scorer 결과 없이 promoted할 수 없다.",
+    "osworld-local은 official:false / internal_scenario이며 공식 점수라고 부르지 않는다.",
+    "gate가 promoted일 때만 원래 Rust 프로젝트 변경을 유지한다. rejected/rolled_back이면 되돌린다."
+  ]
+}
