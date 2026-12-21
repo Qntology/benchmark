@@ -74,5 +74,5 @@ task 예시 (catalog의 실제 task_id):
 ## 6. 현재 차단
 
 - `louis-vision-bench-adapter.exe` Rust binary 미구현 (`status: planned`).
-- CUDA dev 빌드 진행 중이지만 `louis-vision` 어댑터 빌드는 아직.
+- CUDA dev 빌드는 완료됐지만(OSWL-01 passed) `louis-vision` 어댑터 빌드는 아직.
 - Python 클라이언트 `LouisVisionBridge`는 구현·fake JSONL 테스트 완료.

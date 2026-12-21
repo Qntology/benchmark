@@ -226,7 +226,9 @@ Layer A(전처리) 6 · Layer B(검색) 8 · Layer C(E2E) 5. 실저장소 TempDi
 | SD-NN diag selfcheck | `python logis-center/SyntheticData/nn/selfcheck.py --split diag` | **PASS 253 · FAIL 1 · NEEDS-APP 6** |
 | owner 테스트 존재 스캔 | `python -m benchloop nn verify` | 레지스트리 기준 (아래 6절) |
 
-`cargo` 테스트 실행(`--run-cargo` / `--run-tests`)은 이 표에 넣지 않았다 — 아직 돌리지 않았다.
+`cargo` 소유 테스트 실행 결과: CNN 8 · CL-SD 42 · CN3+CL-OVF(`cargo_executed`) ·
+LV-VNN 18 — 모두 PASS. 기록은 `ledger/nn_test_runs.jsonl`.
+AC는 계약 검증기(정적, 43 owner tests checked)만 돌렸고 cargo 실행은 하지 않았다.
 
 ### SD-NN selfcheck FAIL 1 (기존 알려진 갭)
 
