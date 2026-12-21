@@ -6,7 +6,7 @@
   "objective": "unofficial_local_scenario",
   "scoring_mode": "internal_scenario",
   "vm_required": false,
-  "host_os": "Windows 11 / WSL2 Ubuntu 26.04",
+  "host_os": "Windows 11",
   "seed": "premium-discount/apps/core/tests/e2e",
   "notes": "OSWorld 2.1 공식 task/VM/evaluator를 쓰지 않는 비공식 로컬 시나리오 벤치마크. premium-discount application logic e2e 흐름을 OSWorld 스타일 task로 재구성한다."
 }

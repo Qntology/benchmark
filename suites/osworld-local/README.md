@@ -34,6 +34,6 @@
 
 ## 실행 조건
 
-- 공식 VM 불필요. host OS(WSL Ubuntu + Xvfb 또는 Windows)에서 실행.
+- 공식 VM 불필요. Windows host에서 실행.
 - 시드 e2e는 실제 `EmbeddingGemma` 모델(약 1.5GB)과 빌드된 `premium-discount-app` 바이너리, Node/Playwright(또는 Tauri/WebKitGTK)를 요구한다.
 - 현재 상태: 빌드·모델 없음. 다음: 시나리오 catalog 확정 → 앱 빌드/모델 확보 → 1개 시나리오 스모크.

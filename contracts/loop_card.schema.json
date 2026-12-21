@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Qntology/benchmark/contracts/loop_card.schema.json",
   "title": "benchmark_loop_card_v1",
@@ -21,7 +21,7 @@
   ],
   "properties": {
     "loop_id": {"type": "string"},
-    "suite": {"enum": ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"]},
+    "suite": {"enum": ["mind2web2", "online-mind2web", "osworld-v2.1", "osworld-local", "minecraft"]},
     "validation_track": {"enum": ["D", "R"]},
     "owner_layer": {"enum": ["OBS", "SCORE", "ACT", "DISTILL", "HARNESS"]},
     "situation_topology": {"type": "string"},
@@ -30,7 +30,7 @@
     "changed_component": {"type": "string"},
     "eval_slice": {"type": "object"},
     "primary_metric": {"type": "string"},
-    "scoring_mode": {"const": "native_official"},
+    "scoring_mode": {"enum": ["native_official", "internal_scenario"]},
     "gate": {
       "type": "object",
       "required": ["result"],
@@ -41,5 +41,12 @@
     "ledger_prev": {"type": "string"},
     "ledger_hash": {"type": "string"}
   },
+  "allOf": [
+    {
+      "if": {"properties": {"suite": {"const": "osworld-local"}}, "required": ["suite"]},
+      "then": {"properties": {"scoring_mode": {"const": "internal_scenario"}}},
+      "else": {"properties": {"scoring_mode": {"const": "native_official"}}}
+    }
+  ],
   "additionalProperties": true
 }

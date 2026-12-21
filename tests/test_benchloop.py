@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
+from benchloop.loopcard import validate_loop_card  # noqa: E402
+from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
+from benchloop.scenarios import load_scenarios  # noqa: E402
+
+
+def sample_card(**overrides):
+    card = {
+        "loop_id": "TEST-L01",
+        "suite": "mind2web2",
+        "validation_track": "D",
+        "owner_layer": "SCORE",
+        "situation_topology": "test_topology",
+        "hypothesis": "test hypothesis",
+        "lever_ids": ["LE-09"],
+        "changed_component": "test component",
+        "eval_slice": {"name": "dev10"},
+        "primary_metric": "official_final_score",
+        "scoring_mode": "native_official",
+        "gate": {"result": "pending"},
+        "ledger_prev": "GENESIS",
+        "ledger_hash": "",
+    }
+    card.update(overrides)
+    return card
+
+
+class TestManifests(unittest.TestCase):
+    def test_load_and_validate(self):
+        manifests = load_manifests()
+        self.assertIn("mind2web2", manifests)
+        self.assertIn("osworld-local", manifests)
+        self.assertEqual(len(manifests), 5)
+        for name, manifest in manifests.items():
+            self.assertEqual(validate_manifest(manifest), [], name)
+
+    def test_suite_status(self):
+        rows = suite_status()
+        self.assertEqual(rows[0]["suite"], "mind2web2")
+        self.assertTrue(any(r["suite"] == "osworld-local" and r["official"] is False for r in rows))
+
+    def test_scenarios(self):
+        scenarios = load_scenarios()
+        self.assertEqual(len(scenarios), 7)
+        self.assertEqual(scenarios[0]["id"], "OSWL-01")
+
+
+class TestLoopCard(unittest.TestCase):
+    def test_valid(self):
+        self.assertEqual(validate_loop_card(sample_card()), [])
+
+    def test_scoring_mode_consistency(self):
+        card = sample_card(suite="osworld-local", scoring_mode="native_official")
+        self.assertTrue(any("internal_scenario" in error for error in validate_loop_card(card)))
+
+    def test_one_lever(self):
+        card = sample_card(lever_ids=["LE-09", "LE-05"])
+        self.assertTrue(any("exactly one lever" in error for error in validate_loop_card(card)))
+
+
+class TestLedger(unittest.TestCase):
+    def test_append_and_verify(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "loop_cards.jsonl"
+            first = append_card(sample_card(loop_id="TEST-L01"), path)
+            second = append_card(sample_card(loop_id="TEST-L02", gate={"result": "promoted"}), path)
+            self.assertEqual(first["ledger_prev"], "GENESIS")
+            self.assertEqual(second["ledger_prev"], first["ledger_hash"])
+            cards = read_cards(path)
+            self.assertEqual(len(cards), 2)
+            self.assertEqual(verify_chain(cards), [])
+            cards[0]["hypothesis"] = "tampered"
+            self.assertTrue(verify_chain(cards))
+
+
+if __name__ == "__main__":
+    unittest.main()

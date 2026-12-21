@@ -1,0 +1,63 @@
+{
+  "suite": "osworld-local",
+  "official": false,
+  "scoring_mode": "internal_scenario",
+  "scenarios": [
+    {
+      "id": "OSWL-01",
+      "title": "evaluation submit and status transition",
+      "seed": "apps/core/tests/e2e/e2e_main.py",
+      "priority": 1,
+      "status": "pending",
+      "checks": ["accepted submit", "profane text blocked", "sync state consistent"]
+    },
+    {
+      "id": "OSWL-02",
+      "title": "offline queue and reconnect flush",
+      "seed": "apps/core/tests/e2e/ui_e2e.mjs",
+      "priority": 3,
+      "status": "pending",
+      "checks": ["outbox persisted", "flush after reconnect"]
+    },
+    {
+      "id": "OSWL-03",
+      "title": "local and merged search ordering",
+      "seed": "apps/core/tests/e2e/e2e_main.py",
+      "priority": 2,
+      "status": "pending",
+      "checks": ["top-1 match", "source labels", "remote_error handling"]
+    },
+    {
+      "id": "OSWL-04",
+      "title": "QR login session persistence",
+      "seed": "apps/core/tests/e2e/ui_login_e2e.mjs",
+      "priority": 4,
+      "status": "pending",
+      "checks": ["session.json exists", "0600 mode", "restore after restart"]
+    },
+    {
+      "id": "OSWL-05",
+      "title": "missing model guidance and error",
+      "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
+      "priority": 5,
+      "status": "pending",
+      "checks": ["not_ready error", "UI guidance"]
+    },
+    {
+      "id": "OSWL-06",
+      "title": "UI evaluation submit flow",
+      "seed": "apps/core/tests/e2e/ui_e2e.mjs",
+      "priority": 6,
+      "status": "pending",
+      "checks": ["DOM state transition", "screenshot evidence"]
+    },
+    {
+      "id": "OSWL-07",
+      "title": "Tauri window IPC and session restore",
+      "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
+      "priority": 7,
+      "status": "pending",
+      "checks": ["WebDriver result", "command round trip"]
+    }
+  ]
+}

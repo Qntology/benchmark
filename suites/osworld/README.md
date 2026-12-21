@@ -31,7 +31,7 @@
 - 사이트 https://osworld-v1.xlang.ai/ HTTP 200. upstream `xlang-ai/OSWorld` HEAD `ecd798e` (2026-12-20).
 - 369개 단기 과제(Google Drive 8개 제외 시 361개 허용). 설계 문서 기준 평균 약 30스텝·숙련자 중앙값 약 2분 → v2.1(최대 500스텝)보다 훨씬 가볍다.
 - Docker provider 기본값: `DISK_SIZE=32G`, `RAM_SIZE=4G`, `CPU_CORES=4` (VM 1개당). KVM 권장, Python ≥3.10, Docker 필요.
-- WSL2에 `/dev/kvm` 있고 `kvm_amd` 로드됨(12 logical CPU) → nested KVM 동작. 단 WSL 메모리 상한 5GB(호스트 7.3GB)라 4GB VM + Docker + harness는 빡빡하고, **WSL에 Docker는 아직 미설치**. 1워커만 먼저 시도하고 OOM이면 WSL 메모리/swap 조정 또는 cloud provider.
+- (공식 VM 트랙은 보류 — no-VM 결정. 위 v1 가능성 검토도 VM 트랙을 전제로 한 참고 메모이며, 현재 host에서는 VM을 띄우지 않는다.)
 - 대안 provider: modal, daytona, aws, azure, gcp, aliyun, volcengine, fastvm, pyromind, vmware, virtualbox (대부분 계정·키 필요).
 - 판정: **조건부 가능** — v2.1보다 훨씬 현실적. 다음: Docker 설치 → Ubuntu.qcow2 다운로드 → 1워커 스모크.
 - 임베딩 합성 증류 학생 헤드는 v1에서도 CUA 에이전트를 대체하지 못한다(보조). 다만 과제 호흡이 짧아 소형 VLM/로컬 모델의 첫 파일럿 가능성은 더 높다.

@@ -1,11 +1,19 @@
-# scripts
+# scripts — Windows PowerShell
 
-WSL2 환경 재현용.
+모든 실행은 Windows host에서 한다.
 
-1. Windows에서 `wslconfig.example` 내용을 `%USERPROFILE%\.wslconfig`로 복사 → `wsl --shutdown` → `wsl -d Ubuntu`.
-2. WSL 안에서 `setup_mind2web2.sh` 실행.
-3. Windows PowerShell에서 `wsl_exec.ps1 -ScriptPath <스크립트 경로>`로 WSL 스크립트 실행 가능.
+## Mind2Web 2 dev 환경
 
 ```powershell
-wsl.exe -d Ubuntu -- bash ~/bench/../setup_mind2web2.sh
+pwsh -File scripts/setup_mind2web2.ps1
 ```
+
+- 클론 위치: `%USERPROFILE%\bench\Mind2Web-2`
+- `uv sync`, `uv run patchright install chromium` 수행
+- HF dataset `osunlp/Mind2Web-2`는 gated → HF 토큰이 없으면 dev eval script 10개만 사용 가능
+
+## 현재 host 도구
+
+- Python 3.14.6, uv 0.13.15, Node v24.18.0, cargo 1.97.1
+- EmbeddingGemma 모델: `C:\Users\HP\bench\models\embeddinggemma-2`
+- premium-discount-app (debug): `..\premium-discount\target\debug\premium-discount-app.exe`

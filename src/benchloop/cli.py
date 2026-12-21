@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .ledger import append_card, read_cards, verify_chain
+from .loopcard import validate_loop_card
+from .manifest import load_manifests, suite_status, validate_manifest
+from .scenarios import load_scenarios
+
+
+def _reconfigure_stdout() -> None:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, OSError):
+        pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    _reconfigure_stdout()
+    parser = argparse.ArgumentParser(prog="benchloop", description="Qntology/benchmark loop-engineering harness")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("status", help="show suite manifest status")
+    sub.add_parser("validate", help="validate all suite manifests")
+    sub.add_parser("scenarios", help="list OSWorld-local scenarios")
+
+    ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
+    ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
+    ledger_sub.add_parser("verify", help="verify ledger hash chain")
+    ledger_sub.add_parser("list", help="list loop cards")
+    append_parser = ledger_sub.add_parser("append", help="append a loop card from JSON file")
+    append_parser.add_argument("card", type=Path)
+
+    args = parser.parse_args(argv)
+
+    if args.command == "status":
+        for row in suite_status():
+            print(f"{row['order']:>2}  {row['suite']:<16} official={row['official']!s:<5} "
+                  f"scoring={row['scoring_mode']:<16} status={row['status']}")
+        return 0
+
+    if args.command == "validate":
+        failures = 0
+        for name, manifest in load_manifests().items():
+            errors = validate_manifest(manifest)
+            if errors:
+                failures += 1
+                print(f"{name}: INVALID: {'; '.join(errors)}")
+            else:
+                print(f"{name}: ok")
+        return 1 if failures else 0
+
+    if args.command == "scenarios":
+        for scenario in load_scenarios():
+            print(f"{scenario['id']}  {scenario.get('status', ''):<8} {scenario.get('title', '')}")
+        return 0
+
+    if args.command == "ledger":
+        if args.ledger_command == "verify":
+            errors = verify_chain(read_cards())
+            if errors:
+                for error in errors:
+                    print(error)
+                return 1
+            print(f"ledger ok ({len(read_cards())} cards)")
+            return 0
+        if args.ledger_command == "list":
+            for card in read_cards():
+                print(f"{card.get('loop_id')}  {card.get('suite')}  {card.get('gate', {}).get('result')}")
+            return 0
+        if args.ledger_command == "append":
+            card = json.loads(args.card.read_text(encoding="utf-8-sig"))
+            candidate = dict(card)
+            candidate["ledger_prev"] = "GENESIS"
+            candidate["ledger_hash"] = ""
+            errors = validate_loop_card(candidate)
+            if errors:
+                print("invalid loop card: " + "; ".join(errors))
+                return 1
+            appended = append_card(card)
+            print(f"appended {appended['loop_id']} ledger_hash={appended['ledger_hash']}")
+            return 0
+
+    return 1

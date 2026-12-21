@@ -34,13 +34,17 @@
 
 즉, "내부 채점 제거"로 줄어드는 것은 LLM 심판 호출·내부 Rust 테스트 정도이고 **VM/브라우저 롤아웃 비용은 그대로**다. 공식 scorer도 Mind2Web 2·Online-Mind2Web은 LLM 심판을 쓴다.
 
-## 현재 상태 (2026-12-21)
+## 현재 상태 (2026-12-21, Windows host)
 
-- WSL2 Ubuntu 26.04.1 (WSL 3.0.5). `.wslconfig`: `networkingMode=mirrored`, `dnsTunneling=true`, `autoProxy=true`, `memory=5GB`.
-- WSL: uv 0.14.0. `~/bench/Mind2Web-2` clone @ `1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee`; `uv sync` 완료; patchright Chromium 설치.
+- Windows 11, 12 logical CPU, 7.3GB RAM, RTX 3050 Laptop 4GB.
+- Python 3.14.6, uv 0.13.15, Node v24.18.0, cargo 1.97.1.
+- `premium-discount` app debug build: `..\premium-discount\target\debug\premium-discount-app.exe` (275MB).
+  EmbeddingGemma 모델: `C:\Users\HP\bench\models\embeddinggemma-2` (1.49GB).
+- Mind2Web 2: **Windows host에서 `scripts/setup_mind2web2.ps1`로 셋업 필요**.
 - `osunlp/Mind2Web-2` HF dataset: `gated=auto`, 무인증 401 → dev eval script 10개만 있고 task CSV/전체 130과제 스크립트 없음.
-- LLM API 키 없음. Ollama 미설치. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
-- Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류, `suites/osworld-local/` 시나리오 설계 시작.
+- LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
+- OSWorld-local scenario 01 실행 시도: app `staging write failed: 액세스 거부 (os error 5)`로 blocked → 조사 필요.
+- Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
 
@@ -51,12 +55,15 @@
 | `suites/<name>/README.md` | 진행 메모·다음 작업 |
 | `contracts/` | 루프 카드 스키마(제안) |
 | `ledger/` | 루프 카드 원장(`loop_cards.jsonl`)·설정 로그 |
-| `scripts/` | WSL 셋업·재현 스크립트 |
+| `src/benchloop/` | manifest·loop card·ledger CLI 소스 |
+| `suites/<name>/DESIGN.md` | 벤치마크별 설계 |
+| `scripts/` | Windows PowerShell 셋업·재현 스크립트 |
 
-## 빠른 시작 (WSL)
+## 빠른 시작 (Windows PowerShell)
 
 ```powershell
-wsl -d Ubuntu -- bash -lc 'cd ~/bench/Mind2Web-2 && ~/.local/bin/uv run python run_eval.py --help'
+python -m benchloop status
+python -m benchloop ledger verify
 ```
 
-환경 재현은 `scripts/README.md` 참조.
+소스 설치·테스트는 `pyproject.toml`과 `tests/` 참조.

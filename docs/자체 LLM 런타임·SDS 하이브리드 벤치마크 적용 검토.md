@@ -63,8 +63,8 @@
 
 ## 3. 제약과 리스크
 
-- **하드웨어**: RTX 3050 Laptop 4GB VRAM, 7.3GB RAM, WSL 5GB 메모리 제한. README 게이트: GPU only, `list_field`/`detail_field`는 >6GB free RAM, 4B는 VRAM에 상주해야 함 → 이 노트북은 0.6B·2B 위주, 4B는 조건부.
-- **빌드 비용**: Rust nightly 1.99.0 + CUDA/Vulkan. WSL에는 아직 cargo 없음 → rustup 설치 필요.
+- **하드웨어**: RTX 3050 Laptop 4GB VRAM, 7.3GB RAM. README 게이트: GPU only, `list_field`/`detail_field`는 >6GB free RAM, 4B는 VRAM에 상주해야 함 → 이 노트북은 0.6B·2B 위주, 4B는 조건부.
+- **빌드 비용**: Rust nightly 1.99.0 + CUDA/Vulkan. Windows host에는 cargo 1.97.1이 있으나 nightly 툴체인 요구 여부는 확인 필요.
 - **품질**: commerce/trade/logistics·OCR용으로 조정된 모델. 일반 웹 검색 에이전트·심판으로의 품질은 **미검증**. 먼저 소규모 평가 필요.
 - **공식 비교 가능성**: 로컬 심판 점수는 공식 리더보드 점수가 아니다(공식은 o4-mini 계열 심판). 로컬은 개발 루프용, 공식 점수는 별도 보존.
 - **SDS 스코프 오염**: 기존 `logis-sds` 스코프·recipe(`sds-v4`, `zena-sds-v1` 등)에 벤치마크 키를 섞지 말고 새 스코프를 만든다.
@@ -99,4 +99,4 @@
 
 - 이 검토는 정적 코드·문서 읽기 기준이며, 자체 LLM 런타임을 실제로 빌드·실행해 벤치마크 점수를 측정한 것이 아니다.
 - logis-center·louis-vision 저장소는 수정하지 않았다.
-- 외부 벤치마크 하네스(OSWorld v2.1 / Online-Mind2Web v2 / Mind2Web 2 전체)는 아직 미구현이다. Mind2Web 2 저장소·WSL2·uv·patchright Chromium만 설치된 상태다.
+- 외부 벤치마크 하네스(OSWorld v2.1 / Online-Mind2Web v2 / Mind2Web 2 전체)는 아직 미구현이다. Mind2Web 2 저장소·uv·patchright Chromium만 설치된 상태다.
