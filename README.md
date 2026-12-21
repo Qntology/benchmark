@@ -1,4 +1,4 @@
-# benchmark-loop-harness (private)
+﻿# Qntology/benchmark (private)
 
 비공개 벤치마크 루프 엔지니어링 저장소.
 실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 → 4) Minecraft**.

@@ -1,6 +1,6 @@
-{
+﻿{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Qntology/benchmark-loop-harness/contracts/loop_card.schema.json",
+  "$id": "https://github.com/Qntology/benchmark/contracts/loop_card.schema.json",
   "title": "benchmark_loop_card_v1",
   "type": "object",
   "required": [
