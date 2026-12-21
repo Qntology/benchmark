@@ -1,0 +1,259 @@
+{
+  "schema": "benchmark_project_routing_v1",
+  "reviewed_at": "2026-12-21",
+  "boundary": {
+    "protocol": "benchbridge_v1",
+    "transport": "stdin/stdout JSON Lines",
+    "python_side": "benchloop (Python)",
+    "rust_side": ["premium-discount", "louis-vision", "logis-center"],
+    "implemented": ["premium-discount.app_jsonl"]
+  },
+  "projects": {
+    "premium-discount": {
+      "kind": "rust",
+      "head": "63e2e35",
+      "capabilities": ["app_jsonl", "embedding_submit_search", "sds_verdict", "distill_heads"],
+      "entrypoints": [
+        {
+          "name": "app_jsonl",
+          "interface": "jsonl_stdin",
+          "path": "../premium-discount/target/debug/premium-discount-app.exe",
+          "status": "implemented",
+          "commands": [
+            "cmd_app_status",
+            "cmd_submit_evaluation",
+            "cmd_search_local",
+            "cmd_search_merged",
+            "cmd_sync_cache",
+            "cmd_flush_outbox"
+          ]
+        }
+      ]
+    },
+    "louis-vision": {
+      "kind": "rust",
+      "head": "3225c8a",
+      "capabilities": ["gemma_embed_core", "vision_pyramid", "embed_scorer"],
+      "entrypoints": []
+    },
+    "logis-center": {
+      "kind": "rust",
+      "head": "dfda01a3",
+      "capabilities": ["embedding_wrapper", "search_scope", "document_perforation", "lang_route", "doc_vision"],
+      "entrypoints": []
+    },
+    "benchloop": {
+      "kind": "python",
+      "capabilities": ["harness", "task_catalog", "loop_card", "ledger", "jsonl_bridge"]
+    },
+    "upstream-python": {
+      "kind": "python",
+      "capabilities": ["official_eval", "official_scorer"]
+    }
+  },
+  "suites": {
+    "mind2web2": {
+      "official": true,
+      "python_scorer": "OSU-NLP-Group/Mind2Web-2 run_eval.py (Agent-as-a-Judge)",
+      "routes": [
+        {
+          "id": "MW2-PY-01",
+          "project": "upstream-python",
+          "role": "official_agent_as_a_judge",
+          "lever_ids": ["LE-09", "LE-13"],
+          "owner_layer": "SCORE",
+          "interface": "subprocess",
+          "status": "blocked_gated",
+          "note": "run_eval.py + VerificationNode; dataset gated"
+        },
+        {
+          "id": "MW2-RUST-01",
+          "project": "logis-center",
+          "role": "retrieval_scope_and_search",
+          "lever_ids": ["LE-04"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "MW2-RUST-02",
+          "project": "louis-vision",
+          "role": "document_perforation_and_embedding",
+          "lever_ids": ["LE-03"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "MW2-RUST-03",
+          "project": "premium-discount",
+          "role": "synthetic_distill_corpus_and_heads",
+          "lever_ids": ["LE-07", "LE-08"],
+          "owner_layer": "DISTILL",
+          "interface": "rust_library",
+          "status": "planned"
+        }
+      ]
+    },
+    "online-mind2web": {
+      "official": true,
+      "python_scorer": "WebJudge (official)",
+      "routes": [
+        {
+          "id": "OMW-PY-01",
+          "project": "upstream-python",
+          "role": "webjudge_official_scorer",
+          "lever_ids": ["LE-09"],
+          "owner_layer": "SCORE",
+          "interface": "subprocess",
+          "status": "blocked_gated"
+        },
+        {
+          "id": "OMW-RUST-01",
+          "project": "louis-vision",
+          "role": "screenshot_embedding_and_keyframe",
+          "lever_ids": ["LE-01"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "OMW-RUST-02",
+          "project": "premium-discount",
+          "role": "sds_verdict_and_route_marks",
+          "lever_ids": ["LE-05", "LE-06"],
+          "owner_layer": "SCORE",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "OMW-RUST-03",
+          "project": "logis-center",
+          "role": "long_text_perforation",
+          "lever_ids": ["LE-03"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        }
+      ]
+    },
+    "osworld-v2.1": {
+      "official": true,
+      "python_scorer": "OSWorld-V2 official Task.evaluate() (gated task classes)",
+      "routes": [
+        {
+          "id": "OSW-PY-01",
+          "project": "upstream-python",
+          "role": "official_task_class_evaluator",
+          "lever_ids": ["LE-13"],
+          "owner_layer": "SCORE",
+          "interface": "python_task_class",
+          "status": "blocked_gated"
+        },
+        {
+          "id": "OSW-RUST-01",
+          "project": "louis-vision",
+          "role": "vision_roi_and_keyframe",
+          "lever_ids": ["LE-01"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "OSW-RUST-02",
+          "project": "premium-discount",
+          "role": "sds_verdict_and_route_marks",
+          "lever_ids": ["LE-05", "LE-06"],
+          "owner_layer": "SCORE",
+          "interface": "rust_library",
+          "status": "planned"
+        },
+        {
+          "id": "OSW-RUST-03",
+          "project": "logis-center",
+          "role": "document_perforation",
+          "lever_ids": ["LE-03"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "planned"
+        }
+      ]
+    },
+    "osworld-local": {
+      "official": false,
+      "python_scorer": "benchloop internal_scenario (deterministic checks)",
+      "routes": [
+        {
+          "id": "OSWL-PY-01",
+          "project": "benchloop",
+          "role": "scenario_runner_and_internal_scorer",
+          "lever_ids": ["LE-12", "LE-13"],
+          "owner_layer": "HARNESS",
+          "interface": "python",
+          "status": "planned"
+        },
+        {
+          "id": "OSWL-RUST-01",
+          "project": "premium-discount",
+          "role": "app_under_test",
+          "lever_ids": ["LE-12"],
+          "owner_layer": "ACT",
+          "interface": "jsonl_stdin",
+          "status": "implemented",
+          "note": "PremiumDiscountBridge: cmd_app_status / cmd_submit_evaluation / cmd_search_local / cmd_search_merged / cmd_sync_cache / cmd_flush_outbox"
+        },
+        {
+          "id": "OSWL-RUST-02",
+          "project": "louis-vision",
+          "role": "embedding_core_shared_dependency",
+          "lever_ids": ["LE-03", "LE-04"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "implemented_shared_dependency"
+        }
+      ]
+    },
+    "minecraft": {
+      "official": true,
+      "python_scorer": "programmatic L1 (design only)",
+      "routes": [
+        {
+          "id": "MC-PY-01",
+          "project": "upstream-python",
+          "role": "minecraft_env_adapter",
+          "lever_ids": ["LE-12"],
+          "owner_layer": "ACT",
+          "interface": "python",
+          "status": "design_only"
+        },
+        {
+          "id": "MC-RUST-01",
+          "project": "louis-vision",
+          "role": "vision_spatial_pyramid",
+          "lever_ids": ["LE-01"],
+          "owner_layer": "OBS",
+          "interface": "rust_library",
+          "status": "design_only"
+        },
+        {
+          "id": "MC-RUST-02",
+          "project": "premium-discount",
+          "role": "sds_verdict_and_route_marks",
+          "lever_ids": ["LE-05", "LE-06"],
+          "owner_layer": "SCORE",
+          "interface": "rust_library",
+          "status": "design_only"
+        },
+        {
+          "id": "MC-RUST-03",
+          "project": "premium-discount",
+          "role": "distill_heads",
+          "lever_ids": ["LE-08"],
+          "owner_layer": "DISTILL",
+          "interface": "rust_library",
+          "status": "design_only"
+        }
+      ]
+    }
+  }
+}

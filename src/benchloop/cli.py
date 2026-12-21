@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from .bridge.routing import load_routing, validate_routing
 from .ledger import append_card, read_cards, verify_chain
 from .loopcard import validate_loop_card
 from .manifest import load_manifests, suite_status, validate_manifest
@@ -29,6 +30,10 @@ def main(argv: list[str] | None = None) -> int:
     tasks_parser = sub.add_parser("tasks", help="list official task catalog entries for a suite")
     tasks_parser.add_argument("suite", choices=sorted(CATALOGS))
     tasks_parser.add_argument("--limit", type=int, default=10)
+    routes_parser = sub.add_parser("routes", help="show Python↔Rust project routing matrix")
+    routes_parser.add_argument("suite", nargs="?")
+    routes_parser.add_argument("--lever")
+    routes_parser.add_argument("--project")
 
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
@@ -74,6 +79,29 @@ def main(argv: list[str] | None = None) -> int:
                 or ""
             )
             print(f"{task.get('id')}  {str(label)[:140]}")
+        return 0
+
+    if args.command == "routes":
+        routing = load_routing()
+        errors = validate_routing(routing)
+        if errors:
+            for error in errors:
+                print(error)
+            return 1
+        suites = [args.suite] if args.suite else list(routing["suites"])
+        for suite in suites:
+            entry = routing["suites"][suite]
+            print(f"== {suite} (official={entry.get('official')}) ==")
+            for route in entry["routes"]:
+                if args.lever and args.lever not in route.get("lever_ids", []):
+                    continue
+                if args.project and route.get("project") != args.project:
+                    continue
+                levers = ",".join(route.get("lever_ids", [])) or "-"
+                print(
+                    f"{route['id']:<10} {route['project']:<16} {route.get('role', ''):<32} "
+                    f"{levers:<12} {route.get('status', '')}"
+                )
         return 0
 
     if args.command == "ledger":

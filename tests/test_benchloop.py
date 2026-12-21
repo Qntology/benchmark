@@ -8,6 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from benchloop.bridge.premium_discount import PremiumDiscountBridge  # noqa: E402
+from benchloop.bridge.process import BridgeTimeout, JsonLineProcess  # noqa: E402
+from benchloop.bridge.routing import find_routes, load_routing, suite_routes, validate_routing  # noqa: E402
 from benchloop.ledger import append_card, read_cards, verify_chain  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
@@ -92,6 +95,48 @@ class TestLedger(unittest.TestCase):
             self.assertEqual(verify_chain(cards), [])
             cards[0]["hypothesis"] = "tampered"
             self.assertTrue(verify_chain(cards))
+
+
+class TestBridge(unittest.TestCase):
+    def test_jsonl_roundtrip(self):
+        fixture = Path(__file__).with_name("fake_jsonl_child.py")
+        proc = JsonLineProcess([sys.executable, "-u", str(fixture)], default_timeout=10)
+        proc.start()
+        try:
+            response = proc.call("echo", {"x": 1})
+            self.assertTrue(response["ok"])
+            self.assertEqual(response["result"], {"x": 1})
+            failure = proc.call("fail")
+            self.assertFalse(failure["ok"])
+            self.assertEqual(failure["error"]["kind"], "test")
+        finally:
+            proc.close()
+
+    def test_timeout(self):
+        fixture = Path(__file__).with_name("fake_jsonl_child.py")
+        proc = JsonLineProcess([sys.executable, "-u", str(fixture)], default_timeout=10)
+        proc.start()
+        try:
+            with self.assertRaises(BridgeTimeout):
+                proc.call("sleep", {"seconds": 1.0}, timeout=0.05)
+        finally:
+            proc.close()
+
+    def test_premium_discount_env(self):
+        bridge = PremiumDiscountBridge(binary="fake.exe", model_dir="model", data_dir="data")
+        self.assertEqual(bridge.env["PD_MODEL_DIR"], "model")
+        self.assertEqual(bridge.env["PD_DATA_DIR"], "data")
+        self.assertEqual(bridge.env["PD_SERVER_URL"], "http://127.0.0.1:18787")
+
+    def test_routing_matrix(self):
+        routing = load_routing()
+        self.assertEqual(validate_routing(routing), [])
+        self.assertEqual(set(routing["suites"]), set(load_manifests()))
+        oswl = suite_routes("osworld-local")
+        self.assertTrue(
+            any(route["project"] == "premium-discount" and route["interface"] == "jsonl_stdin" for route in oswl)
+        )
+        self.assertTrue(find_routes("osworld-local", lever="LE-04"))
 
 
 if __name__ == "__main__":

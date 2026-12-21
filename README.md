@@ -81,11 +81,21 @@
 - [docs/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md](docs/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md) — 정렬 계획·Phase.
 - [docs/TASK_COVERAGE_CHECK.md](docs/TASK_COVERAGE_CHECK.md) — task catalog 커버리지 재점검.
 
+## Python ↔ Rust 브리지
+
+- [docs/PYTHON_RUST_BRIDGE_PLAN.md](docs/PYTHON_RUST_BRIDGE_PLAN.md) — 브리지 계획·Phase.
+- [docs/PYTHON_RUST_BRIDGE_DESIGN.md](docs/PYTHON_RUST_BRIDGE_DESIGN.md) — `benchbridge_v1` JSONL 프로토콜,
+  suite별 연결, 라우팅 매트릭스, 다중 Rust 프로젝트 매칭.
+- `contracts/project_routing_v1.json` — suite × lever → project → interface → status.
+- `src/benchloop/bridge/` — `JsonLineProcess`, `PremiumDiscountBridge`, routing loader.
+- `python -m benchloop routes <suite>` / `python -m benchloop routes --lever LE-04`
+
 ## 빠른 시작 (Windows PowerShell)
 
 ```powershell
 python -m benchloop status
 python -m benchloop ledger verify
+python -m benchloop routes osworld-local
 ```
 
 소스 설치·테스트는 `pyproject.toml`과 `tests/` 참조.

@@ -9,3 +9,5 @@
 - 2026-12-21 — 비공개 저장소 `Qntology/benchmark` 생성·스캐폴드 푸시. 로컬 폴더 `benchmark`, 원본 설계 문서 폴더 `_benchmark`.
 - 2026-12-21 — OSWorld-local scenario 01 실행 시도: app `staging write failed: 액세스 거부 (os error 5)`로 blocked. (데이터 디렉터리는 쓰기 가능; 원인 조사 필요.)
 - 2026-12-21 — `src/benchloop` 소스(manifest·loop card·ledger CLI) 및 suite DESIGN 문서 추가.
+- 2026-12-21 — Python↔Rust JSONL 브리지(`JsonLineProcess`, `PremiumDiscountBridge`) + 라우팅 매트릭스 구현.
+  실제 `cmd_app_status` probe는 응답 성공했으나 app `ready:false` (storage os error 5).
