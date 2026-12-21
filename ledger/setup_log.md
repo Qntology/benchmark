@@ -18,3 +18,10 @@
 - 2026-12-21 — OSWorld-local storage 오류 원인: GitHub 폴더 Low Mandatory Level → exe low integrity.
   exe를 `%TEMP%`로 복사하면 `ready:true`. debug 빌드는 submit에서 stack overflow → GPU CUDA dev 빌드로 진행.
   GPU 추론 필수(`PD_DEVICE=cuda`, `--features cuda`), 기존 `scripts/_env_cuda.bat` 사용.
+- 2026-12-21 — CUDA dev 빌드 재개·완료 (10m 30s). 빌드 중 `lib.exe LNK1104`는 low-integrity TEMP 문제 →
+  low-integrity 전용 TEMP를 써서 통과. `premium-discount-app.exe` 325,596,672 B.
+- 2026-12-21 — OSWL-01 첫 실행 error(stack overflow) → `editbin /STACK:33554432` →
+  `oswl01-20261221T170303` **passed** (17 checks, score 1.0). loop card `OSWL-01-L01` promoted.
+- 2026-12-21 — N:N 인벤토리(`docs/NN_TEST_SCENARIOS.md`)·절차 대입표·레지스트리·`benchloop nn`·
+  `benchloop procedure` 추가. 순차 절차 실행 `benchproc-20261221T171403`
+  (mind2web2/online-mind2web/osworld-v2.1 blocked, osworld-local executed, minecraft design_only).

@@ -8,8 +8,11 @@
       "title": "evaluation submit and status transition",
       "seed": "apps/core/tests/e2e/e2e_main.py",
       "priority": 1,
-      "status": "pending",
-      "checks": ["accepted submit", "profane text blocked", "sync state consistent"]
+      "status": "passed",
+      "checks": ["accepted submit", "profane text blocked", "sync state consistent"],
+      "run_id": "oswl01-20261221T170303",
+      "score": 1.0,
+      "checks_passed": 17
     },
     {
       "id": "OSWL-02",

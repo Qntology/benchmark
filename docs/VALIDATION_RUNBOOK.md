@@ -10,7 +10,7 @@
 - per-task 결과는 `ledger/task_results.jsonl` (schema:
   `contracts/task_result.schema.json`).
 
-## 1. OSWorld-local — OSWL-01 (현재 진행 중)
+## 1. OSWorld-local — OSWL-01 (2026-12-21 passed)
 
 ### 빌드 (CUDA dev)
 
@@ -31,6 +31,12 @@ cargo build -p premium-discount-app --bin premium-discount-app --features cuda
 - `%TEMP%`로 exe 복사는 `make_runnable_copy`가 자동으로 한다.
   (workspace의 Low Mandatory Level 때문에 exe를 workspace에서 바로 실행하면
   low integrity가 되어 데이터 디렉터리에 파일을 못 만든다.)
+- 빌드 중 `zstd-sys`의 `lib.exe`가 `LNK1104: ...Temp\lnk{...}.tmp 파일을 열 수 없습니다`
+  로 실패하면 자식 프로세스도 low integrity인 것이다. low-integrity로 표시한 전용 TEMP
+  (`icacls <dir> /setintegritylevel "(OI)(CI)L"`, 그 디렉터리를 `TEMP`/`TMP`로 지정)을 쓰면
+  통과한다. workspace ACL은 건드리지 않는다.
+- 첫 실행이 `cmd_submit_evaluation`에서 `thread 'main' has overflowed its stack`으로
+  죽으면 위 `editbin /STACK:33554432`를 적용한 뒤 다시 실행한다. **rebuild 후에는 다시 적용.**
 
 ### 실행
 
@@ -52,6 +58,13 @@ python scripts/run_osworld_local_scenario01.py --device cuda
 
 성공 기준: 종료 코드 0, `status: passed`, `score: 1.0`.
 실패 시 `details.failed_check`·`details.stderr_tail` 확인.
+
+2026-12-21 실행 결과:
+
+- 첫 실행 `oswl01-20261221T170145` → `error` (stack overflow).
+- `editbin /STACK:33554432` 후 `oswl01-20261221T170303` → **passed, score 1.0, 17 checks**.
+- loop card `OSWL-01-L01` promoted (owner_layer HARNESS, lever LE-13).
+- 전체 기록: `docs/PROCEDURE_RUN_2026-12-21.md`.
 
 ### 성공 후
 
@@ -97,3 +110,15 @@ from benchloop.ledger import append_card
 `build_loop_card(result, loop_id=..., hypothesis=..., changed_component=...,
 situation_topology=..., gate_result="promoted")`가 `lever_ids` 1개·`scoring_mode`
 일관성을 검증한 뒤 `append_card`로 해시 체인에 넣는다.
+
+## 6. N:N 시나리오 · 순차 절차 (2026-12-21 추가)
+
+```powershell
+python -m benchloop nn list      # 3개 프로젝트 N:N 8 family
+python -m benchloop nn verify    # 원본 계약·소유 테스트 대조
+python -m benchloop procedure --run   # 4+1 suite 순차 precondition 실행
+```
+
+- 인벤토리: `docs/NN_TEST_SCENARIOS.md`
+- 절차 대입: `docs/NN_BENCHMARK_PROCEDURE_MAP.md`
+- 실행 기록: `ledger/procedure_runs.jsonl` · `docs/PROCEDURE_RUN_2026-12-21.md`

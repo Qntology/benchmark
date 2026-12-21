@@ -1,0 +1,359 @@
+{
+  "schema": "benchmark_nn_scenario_registry_v1",
+  "reviewed_at": "2026-12-21",
+  "note": "정적 인벤토리다. 공식 벤치마크 점수가 아니다. 원본 계약이 바뀌면 scripts/build_nn_scenario_registry.py로 재생성 후 python -m benchloop nn verify.",
+  "source_commits": {
+    "premium-discount": "63e2e3539ff54ea676f96f7c585e3e0f54752f9d",
+    "louis-vision": "3225c8a6e9cfb7253e6728217d144e18d7bb6c1d",
+    "logis-center": "dfda01a30743a3a137946e326ac4c6536d43d35c"
+  },
+  "families": [
+    {
+      "id": "CNN",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/course_nn_guard_v1.json",
+      "source_kind": "json_contract",
+      "title": "코스 N:N 48 시나리오 — 첫 실행 가드 슬라이스 (CNN-36/43/44/48)",
+      "case_ids": [
+        "CNN-36",
+        "CNN-43",
+        "CNN-44",
+        "CNN-48"
+      ],
+      "not_claimed_ranges": [
+        "CNN-01..CNN-35",
+        "CNN-37..CNN-42",
+        "CNN-45..CNN-47"
+      ],
+      "claimed_ids": [
+        "CNN-36",
+        "CNN-43",
+        "CNN-44",
+        "CNN-48"
+      ],
+      "not_claimed_count": 44,
+      "cases_claimed": 4,
+      "cases_total": 48,
+      "claim_status": "partial",
+      "owner_tests": {
+        "declared": 8,
+        "present": 8,
+        "planned": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "CL-SD",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/course_closed_loop_v1.json",
+      "source_kind": "json_contract",
+      "title": "실사용 체크포인트→합성 감사→세대별 증류→반출 봉인→자동 복권 폐루프 10",
+      "case_ids": [
+        "CL-SD-01",
+        "CL-SD-02",
+        "CL-SD-03",
+        "CL-SD-04",
+        "CL-SD-05",
+        "CL-SD-06",
+        "CL-SD-07",
+        "CL-SD-08",
+        "CL-SD-09",
+        "CL-SD-10"
+      ],
+      "not_claimed_ranges": [],
+      "claimed_ids": [
+        "CL-SD-01",
+        "CL-SD-02",
+        "CL-SD-03",
+        "CL-SD-04",
+        "CL-SD-05",
+        "CL-SD-06",
+        "CL-SD-07",
+        "CL-SD-08",
+        "CL-SD-09",
+        "CL-SD-10"
+      ],
+      "not_claimed_count": 0,
+      "cases_claimed": 10,
+      "cases_total": 10,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 44,
+        "present": 44,
+        "planned": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "CL-OVF",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/course_overfit_isolation_v1.json",
+      "source_kind": "json_contract",
+      "title": "개인→조직 합성 증류 과적합 격리 8 (DOM-01..18 · CN4 0..11)",
+      "case_ids": [
+        "CL-OVF-01",
+        "CL-OVF-02",
+        "CL-OVF-03",
+        "CL-OVF-04",
+        "CL-OVF-05",
+        "CL-OVF-06",
+        "CL-OVF-07",
+        "CL-OVF-08"
+      ],
+      "not_claimed_ranges": [],
+      "claimed_ids": [
+        "CL-OVF-01",
+        "CL-OVF-02",
+        "CL-OVF-03",
+        "CL-OVF-04",
+        "CL-OVF-05",
+        "CL-OVF-06",
+        "CL-OVF-07",
+        "CL-OVF-08"
+      ],
+      "not_claimed_count": 0,
+      "cases_claimed": 8,
+      "cases_total": 8,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 8,
+        "present": 8,
+        "planned": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "CN3",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/course_nav_team_v3.json",
+      "source_kind": "json_contract",
+      "title": "팀 합성 증류 v3 — CN3-TEAM-01..08 + CN3-81..88 (16)",
+      "case_ids": [
+        "CN3-81",
+        "CN3-82",
+        "CN3-83",
+        "CN3-84",
+        "CN3-85",
+        "CN3-86",
+        "CN3-87",
+        "CN3-88",
+        "CN3-TEAM-01",
+        "CN3-TEAM-02",
+        "CN3-TEAM-03",
+        "CN3-TEAM-04",
+        "CN3-TEAM-05",
+        "CN3-TEAM-06",
+        "CN3-TEAM-07",
+        "CN3-TEAM-08"
+      ],
+      "not_claimed_ranges": [],
+      "claimed_ids": [
+        "CN3-81",
+        "CN3-82",
+        "CN3-83",
+        "CN3-84",
+        "CN3-85",
+        "CN3-86",
+        "CN3-87",
+        "CN3-88",
+        "CN3-TEAM-01",
+        "CN3-TEAM-02",
+        "CN3-TEAM-03",
+        "CN3-TEAM-04",
+        "CN3-TEAM-05",
+        "CN3-TEAM-06",
+        "CN3-TEAM-07",
+        "CN3-TEAM-08"
+      ],
+      "not_claimed_count": 0,
+      "cases_claimed": 16,
+      "cases_total": 16,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 16,
+        "present": 14,
+        "planned": 0,
+        "missing": [
+          "CN3-TEAM-05:symmetric_gdn_contracts_over_no_write_horizon",
+          "CN3-TEAM-07:coach_compiler_enforces_team_gate_and_revocation"
+        ]
+      }
+    },
+    {
+      "id": "AC",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/accessible_nav_v1.json",
+      "source_kind": "json_contract",
+      "title": "접근성 내비게이션 6 (AC-01..06; AC-04..06 소유는 raon-zena)",
+      "case_ids": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ],
+      "not_claimed_ranges": [],
+      "claimed_ids": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ],
+      "not_claimed_count": 0,
+      "cases_claimed": 6,
+      "cases_total": 6,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 6,
+        "present": 6,
+        "planned": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "MC",
+      "project": "premium-discount",
+      "source": "../premium-discount/contracts/benchmark_mc_harness_v1.json",
+      "source_kind": "json_contract",
+      "title": "마인크래프트 하네스 12 (MC-01..12) — 사양 확정, 실행 not_claimed",
+      "case_ids": [
+        "MC-01",
+        "MC-02",
+        "MC-03",
+        "MC-04",
+        "MC-05",
+        "MC-06",
+        "MC-07",
+        "MC-08",
+        "MC-09",
+        "MC-10",
+        "MC-11",
+        "MC-12"
+      ],
+      "not_claimed_ranges": [
+        "MC-01..MC-12"
+      ],
+      "claimed_ids": [],
+      "not_claimed_count": 12,
+      "cases_claimed": 0,
+      "cases_total": 12,
+      "claim_status": "not_claimed",
+      "owner_tests": {
+        "declared": 24,
+        "present": 0,
+        "planned": 24,
+        "missing": []
+      }
+    },
+    {
+      "id": "LV-VNN",
+      "project": "louis-vision",
+      "source": "../louis-vision/contracts/vision_nn_distill_v1.json",
+      "source_kind": "json_contract",
+      "title": "louis-vision 6표면 비전 N:N 합성 증류 폐루프 18 (LV-VNN-01..18)",
+      "case_ids": [
+        "LV-VNN-01",
+        "LV-VNN-02",
+        "LV-VNN-03",
+        "LV-VNN-04",
+        "LV-VNN-05",
+        "LV-VNN-06",
+        "LV-VNN-07",
+        "LV-VNN-08",
+        "LV-VNN-09",
+        "LV-VNN-10",
+        "LV-VNN-11",
+        "LV-VNN-12",
+        "LV-VNN-13",
+        "LV-VNN-14",
+        "LV-VNN-15",
+        "LV-VNN-16",
+        "LV-VNN-17",
+        "LV-VNN-18"
+      ],
+      "not_claimed_ranges": [],
+      "claimed_ids": [
+        "LV-VNN-01",
+        "LV-VNN-02",
+        "LV-VNN-03",
+        "LV-VNN-04",
+        "LV-VNN-05",
+        "LV-VNN-06",
+        "LV-VNN-07",
+        "LV-VNN-08",
+        "LV-VNN-09",
+        "LV-VNN-10",
+        "LV-VNN-11",
+        "LV-VNN-12",
+        "LV-VNN-13",
+        "LV-VNN-14",
+        "LV-VNN-15",
+        "LV-VNN-16",
+        "LV-VNN-17",
+        "LV-VNN-18"
+      ],
+      "not_claimed_count": 0,
+      "cases_claimed": 18,
+      "cases_total": 18,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 18,
+        "present": 18,
+        "planned": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": "SD-NN",
+      "project": "logis-center",
+      "source": "../logis-center/SyntheticData/nn/scenarios.py",
+      "source_kind": "python_scenarios",
+      "title": "SD-NN 합성 데이터 12 시나리오 (다중 포맷 N:N + 현실 방해 요소)",
+      "owner_test_files": [
+        "../logis-center/apps/core/tests/it/nn_relay_scenarios.rs"
+      ],
+      "case_ids": [
+        "SD-NN-01",
+        "SD-NN-02",
+        "SD-NN-03",
+        "SD-NN-04",
+        "SD-NN-05",
+        "SD-NN-06",
+        "SD-NN-07",
+        "SD-NN-08",
+        "SD-NN-09",
+        "SD-NN-10",
+        "SD-NN-11",
+        "SD-NN-12"
+      ],
+      "claimed_ids": [
+        "SD-NN-01",
+        "SD-NN-02",
+        "SD-NN-03",
+        "SD-NN-04",
+        "SD-NN-05",
+        "SD-NN-06",
+        "SD-NN-07",
+        "SD-NN-08",
+        "SD-NN-09",
+        "SD-NN-10",
+        "SD-NN-11",
+        "SD-NN-12"
+      ],
+      "not_claimed_ranges": [],
+      "not_claimed_count": 0,
+      "cases_claimed": 12,
+      "cases_total": 12,
+      "claim_status": "claimed",
+      "owner_tests": {
+        "declared": 19,
+        "present": 19,
+        "planned": 0,
+        "missing": []
+      }
+    }
+  ]
+}

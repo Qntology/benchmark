@@ -44,6 +44,16 @@ def main(argv: list[str] | None = None) -> int:
     plan_parser.add_argument("suite")
     plan_parser.add_argument("task_id")
 
+    nn_parser = sub.add_parser("nn", help="inspect the N:N scenario registry (3 sibling projects)")
+    nn_sub = nn_parser.add_subparsers(dest="nn_command", required=True)
+    nn_sub.add_parser("list", help="list N:N scenario families")
+    nn_sub.add_parser("verify", help="verify N:N registry against source contracts and owner tests")
+
+    procedure_parser = sub.add_parser(
+        "procedure", help="run or show the sequential benchmark procedure preconditions"
+    )
+    procedure_parser.add_argument("--run", action="store_true", help="run all suites and append a record")
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -126,6 +136,57 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "plan":
         print(json.dumps(build_loop_plan(args.suite, args.task_id), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "nn":
+        from .nn_scenarios import load_registry, verify_registry
+
+        if args.nn_command == "list":
+            for family in load_registry().get("families", []):
+                owners = family.get("owner_tests", {})
+                print(
+                    f"{family['id']:<7} {family['project']:<16} "
+                    f"claimed={family.get('cases_claimed')}/{family.get('cases_total'):<3} "
+                    f"owners={owners.get('present')}/{owners.get('declared')} "
+                    f"planned={owners.get('planned')} missing={len(owners.get('missing', []))} "
+                    f"status={family.get('claim_status')}"
+                )
+            return 0
+
+        if args.nn_command == "verify":
+            report = verify_registry()
+            for family in report["families"]:
+                print(
+                    f"{family['id']:<7} {family['project']:<16} "
+                    f"claimed={family['cases_claimed']}/{family['cases_total']:<3} "
+                    f"owner_tests={family['owner_tests_present']}/{family['owner_tests_declared']} "
+                    f"planned={family['owner_tests_planned']} missing={len(family['owner_tests_missing'])}"
+                )
+            for warning in report["warnings"]:
+                print(f"WARN  {warning}")
+            for error in report["errors"]:
+                print(f"ERROR {error}")
+            if report["ok"]:
+                print(f"nn registry ok ({len(report['families'])} families)")
+                return 0
+            print(f"nn registry FAILED ({len(report['errors'])} errors)")
+            return 1
+
+    if args.command == "procedure":
+        from .procedure import read_procedure_runs, run_all_procedures
+
+        if args.run:
+            record = run_all_procedures()
+        else:
+            runs = read_procedure_runs()
+            if not runs:
+                print("no procedure runs yet: python -m benchloop procedure --run")
+                return 1
+            record = runs[-1]
+        print(f"run_id={record['run_id']} order={','.join(record['order'])} nn_registry_ok={record['nn_registry_ok']}")
+        for suite in record["suites"]:
+            reason = suite.get("blocked_reason") or ""
+            print(f"  {suite['suite']:<16} outcome={suite['outcome']:<12} {reason}")
         return 0
 
     if args.command == "ledger":

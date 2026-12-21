@@ -38,12 +38,17 @@
 
 - Windows 11, 12 logical CPU, 7.3GB RAM, RTX 3050 Laptop 4GB.
 - Python 3.14.6, uv 0.13.15, Node v24.18.0, cargo 1.97.1.
-- `premium-discount` app debug build: `..\premium-discount\target\debug\premium-discount-app.exe` (275MB).
+- `premium-discount` app **CUDA dev build**: `..\premium-discount\target\debug\premium-discount-app.exe`
+  (325MB, `--features cuda`, `PD_DEVICE=cuda`, `editbin /STACK:33554432` 적용).
   EmbeddingGemma 모델: `C:\Users\HP\bench\models\embeddinggemma-2` (1.49GB).
 - Mind2Web 2: **Windows host에서 `scripts/setup_mind2web2.ps1`로 셋업 필요**.
 - `osunlp/Mind2Web-2` HF dataset: `gated=auto`, 무인증 401 → dev eval script 10개만 있고 task CSV/전체 130과제 스크립트 없음.
 - LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
-- OSWorld-local scenario 01 실행 시도: app `staging write failed: 액세스 거부 (os error 5)`로 blocked → 조사 필요.
+- OSWorld-local **OSWL-01 passed** (17 checks, score 1.0, internal_scenario) — `oswl01-20261221T170303`.
+  `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. OSWL-02..07은 pending.
+- 순차 절차 실행 `benchproc-20261221T171403`: mind2web2 blocked(OPENAI_API_KEY 없음) →
+  online-mind2web blocked(WebJudge command 미등록) → osworld-v2.1 blocked(VM/gated) →
+  osworld-local executed → minecraft design_only. 상세 `docs/PROCEDURE_RUN_2026-12-21.md`.
 - Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
@@ -98,6 +103,9 @@
 - [docs/WORK_IN_PROGRESS.md](docs/WORK_IN_PROGRESS.md) — 현재 진행 중인 빌드·검증 상태와 다음 작업 방향.
 - [docs/VALIDATION_RUNBOOK.md](docs/VALIDATION_RUNBOOK.md) — suite별 실제 검증 순서·명령·성공 기준.
 - [docs/PROJECT_BENCHMARK_CROSSCHECK.md](docs/PROJECT_BENCHMARK_CROSSCHECK.md) — 프로젝트 × 벤치마크 교차 체크.
+- [docs/NN_TEST_SCENARIOS.md](docs/NN_TEST_SCENARIOS.md) — 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리.
+- [docs/NN_BENCHMARK_PROCEDURE_MAP.md](docs/NN_BENCHMARK_PROCEDURE_MAP.md) — N:N 시나리오 → suite별 벤치마크 절차 대입.
+- [docs/PROCEDURE_RUN_2026-12-21.md](docs/PROCEDURE_RUN_2026-12-21.md) — 순차 절차 실행 기록.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
@@ -106,6 +114,8 @@
 ```powershell
 python -m benchloop status
 python -m benchloop ledger verify
+python -m benchloop nn verify
+python -m benchloop procedure
 python -m benchloop routes osworld-local
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py

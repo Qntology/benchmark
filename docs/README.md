@@ -13,5 +13,11 @@
 | `벤치마크별 루프 엔지니어링 태스크 워크스루.md` | 태스크 단위 예시 워크스루 |
 | `자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` | logis-center·louis-vision 자체 LLM/SDS 적용 검토 |
 | `비공개 벤치마크 레포 운영 개편.md` | 비공개 레포·공식 채점만 사용 결정, 하드웨어 사양 영향 |
+| `NN_TEST_SCENARIOS.md` | 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리 (2026-12-21) |
+| `NN_BENCHMARK_PROCEDURE_MAP.md` | N:N 시나리오 → suite별 벤치마크 절차 대입 |
+| `PROCEDURE_RUN_2026-12-21.md` | 순차 절차 실행 기록 (OSWL-01 passed, 나머지 blocked/design_only) |
+| `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
+| `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
+| `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |
 
 > 이 저장소는 **공식(native) 채점만** 1차 점수로 쓴다. 위 설계 문서의 Tri-Modal Evaluator·내부 루프는 참고 문서이며, primary score로 채택하지 않는다.

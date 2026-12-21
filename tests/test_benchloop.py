@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -26,6 +27,16 @@ from benchloop.results import append_result, read_results  # noqa: E402
 from benchloop.scorer import load_scorer_registry, missing_requirements, render_scorer_command  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
+from benchloop.nn_scenarios import (  # noqa: E402
+    expand_not_claimed,
+    load_registry,
+    verify_registry,
+)
+from benchloop.procedure import (  # noqa: E402
+    PROCEDURE_ORDER,
+    read_procedure_runs,
+    run_suite,
+)
 from benchloop.scenarios import load_scenarios  # noqa: E402
 from benchloop.tasks import catalog_counts, load_catalog  # noqa: E402
 
@@ -250,6 +261,69 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(card["project"], "premium-discount")
         self.assertEqual(evaluate_gate(0.0, 0.0), "rejected")
         self.assertEqual(evaluate_gate(0.0, 0.5), "promoted")
+
+
+class TestNNScenarios(unittest.TestCase):
+    def test_registry_families(self):
+        registry = load_registry()
+        by_id = {family["id"]: family for family in registry["families"]}
+        self.assertEqual(
+            list(by_id),
+            ["CNN", "CL-SD", "CL-OVF", "CN3", "AC", "MC", "LV-VNN", "SD-NN"],
+        )
+        self.assertEqual(by_id["CNN"]["cases_total"], 48)
+        self.assertEqual(by_id["CNN"]["cases_claimed"], 4)
+        self.assertEqual(by_id["MC"]["cases_claimed"], 0)
+        self.assertEqual(by_id["MC"]["cases_total"], 12)
+        self.assertEqual(by_id["LV-VNN"]["cases_claimed"], 18)
+        self.assertEqual(by_id["SD-NN"]["cases_claimed"], 12)
+
+    def test_expand_not_claimed(self):
+        self.assertEqual(
+            expand_not_claimed(["CNN-01..CNN-03"], "CNN"),
+            ["CNN-01", "CNN-02", "CNN-03"],
+        )
+        expanded = expand_not_claimed(
+            ["CNN-01..CNN-35", "CNN-37..CNN-42", "CNN-45..CNN-47"], "CNN"
+        )
+        self.assertEqual(len(expanded), 44)
+
+    def test_verify_registry(self):
+        report = verify_registry()
+        self.assertTrue(report["ok"], report["errors"])
+        self.assertEqual(len(report["families"]), 8)
+        # known owner path drift (CN3-TEAM-05/07) is recorded, not silently ignored
+        self.assertEqual(len(report["warnings"]), 2)
+
+    def test_verify_detects_drift(self):
+        registry = load_registry()
+        broken = json.loads(json.dumps(registry))
+        broken["families"][0]["cases_claimed"] = 99
+        self.assertFalse(verify_registry(broken)["ok"])
+
+
+class TestProcedure(unittest.TestCase):
+    def test_order(self):
+        self.assertEqual(
+            PROCEDURE_ORDER,
+            ["mind2web2", "online-mind2web", "osworld-v2.1", "osworld-local", "minecraft"],
+        )
+
+    def test_blocked_and_design_only(self):
+        osw = run_suite("osworld-v2.1")
+        self.assertEqual(osw["outcome"], "blocked")
+        self.assertIn("official_on_hold_vm_required", osw["blocked_reason"])
+        minecraft = run_suite("minecraft")
+        self.assertEqual(minecraft["outcome"], "design_only")
+        self.assertNotIn("score", minecraft)
+
+    def test_procedure_record(self):
+        runs = read_procedure_runs()
+        self.assertTrue(runs)
+        last = runs[-1]
+        self.assertEqual(last["order"], PROCEDURE_ORDER)
+        self.assertTrue(last["nn_registry_ok"])
+        self.assertEqual([s["suite"] for s in last["suites"]], PROCEDURE_ORDER)
 
 
 if __name__ == "__main__":

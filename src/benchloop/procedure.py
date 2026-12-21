@@ -1,0 +1,264 @@
+"""Sequential benchmark procedure runner.
+
+Runs the *procedure preconditions* for every suite in manifest order and writes
+one record to ``ledger/procedure_runs.jsonl``.  It never invents a score: when a
+suite cannot run (gated dataset, missing API key, VM-only), the record says
+``blocked`` and names the requirement.  Only ``osworld-local`` has an executable
+scenario runner today; its outcome comes from ``ledger/task_results.jsonl``.
+
+Order (README): mind2web2 -> online-mind2web -> osworld-v2.1 -> osworld-local
+-> minecraft.  ``osworld-v2.1`` and ``osworld-local`` share order 3.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .capabilities import routes_for_task, suite_task_ids, task_capability_tags
+from .manifest import REPO_ROOT, load_manifests, validate_manifest
+from .results import read_results
+from .scenarios import load_scenarios
+from .scorer import load_scorer_registry, missing_requirements
+from .tasks import load_catalog
+
+PROCEDURE_LOG = REPO_ROOT / "ledger" / "procedure_runs.jsonl"
+
+# README order: 1) Mind2Web 2 -> 2) Online-Mind2Web v2 -> 3) OSWorld v2.1
+# (official, on hold) -> OSWorld-local (unofficial) -> 4) Minecraft.
+PROCEDURE_ORDER = [
+    "mind2web2",
+    "online-mind2web",
+    "osworld-v2.1",
+    "osworld-local",
+    "minecraft",
+]
+
+# Requirements that cannot be satisfied on this host (2026-12-21).
+REQUIREMENTS = {
+    "mind2web2": [
+        "gated HF dataset osunlp/Mind2Web-2 (dev eval scripts 10개만 공개)",
+        "OPENAI_API_KEY for the official Agent-as-a-Judge scorer (run_eval.py)",
+    ],
+    "online-mind2web": [
+        "gated HF dataset osunlp/Online-Mind2Web",
+        "official WebJudge scorer command (registry status=not_started)",
+    ],
+    "osworld-v2.1": [
+        "gated task classes xlangai/osworld_v2_tasks",
+        "OSWorld v2.1 VM (no-VM 결정으로 공식 트랙 보류)",
+    ],
+    "minecraft": [
+        "MC-01..12 소유 테스트 미구현 (not_claimed, planned_test 24개)",
+        "continual-harness 환경 어댑터 (원본 포켓몬 스택)",
+    ],
+}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _latest_osworld_local() -> dict[str, Any]:
+    """Latest task_results per osworld-local scenario id."""
+    latest: dict[str, dict[str, Any]] = {}
+    for result in read_results():
+        if result.get("suite") == "osworld-local":
+            latest[result.get("task_id")] = result
+    return latest
+
+
+def _catalog_count(suite: str) -> int:
+    if suite == "osworld-local":
+        return len(load_scenarios())
+    return len(load_catalog(suite).get("tasks", []))
+
+
+def _capability_coverage(suite: str) -> dict[str, Any]:
+    ids = suite_task_ids(suite)
+    with_tags = 0
+    with_route = 0
+    for task_id in ids:
+        try:
+            tags = task_capability_tags(suite, task_id)
+        except KeyError:
+            tags = []
+        if tags:
+            with_tags += 1
+        if tags and routes_for_task(suite, task_id):
+            with_route += 1
+    return {"tasks": len(ids), "with_tags": with_tags, "with_route": with_route}
+
+
+def _step(name: str, status: str, **detail: Any) -> dict[str, Any]:
+    return {"name": name, "status": status, "detail": detail}
+
+
+def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    manifests = manifests or load_manifests()
+    manifest = manifests[suite]
+    steps: list[dict[str, Any]] = []
+
+    errors = validate_manifest(manifest)
+    steps.append(
+        _step("manifest", "failed" if errors else "passed", errors=errors, order=manifest.get("order"))
+    )
+
+    count = _catalog_count(suite)
+    steps.append(
+        _step(
+            "catalog",
+            "passed" if count else "failed",
+            count=count,
+            official=manifest.get("official"),
+            scoring_mode=manifest.get("scoring_mode"),
+        )
+    )
+
+    coverage = _capability_coverage(suite)
+    if suite == "osworld-v2.1":
+        # instruction gated -> capability tag stays "unclassified" by design.
+        cap_status = "expected_gap"
+    else:
+        cap_status = "passed" if coverage["with_route"] == coverage["tasks"] else "failed"
+    steps.append(_step("capability_route", cap_status, **coverage))
+
+    scorer = load_scorer_registry()["suites"][suite]
+    missing_env = missing_requirements(suite)
+    steps.append(
+        _step(
+            "scorer_registry",
+            "passed",
+            registry_status=scorer.get("status"),
+            entrypoint=scorer.get("entrypoint"),
+            missing_env=missing_env,
+            command_verified=bool(scorer.get("command")),
+        )
+    )
+
+    outcome = "blocked"
+    blocked_reason: str | None = None
+
+    if suite == "mind2web2":
+        cwd = Path(scorer.get("cwd", ""))
+        script = cwd / "run_eval.py" if str(cwd) else None
+        script_ok = bool(script and script.is_file())
+        steps.append(
+            _step(
+                "official_scorer_preflight",
+                "blocked" if missing_env or not script_ok else "passed",
+                script=str(script) if script else None,
+                script_exists=script_ok,
+                missing_env=missing_env,
+            )
+        )
+        blocked_reason = (
+            "missing OPENAI_API_KEY (official run_eval.py judge)" if missing_env else None
+        ) or ("gated dataset: answer/eval inputs are not available" if not script_ok else "gated dataset")
+        outcome = "blocked"
+
+    elif suite == "online-mind2web":
+        steps.append(
+            _step(
+                "official_scorer_preflight",
+                "blocked",
+                reason="WebJudge scorer command is not registered (status=not_started)",
+            )
+        )
+        blocked_reason = "official WebJudge scorer command not verified; gated dataset"
+        outcome = "blocked"
+
+    elif suite == "osworld-v2.1":
+        steps.append(
+            _step(
+                "official_task_runtime",
+                "blocked",
+                reason="official_on_hold_vm_required (gated task classes + VM)",
+            )
+        )
+        blocked_reason = "official_on_hold_vm_required: gated task classes + VM required"
+        outcome = "blocked"
+
+    elif suite == "osworld-local":
+        latest = _latest_osworld_local()
+        passed = sorted(tid for tid, res in latest.items() if res.get("status") == "passed")
+        failed = sorted(tid for tid, res in latest.items() if res.get("status") == "failed")
+        errored = sorted(tid for tid, res in latest.items() if res.get("status") == "error")
+        steps.append(
+            _step(
+                "internal_scenario_results",
+                "passed" if passed else "pending",
+                scenarios=count,
+                passed=passed,
+                failed=failed,
+                error=errored,
+                latest_run={tid: latest[tid].get("run_id") for tid in sorted(latest)},
+            )
+        )
+        if passed:
+            outcome = "executed"
+            blocked_reason = None
+        else:
+            outcome = "blocked"
+            blocked_reason = "no passed osworld-local scenario result in ledger/task_results.jsonl"
+
+    elif suite == "minecraft":
+        steps.append(
+            _step(
+                "mc_harness_contract",
+                "design_only",
+                contract="../premium-discount/contracts/benchmark_mc_harness_v1.json",
+                not_claimed="MC-01..MC-12",
+                planned_owner_tests=24,
+            )
+        )
+        outcome = "design_only"
+        blocked_reason = "MC-01..12 not_claimed (24 planned owner tests absent)"
+
+    return {
+        "suite": suite,
+        "order": manifest.get("order"),
+        "official": manifest.get("official"),
+        "scoring_mode": manifest.get("scoring_mode"),
+        "manifest_status": manifest.get("status"),
+        "outcome": outcome,
+        "blocked_reason": blocked_reason,
+        "requirements": REQUIREMENTS.get(suite, []),
+        "steps": steps,
+    }
+
+
+def run_all_procedures() -> dict[str, Any]:
+    """Run every suite's procedure in order and append one record to the ledger."""
+    from .nn_scenarios import verify_registry
+
+    manifests = load_manifests()
+    order = [suite for suite in PROCEDURE_ORDER if suite in manifests]
+    order += sorted(set(manifests) - set(order))
+    nn_report = verify_registry()
+    suites = [run_suite(suite, manifests) for suite in order]
+    record = {
+        "run_id": "benchproc-" + datetime.now().strftime("%Y%m%dT%H%M%S"),
+        "procedure": "benchmark_procedure_v1",
+        "created_at": _now(),
+        "order": order,
+        "nn_registry_ok": nn_report["ok"],
+        "nn_registry_families": len(nn_report["families"]),
+        "suites": suites,
+    }
+    PROCEDURE_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with PROCEDURE_LOG.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    return record
+
+
+def read_procedure_runs() -> list[dict[str, Any]]:
+    if not PROCEDURE_LOG.exists():
+        return []
+    return [
+        json.loads(line)
+        for line in PROCEDURE_LOG.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]

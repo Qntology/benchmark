@@ -17,3 +17,16 @@ pwsh -File scripts/setup_mind2web2.ps1
 - Python 3.14.6, uv 0.13.15, Node v24.18.0, cargo 1.97.1
 - EmbeddingGemma 모델: `C:\Users\HP\bench\models\embeddinggemma-2`
 - premium-discount-app (debug): `..\premium-discount\target\debug\premium-discount-app.exe`
+
+## N:N · 순차 절차
+
+```powershell
+python scripts\build_nn_scenario_registry.py   # contracts/nn_scenario_registry_v1.json 재생성
+python scripts\run_benchmark_procedures.py     # 4+1 suite 순차 precondition 실행 → ledger/procedure_runs.jsonl
+```
+
+- `build_nn_scenario_registry.py` — 세 프로젝트의 N:N 계약·시나리오에서 레지스트리를 만든다.
+- `run_benchmark_procedures.py` — manifest → catalog → capability → scorer preflight →
+  suite별 runtime precondition. blocked는 이유를 남기고 점수를 만들지 않는다.
+- OSWorld-local 실행: `python scripts\run_osworld_local_scenario01.py --device cuda`.
+- 검증: `python -m benchloop nn verify`, `python -m benchloop procedure`.

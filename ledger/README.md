@@ -1,6 +1,12 @@
 # ledger
 
 - `loop_cards.jsonl` — 루프 카드 원장(한 줄 = 한 루프). 스키마: `contracts/loop_card.schema.json`.
+  - 2026-12-21 첫 카드: `OSWL-01-L01` (osworld-local, HARNESS, LE-13, promoted,
+    hash `905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115`).
+- `task_results.jsonl` — per-task 결과 (schema: `contracts/task_result.schema.json`).
+  - 2026-12-21: `oswl01-20261221T170145` error(stack overflow) → `oswl01-20261221T170303` passed.
+- `procedure_runs.jsonl` — suite별 순차 절차 실행 기록 (`benchproc-20261221T170656`).
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
+- `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 
-2026-12-21 현재 정식 루프 카드(게이트 통과/실패 기록)는 없다. 첫 카드는 Mind2Web 2 baseline 이후에 기록한다.
+`python -m benchloop ledger verify`로 `loop_cards.jsonl` 해시 체인을 검증한다.
