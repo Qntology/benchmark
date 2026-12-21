@@ -1,7 +1,10 @@
 {
   "suite": "osworld-v2.1",
   "order": 3,
-  "status": "not_started",
+  "status": "official_on_hold_vm_required",
+  "official": true,
+  "objective": "leaderboard",
+  "vm_required": true,
   "scoring_mode": "native_official",
   "upstream": {
     "repo": "https://github.com/xlang-ai/OSWorld-V2",
@@ -20,5 +23,6 @@
   "blockers": [
     "needs x86_64 Linux + KVM host (laptop cannot)",
     "needs 31 self-hosted web apps + GitLab + gated assets"
-  ]
+  ],
+  "note": "공식 VM 트랙은 2026-12-21 결정으로 보류. 비공식 VM-less 트랙은 suites/osworld-local 참조."
 }

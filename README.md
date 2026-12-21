@@ -3,6 +3,18 @@
 비공개 벤치마크 루프 엔지니어링 저장소.
 실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 → 4) Minecraft**.
 
+## 목표 모드 (2026-12-21 사용자 결정)
+
+| suite | 목표 | VM | 비고 |
+| :--- | :--- | :--- | :--- |
+| Mind2Web 2 | 리더보드 (official) | 없음 | HF gated dataset·LLM 심판 필요 |
+| Online-Mind2Web v2 | 리더보드 (official) | 없음 | 라이브 브라우저·WebJudge(VLM) |
+| OSWorld 2.1 | **비공식 로컬 (official:false)** | **없음** | `suites/osworld-local/` — premium-discount app logic 기반 local scenario. 공식 OSWorld 아님 |
+| Minecraft | 리더보드 (official) | OS VM 없음(에뮬레이터) | 설계만 |
+
+- OSWorld 2.1은 공식 VM 트랙을 중단하고 **비공식 로컬 시나리오**로 진행한다. 공식 점수·리더보드 비교 불가.
+- 나머지 세 벤치마크는 리더보드 목적의 official 트랙이며 VM 없이 진행한다.
+
 ## 확정한 방향 (2026-12-21)
 
 1. **채점은 벤치마크 공식(native) 채점만 사용한다.** 이 저장소는 자체 Tri-Modal Evaluator(L1/L2/L3)를 1차 점수로 쓰지 않는다.
@@ -28,7 +40,7 @@
 - WSL: uv 0.14.0. `~/bench/Mind2Web-2` clone @ `1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee`; `uv sync` 완료; patchright Chromium 설치.
 - `osunlp/Mind2Web-2` HF dataset: `gated=auto`, 무인증 401 → dev eval script 10개만 있고 task CSV/전체 130과제 스크립트 없음.
 - LLM API 키 없음. Ollama 미설치. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
-- Online-Mind2Web v2 / OSWorld v2.1 / Minecraft: 미착수.
+- Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류, `suites/osworld-local/` 시나리오 설계 시작.
 
 ## 구조
 

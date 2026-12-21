@@ -2,6 +2,9 @@
   "suite": "minecraft",
   "order": 4,
   "status": "design_only",
+  "official": true,
+  "objective": "leaderboard",
+  "vm_required": false,
   "scoring_mode": "native_official",
   "eval_reference_date": "2026-12-21",
   "notes": "MC-01..MC-12 not_claimed; no harness implementation; no upstream clone"

@@ -2,6 +2,9 @@
   "suite": "mind2web2",
   "order": 1,
   "status": "dev_pilot_ready",
+  "official": true,
+  "objective": "leaderboard",
+  "vm_required": false,
   "scoring_mode": "native_official",
   "upstream": {
     "repo": "https://github.com/OSU-NLP-Group/Mind2Web-2",
