@@ -59,6 +59,13 @@ def main(argv: list[str] | None = None) -> int:
     leaderboard_parser.add_argument("--json", action="store_true")
     leaderboard_parser.add_argument("--run", action="store_true", help="append #1-target loop records to ledger")
 
+    qualify_parser = sub.add_parser(
+        "qualify", help="local leaderboard qualification score (NOT an official score)"
+    )
+    qualify_parser.add_argument("suite", nargs="?")
+    qualify_parser.add_argument("--json", action="store_true")
+    qualify_parser.add_argument("--run", action="store_true", help="evaluate all suites in order and append to ledger")
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -210,6 +217,26 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"{row['suite']:<16} metric={row['metric']:<18} target={row['target']:<8} "
                 f"leader={row['leader']:<28} our_best={our:<8} gap={gap:<8} state={row['state']}"
+            )
+        return 0
+
+    if args.command == "qualify":
+        from .local_scoring import local_qualification_report, run_all_qualifications
+
+        if args.run:
+            run = run_all_qualifications()
+            rows = run["suites"]
+            print(f"run_id={run['run_id']} official_leaderboard=False")
+        else:
+            rows = local_qualification_report(args.suite)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            return 0
+        for row in rows:
+            print(
+                f"{row['suite']:<16} local_score={row['local_qualification_score']:<6} "
+                f"target={row['target_value']:<6} qualified={row['qualified']} "
+                f"checks={row['checks_passed']}/{row['checks_total']}"
             )
         return 0
 

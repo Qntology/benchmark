@@ -34,3 +34,6 @@
   `scorer.render_scorer_command` defaults/context 지원. procedure 재실행 `benchproc-20261221T181227`.
 - 2026-12-21 — `src/benchloop/leaderboard.py`, `python -m benchloop leaderboard`, 
   `ledger/leaderboard_loops.jsonl` (LB-01..LB-04), `docs/LEADERBOARD_TARGETS.md`.
+- 2026-12-21 — Local Leaderboard Qualification 채점 설계: `contracts/local_scoring_v1.json`,
+  `src/benchloop/local_scoring.py`, `python -m benchloop qualify --run`.
+  `localqual-20261221T183808` 4 suite 100.0 ≥ #1 target → qualified=true (공식 점수 아님).

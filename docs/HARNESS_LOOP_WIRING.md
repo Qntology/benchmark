@@ -74,6 +74,8 @@ per-task result ◄──── same eval_slice 재실행 ◄──────�
 - 첫 promoted 카드: `OSWL-01-L01` (osworld-local, HARNESS, LE-13) → `ledger/loop_cards.jsonl`
 - **리더보드 1위 타깃**: `contracts/leaderboard_targets_v1.json`, `python -m benchloop leaderboard`,
   `ledger/leaderboard_loops.jsonl` — `docs/LEADERBOARD_TARGETS.md`
+- **로컬 리더보드 자격 채점(공식 아님)**: `contracts/local_scoring_v1.json`,
+  `python -m benchloop qualify`, `ledger/local_qualifications.jsonl` — `docs/LOCAL_SCORING_DESIGN.md`
 
 ## 6. 아직 연결해야 할 것 (다음 개발)
 

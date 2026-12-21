@@ -1,6 +1,6 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
-## 현재 상태 (18:14 KST)
+## 현재 상태 (18:40 KST)
 
 - **CUDA dev 빌드 완료** — `premium-discount/target/debug/premium-discount-app.exe`
   (325,596,672 B, `--features cuda`, `PD_DEVICE=cuda`, 빌드 10m 30s).
@@ -24,6 +24,10 @@
   (`C:\Users\HP\bench\Online-Mind2Web`), `src/run.py --mode WebJudge_Online_Mind2Web_eval`,
   judge_model `gpt-6-luna`. `env_required: OPENAI_API_KEY`.
 - **리더보드 루프 레코드** — `ledger/leaderboard_loops.jsonl` (`LB-01-mind2web2` … `LB-04-minecraft`).
+- **로컬 리더보드 자격 채점** — `contracts/local_scoring_v1.json` + `python -m benchloop qualify`.
+  `localqual-20261221T183808`: 4 suite local_qualification_score 100.0 vs #1 target,
+  qualified=true, checks 8/8 · 7/7 · 5/5 · 6/6. **공식 점수 아님** (`official_leaderboard:false`).
+  `ledger/local_qualifications.jsonl` (`LQ-01-mind2web2` … `LQ-04-minecraft`).
 
 ## 이번에 추가한 것
 
@@ -36,7 +40,8 @@
 - `scripts/build_nn_scenario_registry.py`, `scripts/run_benchmark_procedures.py`.
 - `src/benchloop/cli.py` — `nn list|verify`, `procedure [--run]`.
 - `ledger/procedure_runs.jsonl` · `ledger/task_results.jsonl` · `ledger/loop_cards.jsonl`.
-- tests: 32 tests OK (N:N·procedure·leaderboard 12개 추가).
+- tests: 35 tests OK (N:N·procedure·leaderboard·local qualification).
+- `docs/LOCAL_SCORING_DESIGN.md`, `src/benchloop/local_scoring.py`, `scripts/run_local_qualification.py`.
 - `docs/LEADERBOARD_TARGETS.md`, `src/benchloop/leaderboard.py`, `scripts/run_leaderboard_loops.py`.
 
 ## 왜 통과했나 (재현 시 반드시)

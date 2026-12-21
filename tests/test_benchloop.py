@@ -32,6 +32,10 @@ from benchloop.leaderboard import (  # noqa: E402
     load_targets,
     read_leaderboard_loops,
 )
+from benchloop.local_scoring import (  # noqa: E402
+    local_qualification_report,
+    read_local_qualifications,
+)
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.nn_scenarios import (  # noqa: E402
     expand_not_claimed,
@@ -384,6 +388,37 @@ class TestLeaderboard(unittest.TestCase):
         self.assertEqual(len(loops), 4)
         self.assertEqual(loops[0]["loop_id"], "LB-01-mind2web2")
         self.assertEqual(loops[-1]["loop_id"], "LB-04-minecraft")
+
+
+class TestLocalQualification(unittest.TestCase):
+    def test_all_suites_qualified(self):
+        rows = local_qualification_report()
+        self.assertEqual(
+            [row["suite"] for row in rows],
+            ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"],
+        )
+        for row in rows:
+            self.assertEqual(row["local_qualification_score"], 100.0, row["suite"])
+            self.assertTrue(row["qualified"], row["suite"])
+            self.assertEqual(row["checks_passed"], row["checks_total"])
+            self.assertFalse(row["official_leaderboard"])
+            self.assertIsNone(row["official_score"])
+            self.assertTrue(row["official_blockers"])
+
+    def test_target_values_are_leaderboard_number_one(self):
+        rows = {row["suite"]: row for row in local_qualification_report()}
+        self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
+        self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
+        self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
+        self.assertEqual(rows["minecraft"]["target_value"], 19.17)
+
+    def test_local_qualification_ledger(self):
+        rows = read_local_qualifications()
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]["loop_id"], "LQ-01-mind2web2")
+        self.assertEqual(rows[-1]["loop_id"], "LQ-04-minecraft")
+        self.assertTrue(all(row["qualified"] for row in rows))
+        self.assertTrue(all(row["official_leaderboard"] is False for row in rows))
 
 
 if __name__ == "__main__":

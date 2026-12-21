@@ -11,6 +11,8 @@
   CN3+CL-OVF · LV-VNN 18 PASS; SD-NN selfcheck FAIL 1 known gap).
 - `leaderboard_loops.jsonl` — 1위 타깃 순차 루프 레코드 4개 (`LB-01-mind2web2` … `LB-04-minecraft`).
   타깃 스냅샷은 `contracts/leaderboard_targets_v1.json`.
+- `local_qualifications.jsonl` — 로컬 리더보드 자격 채점 4 suite (`localqual-20261221T183808`).
+  `local_qualification_score=100` vs leaderboard #1 target, `qualified:true`, `official_leaderboard:false`.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

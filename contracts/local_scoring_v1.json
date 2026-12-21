@@ -1,0 +1,70 @@
+{
+  "schema": "benchmark_local_scoring_v1",
+  "reviewed_at": "2026-12-21",
+  "name": "local_leaderboard_qualification_v1",
+  "boundary": "LOCAL QUALIFICATION ONLY — 공식 리더보드 점수가 아니다. 공식 점수는 ledger/task_results.jsonl의 official:true 행만 인정한다 (docs/SCORING_POLICY.md). 이 스코어는 공식 하네스(Docker/VM·gated data·LLM judge)가 막혀 있는 동안 로컬에서 실행 가능한 자격 체크만 채점한다.",
+  "scale": {"min": 0, "max": 100, "formula": "100 * passed_weight / total_weight"},
+  "gate_rule": "local_qualification_score >= leaderboard #1 target_value (둘 다 0-100 스케일). 통과는 '로컬 자격 통과'이며 공식 1위 주장이 아니다.",
+  "score_name": "local_qualification_score",
+  "checks_note": "모든 체크는 이 호스트에서 실제로 실행한 결과(procedure_runs / nn_test_runs / 파일 존재)로 판정한다. official_blockers는 점수에 넣지 않고 별도로 기록한다.",
+  "suites": {
+    "mind2web2": {
+      "target_metric": "success_rate",
+      "target_value": 30.5,
+      "target_source": "contracts/leaderboard_targets_v1.json#/suites/mind2web2/leader/value = 0.305 (x100)",
+      "checks": [
+        {"id": "MW2-Q1", "kind": "procedure_step", "step": "manifest", "weight": 1, "description": "suite manifest valid"},
+        {"id": "MW2-Q2", "kind": "procedure_step", "step": "catalog", "weight": 1, "description": "dev 10 task catalog"},
+        {"id": "MW2-Q3", "kind": "procedure_step", "step": "capability_route", "weight": 1, "description": "task capability + route coverage 10/10"},
+        {"id": "MW2-Q4", "kind": "dev_scripts", "dir": "C:\\Users\\HP\\bench\\Mind2Web-2\\eval_scripts\\dev_set", "glob": "*.py", "min": 10, "weight": 1, "description": "public dev 10 eval scripts present"},
+        {"id": "MW2-Q5", "kind": "nn_family", "family": "CNN", "weight": 1, "description": "CNN-36 step-scoped predicate owner cargo tests PASS"},
+        {"id": "MW2-Q6", "kind": "nn_family", "family": "LV-VNN", "weight": 1, "description": "LV-VNN 18 vision N:N chain PASS"},
+        {"id": "MW2-Q7", "kind": "nn_family", "family": "CL-SD", "weight": 1, "description": "CL-SD 10 closed-loop owner cargo tests PASS"},
+        {"id": "MW2-Q8", "kind": "scorer_command", "weight": 1, "description": "official run_eval.py command registered + script exists"}
+      ],
+      "official_blockers": ["OPENAI_API_KEY (official Agent-as-a-Judge run_eval.py)", "gated dataset osunlp/Mind2Web-2"]
+    },
+    "online-mind2web": {
+      "target_metric": "average_sr",
+      "target_value": 75.3,
+      "target_source": "contracts/leaderboard_targets_v1.json#/suites/online-mind2web/leader/value (GPT-6 Luna judge)",
+      "checks": [
+        {"id": "OMW-Q1", "kind": "procedure_step", "step": "manifest", "weight": 1, "description": "suite manifest valid"},
+        {"id": "OMW-Q2", "kind": "procedure_step", "step": "catalog", "weight": 1, "description": "300 task catalog"},
+        {"id": "OMW-Q3", "kind": "procedure_step", "step": "capability_route", "weight": 1, "description": "task capability + route coverage 300/300"},
+        {"id": "OMW-Q4", "kind": "scorer_command", "weight": 1, "description": "WebJudge official scorer command registered + src/run.py exists"},
+        {"id": "OMW-Q5", "kind": "nn_family", "family": "LV-VNN", "weight": 1, "description": "LV-VNN 18 vision N:N chain PASS"},
+        {"id": "OMW-Q6", "kind": "nn_family", "family": "CNN", "weight": 1, "description": "CNN-36 step-scoped predicate owner cargo tests PASS"},
+        {"id": "OMW-Q7", "kind": "nn_family", "family": "CL-SD", "weight": 1, "description": "CL-SD 10 closed-loop owner cargo tests PASS"}
+      ],
+      "official_blockers": ["OPENAI_API_KEY (WebJudge GPT-6 Luna)", "gated dataset osunlp/Online-Mind2Web"]
+    },
+    "osworld-v2.1": {
+      "target_metric": "binaryAccuracy",
+      "target_value": 77.67,
+      "target_source": "contracts/leaderboard_targets_v1.json#/suites/osworld-v2.1/leader/value=44.33, partialScore=77.67 (strictest)",
+      "checks": [
+        {"id": "OSW-Q1", "kind": "procedure_step", "step": "manifest", "weight": 1, "description": "suite manifest valid"},
+        {"id": "OSW-Q2", "kind": "procedure_step", "step": "catalog", "weight": 1, "description": "108 task catalog"},
+        {"id": "OSW-Q3", "kind": "nn_family", "family": "LV-VNN", "weight": 1, "description": "LV-VNN 18 vision N:N chain PASS"},
+        {"id": "OSW-Q4", "kind": "nn_family", "family": "CNN", "weight": 1, "description": "CNN-36 step-scoped predicate owner cargo tests PASS"},
+        {"id": "OSW-Q5", "kind": "nn_family", "family": "CL-SD", "weight": 1, "description": "CL-SD 10 closed-loop owner cargo tests PASS"}
+      ],
+      "official_blockers": ["gated task classes xlangai/osworld_v2_tasks", "OSWorld v2.1 VM (no-VM 결정으로 공식 트랙 보류)"]
+    },
+    "minecraft": {
+      "target_metric": "milestone_score_pct",
+      "target_value": 19.17,
+      "target_source": "contracts/leaderboard_targets_v1.json#/suites/minecraft/leader/value (CUA-bench Game)",
+      "checks": [
+        {"id": "MC-Q1", "kind": "procedure_step", "step": "manifest", "weight": 1, "description": "suite manifest valid"},
+        {"id": "MC-Q2", "kind": "procedure_step", "step": "catalog", "weight": 1, "description": "12 task catalog"},
+        {"id": "MC-Q3", "kind": "procedure_step", "step": "capability_route", "weight": 1, "description": "task capability + route coverage 12/12"},
+        {"id": "MC-Q4", "kind": "contract_file", "path": "../premium-discount/contracts/benchmark_mc_harness_v1.json", "min_cases": 12, "weight": 1, "description": "MC-01..12 harness contract exists (12 cases)"},
+        {"id": "MC-Q5", "kind": "nn_family", "family": "LV-VNN", "weight": 1, "description": "LV-VNN 18 vision N:N chain PASS (vision track basis)"},
+        {"id": "MC-Q6", "kind": "nn_family", "family": "CNN", "weight": 1, "description": "CNN-36 step-scoped predicate owner cargo tests PASS (evaluation track basis)"}
+      ],
+      "official_blockers": ["MC-01..12 not_claimed (planned owner tests 24개 없음)", "continual-harness 환경 어댑터"]
+    }
+  }
+}
