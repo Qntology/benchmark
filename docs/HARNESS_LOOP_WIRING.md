@@ -72,6 +72,8 @@ per-task result ◄──── same eval_slice 재실행 ◄──────�
 - **순차 절차 실행**: `src/benchloop/procedure.py`, `python -m benchloop procedure --run`
   → `ledger/procedure_runs.jsonl` (blocked 이유를 남기고 점수를 만들지 않음)
 - 첫 promoted 카드: `OSWL-01-L01` (osworld-local, HARNESS, LE-13) → `ledger/loop_cards.jsonl`
+- **리더보드 1위 타깃**: `contracts/leaderboard_targets_v1.json`, `python -m benchloop leaderboard`,
+  `ledger/leaderboard_loops.jsonl` — `docs/LEADERBOARD_TARGETS.md`
 
 ## 6. 아직 연결해야 할 것 (다음 개발)
 

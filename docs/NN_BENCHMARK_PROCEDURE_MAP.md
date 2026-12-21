@@ -51,7 +51,7 @@ python -m benchloop procedure --run   # 4+1 suite 순차 실행
 
 ### 2.2 Online-Mind2Web v2 — official, 300
 
-이번 실행 상태: **blocked** — official scorer registry `not_started` (command 없음),
+이번 실행 상태: **blocked** — WebJudge scorer 등록(commit 1a8db93) 후 `missing OPENAI_API_KEY`,
 dataset gated. 정적: manifest OK · catalog 300 · capability_route 300/300.
 
 | 절차 단계 | N:N | 프로젝트 | lever / route | 근거 | 상태 |
@@ -104,12 +104,12 @@ append했다.
 | evaluation | MC-05..08 | premium-discount `eval`·`nav`·`trial` (LE-05/06 / `MC-RUST-02`) |
 | isolation_distill | MC-09..12 | premium-discount `vision-eval`·`distill` (LE-08 / `MC-RUST-03`) |
 
-## 3. 순차 실행 결과 (2026-12-21, `benchproc-20261221T171403`)
+## 3. 순차 실행 결과 (2026-12-21, `benchproc-20261221T181227`)
 
 | 순서 | suite | outcome | 근거 |
 | ---: | :--- | :--- | :--- |
 | 1 | mind2web2 | blocked | `missing OPENAI_API_KEY`; gated dataset |
-| 2 | online-mind2web | blocked | WebJudge command not registered; gated dataset |
+| 2 | online-mind2web | blocked | WebJudge scorer registered; missing OPENAI_API_KEY; gated dataset |
 | 3 | osworld-v2.1 | blocked | official_on_hold_vm_required (gated + VM) |
 | 3 | osworld-local | executed | OSWL-01 passed (`oswl01-20261221T170303`), 1/7 |
 | 4 | minecraft | design_only | MC-01..12 not_claimed (24 planned owner tests absent) |

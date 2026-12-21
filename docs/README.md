@@ -16,6 +16,7 @@
 | `NN_TEST_SCENARIOS.md` | 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리 (2026-12-21) |
 | `NN_BENCHMARK_PROCEDURE_MAP.md` | N:N 시나리오 → suite별 벤치마크 절차 대입 |
 | `PROCEDURE_RUN_2026-12-21.md` | 순차 절차 실행 기록 (OSWL-01 passed, 나머지 blocked/design_only) |
+| `LEADERBOARD_TARGETS.md` | 리더보드 1위 타깃 스냅샷(Mind2Web2/OMW/OSWorld v2.1/Minecraft)과 1위 달성 루프 |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

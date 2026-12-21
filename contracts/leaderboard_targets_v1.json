@@ -1,0 +1,123 @@
+{
+  "schema": "benchmark_leaderboard_targets_v1",
+  "reviewed_at": "2026-12-21",
+  "note": "2026-12-21에 공개 리더보드에서 조회한 1위 스냅샷. target = 리더보드 기본 뷰의 1위(비-인간) 점수. 우리 공식 점수는 여기 저장하지 않고 ledger/task_results.jsonl에서 읽는다 (python -m benchloop leaderboard).",
+  "suites": {
+    "mind2web2": {
+      "leaderboard_url": "https://osu-nlp-group.github.io/Mind2Web-2/#leaderboard",
+      "data_url": "https://osu-nlp-group.github.io/Mind2Web-2/leaderboard_data.json",
+      "retrieved_at": "2026-12-21",
+      "scope": "private test set 120 tasks; Human is a reference row (not ranked)",
+      "primary_metric": "success_rate",
+      "primary_metric_label": "Success Rate",
+      "metric_unit": "fraction",
+      "metric_direction": "higher_is_better",
+      "leader": {
+        "name": "QUEST-35B",
+        "value": 0.305,
+        "date": "2026-05-17",
+        "partial_completion": 0.548,
+        "pass3": 0.454
+      },
+      "leaders_by_metric": {
+        "success_rate": {"name": "QUEST-35B", "value": 0.305, "date": "2026-05-17"},
+        "partial_completion": {"name": "Tencent Youtu Deep Research", "value": 0.60, "date": "2025-10-23"},
+        "pass3": {"name": "QUEST-35B", "value": 0.454, "date": "2026-05-17"}
+      },
+      "top5_by_primary_metric": [
+        {"name": "QUEST-35B", "value": 0.305, "date": "2026-05-17"},
+        {"name": "OpenAI Deep Research", "value": 0.28, "date": "2025-06-26"},
+        {"name": "Tencent Youtu Deep Research", "value": 0.27, "date": "2025-10-23"},
+        {"name": "Grok DeeperSearch", "value": 0.27, "date": "2025-06-26"},
+        {"name": "TongAgents", "value": 0.2501, "date": "2026-02-11"}
+      ],
+      "human_reference": {"partial_completion": 0.79, "success_rate": 0.54, "pass3": 0.83},
+      "blocked_by": ["OPENAI_API_KEY (official Agent-as-a-Judge run_eval.py)", "gated dataset osunlp/Mind2Web-2"]
+    },
+    "online-mind2web": {
+      "leaderboard_url": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard",
+      "data_url": "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard/resolve/main/auto_gpt6-luna_Mind2Web-Online%20-%20Leaderboard_data.csv",
+      "retrieved_at": "2026-12-21",
+      "scope": "300 tasks; Auto Evaluation tab, GPT-6 Luna judge (o4-mini retired 2026-10-23)",
+      "judge": "GPT-6 Luna (WebJudge replacement backbone)",
+      "primary_metric": "average_sr",
+      "primary_metric_label": "Average SR",
+      "metric_unit": "percent",
+      "metric_direction": "higher_is_better",
+      "leader": {
+        "name": "MolmoWeb2",
+        "model": "MolmoWeb2-27B",
+        "organization": "Allen AI",
+        "value": 75.3,
+        "easy": 85.0,
+        "medium": 76.6,
+        "hard": 63.3,
+        "date": "2026-12-02",
+        "verified": true
+      },
+      "top3_by_primary_metric": [
+        {"name": "MolmoWeb2", "value": 75.3, "date": "2026-12-02"},
+        {"name": "Operator", "value": 50.3, "date": "2026-11-01"},
+        {"name": "Claude Computer Use 3.7 (w/o thinking)", "value": 46.0, "date": "2026-11-01"}
+      ],
+      "legacy_o4_mini_leader": {"name": "Hark Handoff", "value": 95.3, "date": "2026-08-04"},
+      "human_evaluation_leader": {"name": "Hark Handoff", "value": 97.7, "date": "2026-08-04"},
+      "blocked_by": ["OPENAI_API_KEY (WebJudge GPT-6 Luna)", "gated dataset osunlp/Online-Mind2Web"]
+    },
+    "osworld-v2.1": {
+      "leaderboard_url": "https://osworld-v2.xlang.ai/#leaderboard",
+      "data_url": "https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json",
+      "retrieved_at": "2026-12-21",
+      "scope": "OSWorld 2.1, datasetScope=full, stepBudget=500, modelScope=e2e (leaderboard default view), releaseVersion=all",
+      "primary_metric": "binaryAccuracy",
+      "primary_metric_label": "Binary accuracy",
+      "metric_unit": "percent",
+      "metric_direction": "higher_is_better",
+      "leader": {
+        "name": "Claude Opus 5",
+        "reasoning": "max",
+        "toolSetting": "batch tool",
+        "stepBudget": 500,
+        "releaseVersion": "v2.1",
+        "value": 44.33,
+        "partialScore": 77.67,
+        "official": true
+      },
+      "leaders_by_metric": {
+        "binaryAccuracy": {"name": "Claude Opus 5", "reasoning": "max", "value": 44.33},
+        "partialScore": {"name": "Claude Opus 5", "reasoning": "max", "value": 77.67}
+      },
+      "top5_by_primary_metric": [
+        {"name": "Claude Opus 5", "reasoning": "max", "value": 44.33, "partialScore": 77.67},
+        {"name": "MuseSpark 1.3", "reasoning": "max", "value": 39.25, "partialScore": 69.56},
+        {"name": "Claude Opus 5", "reasoning": "high", "value": 36.89, "partialScore": 68.92},
+        {"name": "Claude Opus 5", "reasoning": "xhigh", "value": 33.33, "partialScore": 73.11},
+        {"name": "Claude Opus 5", "reasoning": "medium", "value": 33.01, "partialScore": 64.85}
+      ],
+      "notes": "modelScope=all(agent 포함)에서는 NOCA w/ Claude Opus 5.5 44.44/83.0(official=false), Darwinx w/ Claude Opus 4.8 44.44/75.97(official=null)가 더 높다. 공식(verified) 1위는 Claude Opus 5 max. offline scope 1위는 Claude Opus 5 max 48.65/79.2.",
+      "blocked_by": ["gated task classes xlangai/osworld_v2_tasks", "OSWorld v2.1 VM (no-VM 결정으로 공식 트랙 보류)"]
+    },
+    "minecraft": {
+      "leaderboard_url": null,
+      "source": "docs/마인크래프트 벤치마크 설계.md §2.2 (2026-12-21 스냅샷)",
+      "retrieved_at": "2026-12-21",
+      "scope": "CUA-bench Game (Vals AI) Minecraft 13-step milestone ladder, 100점 배점",
+      "primary_metric": "milestone_score_pct",
+      "primary_metric_label": "CUA-bench Game Minecraft milestone score",
+      "metric_unit": "percent",
+      "metric_direction": "higher_is_better",
+      "leader": {"name": "GPT-6 Astra", "value": 19.17, "date": "2026-10-13"},
+      "top3_by_primary_metric": [
+        {"name": "GPT-6 Astra", "value": 19.17, "date": "2026-10-13"},
+        {"name": "Claude Opus 5.5", "value": 14.0},
+        {"name": "Claude Fable 5.1", "value": 13.17}
+      ],
+      "other_references": [
+        {"suite": "minecraftbench.com", "leader": "Claude Opus 5.5 (max)", "metric": "네더 진입", "value": 2.0},
+        {"suite": "LiveCraft", "leader": "Claude Opus 5.5", "metric": "stage mean / 10.8 Lite", "value": 30.3}
+      ],
+      "notes": "단일 공식 리더보드는 없다. 우리 MC-01..12(contracts/benchmark_mc_harness_v1.json)는 내부 하네스 계약이며 리더보드 제출용이 아니다. 현재 design_only / not_claimed.",
+      "blocked_by": ["MC-01..12 not_claimed (planned owner tests 24개 없음)", "continual-harness 환경 어댑터"]
+    }
+  }
+}

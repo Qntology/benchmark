@@ -22,12 +22,36 @@
       "notes": "Answer file must exist at answers/<agent_name>/<task_id>/answer_1.md. LLM judge is required."
     },
     "online-mind2web": {
-      "entrypoint": null,
+      "entrypoint": "src/run.py",
       "repo": "OSU-NLP-Group/Online-Mind2Web",
-      "command": null,
-      "env_required": [],
-      "status": "not_started",
-      "notes": "WebJudge official scorer; command not verified because dataset/repo setup is not started."
+      "commit": "1a8db93168d5d7870402b7f453160e1c557153c8",
+      "cwd": "C:\\Users\\HP\\bench\\Online-Mind2Web",
+      "command": [
+        "python",
+        "src/run.py",
+        "--mode",
+        "WebJudge_Online_Mind2Web_eval",
+        "--model",
+        "{judge_model}",
+        "--trajectories_dir",
+        "{trajectories_dir}",
+        "--api_key",
+        "{api_key}",
+        "--output_path",
+        "{output_path}",
+        "--score_threshold",
+        "3",
+        "--num_worker",
+        "1"
+      ],
+      "defaults": {
+        "judge_model": "gpt-6-luna",
+        "trajectories_dir": "C:\\Users\\HP\\bench\\Online-Mind2Web\\data\\trajectories",
+        "output_path": "C:\\Users\\HP\\bench\\Online-Mind2Web\\data\\eval_results"
+      },
+      "env_required": ["OPENAI_API_KEY"],
+      "status": "blocked_gated",
+      "notes": "WebJudge official scorer (src/run.py --mode WebJudge_Online_Mind2Web_eval). GPT-6 Luna is the recommended backbone after o4-mini retired (README WebJudge Model Update). Reads <trajectories_dir>/<task_id>/result.json (online-mind2web-v2 schema supported)."
     },
     "osworld-v2.1": {
       "entrypoint": "Task.evaluate()",

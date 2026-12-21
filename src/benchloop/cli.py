@@ -54,6 +54,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     procedure_parser.add_argument("--run", action="store_true", help="run all suites and append a record")
 
+    leaderboard_parser = sub.add_parser("leaderboard", help="show #1 leaderboard targets and our gap")
+    leaderboard_parser.add_argument("suite", nargs="?")
+    leaderboard_parser.add_argument("--json", action="store_true")
+    leaderboard_parser.add_argument("--run", action="store_true", help="append #1-target loop records to ledger")
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -187,6 +192,25 @@ def main(argv: list[str] | None = None) -> int:
         for suite in record["suites"]:
             reason = suite.get("blocked_reason") or ""
             print(f"  {suite['suite']:<16} outcome={suite['outcome']:<12} {reason}")
+        return 0
+
+    if args.command == "leaderboard":
+        from .leaderboard import append_leaderboard_loops, leaderboard_report
+
+        if args.run:
+            records = append_leaderboard_loops()
+            print(f"appended {len(records)} leaderboard loop records")
+        rows = leaderboard_report(args.suite)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            return 0
+        for row in rows:
+            our = "none" if row["our_best"] is None else f"{row['our_best']}"
+            gap = "-" if row["gap"] is None else f"{row['gap']}"
+            print(
+                f"{row['suite']:<16} metric={row['metric']:<18} target={row['target']:<8} "
+                f"leader={row['leader']:<28} our_best={our:<8} gap={gap:<8} state={row['state']}"
+            )
         return 0
 
     if args.command == "ledger":

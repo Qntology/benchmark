@@ -24,12 +24,21 @@ def scorer_entry(suite: str, path: Path | str | None = None) -> dict[str, Any]:
     return registry["suites"][suite]
 
 
-def render_scorer_command(suite: str, *, agent_name: str, task_id: str) -> list[str]:
+def render_scorer_command(
+    suite: str,
+    *,
+    agent_name: str,
+    task_id: str,
+    context: dict[str, Any] | None = None,
+) -> list[str]:
     entry = scorer_entry(suite)
     command = entry.get("command")
     if not command:
         raise ValueError(f"no command registered for {suite} (status={entry.get('status')})")
-    values = {"agent_name": agent_name, "task_id": task_id}
+    values: dict[str, Any] = {"agent_name": agent_name, "task_id": task_id}
+    values.update(entry.get("defaults") or {})
+    if context:
+        values.update(context)
     return [part.format(**values) for part in command]
 
 
@@ -45,11 +54,16 @@ def run_official_scorer(
     task_id: str,
     cwd: str | Path | None = None,
     env: dict[str, str] | None = None,
+    context: dict[str, Any] | None = None,
     timeout: float = 1800.0,
 ) -> dict[str, Any]:
     entry = scorer_entry(suite)
-    argv = render_scorer_command(suite, agent_name=agent_name, task_id=task_id)
-    missing = missing_requirements(suite, env)
+    environment = env if env is not None else os.environ
+    missing = missing_requirements(suite, environment)
+    values: dict[str, Any] = dict(context or {})
+    if "api_key" not in values:
+        values["api_key"] = environment.get("OPENAI_API_KEY") or "<OPENAI_API_KEY>"
+    argv = render_scorer_command(suite, agent_name=agent_name, task_id=task_id, context=values)
     if missing:
         return {
             "suite": suite,

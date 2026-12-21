@@ -1,6 +1,6 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
-## 현재 상태 (17:07 KST)
+## 현재 상태 (18:14 KST)
 
 - **CUDA dev 빌드 완료** — `premium-discount/target/debug/premium-discount-app.exe`
   (325,596,672 B, `--features cuda`, `PD_DEVICE=cuda`, 빌드 10m 30s).
@@ -10,12 +10,20 @@
   - `editbin /STACK:33554432` 적용 후 통과.
 - **loop card `OSWL-01-L01`** — owner_layer HARNESS, lever LE-13, gate promoted,
   ledger_hash `905d0254…c115`, `ledger verify` OK.
-- **순차 절차 실행 `benchproc-20261221T171403`** —
+- **순차 절차 실행 `benchproc-20261221T181227`** —
   mind2web2 blocked → online-mind2web blocked → osworld-v2.1 blocked →
   osworld-local executed → minecraft design_only.
 - **N:N 레지스트리** — `python -m benchloop nn verify` OK (8 families, WARN 2 = CN3 path drift).
 - **N:N 소유 cargo 테스트** — CNN 8 · CL-SD 42 · CN3+CL-OVF(cargo_executed) · LV-VNN 18
   (Tier 0 air-gap 포함) 전부 PASS.
+- **리더보드 1위 타깃** — `contracts/leaderboard_targets_v1.json`, `python -m benchloop leaderboard`.
+  mind2web2 QUEST-35B 0.305 · online-mind2web MolmoWeb2 75.3%(GPT-6 Luna) ·
+  osworld-v2.1 Claude Opus 5 max 44.33%/77.67% · minecraft GPT-6 Astra 19.17%.
+  우리 공식 점수는 아직 없음(no_official_score) — blocked.
+- **Online-Mind2Web WebJudge scorer 등록** — `OSU-NLP-Group/Online-Mind2Web` commit `1a8db93`
+  (`C:\Users\HP\bench\Online-Mind2Web`), `src/run.py --mode WebJudge_Online_Mind2Web_eval`,
+  judge_model `gpt-6-luna`. `env_required: OPENAI_API_KEY`.
+- **리더보드 루프 레코드** — `ledger/leaderboard_loops.jsonl` (`LB-01-mind2web2` … `LB-04-minecraft`).
 
 ## 이번에 추가한 것
 
@@ -28,7 +36,8 @@
 - `scripts/build_nn_scenario_registry.py`, `scripts/run_benchmark_procedures.py`.
 - `src/benchloop/cli.py` — `nn list|verify`, `procedure [--run]`.
 - `ledger/procedure_runs.jsonl` · `ledger/task_results.jsonl` · `ledger/loop_cards.jsonl`.
-- tests: 27 tests OK (N:N·procedure 7개 추가).
+- tests: 32 tests OK (N:N·procedure·leaderboard 12개 추가).
+- `docs/LEADERBOARD_TARGETS.md`, `src/benchloop/leaderboard.py`, `scripts/run_leaderboard_loops.py`.
 
 ## 왜 통과했나 (재현 시 반드시)
 
@@ -46,9 +55,10 @@
 
 ## 바로 다음 단계
 
+0. 1위 타깃: `docs/LEADERBOARD_TARGETS.md` §6 — OPENAI_API_KEY + gated dataset 해제 → baseline → 1위.
 1. OSWL-02..07 — `suites/osworld-local/scenarios.json` status는 아직 pending.
 2. mind2web2 — `OPENAI_API_KEY` + gated dataset (`osunlp/Mind2Web-2`).
-3. online-mind2web — WebJudge official scorer command 등록·검증 + gated dataset.
+3. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; OPENAI_API_KEY + gated dataset 필요.
 4. osworld-v2.1 — gated task class + VM (no-VM 결정으로 보류).
 5. minecraft — MC-01..12 not_claimed (planned owner tests 24개).
 6. louis-vision / logis-center adapter binary — 아직 planned.

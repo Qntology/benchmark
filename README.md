@@ -46,9 +46,11 @@
 - LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
 - OSWorld-local **OSWL-01 passed** (17 checks, score 1.0, internal_scenario) — `oswl01-20261221T170303`.
   `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. OSWL-02..07은 pending.
-- 순차 절차 실행 `benchproc-20261221T171403`: mind2web2 blocked(OPENAI_API_KEY 없음) →
-  online-mind2web blocked(WebJudge command 미등록) → osworld-v2.1 blocked(VM/gated) →
-  osworld-local executed → minecraft design_only. 상세 `docs/PROCEDURE_RUN_2026-12-21.md`.
+- 순차 절차 실행 `benchproc-20261221T181227`: mind2web2 blocked(OPENAI_API_KEY 없음) →
+  online-mind2web blocked(WebJudge GPT-6 Luna scorer 등록, OPENAI_API_KEY 없음) →
+  osworld-v2.1 blocked(VM/gated) → osworld-local executed → minecraft design_only.
+  상세 `docs/PROCEDURE_RUN_2026-12-21.md`.
+- 리더보드 1위 타깃: `python -m benchloop leaderboard` · `docs/LEADERBOARD_TARGETS.md`.
 - Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
@@ -106,6 +108,7 @@
 - [docs/NN_TEST_SCENARIOS.md](docs/NN_TEST_SCENARIOS.md) — 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리.
 - [docs/NN_BENCHMARK_PROCEDURE_MAP.md](docs/NN_BENCHMARK_PROCEDURE_MAP.md) — N:N 시나리오 → suite별 벤치마크 절차 대입.
 - [docs/PROCEDURE_RUN_2026-12-21.md](docs/PROCEDURE_RUN_2026-12-21.md) — 순차 절차 실행 기록.
+- [docs/LEADERBOARD_TARGETS.md](docs/LEADERBOARD_TARGETS.md) — 리더보드 1위 타깃 스냅샷·1위 달성 루프.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
@@ -116,6 +119,7 @@ python -m benchloop status
 python -m benchloop ledger verify
 python -m benchloop nn verify
 python -m benchloop procedure
+python -m benchloop leaderboard
 python -m benchloop routes osworld-local
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py

@@ -25,3 +25,12 @@
 - 2026-12-21 — N:N 인벤토리(`docs/NN_TEST_SCENARIOS.md`)·절차 대입표·레지스트리·`benchloop nn`·
   `benchloop procedure` 추가. 순차 절차 실행 `benchproc-20261221T171403`
   (mind2web2/online-mind2web/osworld-v2.1 blocked, osworld-local executed, minecraft design_only).
+
+- 2026-12-21 — 리더보드 1위 타깃 스냅샷(`contracts/leaderboard_targets_v1.json`, 2026-12-21 조회):
+  mind2web2 QUEST-35B 0.305 · online-mind2web MolmoWeb2 75.3%(GPT-6 Luna) ·
+  osworld-v2.1 Claude Opus 5 max 44.33%/77.67% · minecraft GPT-6 Astra 19.17%.
+- 2026-12-21 — Online-Mind2Web repo clone(`C:\Users\HP\bench\Online-Mind2Web`, commit 1a8db93) +
+  WebJudge official scorer 등록(`src/run.py --mode WebJudge_Online_Mind2Web_eval`, gpt-6-luna).
+  `scorer.render_scorer_command` defaults/context 지원. procedure 재실행 `benchproc-20261221T181227`.
+- 2026-12-21 — `src/benchloop/leaderboard.py`, `python -m benchloop leaderboard`, 
+  `ledger/leaderboard_loops.jsonl` (LB-01..LB-04), `docs/LEADERBOARD_TARGETS.md`.

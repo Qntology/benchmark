@@ -26,6 +26,12 @@ from benchloop.loop_record import build_loop_card, evaluate_gate  # noqa: E402
 from benchloop.results import append_result, read_results  # noqa: E402
 from benchloop.scorer import load_scorer_registry, missing_requirements, render_scorer_command  # noqa: E402
 from benchloop.loopcard import validate_loop_card  # noqa: E402
+from benchloop.leaderboard import (  # noqa: E402
+    _best_official,
+    leaderboard_report,
+    load_targets,
+    read_leaderboard_loops,
+)
 from benchloop.manifest import load_manifests, suite_status, validate_manifest  # noqa: E402
 from benchloop.nn_scenarios import (  # noqa: E402
     expand_not_claimed,
@@ -232,8 +238,16 @@ class TestBridge(unittest.TestCase):
             ["uv", "run", "python", "run_eval.py", "--agent_name", "pd_local", "--task_id", "ad_patent"],
         )
         self.assertIn("OPENAI_API_KEY", missing_requirements("mind2web2", env={}))
-        with self.assertRaises(ValueError):
-            render_scorer_command("online-mind2web", agent_name="x", task_id="y")
+        online = render_scorer_command(
+            "online-mind2web",
+            agent_name="pd_local",
+            task_id="b7258ee0",
+            context={"api_key": "test-key"},
+        )
+        self.assertEqual(online[0], "python")
+        self.assertIn("WebJudge_Online_Mind2Web_eval", online)
+        self.assertIn("gpt-6-luna", online)
+        self.assertIn("OPENAI_API_KEY", missing_requirements("online-mind2web", env={}))
 
     def test_loop_record(self):
         result = {
@@ -324,6 +338,51 @@ class TestProcedure(unittest.TestCase):
         self.assertEqual(last["order"], PROCEDURE_ORDER)
         self.assertTrue(last["nn_registry_ok"])
         self.assertEqual([s["suite"] for s in last["suites"]], PROCEDURE_ORDER)
+
+    def test_online_mind2web_scorer_registered(self):
+        suite = run_suite("online-mind2web")
+        preflight = [s for s in suite["steps"] if s["name"] == "official_scorer_preflight"][0]
+        self.assertTrue(preflight["detail"]["script_exists"])
+        self.assertEqual(preflight["detail"]["judge_model"], "gpt-6-luna")
+
+
+class TestLeaderboard(unittest.TestCase):
+    def test_targets(self):
+        targets = load_targets()["suites"]
+        self.assertEqual(
+            set(targets),
+            {"mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"},
+        )
+        self.assertEqual(targets["mind2web2"]["leader"]["value"], 0.305)
+        self.assertEqual(targets["online-mind2web"]["leader"]["value"], 75.3)
+        self.assertEqual(targets["osworld-v2.1"]["leader"]["value"], 44.33)
+        self.assertEqual(targets["minecraft"]["leader"]["value"], 19.17)
+
+    def test_report_without_official_score(self):
+        rows = leaderboard_report()
+        self.assertEqual(
+            [row["suite"] for row in rows],
+            ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"],
+        )
+        for row in rows:
+            self.assertIsNone(row["our_best"])
+            self.assertIsNone(row["gap"])
+            self.assertEqual(row["state"], "no_official_score")
+
+    def test_best_official_ignores_non_official(self):
+        rows = [
+            {"suite": "mind2web2", "official": False, "score": 0.9, "run_id": "x"},
+            {"suite": "mind2web2", "official": True, "score": 0.31, "run_id": "y", "task_id": "t"},
+        ]
+        best = _best_official("mind2web2", rows)
+        self.assertEqual(best["score"], 0.31)
+        self.assertEqual(best["run_id"], "y")
+
+    def test_leaderboard_loop_ledger(self):
+        loops = read_leaderboard_loops()
+        self.assertEqual(len(loops), 4)
+        self.assertEqual(loops[0]["loop_id"], "LB-01-mind2web2")
+        self.assertEqual(loops[-1]["loop_id"], "LB-04-minecraft")
 
 
 if __name__ == "__main__":

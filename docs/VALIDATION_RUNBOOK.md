@@ -90,10 +90,13 @@ run_official_scorer("mind2web2", agent_name="pd_local", task_id="ad_patent")
 
 ## 3. Online-Mind2Web v2 — 공식 scorer
 
-- WebJudge(Python) 공식 scorer.
-- 현재 `contracts/official_scorer_v1.json` status `not_started`
-  (command 미검증).
+- WebJudge(Python) 공식 scorer — `src/run.py --mode WebJudge_Online_Mind2Web_eval`.
+- `contracts/official_scorer_v1.json` 등록 완료: repo `OSU-NLP-Group/Online-Mind2Web`
+  commit `1a8db93`, cwd `C:\Users\HP\bench\Online-Mind2Web`, judge_model `gpt-6-luna`
+  (o4-mini 퇴역 → GPT-6 Luna 권장), `env_required: [OPENAI_API_KEY]`,
+  status `blocked_gated`.
 - dataset `osunlp/Online-Mind2Web` gated.
+- `python -m benchloop leaderboard`로 1위 타깃(75.3, MolmoWeb2) 대비 gap 확인.
 
 ## 4. OSWorld v2.1 — 공식
 

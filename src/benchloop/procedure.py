@@ -44,7 +44,7 @@ REQUIREMENTS = {
     ],
     "online-mind2web": [
         "gated HF dataset osunlp/Online-Mind2Web",
-        "official WebJudge scorer command (registry status=not_started)",
+        "OPENAI_API_KEY for the WebJudge GPT-6 Luna scorer (src/run.py)",
     ],
     "osworld-v2.1": [
         "gated task classes xlangai/osworld_v2_tasks",
@@ -160,14 +160,22 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
         outcome = "blocked"
 
     elif suite == "online-mind2web":
+        cwd = Path(scorer.get("cwd", ""))
+        script = cwd / "src" / "run.py" if str(cwd) else None
+        script_ok = bool(script and script.is_file())
         steps.append(
             _step(
                 "official_scorer_preflight",
-                "blocked",
-                reason="WebJudge scorer command is not registered (status=not_started)",
+                "blocked" if missing_env or not script_ok else "passed",
+                script=str(script) if script else None,
+                script_exists=script_ok,
+                missing_env=missing_env,
+                judge_model=(scorer.get("defaults") or {}).get("judge_model"),
             )
         )
-        blocked_reason = "official WebJudge scorer command not verified; gated dataset"
+        blocked_reason = (
+            "missing OPENAI_API_KEY (WebJudge GPT-6 Luna)" if missing_env else None
+        ) or ("gated dataset: trajectories are not available" if not script_ok else "gated dataset")
         outcome = "blocked"
 
     elif suite == "osworld-v2.1":

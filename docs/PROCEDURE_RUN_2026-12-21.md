@@ -4,7 +4,8 @@
 → OSWorld-local (unofficial) → 4) Minecraft**.
 
 기록: `ledger/procedure_runs.jsonl` — `benchproc-20261221T170656`(첫 실행) ·
-`benchproc-20261221T171403`(manifest status 갱신 후 재실행, 최신).
+`benchproc-20261221T171403`(manifest status 갱신 후) · `benchproc-20261221T181227`
+(Online-Mind2Web WebJudge scorer 등록 후, 최신).
 절차 정의: `src/benchloop/procedure.py` (`PROCEDURE_ORDER`).
 대입표: `docs/NN_BENCHMARK_PROCEDURE_MAP.md`.
 
@@ -13,7 +14,7 @@
 | 순서 | suite | official | outcome | 이번에 확인한 것 |
 | ---: | :--- | :---: | :--- | :--- |
 | 1 | mind2web2 | ✅ | **blocked** | manifest·catalog 10·capability_route 10/10·`run_eval.py` 존재. `OPENAI_API_KEY` 없음 |
-| 2 | online-mind2web | ✅ | **blocked** | catalog 300·capability_route 300/300. WebJudge command 미등록(`not_started`) |
+| 2 | online-mind2web | ✅ | **blocked** | catalog 300·capability_route 300/300. WebJudge scorer 등록(commit 1a8db93), `OPENAI_API_KEY` 없음 |
 | 3 | osworld-v2.1 | ✅ | **blocked** | `official_on_hold_vm_required`; capability_route 0/108 expected_gap (gated) |
 | 3 | osworld-local | ❌ | **executed** | **OSWL-01 passed** (17 checks, score 1.0) — CUDA dev 빌드 + 스택 예약 |
 | 4 | minecraft | ✅ | **design_only** | MC-01..12 `not_claimed`; planned owner tests 24개 |
@@ -101,12 +102,13 @@ WARN 2건은 알려진 owner path drift다(테스트는 다른 파일에 존재,
 
 ## 4. procedure run record에서 발췌
 
-`ledger/procedure_runs.jsonl` 마지막 줄 = `benchproc-20261221T171403`.
+`ledger/procedure_runs.jsonl` 마지막 줄 = `benchproc-20261221T181227` (Online-Mind2Web scorer 등록 후).
 
 - mind2web2: `official_scorer_preflight` blocked —
   `script=C:\Users\HP\bench\Mind2Web-2\run_eval.py` exists, `missing_env=["OPENAI_API_KEY"]`
 - online-mind2web: `official_scorer_preflight` blocked —
-  WebJudge scorer command is not registered (status=not_started)
+  `script=C:\Users\HP\bench\Online-Mind2Web\src\run.py` exists,
+  `missing_env=["OPENAI_API_KEY"]`, `judge_model="gpt-6-luna"`
 - osworld-v2.1: `official_task_runtime` blocked — official_on_hold_vm_required
 - osworld-local: `internal_scenario_results` passed —
   `passed=["OSWL-01"]`, `latest_run={"OSWL-01":"oswl01-20261221T170303"}`,
@@ -134,7 +136,7 @@ WARN 2건은 알려진 owner path drift다(테스트는 다른 파일에 존재,
 ## 6. 남은 것 (blocked 그대로)
 
 1. mind2web2 — `OPENAI_API_KEY` + gated dataset. dev 10은 정적 검증만.
-2. online-mind2web — WebJudge official scorer command 등록·검증 + gated dataset.
+2. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; `OPENAI_API_KEY` + gated dataset 필요.
 3. osworld-v2.1 — gated task class + VM. no-VM 결정으로 보류.
 4. osworld-local — OSWL-02..07 (6개) pending.
 5. minecraft — MC-01..12 not_claimed (planned owner tests 24).
