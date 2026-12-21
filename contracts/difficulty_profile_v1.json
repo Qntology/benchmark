@@ -1,0 +1,174 @@
+{
+  "schema": "benchmark_difficulty_profile_v1",
+  "reviewed_at": "2026-12-22",
+  "note": "Official test-process difficulty criteria and the local calibration policy. Local calibrated scores are never official leaderboard scores.",
+  "suites": {
+    "mind2web2": {
+      "difficulty_basis": "rubric_complexity_and_human_effort",
+      "official_task_count": 130,
+      "public_dev_task_count": 10,
+      "horizon": {
+        "label": "long",
+        "description": "More than 50 required actions per task on average (paper Table 1)."
+      },
+      "rubric_complexity": {
+        "avg_leaf_nodes": 34,
+        "avg_total_nodes": 50,
+        "avg_depth": 4,
+        "min_leaf_nodes": 3,
+        "max_leaf_nodes": 357,
+        "min_total_nodes": 4,
+        "max_total_nodes": 603,
+        "min_depth": 2,
+        "max_depth": 6
+      },
+      "human_effort_subset30": {
+        "avg_minutes": 18,
+        "min_minutes": 8,
+        "max_minutes": 44,
+        "avg_websites": 8,
+        "min_websites": 3,
+        "max_websites": 31,
+        "avg_webpages": 110,
+        "min_webpages": 38,
+        "max_webpages": 375
+      },
+      "sources": [
+        "https://arxiv.org/abs/2506.21506 (Table 1, Table 2)",
+        "https://github.com/OSU-NLP-Group/Mind2Web-2"
+      ],
+      "local_policy": "Use a subset of public dev rubrics whose mean node/leaf/depth complexity matches the full 130-task averages; the dev-10 mean alone is not the full-test difficulty."
+    },
+    "online-mind2web": {
+      "difficulty_basis": "human_reference_length",
+      "reference_length_definition": "Number of steps Ns required by a human annotator.",
+      "thresholds": {
+        "easy": {
+          "min": 1,
+          "max": 5
+        },
+        "medium": {
+          "min": 6,
+          "max": 10
+        },
+        "hard": {
+          "min": 11,
+          "max": null
+        }
+      },
+      "distribution": {
+        "easy": 83,
+        "medium": 143,
+        "hard": 74
+      },
+      "leader_by_difficulty": {
+        "easy": 85.0,
+        "medium": 76.6,
+        "hard": 63.3
+      },
+      "sources": [
+        "https://arxiv.org/abs/2504.01382 (Section 2.2: easy <=5, medium 6-10, hard >=11; 83/143/74)",
+        "https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard"
+      ],
+      "local_policy": "Recover reference lengths only from public Mind2Web train/test action sequences with a conservative task-text match. Exclude tasks whose text was updated. Compute each tier mean on recovered tasks, then weight tier means by the official 83/143/74 distribution."
+    },
+    "osworld-v2.1": {
+      "difficulty_basis": "human_expected_minutes",
+      "human_difficulty_thresholds": {
+        "easy": {
+          "min": 0,
+          "max_exclusive": 30
+        },
+        "medium": {
+          "min": 30,
+          "max": 120
+        },
+        "hard": {
+          "min_exclusive": 120,
+          "max": 360
+        }
+      },
+      "human_difficulty_distribution": {
+        "easy": 9,
+        "medium": 61,
+        "hard": 38
+      },
+      "human_difficulty_distribution_note": "Inferred from paper Figure 11 row-normalized percentages (1/9, 4/9, 4/9; 4/61, 22/61, 35/61; 1/38, 8/38, 29/38), not a public per-task label file.",
+      "time_bins": [
+        {
+          "label": "0-45",
+          "min": 0,
+          "max_exclusive": 45,
+          "tasks": 25
+        },
+        {
+          "label": "45-90",
+          "min": 45,
+          "max_exclusive": 90,
+          "tasks": 21
+        },
+        {
+          "label": "90-137",
+          "min": 90,
+          "max_exclusive": 137,
+          "tasks": 24
+        },
+        {
+          "label": "137-163",
+          "min": 137,
+          "max_exclusive": 163,
+          "tasks": 21
+        },
+        {
+          "label": "163-360",
+          "min": 163,
+          "max": 360,
+          "tasks": 17
+        }
+      ],
+      "step_budget": 500,
+      "avg_scoring_checkpoints": 27.25,
+      "agent_difficulty_thresholds": {
+        "easy": {
+          "min_score_exclusive": 0.7
+        },
+        "medium": {
+          "min": 0.3,
+          "max": 0.7
+        },
+        "hard": {
+          "max_exclusive": 0.3
+        },
+        "note": "Paper Section 4.3 calls these thresholds illustrative, not prescriptive."
+      },
+      "sources": [
+        "https://arxiv.org/abs/2606.29537 (Section 4.3, Appendix G.2)",
+        "https://osworld-v2.xlang.ai/",
+        "https://osworld-v2.xlang.ai/static/js/taskShowcaseData.js"
+      ],
+      "local_policy": "Per-task human times are not public, so do not invent 108 task labels. Use the official aggregate profile and the public showcase agent-difficulty subset. OSWorld-local remains unofficial and cannot claim full OSWorld difficulty coverage."
+    },
+    "minecraft": {
+      "difficulty_basis": "milestone_ladder",
+      "milestone_steps": 13,
+      "official_leaderboard": false,
+      "leader_reference": {
+        "name": "GPT-6 Astra",
+        "score_pct": 19.17,
+        "date": "2026-10-13"
+      },
+      "sources": [
+        "docs/마인크래프트 벤치마크 설계.md",
+        "contracts/leaderboard_targets_v1.json"
+      ],
+      "local_policy": "MC-01..12 are internal design_only contracts, not the CUA-bench Game task set. No official difficulty or score claim."
+    }
+  },
+  "local_score_policy": {
+    "official_leaderboard": false,
+    "official_score": null,
+    "weighting": "tier means weighted by official task counts",
+    "unknown_is_not_zero": true,
+    "note": "Calibrated local values measure whether the local test process preserves official difficulty. They do not measure the official performance of our agent."
+  }
+}

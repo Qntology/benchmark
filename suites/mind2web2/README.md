@@ -24,3 +24,13 @@ uv run python run_eval.py --agent_name <agent_name> --task_id yu_lineage
 1. HF token/약관 동의로 dataset 접근 (또는 사용자 제공)
 2. 공식 심판 API 키 확보 또는 `logis-bench-serve` 어댑터
 3. dev 10과제용 에이전트 답변 생성 → 공식 scorer baseline
+
+## 난이도 보정 (2026-12-22)
+
+- 공식 130과제 평균 rubric 복잡도: total 50 / leaf 34 / depth 4.
+- 공개 dev 9개 정상 스크립트 평균은 36.44 / 24.22 / 3.00이라 그대로 쓰면 쉽다.
+- 구조 프로브로 `ad_patent`·`animation_movies`·`llava_commit`·`nyc_sport_event`
+  4과제를 선택하면 52.25 / 33.50 / 3.75로 공식 평균의 ±10% 이내다.
+- `buy_monitor`는 upstream 스크립트 `TypeError`로 프로브 실패 → 제외·기록.
+- 답안/LLM judge가 없으므로 이 보정은 실행 점수가 아니라 테스트 구성 난이도다.
+  `rubric_complexity.json`, `docs/LOCAL_DIFFICULTY_CALIBRATION.md` 참조.

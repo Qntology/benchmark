@@ -34,3 +34,23 @@ python scripts\run_benchmark_procedures.py     # 4+1 suite 순차 precondition �
 - `run_local_deterministic_scoring.py` — AI API 없는 deterministic 체크포인트 채점 → `ledger/local_deterministic_scores.jsonl`.
 - OSWorld-local 실행: `python scripts\run_osworld_local_scenario01.py --device cuda`.
 - 검증: `python -m benchloop nn verify`, `python -m benchloop procedure`.
+
+## 난이도 보정
+
+```powershell
+# 네트워크가 필요한 provenance 재생성 (평소 테스트에는 불필요)
+uv run --with pyarrow --with rapidfuzz --with remotezip --with ijson `
+  python scripts\build_reference_length_matches.py
+
+# 커밋된 스냅샷으로 로컬 catalog·rubric·리포트 생성
+python scripts\build_difficulty_catalog.py
+uv run --project C:\Users\HP\bench\Mind2Web-2 python scripts\extract_mind2web2_rubric_complexity.py
+$env:PYTHONPATH = "src"; python -m benchloop difficulty --run
+```
+
+- `build_reference_length_matches.py` — 공개 Mind2Web train/test action sequence에서
+  reference length 매칭을 재생성한다(대용량 다운로드, gated Online-Mind2Web 미사용).
+- `build_difficulty_catalog.py` — 커밋된 공개 reference 매칭 스냅샷으로
+  Online-Mind2Web 173과제 난이도 catalog를 만든다(네트워크 불필요).
+- `extract_mind2web2_rubric_complexity.py` — LLM 없이 공개 dev rubric 구조를 프로브한다.
+- `benchloop difficulty` — 공식 난이도 분포와 로컬 보정/replay 결과를 조회·기록한다.

@@ -1,0 +1,116 @@
+{
+  "schema": "mind2web2_rubric_complexity_v1",
+  "suite": "mind2web2",
+  "probe": {
+    "method": "structural fake Evaluator + synthetic complete extraction",
+    "root_included": true,
+    "llm_calls": 0,
+    "note": "Counts describe the public dev scripts under a complete synthetic answer shape. They are local complexity features, not official full-benchmark per-task labels."
+  },
+  "task_count": 10,
+  "tasks": [
+    {
+      "id": "ad_patent",
+      "script": "eval_scripts/dev_set/ad_patent.py",
+      "script_sha256": "a0bc36d96669cdc8e5756f2bc4ba541ae82c9763485924387266421efdd3d8a2",
+      "script_sha256_matches": true,
+      "total_nodes": 58,
+      "leaf_nodes": 36,
+      "depth": 4,
+      "status": "ok"
+    },
+    {
+      "id": "animation_movies",
+      "script": "eval_scripts/dev_set/animation_movies.py",
+      "script_sha256": "3188196dda7f2dd59f59541de9323baf14a356c5befaa3ca8ae009efe8c9b7b1",
+      "script_sha256_matches": true,
+      "total_nodes": 76,
+      "leaf_nodes": 48,
+      "depth": 4,
+      "status": "ok"
+    },
+    {
+      "id": "buy_monitor",
+      "script": "eval_scripts/dev_set/buy_monitor.py",
+      "script_sha256": "88a0484eb4be24128f167336af85f81ecf20879b7fdc3c491b9049447d25d595",
+      "script_sha256_matches": true,
+      "status": "error",
+      "error": "TypeError: 'int' object is not iterable",
+      "partial_tree": {
+        "total_nodes": 6,
+        "leaf_nodes": 2,
+        "depth": 3
+      }
+    },
+    {
+      "id": "find_parks",
+      "script": "eval_scripts/dev_set/find_parks.py",
+      "script_sha256": "ecfc2c5687a400bed8ee6a60db1f6ef83a9b3aaf822b603d2c076b9ac0175b96",
+      "script_sha256_matches": true,
+      "total_nodes": 19,
+      "leaf_nodes": 15,
+      "depth": 2,
+      "status": "ok"
+    },
+    {
+      "id": "llava_commit",
+      "script": "eval_scripts/dev_set/llava_commit.py",
+      "script_sha256": "e65483bd5d82f5fdc0dbe01550da7c66e2ab593bfc77362decdbb4916a11ddaf",
+      "script_sha256_matches": true,
+      "total_nodes": 36,
+      "leaf_nodes": 26,
+      "depth": 3,
+      "status": "ok"
+    },
+    {
+      "id": "lol_sylas",
+      "script": "eval_scripts/dev_set/lol_sylas.py",
+      "script_sha256": "fe876e0e804cd199bc43fe8c9bd1d014b0d64be81f23e70b2eae966604df91cf",
+      "script_sha256_matches": true,
+      "total_nodes": 13,
+      "leaf_nodes": 8,
+      "depth": 3,
+      "status": "ok"
+    },
+    {
+      "id": "nyc_sport_event",
+      "script": "eval_scripts/dev_set/nyc_sport_event.py",
+      "script_sha256": "495ea2748fa759f437c469f99beb03f700a26c9fc98eb9554a343c4fa5e1882b",
+      "script_sha256_matches": true,
+      "total_nodes": 39,
+      "leaf_nodes": 24,
+      "depth": 4,
+      "status": "ok"
+    },
+    {
+      "id": "overleaf_template",
+      "script": "eval_scripts/dev_set/overleaf_template.py",
+      "script_sha256": "58358bf8ff29467a241aed8da35b60e6abd2dc81a0a57ded430e5498528cbe30",
+      "script_sha256_matches": true,
+      "total_nodes": 10,
+      "leaf_nodes": 6,
+      "depth": 2,
+      "status": "ok"
+    },
+    {
+      "id": "spotify_artists",
+      "script": "eval_scripts/dev_set/spotify_artists.py",
+      "script_sha256": "55915966f39652c412f1adabaacb132ed774e8f17c75aaa8c1a82afaeed8ef5d",
+      "script_sha256_matches": true,
+      "total_nodes": 56,
+      "leaf_nodes": 40,
+      "depth": 3,
+      "status": "ok"
+    },
+    {
+      "id": "yu_lineage",
+      "script": "eval_scripts/dev_set/yu_lineage.py",
+      "script_sha256": "2b58c3d4300b8aeb45f998cc8a0365a0438a570712f48d3a4c321e42dc2d9334",
+      "script_sha256_matches": true,
+      "total_nodes": 21,
+      "leaf_nodes": 15,
+      "depth": 2,
+      "status": "ok"
+    }
+  ]
+}

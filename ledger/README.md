@@ -23,6 +23,10 @@
   (CJ-20261222-01..09: dev 3 task × 예시 답안 3개 = 9 판정).
 - `conversation_judge_summary.jsonl` — 위 9 판정 요약 (`cjsummary-20261222T053545`):
   partial 0.5593 · success_rate 0.3333 · pass3 0.6667 (dev-3, conversation judge, 공식 아님).
+- `difficulty_calibration.jsonl` — 공식 난이도 기준 로컬 보정 리포트
+  (`difficulty-20261221T214611`): Online-Mind2Web 173과제 공식 분포 가중 replay
+  평균 오차 2.59pp · Mind2Web2 복잡도 일치 4과제 · OSWorld 집계/공개 showcase.
+  전부 `official_leaderboard:false`, `official_score:null`.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

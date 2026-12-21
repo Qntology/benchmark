@@ -54,6 +54,10 @@
 python -m benchloop qualify
 python -m benchloop task-list
 python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
+- **로컬 난이도 보정**: Online-Mind2Web 공개 참조 173과제(easy 70/medium 83/hard 20)를
+  공식 83:143:74로 가중 replay(평균 오차 2.59pp) · Mind2Web2 rubric 복잡도 일치 4과제
+  (52.25 nodes/33.5 leaves/3.75 depth vs 공식 50/34/4) · OSWorld 집계 시간대+공개 showcase 9.
+  `python -m benchloop difficulty` · `docs/LOCAL_DIFFICULTY_CALIBRATION.md` (공식 점수 아님).
 - Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
@@ -117,6 +121,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/LOCAL_DETERMINISTIC_SCORING.md](docs/LOCAL_DETERMINISTIC_SCORING.md) — AI API 없이 공식 task 430개 deterministic 채점 (공식 점수 아님).
 - [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜.
 - [docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md](docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md) — private test 생성 절차 리서치.
+- [docs/LOCAL_DIFFICULTY_CALIBRATION.md](docs/LOCAL_DIFFICULTY_CALIBRATION.md) — 공식 테스트 난이도를 로컬 subset·가중 replay에 반영한 보정 결과.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 
@@ -128,6 +133,7 @@ python -m benchloop ledger verify
 python -m benchloop nn verify
 python -m benchloop procedure
 python -m benchloop leaderboard
+python -m benchloop difficulty
 python -m benchloop routes osworld-local
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py

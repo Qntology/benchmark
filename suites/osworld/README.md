@@ -34,4 +34,14 @@
 - (공식 VM 트랙은 보류 — no-VM 결정. 위 v1 가능성 검토도 VM 트랙을 전제로 한 참고 메모이며, 현재 host에서는 VM을 띄우지 않는다.)
 - 대안 provider: modal, daytona, aws, azure, gcp, aliyun, volcengine, fastvm, pyromind, vmware, virtualbox (대부분 계정·키 필요).
 - 판정: **조건부 가능** — v2.1보다 훨씬 현실적. 다음: Docker 설치 → Ubuntu.qcow2 다운로드 → 1워커 스모크.
+
+## 난이도 프로필 (2026-12-22)
+
+- 사람 난이도: easy <30분 / medium 30분–2시간 / hard >2시간.
+  공개 논문 Figure 11에서 easy 9 / medium 61 / hard 38 분포를 복원.
+- 5개 time bin: 25/21/24/21/17 (0–45, 45–90, 90–137, 137–163, 163–360분).
+- per-task 사람 시간은 공개되지 않아 108개 라벨을 추정하지 않는다.
+- 공개 showcase 9과제 × 6모델의 실제 step/score를 `difficulty_evidence.json`에 저장.
+  agent 난이도는 medium 5 / hard 4이며, OSWorld-local 7개가 공식 난이도를
+  대체한다는 뜻은 아니다.
 - 임베딩 합성 증류 학생 헤드는 v1에서도 CUA 에이전트를 대체하지 못한다(보조). 다만 과제 호흡이 짧아 소형 VLM/로컬 모델의 첫 파일럿 가능성은 더 높다.

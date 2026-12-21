@@ -1,0 +1,503 @@
+{
+  "schema": "osworld_difficulty_evidence_v1",
+  "suite": "osworld-v2.1",
+  "task_count": 108,
+  "human_labeled_task_count": 0,
+  "human_profile": {
+    "difficulty_distribution": {
+      "easy": 9,
+      "medium": 61,
+      "hard": 38
+    },
+    "time_bins": [
+      {
+        "label": "0-45",
+        "tasks": 25
+      },
+      {
+        "label": "45-90",
+        "tasks": 21
+      },
+      {
+        "label": "90-137",
+        "tasks": 24
+      },
+      {
+        "label": "137-163",
+        "tasks": 21
+      },
+      {
+        "label": "163-360",
+        "tasks": 17
+      }
+    ],
+    "note": "Per-task human expected minutes are not public. Distribution is derived from paper Figure 11 row percentages and Appendix G.2."
+  },
+  "agent_showcase": {
+    "source": "https://osworld-v2.xlang.ai/static/js/taskShowcaseData.js",
+    "retrieved_at": "2026-12-22",
+    "task_count": 9,
+    "note": "Agent difficulty uses the paper's illustrative mean-partial-score thresholds: easy >0.7, medium 0.3-0.7, hard <0.3.",
+    "tasks": [
+      {
+        "id": "004",
+        "run_count": 6,
+        "mean_steps": 188.67,
+        "mean_score": 0.460167,
+        "agent_difficulty": "medium",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 306,
+            "score": 0.8,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 275,
+            "score": 0.3444,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 286,
+            "score": 0.7333,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 62,
+            "score": 0.6833,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 167,
+            "score": 0.2,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 36,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "008",
+        "run_count": 6,
+        "mean_steps": 455.17,
+        "mean_score": 0.411217,
+        "agent_difficulty": "medium",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 493,
+            "score": 0.7627,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 500,
+            "score": 0.05,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 480,
+            "score": 0.7716,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 258,
+            "score": 0.4632,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 500,
+            "score": 0.1045,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 500,
+            "score": 0.3153,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "024",
+        "run_count": 6,
+        "mean_steps": 238.0,
+        "mean_score": 0.204845,
+        "agent_difficulty": "hard",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 391,
+            "score": 0.4947674418604651,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 172,
+            "score": 0.24476744186046512,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 186,
+            "score": 0.24476744186046512,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 64,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 464,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 151,
+            "score": 0.24476744186046512,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "035",
+        "run_count": 6,
+        "mean_steps": 97.17,
+        "mean_score": 0.166667,
+        "agent_difficulty": "hard",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 170,
+            "score": 0.5,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 76,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 113,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 65,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 130,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 29,
+            "score": 0.5,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "052",
+        "run_count": 6,
+        "mean_steps": 346.67,
+        "mean_score": 0.333333,
+        "agent_difficulty": "medium",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 139,
+            "score": 1.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 500,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 500,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 138,
+            "score": 1.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 303,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 500,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "053",
+        "run_count": 6,
+        "mean_steps": 157.0,
+        "mean_score": 0.311213,
+        "agent_difficulty": "medium",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 263,
+            "score": 0.6914295123496177,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 267,
+            "score": 0.1,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 176,
+            "score": 0.1,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 37,
+            "score": 0.18307624035596476,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 121,
+            "score": 0.1,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 78,
+            "score": 0.6927699292320298,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "055",
+        "run_count": 6,
+        "mean_steps": 351.83,
+        "mean_score": 0.148333,
+        "agent_difficulty": "hard",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 499,
+            "score": 0.11,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 442,
+            "score": 0.11,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 456,
+            "score": 0.2,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 26,
+            "score": 0.47,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 465,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 223,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "098",
+        "run_count": 6,
+        "mean_steps": 191.17,
+        "mean_score": 0.358025,
+        "agent_difficulty": "medium",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 236,
+            "score": 0.6296296296296297,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 195,
+            "score": 0.6666666666666666,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 324,
+            "score": 0.5555555555555556,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 76,
+            "score": 0.2962962962962963,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 131,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 185,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      },
+      {
+        "id": "103",
+        "run_count": 6,
+        "mean_steps": 157.33,
+        "mean_score": 0.198009,
+        "agent_difficulty": "hard",
+        "runs": [
+          {
+            "model_id": "claude-opus-4-7",
+            "model": "Claude Opus 4.7",
+            "steps": 202,
+            "score": 0.35,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6",
+            "model": "Claude Sonnet 4.6",
+            "steps": 249,
+            "score": 0.25,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "claude-sonnet-4-6-max",
+            "model": "Claude Sonnet 4.6 Max",
+            "steps": 130,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "gpt-5-5",
+            "model": "GPT-5.5",
+            "steps": 66,
+            "score": 0.35,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "minimax-m3",
+            "model": "MiniMax M3",
+            "steps": 251,
+            "score": 0.0,
+            "task_version": "v2026.06.24"
+          },
+          {
+            "model_id": "qwen37",
+            "model": "Qwen 3.7-Plus",
+            "steps": 46,
+            "score": 0.23805122414231442,
+            "task_version": "v2026.06.24"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2462 @@
+{
+  "schema": "online_mind2web_human_baselines_v1",
+  "source": {
+    "path": "data/evaluation_results/online_mind2web_evaluation_results/human_label.json",
+    "repo": "https://github.com/OSU-NLP-Group/Online-Mind2Web",
+    "commit": "1a8db93168d5d7870402b7f453160e1c557153c8",
+    "success_rule": "value == 1; values 0 and 2 are not successes",
+    "published_rates": "human_Mind2Web-Online - Leaderboard_data.csv (2025-03-22 / 2025-04-20)"
+  },
+  "agents": {
+    "Operator": {
+      "label_key": "Operator_human_label",
+      "published": {
+        "easy": 83.1,
+        "medium": 58.0,
+        "hard": 43.2
+      }
+    },
+    "SeeAct": {
+      "label_key": "SeeAct_human_label",
+      "published": {
+        "easy": 60.2,
+        "medium": 25.2,
+        "hard": 8.1
+      }
+    },
+    "Browser Use": {
+      "label_key": "Browser_Use_human_label",
+      "published": {
+        "easy": 55.4,
+        "medium": 26.6,
+        "hard": 8.1
+      }
+    },
+    "Claude Computer Use 3.5": {
+      "label_key": "Claude_Computer_Use_3.5_human_label",
+      "published": {
+        "easy": 56.6,
+        "medium": 20.3,
+        "hard": 14.9
+      }
+    },
+    "Claude Computer Use 3.7": {
+      "label_key": "Claude_Computer_Use_3.7_human_label",
+      "published": {
+        "easy": 90.4,
+        "medium": 49.0,
+        "hard": 32.4
+      }
+    },
+    "Agent-E": {
+      "label_key": "Agent-E_human_label",
+      "published": {
+        "easy": 49.4,
+        "medium": 26.6,
+        "hard": 6.8
+      }
+    }
+  },
+  "outcomes": {
+    "b7258ee05d75e6c50673a59914db412e": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "ade4c09ad3fdb1607209750924cd232f": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "fb7b4f784cfde003e2548fdf4e8d6b4f": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "824eb7bb0ef1ce40bfd49c12182d9428": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "046138801a05ddf56ad94e8672942496": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "92a3d4236f167af4afdc08876a902ba6": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "48c73f3f53e2611c4a1052457c1033db": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "8f2611047de227a2ca8bda13f6e2e5fb": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "b320c68bffc1f3c7f2a8dc9d5478fb27": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "aa4b5cb7114fcc138ade82b4b9716d24": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "005be9dd91c95669d6ddde9ae667125c": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "323bd85e3559655d89e5496b951a25e8": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "123e8c2fc453f55fadd1d0b9aaf94df4": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "56f8890a837c49f7df766b9c981646f3": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "644a856c3897665e475e0dce50bf217d": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "62f1626ce249c31098854f8b38bdd6cf": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "561693d6eec7bbfba3fefe9e4b26decb": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "b7a9a6b5d451164c09bbd27b670bc2ae": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "bfa2de159be6978acf2702be31a2eeeb": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "4091bdd3fa64a5b0d912bc08eaf9c824": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "79f0bd7df6e685f30f20025cc6755c0a": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "6ebde509dca8f15c0fa1bd74f071e8d6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "34ccd15a8ea8fd3895af83f5ccf62369": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c698ff3fc0f6cbce39947c597ab5749b": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "b6d10e9bd19b4009a02dea0e98f4e1ae": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "d71be72aa25c3eab8eea47a0e60382e2": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "0b51b4fa0295ae80ccd176ebdad6fff6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "3f312ae3efc3c3e90ababe050dd4e7ae": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "95cad96f2e43f3c0d8efad1331c77c8c": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "bf3b311cc8dce16d3de844f4b5875dfd": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "b64f938af842f6a1b4489d0e49a785a7": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "5e1b8254c123c80178cc28e0afdb14f0": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "f27c0a7b8b0bb33d37698dff227fc8d7": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "8fdec8eeffd3491e6526cc78c028120b": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "7b182a5087347d494b48a29dbc0f1d3e": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "828c2d98616a9478d5864d847d5a1b28": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "608c595eec271fa5dc03506923519994": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "a7a73c8fa75441fc76df9746c327bdd6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "cfafe3771369d1d261e9f7ecd44c296d": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "bbbc243b4f18a7a897f0bc84e11d293f": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "816851ff92ff0219acf4364dcc2c4692": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "8244409b2c82043f966cad05f9afe132": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "e7301bb694871429bf2eb36c3a72186c": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "905cb53061c33aa2d77e485fe1fca516": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "fcf4952d2a1d80ea505c555c3c3b54e7": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "3c1ffc3f494e423b3c434c79e35da8f3": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "26a0e5c21c145dd8448aa92f35bec5ea": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "070c907d34a4ce71dfdbea38f9c5d4d8": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "43a1ca251f11c6b0bdd0379766cc49e6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "b3f8bd9198d9d157e0848109563c4b23": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "20a460a8fe1971b84411c5b1e6ac4186": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "db1ffb5e60578597d1c3aa3c389ac7b1": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "7be8cd8dba885cddd9af5320f49bc41b": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "239a29bde438fe44fe17fe1390ef1634": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9f1cba613830ca1c6a58f9498c06e679": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "75146b7b67388b9244e0f21a1527c022": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "59b7b990b4828bc305ab0d7ed6071b55": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9c97bab9c2abfb90a426cbe9addae8d0": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "871e7771cecb989972f138ecc373107b": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "b69eb4de621e9e265676daac44938f3f": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9bb63ad0e38d5691a618932a8b31c05a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "8ae510355d978424f490798f900bfa2c": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "4c186c6ed888d0c8d4cf4adb39443080": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "2fc51dd3febd447f0fdcdabca8d944ce": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "eb323dc584156d0eb3a2b90bb8c4b791": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "87f4c5128e36cdb9366a138a7b61bb00": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "354b4ddf048815f8fd4163d0d7e1aaa3": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "e4e097222d13a2560db6f6892612dab6": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "f389398d2eeb29e5571e00439c57eb76": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "8ea6c3a2ea3f59150619935261a76d19": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c1d6ea6f2196d25782cc3646ff3090db": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "2dd41b1d0e8f389d0683f4a4627abfe6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "f2097f92a10d42a842c14179f422311e": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "85b284c18d7e78c9b5a9e074e7aa3b98": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "853afd530c72f4b00ffc32ae854efaf8": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c09721cc937d4dcfb391a0bc2c574b28": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "4c572a627b53b0f9a734ab37f21819b8": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "301f267f421b93045874726183e8f722": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "4f903626f632586fe4728d6664947bab": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "3ec0f6138d37fadcb989347a6088ec45": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "2207bb4f21786690cfed20b37253fb8b": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "9c04b71bb8db6cf8e743b2290cbc8797": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "4e0f5561a76478da87995dee00b09572": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "7562d9b4e4829a44245aafce2e1f62db": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "bd1e3770b7181f6fce9c35e18caa9785": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "330cd04c773ac498f51afa4665461ec8": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "ec78d3a635e417bc2a80d03ca93d7165": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "a0a18ca6a3529f3e97c771aadd42d3a0": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "82eb3bfedd78456a0230b389f4e7a938": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "e7f6cca9a8875f98fee3b711ead3a444": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "75a1b5dcd2c28508a971d98d51fe5767": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "c03ee2be3d73556ab789c0ad1cbd3451": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "05483c50cc9b04c8ac44c574758fb2bd": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "a172a5d9ffaf5ef02bd550ec4fe24e6d": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "7e1047f4803237f319c004f7a7f6bccb": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "f2be37a9a60fbc25b6b11cf622d17352": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "e24662008c3be5d56f986f232fcec447": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "0170ca95038b05fa58d463fe627ac605": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "b3a7da968de13bbdcaed12ffe4993df6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "515f2e5811cfdd5e0e669e40f17886d8": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "4d3157aab34b54e5f0c4b965dfe930f3": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "e4e19e04286f644d747d8c5a79d17fac": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "cad62d2be0c53f08a416457486b3db23": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "9ef1a8972f375db59c0e6329e11b7939": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "a11ecdff735b51372d536c866011af6f": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "7fff82864f21ddeccf4104a220892824": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "50d91eabde542906937ab4c5b6f8f23a": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "dcd26e662a616d373ddd339747c6ce5b": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "eb2db4b769c145dbe6ba4f74f3e0de98": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c0fa2c0e622971955cabf5bcf7b777e8": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "ce616721ce9aeda69890fbccb29677a6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "9d09bc948462db032bac98968b11b008": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "29526b17a32485742b5ab63507e99417": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "d7c955b47af68e01766fa86d0bee08a7": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9d090a15c214eb070d9caa8a034d03c1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "5916018d1cad999881018cac1216a692": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "0059adc6b12a3822305deb68929b2de8": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "07bdc595306729a028ba06cc7451a80a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "64b76158720a69e4a5c31a55d54928bf": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "e3ab665e01e7632ce33ac1aeca14aff6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "2d5a7f95f951a26838289dfd629ae850": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "26810ed9c123a62992e3eed31db3c5ee": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "c181f903ec1107b850032c17cad88393": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "ef289e34a2f59a707cb07e2a6229ff03": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "84f806c7fc15576673915f195efa72df": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "be9e7dca1222714571ef3d7d59d2a41c": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "11abb668c751dd56bb41f296a8bb3a13": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "207e933d1bba815bcb58664b5d82c085": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "29b7372d5a3884a2ba831af2d117af3c": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "5c00e9561eae94789443f405525a5869": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "2532fd402d3c741b79894e6ff2269f53": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "9829f3087ab1f9c8eba6b6dd2b831d25": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "783ce6a3499fa7cf25bc12f8f0ecbbbb": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "6db4a0e346976f2729ba9afcd3208941": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "1fc28d91d25ccd1c6ba268101326a654": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "255bf27c43fd3f9254d6b81a5f36d3a9": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "a8b9edd598561d2de901864d5f40fe67": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "a6f0434ce6aff5f9b03681241b03ad82": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "415bf9da6f3db3a735ecbba3b0c76c15": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "8103786e0e5976ebf961bd062d5f39cd": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "92160852a6bbbc165cee4e14ab0b1d59": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "502e864440283214e0180645015f568b": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "7680a920359cb1a508fbddb001b98167": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "07ec4a12cba8090e2dc524d558ac7675": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "987bad7c6d4726d64232a8a1c3386888": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "15be05973fba714e490cd9c884e4f072": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "3adeea7627f4343069f38adae40f73d0": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "c94551d2b18f9ad0ab31b0bd98ca42e3": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "4e801ba102dfaf22c7cf7a126b107609": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "39c388cdc468688c8139cc2bb5157c13": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c8d7f2aa7eb5dd074c48c9f76f8659ad": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "fd787623166785d84093565bf945fd24": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "c3307a70bb12ebf56cc9ec926b368f15": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "9586827ad04ee2362f4f0076bf0f0468": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "34992feb69eb8e788faa06868b365c49": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "47b93b9e649eadeb8d96a6e3df715c2d": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "3443e9c3151fef19a3c3a45eb2c13640": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "6b5be1764692d1dc8f17dc4375b2daa8": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "16200f51d63f0a47a58fa17acd49e368": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "c2153fc053112e89c2f103869c4d6890": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "5e4e89c9b6fdaee7a41aca5601b82e04": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "60cbbbd58eb9d28b053aef945f464228": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "8f80e64e44e1fada018997b2fe869683": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "65c4030f22fb6eb101acfee4825f1318": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "6ca20f1da01edeb49a7a42c816d8c6fe": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "2e4e21cf1449c6894b17d571c47b77ea": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "1df24ec81137386d6476bcf343a79012": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "4639a54f3ab549864fd8d60b7398b1e1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9af05e392cf3f5a8ff17aa764ba5bda6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "627f7a18d85f29a687234f1ade4585c2": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "0b838cd54f826c59c71f600c56b89a11": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "5dec0e6620849459f29e6465982c597e": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "52efbab520734ef9bf7c09ba0f62cdc8": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "b1ce968a361e1088ce8d2ade6c2c9af0": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "23204728192da9f73197a613d9681c18": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "a69d2934fe54fef165490a5a2d95bf38": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "e9f4dfc67e0e6aa37f05f7cc5aa7428c": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "2218042362d8fae73756eb309848c2b2": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "ba2a469af584f16da93ce6a7430cf7e5": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "26784156ae9859a0dd6c5920eb106f91": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "47e314cc452c540524ffb7cf520285a3": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "271b36efd4346721b5542488ff997042": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "6b2cfae0ef25c73d1224b6ab74cb8b63": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "0a54069a0ef542e571d1fee7f39c93d5": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "4e3f6a538cc1f7321cfc50260db9545d": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "f00e7accfb4a5e09680bdb326e6274ad": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "6174e5ddd40cfbdc33ee1502f40bac39": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "547f5729c59d5d12a457a3ebb74c31c6": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "0b2623e9fa5cea997f76490bcbc5220f": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "3ae28b3c440efe87dc700480b78ac608": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "0632e496d37badee0350dad358f047c5": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "aafd1fddea1558466ac6133934d35156": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "246d654fab7c31d9651007e39e75f74f": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "690d7b4a285fdb1e9dabf973bf46ae4d": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c43a7dccf5c44f7b45a821e712dd1970": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "d5c34bf39eb6096ae5d439325cde4d32": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "180ed2ec377ef3a4af9035a21522091a": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c521933dad9c0ef9f1dfa2f38b8e4405": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "9b5dfe54a1c14c5c6336bae7374c3bb5": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c073ac1bcf40f84c599affc97edbc396": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "73d08420706ae205a9c5be28b6d4e80f": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "0a0fa834ce41b5297c6474293383759d": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "a13e4231a3d6a7000c622c56448d97ba": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "bb518416a786fdb9b9bbf0c78515595e": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "b99c02965196d51e80ac7539e33f335b": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "27fa3ac20745d3d35e89fae157f63069": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "b4aa7315e31dfcdc52baf7771be260c9": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "442a450e696a96085257db6297891a4d": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9ed3827266b3b804f485859c3d00401e": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c801d1c951f59297f526bab84fa86c6e": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "7c09c2c7c87cf6bb1138701eb54284ea": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "afcebfed28bea091d58f49ea6cb8194b": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "64345c365f544375357c7b67917f08a0": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "ab6ee3b83aab6cd283320f5e01003cff": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "33bd2cdcea4fcc42a09a8a1e4e5841c6": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "47186fac8e7c7277af01144644eb4e0b": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "fa9adb815b85d259f943d81874a052e5": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "b922508886ded315c9835457a6eb43ea": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "5d542a7ec1fa142ba73cc87d970caf39": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "864244b6969e0f8733b0eb1ca06cd51f": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "01abae9608f2d8752a83e08f136f720c": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "da8f3823a827c7d3a492f383808e7912": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "8689af4d33ce00bf2cdd8987d3bbfd86": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "78f397336b6fd1cbba0127db7a8cd502": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "3dca7cbe7d086619d837ff9f5312cebc": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "b962927dfe03bf2274a54381127ed433": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "78baf9dbe7c3532f7d7ef4cc22a7f065": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c7c07ec10c668625a21ba64165d719bb": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "512fd4deab099b8dc0dcfc0ec48a3c63": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d9d8b7d84a3f8d057e368254fe8d65e2": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "157f4a79d55e8fa3fd55ba772ba40fbc": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "62c8d970b3d13891f355911e5a8f4030": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "11857213ca01510f12813740afd59918": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "47bfe8a7e0e4e7efc837287b407fbe90": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "bb314cb80f0f8489135cbf59074d11e2": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "1aeca99e6a60b0e3aefb3ef212bdce79": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d730f4ff450da1bd60a836163736ef6a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "fe33894188d20d7469f37a9fd855e7ff": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "71f8de1834599fba443f40dbbfab8edd": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c8c1ff115879b3afd14280beb1559b13": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d4fb78b7e74508cd3b33f01cf9200997": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "0e42c3a73f2aece1f854e0ba55b7c8b0": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "96afb3c51146b0c2a9c55f039a5ea6d6": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "59912927c1fddee6ded8a49986896bc2": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "e43cbc8a0bf9e999884928d11006f894": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "1b867afecf072cb877ebfa4069263746": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c3a333968fc3c43d7f2688f425a0d633": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "bb5d90e6f2fbc0ae146f7c1998c2b4a1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "c577a14301a725e09ccd269a3e0b271e": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c6c9dc6079677cef594cec2fa6b16602": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c39d6c245f8243993e707d54d2f4acec": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "b2f4fde2fce122a93c7b578086cb0585": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d02d236836924919f35f2438d9ed2374": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "3621b099326c7aebd2e2dac6be3b52d1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "f27b393bbd2082f92b566270c4b74fe6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "ba01ea557b73f864c35ebba0dd6f3cb2": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "7abdceee212151f187ee1a1744c57606": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "0e5536aaad9d3462b06cf725e6ed535a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "bc2ce7f206045dd2d322e5695a947219": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "7e6993f2c5cd72c44809024f0bc85dc1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "a48e2f1ee8d87eaeea56fe5e730427e6": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "dd44c665cec1e9c929a4c5f074e7844a": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "99daaed9a83c266341d28aa40067d376": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "7072d09436972a5d5fe7476e3e9f1559": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "662ae0f2d3ac851dbcdd245f908277e3": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "2c20d87a046fadcb6ff07ee877bfbf37": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "753f372c189d3b306623cb0c65b50320": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "733f1d8bf79d5bc2240c5357f928ffff": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "f05e87c5b92d9869e08806103c1c15a1": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "3ef64f34eae59c9fac7ee9a4f18b4a0c": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "f158345f8489e0d1d91e28768c39bca1": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "1ab384fb3a791edfb410213cc6b82151": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "1223b07536a87e0170ff87cbbebd1d3c": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "461ab9b0c7b20ac5f912704480979c65": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "a96fca87a17d792644e736d1d10d3cbe": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "2c8ef01a92c71ba9ef2e59bb17eea2b3": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "3084bc225219fcb73dc1cb0f97276c1c": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "949dc965a6c23a95663b3bc2ca2c3a8a": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "636b07af4dd97c1793733db1fd1b90b8": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "38203be65401943aea2179c4c680059a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "cf757a775fa1224acfc7998489e199a8": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d8e2a81fa621ce4737e5ea85671b630e": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "63d6866fc000fcb1f153e07604bd1395": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "199be0b54a436daee74247971fc684ee": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "c00437fd76a7a83b57f3dc4e5dbc41f8": {
+      "Operator": false,
+      "SeeAct": true,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "fc53ddd3421411a41c1020a3fdc84ec4": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "9d46ccb915eff39ee1ae1e7328f5f20d": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "d1970c16271496cbbe166ecbecc0a1d8": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "7211af65d266402f99499053924262e9": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "4464a8421f8bc8786524a499258dfad3": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": true
+    },
+    "f707d765bca668830745d20807d7bee6": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "d392e154c1c6ffbb26e2331c3afafc67": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "a5c87cc1c94a090c9a8dc2c8b6a125d0": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "367d843c640637745e8fafa741cca13b": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "84ef883a37af638c3bcf7561f28ce80a": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d9a8689393effeed75ea0866e44e1def": {
+      "Operator": true,
+      "SeeAct": true,
+      "Browser Use": true,
+      "Claude Computer Use 3.5": true,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": true
+    },
+    "1bc154377120ec15b18dbabdba49c741": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    },
+    "28e7574e7bd6d14f36d2988a5ef2bd23": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "1c3b747ae12ccee895745f82e3f2ef8a": {
+      "Operator": true,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": false,
+      "Agent-E": false
+    },
+    "d1807551297ac60ecaaabbd2a2ed301a": {
+      "Operator": false,
+      "SeeAct": false,
+      "Browser Use": false,
+      "Claude Computer Use 3.5": false,
+      "Claude Computer Use 3.7": true,
+      "Agent-E": false
+    }
+  }
+}

@@ -80,6 +80,17 @@ def main(argv: list[str] | None = None) -> int:
     det_parser.add_argument("--json", action="store_true")
     det_parser.add_argument("--run", action="store_true", help="evaluate all suites in order and append to ledger")
 
+    difficulty_parser = sub.add_parser(
+        "difficulty", help="official difficulty profiles and local difficulty-calibrated replay"
+    )
+    difficulty_parser.add_argument(
+        "suite", nargs="?", choices=["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"]
+    )
+    difficulty_parser.add_argument("--json", action="store_true")
+    difficulty_parser.add_argument(
+        "--run", action="store_true", help="append the local calibration report to ledger"
+    )
+
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
     ledger_sub = ledger_parser.add_subparsers(dest="ledger_command", required=True)
     ledger_sub.add_parser("verify", help="verify ledger hash chain")
@@ -306,8 +317,62 @@ def main(argv: list[str] | None = None) -> int:
             )
         return 0
 
+    if args.command == "difficulty":
+        from .difficulty import difficulty_report, run_difficulty_calibration
+
+        if args.run:
+            report = run_difficulty_calibration()
+            print(f"run_id={report['run_id']} official_leaderboard=False")
+        else:
+            report = difficulty_report(args.suite)
+        if args.suite:
+            report = {
+                **report,
+                "suites": {args.suite: report["suites"][args.suite]},
+            }
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        for name, row in report["suites"].items():
+            if name == "mind2web2":
+                subset = row["selected_subset"]
+                means = subset["mean_complexity"]
+                print(
+                    f"{name:<16} rubric_tasks={subset['task_count']} "
+                    f"nodes={means['total_nodes']}/{row['official_full_mean_complexity']['total_nodes']} "
+                    f"leaves={means['leaf_nodes']}/{row['official_full_mean_complexity']['leaf_nodes']} "
+                    f"depth={means['depth']}/{row['official_full_mean_complexity']['depth']} "
+                    f"matched={row['complexity_matched_within_10pct']} official_score=None"
+                )
+            elif name == "online-mind2web":
+                print(
+                    f"{name:<16} labeled={row['labeled_task_count']}/300 "
+                    f"tiers={row['tier_counts']} "
+                    f"mean_abs_delta={row['mean_absolute_calibration_delta_pp']}pp "
+                    f"max_delta={row['max_absolute_calibration_delta_pp']}pp official_score=None"
+                )
+                for agent in row["agents"]:
+                    print(
+                        f"  {agent['agent']:<26} local={agent['difficulty_weighted_score']:<8} "
+                        f"published={agent['published_difficulty_weighted_score']:<8} "
+                        f"delta={agent['calibration_delta_pp']:+.2f}pp"
+                    )
+            elif name == "osworld-v2.1":
+                print(
+                    f"{name:<16} human_tiers={row['human_difficulty_distribution']} "
+                    f"time_bin_tasks={row['time_bin_total']} "
+                    f"showcase={row['agent_showcase_task_count']} official_score=None"
+                )
+            elif name == "minecraft":
+                print(
+                    f"{name:<16} milestones={row['milestone_steps']} "
+                    f"status={row['internal_contract_status']} official_score=None"
+                )
+        return 0
+
     if args.command == "ledger":
         if args.ledger_command == "verify":
+
             errors = verify_chain(read_cards())
             if errors:
                 for error in errors:
