@@ -2,7 +2,7 @@
   "suite": "mind2web2",
   "order": 1,
   "status": "local_subset_target_met",
-  "official_track_status": "blocked_gated_dataset_and_judge_key",
+  "official_track_status": "blocked_audit_gated_dataset_and_judge_key",
   "official": true,
   "objective": "leaderboard",
   "vm_required": false,
@@ -20,6 +20,17 @@
     "access": "blocked_unauthenticated_401"
   },
   "eval_reference_date": "2026-12-21",
+  "colab_official_attempt": {
+    "run_id": "colab-mw2-20261222T230506",
+    "attempted_at": "2026-12-23",
+    "runtime": "colab_cpu_2vcpu_12.67gb",
+    "audit_passed": false,
+    "official_loop_r_blocked": true,
+    "official": false,
+    "official_score": null,
+    "evidence": "ledger/evidence/colab_mind2web2_20261222T230506/attempt_summary.json",
+    "report": "docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_ATTEMPT_2026-12-23.md"
+  },
   "environment": {
     "host": "Windows 11 (setup pending)",
     "python": "3.14.6",

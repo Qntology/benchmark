@@ -1,0 +1,109 @@
+{
+  "schema": "colab_mind2web2_official_attempt_v1",
+  "attempted_at_kst": "2026-12-23T08:05:06+09:00",
+  "notebook_url": "https://colab.research.google.com/drive/1CN96QZUES_bwJjxug9JxQUtrDbWZe9jm",
+  "notebook_title": "Untitled3.ipynb",
+  "run_id": "colab-mw2-20261222T230506",
+  "suite": "mind2web2",
+  "track": "official_candidate",
+  "official": false,
+  "official_score": null,
+  "official_leaderboard": false,
+  "runtime": {
+    "is_colab": true,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 12.67,
+    "disk_free_gb": 107.6,
+    "gpu": [],
+    "nvidia_smi": "not found",
+    "gpu_backends": {
+      "cuda": false,
+      "rocm": false,
+      "vulkan": true
+    },
+    "storage_mount_mode": "local_nvme_staged",
+    "drive_mounted": false,
+    "colab_release_tag": "release-colab-external-images_20261217-060052_RC01",
+    "design_min_recommended_vcpu": 4,
+    "cpu_meets_design_minimum": false,
+    "runtime_type_dialog": {
+      "selectable": ["CPU", "T4 GPU", "v5e-1 TPU"],
+      "disabled": ["H100 GPU", "G4 GPU", "A100 GPU", "L4 GPU", "v6e-1 TPU"],
+      "premium_gpu_message": "프리미엄 GPU는 Colab Pro+ 업그레이드 필요",
+      "h100_assumption_holds": false
+    }
+  },
+  "network_probe": {
+    "github": 200,
+    "huggingface": 200,
+    "openai": 421,
+    "raw_githubusercontent": 301
+  },
+  "secret_presence": {
+    "HF_TOKEN": false,
+    "HUGGING_FACE_HUB_TOKEN": false,
+    "OPENAI_API_KEY": false
+  },
+  "code": {
+    "benchmark_commit": "b0ce95a31ea3dfcd7803a0d6e0729092658aa489",
+    "benchmark_delivery": "local git bundle uploaded via google.colab.files.upload; private repo clone unauthenticated failed; google.colab.github module absent",
+    "bundle_bytes": 1597325,
+    "upstream_commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "upstream_pin_verified": true
+  },
+  "dataset": {
+    "hf_repo": "osunlp/Mind2Web-2",
+    "revision": "54f5b2546c30b86812d9564f4800c0c6f77deb45",
+    "gated": "auto",
+    "unauthenticated_test_set_csv_status": 401,
+    "unauthenticated_datasets_server_rows_status": 401,
+    "unauthenticated_readme_status": 200,
+    "official_task_manifest_prepared": false
+  },
+  "preflight_recommendation_mind2web2": {
+    "feasible": true,
+    "recommended_workers": 1,
+    "note": "official judge can use API; local GPU is optional"
+  },
+  "bootstrap": {
+    "execute": true,
+    "blocked": true,
+    "error": "unresolved Mind2Web 2 AST audit findings or overlay patch failure",
+    "audit_passed": false,
+    "official_loop_r_blocked": true,
+    "manifest_status": "running",
+    "ast_scanned": true,
+    "ast_file_count": 10,
+    "ast_findings_total": 14,
+    "ast_findings_by_kind": {
+      "retired_judge_o4_mini": 11,
+      "dynamic_year_period_window": 2,
+      "for_in_len_typeerror": 1
+    },
+    "unresolved_gaps_count": 16,
+    "applied_harness_patches": 0,
+    "agent_name": null,
+    "answers_per_task": 3
+  },
+  "official_gate": {
+    "passed": false,
+    "errors": [
+      "bootstrap audit_passed is not true; run bootstrap and resolve audit findings first",
+      "official task manifest not prepared: /content/benchmark-runs/colab-mw2-20261222T230506/task_ids.json is missing; run prepare_official_task_manifest() with the gated private-120/full-130 ids"
+    ],
+    "checks_keys": [
+      "suite",
+      "audit_passed",
+      "judge_model",
+      "eval_reference_date",
+      "upstream_commit_matches_pin"
+    ]
+  },
+  "evidence_files": {
+    "colab-mind2web2-run-evidence.zip": "4f953a6516be2b47284f0c16fdb14d7de2a76d49b882a92fe87a4dbe17aa3452",
+    "preflight.json": "ed6186af065424fcebe0d96de3383be628e8e5a9b6b95c42261b4226508819ab",
+    "colab-mw2-20261222T230506/run_manifest.json": "289f7b6b6127eaf0fa9e6c8378ad1e16f800a1349054c0c35dbf55f2a0f4a466"
+  }
+}

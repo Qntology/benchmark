@@ -1,0 +1,513 @@
+{
+  "schema": "colab_benchmark_run_v1",
+  "run_id": "colab-mw2-20261222T230506",
+  "suite": "mind2web2",
+  "track": "official_candidate",
+  "created_at": "2026-12-22T23:05:06.349840+00:00",
+  "code": {
+    "benchmark_commit": "b0ce95a31ea3dfcd7803a0d6e0729092658aa489",
+    "upstream_repo": "https://github.com/OSU-NLP-Group/Mind2Web-2",
+    "upstream_commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "upstream_pin_evidence": {
+      "repo": "https://github.com/OSU-NLP-Group/Mind2Web-2",
+      "commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+      "dataset": "osunlp/Mind2Web-2",
+      "dataset_revision": "54f5b2546c30b86812d9564f4800c0c6f77deb45",
+      "checkout": "/content/work/Mind2Web-2",
+      "pin_source": "benchloop.colab.bootstrap.SUITE_PINS",
+      "overlay_never_changes_upstream_pin": true
+    }
+  },
+  "dataset": {
+    "hf_repo": "osunlp/Mind2Web-2",
+    "revision": "54f5b2546c30b86812d9564f4800c0c6f77deb45",
+    "revision_must_be_resolved": false,
+    "revision_source": "suite_pin"
+  },
+  "runtime": {
+    "schema": "colab_preflight_v1",
+    "created_at": "2026-12-22T23:05:06.347116+00:00",
+    "is_colab": true,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 12.67,
+    "disk_free_gb": 107.6,
+    "workdir": "/content/work",
+    "gpu": [],
+    "gpu_backends": {
+      "schema": "benchmark_gpu_detection_v1",
+      "cuda": {
+        "tools": [],
+        "devices": [],
+        "available": false
+      },
+      "rocm": {
+        "tools": [],
+        "path": null,
+        "available": false
+      },
+      "vulkan": {
+        "tools": [],
+        "loader": true,
+        "available": true
+      },
+      "recommended_features": [
+        "vulkan"
+      ]
+    },
+    "runtime_profile": {
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "gpu_name": null,
+      "compute_cap": null,
+      "vram_mib": null,
+      "storage_mount_mode": "local_nvme_staged",
+      "phase_shutdown_verified": false,
+      "recommended_standard_runtime": "NVIDIA L4 (24GB VRAM)"
+    },
+    "precision_policy": {
+      "recommended": "unknown",
+      "rule": "sm_75 -> fp16_f32_q8 (no BF16 kernels); sm_80+ (incl. L4 sm_89, A100 sm_80, H100 sm_90) -> bf16",
+      "standard_runtime": "L4",
+      "standard_runtime_precision": "bf16"
+    },
+    "secrets_present": {
+      "HF_TOKEN": false,
+      "OPENAI_API_KEY": false
+    },
+    "online_mind2web_readiness": {
+      "schema": "online_mind2web_readiness_v1",
+      "clean_egress_ok": false,
+      "source": "missing",
+      "env_var": "BENCHLOOP_ONLINE_CLEAN_EGRESS_OK",
+      "live_web_required": true,
+      "network_probe_performed": false,
+      "note": "Operator attestation only; no network probe was performed. Official Online-Mind2Web execution requires explicit readiness."
+    },
+    "notes": [
+      "secret values are never recorded",
+      "NVIDIA L4 (24GB VRAM) is the default standard shard and local WebJudge-7B execution runtime",
+      "A100-40GB, A100-80GB, and Pro+ H100 are upper fallbacks for 30B local coding-model serving or special development only",
+      "H100/Colab Pro is not guaranteed; use measured values"
+    ]
+  },
+  "agent": {
+    "name": null,
+    "mode": "api_or_local",
+    "answers_per_task": 3
+  },
+  "judge": {
+    "mode": "official_api",
+    "model": "gpt-6-luna",
+    "recommended_judge": "gpt-6-luna",
+    "retired_judges": {
+      "o4-mini": "2026-10-23"
+    },
+    "guard": "benchloop.upstream_guard.normalize_judge_model",
+    "sanitize_answers": "benchloop.upstream_guard.sanitize_answer_for_judge",
+    "settings": {
+      "judge_model": "gpt-6-luna",
+      "recommended_model": "gpt-6-luna",
+      "allow_retired": false
+    }
+  },
+  "official_score": null,
+  "official_leaderboard": false,
+  "status": "running",
+  "revision_must_be_resolved": false,
+  "judge_settings": {
+    "judge_model": "gpt-6-luna",
+    "recommended_model": "gpt-6-luna",
+    "allow_retired": false
+  },
+  "eval_reference_date": "2026-12-21",
+  "MIND2WEB2_EVAL_DATE": "2026-12-21",
+  "reference_date_source": "upstream_guard.DEFAULT_EVAL_DATE",
+  "is_colab": true,
+  "pin_verification": {
+    "checkout": "/content/work/Mind2Web-2",
+    "expected_commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "head": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
+    "head_before_checkout": null,
+    "verified": true,
+    "checked_out": false,
+    "blocked": false,
+    "status": "verified",
+    "reason": "HEAD matches pinned commit"
+  },
+  "applied_harness_patches": [],
+  "upstream_audit": {
+    "schema": "mind2web2_upstream_ast_audit_v1",
+    "root": "/content/work/Mind2Web-2/eval_scripts",
+    "scanned": true,
+    "executed_upstream_code": false,
+    "file_count": 10,
+    "files": [
+      "eval_scripts/dev_set/ad_patent.py",
+      "eval_scripts/dev_set/animation_movies.py",
+      "eval_scripts/dev_set/buy_monitor.py",
+      "eval_scripts/dev_set/find_parks.py",
+      "eval_scripts/dev_set/llava_commit.py",
+      "eval_scripts/dev_set/lol_sylas.py",
+      "eval_scripts/dev_set/nyc_sport_event.py",
+      "eval_scripts/dev_set/overleaf_template.py",
+      "eval_scripts/dev_set/spotify_artists.py",
+      "eval_scripts/dev_set/yu_lineage.py"
+    ],
+    "findings": [
+      {
+        "kind": "dynamic_year_period_window",
+        "path": "eval_scripts/dev_set/ad_patent.py",
+        "line": 20,
+        "column": 12,
+        "detail": "wall-clock call datetime.utcnow() can drift dynamic year/period windows; freeze via MIND2WEB2_EVAL_DATE / eval_reference_date",
+        "code": "datetime.utcnow()",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/ad_patent.py",
+        "line": 355,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/animation_movies.py",
+        "line": 394,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "for_in_len_typeerror",
+        "path": "eval_scripts/dev_set/buy_monitor.py",
+        "line": 230,
+        "column": 4,
+        "detail": "for-loop iterates len(...) (TypeError: 'int' object is not iterable)",
+        "code": "for website_index in len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL]): await verify_single_website( evaluator=evaluator, parent_node=websites_node, website=monitor.websites[website_index], model_name=monitor.model_name, model_index=model",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/buy_monitor.py",
+        "line": 252,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/find_parks.py",
+        "line": 265,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/llava_commit.py",
+        "line": 346,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/lol_sylas.py",
+        "line": 25,
+        "column": 14,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/lol_sylas.py",
+        "line": 265,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "dynamic_year_period_window",
+        "path": "eval_scripts/dev_set/nyc_sport_event.py",
+        "line": 31,
+        "column": 15,
+        "detail": "wall-clock call datetime.datetime.now() can drift dynamic year/period windows; freeze via MIND2WEB2_EVAL_DATE / eval_reference_date",
+        "code": "datetime.datetime.now()",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/nyc_sport_event.py",
+        "line": 428,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/overleaf_template.py",
+        "line": 126,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/spotify_artists.py",
+        "line": 235,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/yu_lineage.py",
+        "line": 177,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      }
+    ],
+    "errors": [],
+    "unresolved_gaps": [
+      "14 Mind2Web 2 AST audit finding(s) remain after overlay",
+      "dynamic_year_period_window at eval_scripts/dev_set/ad_patent.py:20",
+      "dynamic_year_period_window at eval_scripts/dev_set/nyc_sport_event.py:31",
+      "for_in_len_typeerror at eval_scripts/dev_set/buy_monitor.py:230",
+      "no overlay .patch supplied; 14 audited finding(s) remain unresolved",
+      "retired_judge_o4_mini at eval_scripts/dev_set/ad_patent.py:355",
+      "retired_judge_o4_mini at eval_scripts/dev_set/animation_movies.py:394",
+      "retired_judge_o4_mini at eval_scripts/dev_set/buy_monitor.py:252",
+      "retired_judge_o4_mini at eval_scripts/dev_set/find_parks.py:265",
+      "retired_judge_o4_mini at eval_scripts/dev_set/llava_commit.py:346",
+      "retired_judge_o4_mini at eval_scripts/dev_set/lol_sylas.py:25",
+      "retired_judge_o4_mini at eval_scripts/dev_set/lol_sylas.py:265",
+      "retired_judge_o4_mini at eval_scripts/dev_set/nyc_sport_event.py:428",
+      "retired_judge_o4_mini at eval_scripts/dev_set/overleaf_template.py:126",
+      "retired_judge_o4_mini at eval_scripts/dev_set/spotify_artists.py:235",
+      "retired_judge_o4_mini at eval_scripts/dev_set/yu_lineage.py:177"
+    ],
+    "builtin_overlay_preview": [
+      {
+        "path": "eval_scripts/dev_set/buy_monitor.py",
+        "upstream_guard_function": "benchloop.upstream_guard.patch_buy_monitor_source",
+        "available": true,
+        "patched_sha256": "80dfb8fb5ec216f026587a2265fad9613eda8e1197af9b109c9141990fcef2d7"
+      }
+    ],
+    "ok": false,
+    "blocking": true,
+    "overlay_root": "/content/work/overlays/colab-mw2-20261222T230506",
+    "overlay_audit": null,
+    "remaining_findings": [
+      {
+        "kind": "dynamic_year_period_window",
+        "path": "eval_scripts/dev_set/ad_patent.py",
+        "line": 20,
+        "column": 12,
+        "detail": "wall-clock call datetime.utcnow() can drift dynamic year/period windows; freeze via MIND2WEB2_EVAL_DATE / eval_reference_date",
+        "code": "datetime.utcnow()",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/ad_patent.py",
+        "line": 355,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/animation_movies.py",
+        "line": 394,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "for_in_len_typeerror",
+        "path": "eval_scripts/dev_set/buy_monitor.py",
+        "line": 230,
+        "column": 4,
+        "detail": "for-loop iterates len(...) (TypeError: 'int' object is not iterable)",
+        "code": "for website_index in len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL]): await verify_single_website( evaluator=evaluator, parent_node=websites_node, website=monitor.websites[website_index], model_name=monitor.model_name, model_index=model",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/buy_monitor.py",
+        "line": 252,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/find_parks.py",
+        "line": 265,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/llava_commit.py",
+        "line": 346,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/lol_sylas.py",
+        "line": 25,
+        "column": 14,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/lol_sylas.py",
+        "line": 265,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "dynamic_year_period_window",
+        "path": "eval_scripts/dev_set/nyc_sport_event.py",
+        "line": 31,
+        "column": 15,
+        "detail": "wall-clock call datetime.datetime.now() can drift dynamic year/period windows; freeze via MIND2WEB2_EVAL_DATE / eval_reference_date",
+        "code": "datetime.datetime.now()",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/nyc_sport_event.py",
+        "line": 428,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/overleaf_template.py",
+        "line": 126,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/spotify_artists.py",
+        "line": 235,
+        "column": 17,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      },
+      {
+        "kind": "retired_judge_o4_mini",
+        "path": "eval_scripts/dev_set/yu_lineage.py",
+        "line": 177,
+        "column": 21,
+        "detail": "hardcoded retired judge model 'o4-mini' (retired 2026-10-23; use gpt-6-luna)",
+        "code": "\"o4-mini\"",
+        "severity": "blocking"
+      }
+    ],
+    "resolved_findings": [],
+    "patch_errors": []
+  },
+  "upstream_guard_contract": {
+    "schema": "benchmark_upstream_patches_v1",
+    "reviewed_at": "2026-12-22",
+    "entries": 10,
+    "ids": [
+      "BI-2026-020",
+      "BI-2026-021",
+      "BI-2026-022",
+      "BI-2026-023",
+      "BI-2026-024",
+      "BI-2026-025",
+      "BI-2026-026",
+      "BI-2026-030",
+      "BI-2026-032",
+      "BI-2026-033"
+    ],
+    "loaded_entries": 10
+  },
+  "dirty_worktree": {
+    "repo": "/content/work/Mind2Web-2",
+    "checked": true,
+    "clean": true,
+    "dirty": false,
+    "porcelain": [],
+    "entries": [],
+    "reason": "clean",
+    "is_colab": true,
+    "allow_clean_worktree": false,
+    "cleaned": false,
+    "pre_clean_entries": [],
+    "blocked": false,
+    "note": "worktree clean"
+  },
+  "unresolved_gaps": [
+    "14 Mind2Web 2 AST audit finding(s) remain after overlay",
+    "dynamic_year_period_window at eval_scripts/dev_set/ad_patent.py:20",
+    "dynamic_year_period_window at eval_scripts/dev_set/nyc_sport_event.py:31",
+    "for_in_len_typeerror at eval_scripts/dev_set/buy_monitor.py:230",
+    "no overlay .patch supplied; 14 audited finding(s) remain unresolved",
+    "retired_judge_o4_mini at eval_scripts/dev_set/ad_patent.py:355",
+    "retired_judge_o4_mini at eval_scripts/dev_set/animation_movies.py:394",
+    "retired_judge_o4_mini at eval_scripts/dev_set/buy_monitor.py:252",
+    "retired_judge_o4_mini at eval_scripts/dev_set/find_parks.py:265",
+    "retired_judge_o4_mini at eval_scripts/dev_set/llava_commit.py:346",
+    "retired_judge_o4_mini at eval_scripts/dev_set/lol_sylas.py:25",
+    "retired_judge_o4_mini at eval_scripts/dev_set/lol_sylas.py:265",
+    "retired_judge_o4_mini at eval_scripts/dev_set/nyc_sport_event.py:428",
+    "retired_judge_o4_mini at eval_scripts/dev_set/overleaf_template.py:126",
+    "retired_judge_o4_mini at eval_scripts/dev_set/spotify_artists.py:235",
+    "retired_judge_o4_mini at eval_scripts/dev_set/yu_lineage.py:177"
+  ],
+  "official_candidate": true,
+  "audit_passed": false,
+  "official": false,
+  "promoted": false,
+  "official_loop_r": {
+    "tier": "OFFICIAL_LOOP_R",
+    "candidate": true,
+    "candidate_passed": false,
+    "promoted": false,
+    "blocked": true,
+    "reason": "unresolved Mind2Web 2 AST audit findings or overlay patch failure",
+    "official_score_required": true
+  },
+  "official_loop_r_blocked": true,
+  "updated_at": "2026-12-22T23:06:36.370912+00:00"
+}

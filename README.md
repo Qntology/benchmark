@@ -96,6 +96,13 @@ python -m benchloop det-score` · `docs/policies/LEADERBOARD_TARGETS.md`.
   샤드·과제 단위 재개로 실행하고, Colab 안에서 AI로 어댑터를 개발하되 공식
   scorer/task/private test를 격리하는 설계. `official_score`는 공식 scorer 완료
   후에만 기록. `docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
+- **Mind2Web 2 Colab 공식 트랙 첫 시도 (2026-12-23)** — 컴퓨터 유즈로 Colab CPU
+  런타임에 benchmark 번들을 올려 preflight → `bootstrap(execute=True)`까지 실행.
+  `audit_passed:false` (14 AST findings: retired judge 11·date 2·buy_monitor 1)로
+  `official_loop_r_blocked:true`, `official_score:null`. gated task manifest·HF_TOKEN·
+  OPENAI_API_KEY 없음. run `colab-mw2-20261222T230506`;
+  evidence `ledger/evidence/colab_mind2web2_20261222T230506/`;
+  report `docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_ATTEMPT_2026-12-23.md`.
 - Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
   각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
 
