@@ -135,4 +135,4 @@ COLAB_CLI_EVIDENCE="$PWD/ledger/evidence/colab_cli_t4_20261223" \
   (sha256 `a790fac0b83b8e696b9aa9eb46d56a2d6b5ff5e181b22018dffdd5932a462674`)
 - `colab-mw2-t4-20261222T234634/run_manifest.json`
   (sha256 `a6582bcc9c2d9667e19d0c36b84edd0edb0c930362cd1b3f3ddca2dc4f4faf42`)
-- `flow_run.log` — `scripts/colab_cli_t4_flow.sh` 실행 로그
+- `flow_run.txt` — `scripts/colab_cli_t4_flow.sh` 실행 로그
