@@ -4,9 +4,9 @@ title: 로컬 시나리오와 공식 점수의 경계
 doc_type: decision
 status: active
 authority: normative
-scoring_tiers: [L4_INTERNAL_SCENARIO, OFFICIAL_LOOP_R]
+scoring_tiers: [L3_APP_HARNESS, OFFICIAL_LOOP_R]
 contracts_bound: [contracts/task_result.schema.json, contracts/loop_card.schema.json]
-last_verified_commit: 63e2e3539ff54ea676f96f7c585e3e0f54752f9d
+last_verified_commit: 71250282c853d83be5e2652fe231bb2fbbe95c46
 ---
 
 # ADR-0001: 로컬 시나리오와 공식 점수의 경계
@@ -26,7 +26,7 @@ VM·gated dataset·LLM judge가 없는 호스트에서도 많은 로컬 검증�
 1. 공식 점수는 **공식 native scorer 출력**만 인정한다.
 2. 로컬 시나리오·사양 감사·리플레이·보정 심판은 각각 L1–L5로 라벨링하고
    `official:false`, `official_score:null`을 유지한다.
-3. L1_SPEC_AUDIT은 리더보드 타깃과 비교하지 않는다.
+3. L1_SCHEMA_DET은 리더보드 타깃과 비교하지 않는다.
 4. `official_candidate` 실행도 공식 scorer 출력 파일이 생기기 전까지
    `official_score:null`이다.
 5. L4/L5/OFFICIAL_LOOP_R에서 레버가 개입된 실행은 해시 체인 루프 카드로

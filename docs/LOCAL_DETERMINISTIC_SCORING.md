@@ -1,14 +1,14 @@
 ---
 doc_id: local-deterministic-scoring
-title: L1_SPEC_AUDIT — local deterministic task scoring
+title: L1_SCHEMA_DET — local deterministic task scoring
 doc_type: policy
 status: active
 authority: normative
-scoring_tiers: [L1_SPEC_AUDIT]
+scoring_tiers: [L1_SCHEMA_DET]
 contracts_bound: [contracts/local_deterministic_scoring_v1.json]
 rust_crates_bound: []
 ---
-# L1_SPEC_AUDIT — AI API 없이 공식 task 430개 명세 감사 (2026-12-21, 2026-12-22 개편)
+# L1_SCHEMA_DET — AI API 없이 공식 task 430개 명세 감사 (2026-12-21, 2026-12-22 개편)
 
 > **경계**: AI API(LLM judge) 없이 만든 **L1 사양 감사**다.
 > 공식 리더보드 점수가 아니며 `official_leaderboard:false`, `official_score:null`이다.

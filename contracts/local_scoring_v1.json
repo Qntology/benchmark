@@ -73,6 +73,27 @@
           "kind": "scorer_command",
           "weight": 1,
           "description": "official run_eval.py command registered + script exists"
+        },
+        {
+          "id": "MW2-Q9",
+          "kind": "procedure_step",
+          "step": "rust_pins",
+          "weight": 1,
+          "description": "3-repo effective pin manifest matches actual HEAD/drift (L0 fail-closed)"
+        },
+        {
+          "id": "MW2-Q10",
+          "kind": "procedure_step",
+          "step": "tier0_airgap",
+          "weight": 1,
+          "description": "Tier 0 air-gap static check passed"
+        },
+        {
+          "id": "MW2-Q11",
+          "kind": "procedure_step",
+          "step": "rust_adapters",
+          "weight": 1,
+          "description": "logis-center/louis-vision bench adapter binaries exist"
         }
       ],
       "official_blockers": [
@@ -132,6 +153,27 @@
           "family": "CL-SD",
           "weight": 1,
           "description": "CL-SD 10 closed-loop owner cargo tests PASS"
+        },
+        {
+          "id": "OMW-Q8",
+          "kind": "procedure_step",
+          "step": "rust_pins",
+          "weight": 1,
+          "description": "3-repo effective pin manifest matches actual HEAD/drift (L0 fail-closed)"
+        },
+        {
+          "id": "OMW-Q9",
+          "kind": "procedure_step",
+          "step": "tier0_airgap",
+          "weight": 1,
+          "description": "Tier 0 air-gap static check passed"
+        },
+        {
+          "id": "OMW-Q10",
+          "kind": "procedure_step",
+          "step": "rust_adapters",
+          "weight": 1,
+          "description": "logis-center/louis-vision bench adapter binaries exist"
         }
       ],
       "official_blockers": [
@@ -178,6 +220,27 @@
           "family": "CL-SD",
           "weight": 1,
           "description": "CL-SD 10 closed-loop owner cargo tests PASS"
+        },
+        {
+          "id": "OSW-Q6",
+          "kind": "procedure_step",
+          "step": "rust_pins",
+          "weight": 1,
+          "description": "3-repo effective pin manifest matches actual HEAD/drift (L0 fail-closed)"
+        },
+        {
+          "id": "OSW-Q7",
+          "kind": "procedure_step",
+          "step": "tier0_airgap",
+          "weight": 1,
+          "description": "Tier 0 air-gap static check passed"
+        },
+        {
+          "id": "OSW-Q8",
+          "kind": "procedure_step",
+          "step": "rust_adapters",
+          "weight": 1,
+          "description": "logis-center/louis-vision bench adapter binaries exist"
         }
       ],
       "official_blockers": [
@@ -232,6 +295,27 @@
           "family": "CNN",
           "weight": 1,
           "description": "CNN-36 step-scoped predicate owner cargo tests PASS (evaluation track basis)"
+        },
+        {
+          "id": "MC-Q7",
+          "kind": "procedure_step",
+          "step": "rust_pins",
+          "weight": 1,
+          "description": "3-repo effective pin manifest matches actual HEAD/drift (L0 fail-closed)"
+        },
+        {
+          "id": "MC-Q8",
+          "kind": "procedure_step",
+          "step": "tier0_airgap",
+          "weight": 1,
+          "description": "Tier 0 air-gap static check passed"
+        },
+        {
+          "id": "MC-Q9",
+          "kind": "procedure_step",
+          "step": "rust_adapters",
+          "weight": 1,
+          "description": "logis-center/louis-vision bench adapter binaries exist"
         }
       ],
       "official_blockers": [
@@ -242,5 +326,14 @@
   },
   "scoring_tier": "L0_PRECOND",
   "leaderboard_comparison_allowed": false,
-  "precondition_complete_required": 100.0
+  "precondition_complete_required": 100.0,
+  "l0_fail_closed": true,
+  "l0_gate_steps": [
+    "manifest",
+    "rust_pins",
+    "tier0_airgap",
+    "rust_adapters",
+    "catalog",
+    "capability_route"
+  ]
 }

@@ -3,7 +3,7 @@
 > **2026-12-22 (5차) 추가 — 로컬/Colab 2트랙 개편**:
 > 로컬 트랙에 공개 dev 전용 비공식 judge(`local_judge.py`, private task 거부)를,
 > Colab 트랙에 `src/benchloop/colab/`(preflight·checkpoint·bootstrap·scorer
-> 샤드)와 launcher 노트북을 구현. 테스트 107개 통과. 기본은 계획 모드이며
+> 샤드)와 launcher 노트북을 구현. 테스트 167개 통과. 기본은 계획 모드이며
 > `--execute`로만 실제 clone/scorer 실행. 상세
 > `docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md`.
 >

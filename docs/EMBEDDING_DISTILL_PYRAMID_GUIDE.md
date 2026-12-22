@@ -4,7 +4,7 @@
 `google/embeddinggemma-2` 임베딩 모델의 사용법, 합성 증류, 피라미드 로직을
 코드 근거로 정리하고 벤치마크 테스트 시나리오와 매칭한 것이다.
 
-검토 스냅샷: `premium-discount@63e2e35`, `louis-vision@3225c8a`, `logis-center@dfda01a3`.
+검토 스냅샷: `premium-discount@7125028`, `louis-vision@1e243f6`, `logis-center@28bdb2d` (2026-12-22).
 
 ## 1. 한 장 요약
 
@@ -234,15 +234,15 @@ Trading:  PDF 분할 → 문서 분류 → Heatmap → Crop → 정밀 추출 �
    "premium-discount 임베딩은 피라미드 양자화된다"고 쓰면 틀린다. "선택 레시피로 존재"가 맞다.
 2. **`lv-core` 기본도 Auto=Off(desktop).** `tiered`는 명시 설정에서만 켜진다.
 3. **pin 불일치.** `logis-center/Cargo.toml:67,72,79`:
-   `premium-discount@39fa4f31`(main보다 29커밋 뒤), `lv-core@8f4cf10`(13커밋 뒤).
-   `louis-vision/Cargo.toml:54,59`: `premium-discount@05b61481`(3커밋 뒤).
+   `premium-discount@39fa4f31`(main보다 32커밋 뒤), `lv-core@8f4cf10`(20커밋 뒤).
+   `louis-vision/Cargo.toml:54,59`: `premium-discount@05b61481`(6커밋 뒤).
    같은 소스 계열이지만 HEAD와 동일하다고 단정하면 안 된다. 임베딩·양자화 관련
    diff 확인 후 pin 갱신 여부를 결정해야 한다.
 4. **"피라미드 로직" = task decomposition 이 아니다.** 코드의 `pyramid`는 양자화 또는
    공간 vision grid다. logis-center의 단계 분해는 `lang_route`·파이프라인이다.
 5. **합성 증류 ≠ base embedding 재학습.** base는 `google/embeddinggemma-2`이고,
    합성 증류는 그 위의 경량 헤드다.
-6. `logis-center` 로컬 HEAD `dfda01a3`는 origin/main보다 1커밋 뒤다. 검토 기준으로만 사용.
+6. 검토 스냅샷의 `logis-center` HEAD는 `28bdb2d`이며, 실행 기준은 `contracts/rust_pin_manifest_v1.json`을 따른다.
 
 ## 9. 벤치마크 테스트 시나리오 매칭
 

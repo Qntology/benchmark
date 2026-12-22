@@ -19,7 +19,7 @@
   "projects": {
     "premium-discount": {
       "kind": "rust",
-      "head": "63e2e35",
+      "head": "7125028",
       "adapter_spec": "contracts/adapters/premium_discount_v1.json",
       "capabilities": [
         "app_jsonl",
@@ -46,7 +46,7 @@
     },
     "louis-vision": {
       "kind": "rust",
-      "head": "5a608ba",
+      "head": "1e243f6",
       "adapter_spec": "contracts/adapters/louis_vision_v1.json",
       "capabilities": [
         "gemma_embed_core",
@@ -71,7 +71,7 @@
     },
     "logis-center": {
       "kind": "rust",
-      "head": "dfda01a3",
+      "head": "28bdb2d",
       "adapter_spec": "contracts/adapters/logis_center_v1.json",
       "capabilities": [
         "embedding_wrapper",

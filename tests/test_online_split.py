@@ -43,6 +43,23 @@ class OnlineSplit(unittest.TestCase):
         self.assertAlmostEqual(document["weights"]["medium"], 0.9414, places=3)
         self.assertAlmostEqual(document["weights"]["hard"], 3.2478, places=3)
 
+    def test_post_stratified_metrics_apply_weights(self):
+        sys.path.insert(0, str(ROOT / "src"))
+        from benchloop.online_local import post_stratified_metrics
+
+        metrics = post_stratified_metrics(
+            [
+                {"difficulty": "easy", "score": 1.0},
+                {"difficulty": "easy", "score": 1.0},
+                {"difficulty": "medium", "score": 0.0},
+                {"difficulty": "hard", "score": 1.0},
+            ]
+        )
+        self.assertAlmostEqual(metrics["post_stratified_score"], 0.5233, places=3)
+        self.assertGreater(metrics["kish_ess"], 0.0)
+        self.assertLess(metrics["kish_ess"], 4.0)
+        self.assertEqual(set(metrics["post_stratification_weights"]), {"easy", "medium", "hard"})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@ title: No-VM architecture
 doc_type: architecture
 status: active
 authority: normative
-scoring_tiers: [L4_INTERNAL_SCENARIO, OFFICIAL_LOOP_R]
+scoring_tiers: [L3_APP_HARNESS, OFFICIAL_LOOP_R]
 contracts_bound: [contracts/project_routing_v1.json]
 rust_crates_bound: [premium-discount, logis-center, louis-vision]
 ---

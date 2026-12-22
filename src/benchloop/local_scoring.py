@@ -10,10 +10,10 @@ from checks that actually ran on this host:
 - official scorer command registered + script exists,
 - the MC harness contract file.
 
-The score is 0-100 (weighted pass ratio) and the gate compares it with the
-leaderboard #1 target on the same 0-100 scale.  It is explicitly *not* an
-official leaderboard score: see docs/SCORING_POLICY.md and
-docs/LOCAL_SCORING_DESIGN.md.
+The score is 0-100 (weighted pass ratio).  It is an L0_PRECOND precondition
+completeness score only; leaderboard comparison is forbidden
+(leaderboard_comparison_allowed:false).  It is explicitly *not* an official
+leaderboard score: see docs/SCORING_POLICY.md and docs/LOCAL_SCORING_DESIGN.md.
 """
 
 from __future__ import annotations

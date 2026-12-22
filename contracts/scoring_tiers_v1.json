@@ -1,0 +1,29 @@
+{
+  "schema": "benchmark_scoring_tiers_v1",
+  "reviewed_at": "2026-12-22",
+  "canonical": [
+    "L0_PRECOND",
+    "L1_SCHEMA_DET",
+    "L2_REPLAY_FUNC",
+    "L3_APP_HARNESS",
+    "L4_CALIBRATED_SIM",
+    "L5_CALIBRATED_JUDGE",
+    "OFFICIAL_LOOP_R"
+  ],
+  "legacy_aliases": {
+    "L1_SPEC_AUDIT": "L1_SCHEMA_DET",
+    "L2_CATALOG_COVERAGE": "L1_SCHEMA_DET",
+    "L3_REPLAY": "L2_REPLAY_FUNC",
+    "L4_INTERNAL_SCENARIO": "L3_APP_HARNESS"
+  },
+  "definitions": {
+    "L0_PRECOND": "environment/build/pin/air-gap preconditions; binary pass/fail only",
+    "L1_SCHEMA_DET": "static catalog/contract schema completeness (never a performance score)",
+    "L2_REPLAY_FUNC": "deterministic reference-trajectory/simulator replay (api_assisted included)",
+    "L3_APP_HARNESS": "internal application E2E scenarios (OSWorld-local etc.)",
+    "L4_CALIBRATED_SIM": "leak-free pixel/cache deterministic agent execution (pixel_action_only)",
+    "L5_CALIBRATED_JUDGE": "stratified, Rogan-Gladen-calibrated judge evaluation; promotion gate",
+    "OFFICIAL_LOOP_R": "frozen-manifest upstream official scoring; only leaderboard-comparable tier"
+  },
+  "note": "Canonical vocabulary follows Colab loop-harness checklist §3.3. Legacy names are accepted for reading old ledgers but new records must use the canonical names."
+}

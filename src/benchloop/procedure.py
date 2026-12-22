@@ -51,10 +51,10 @@ LOCAL_PASS_OUTCOMES = {
 
 LOCAL_SCORING_TIERS = {
     "mind2web2": "L5_CALIBRATED_JUDGE",
-    "online-mind2web": "L3_REPLAY",
-    "osworld-v2.1": "L4_INTERNAL_SCENARIO",
-    "osworld-local": "L4_INTERNAL_SCENARIO",
-    "minecraft": "L4_INTERNAL_SCENARIO",
+    "online-mind2web": "L2_REPLAY_FUNC",
+    "osworld-v2.1": "L3_APP_HARNESS",
+    "osworld-local": "L3_APP_HARNESS",
+    "minecraft": "L2_REPLAY_FUNC",
 }
 
 # Requirements that cannot be satisfied on this host (2026-12-21).
@@ -388,6 +388,16 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
             outcome = "design_only"
             blocked_reason = "MC-01..12 not_claimed (24 planned owner tests absent)"
 
+    # L0 is fail-closed: a failed precondition step (manifest, rust_pins,
+    # tier0_airgap, rust_adapters, catalog, capability_route, or a local
+    # execution step) blocks the suite outcome.  Before 2026-12-22 the
+    # outcome was computed independently of these steps, so a red pin check
+    # could still be recorded as "local_subset_target_met".
+    failed_steps = [step["name"] for step in steps if step.get("status") == "failed"]
+    if failed_steps:
+        outcome = "blocked"
+        blocked_reason = "L0 precondition failed: " + ", ".join(failed_steps)
+
     return {
         "suite": suite,
         "order": manifest.get("order"),
@@ -396,6 +406,8 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
         "manifest_status": manifest.get("status"),
         "outcome": outcome,
         "local_track_passed": outcome in LOCAL_PASS_OUTCOMES,
+        "precondition_failed": bool(failed_steps),
+        "precondition_failed_steps": failed_steps,
         "blocked_reason": blocked_reason,
         "requirements": REQUIREMENTS.get(suite, []),
         "steps": steps,

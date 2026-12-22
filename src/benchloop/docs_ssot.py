@@ -11,6 +11,7 @@ hand-written sections intact.  Generated links live between marker comments:
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from pathlib import Path
@@ -19,6 +20,19 @@ from typing import Any
 START = "<!-- AUTO-DOC-INDEX:START -->"
 END = "<!-- AUTO-DOC-INDEX:END -->"
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+GENERATED_TIP_RE = re.compile(
+    r"^source_ledger_tip_sha256:\s*(\S+)\s*$", re.MULTILINE
+)
+LOCAL_TARGET_COMPARE_RE = re.compile(
+    r"local_(?:deterministic|qualification)_score\s*(?:>=|>|<=|<)\s*[^;)]*?"
+    r"(?:leaderboard|target_value|target\b)",
+    re.IGNORECASE,
+)
+LOCAL_TARGET_COMPARE_REVERSED_RE = re.compile(
+    r"(?:leaderboard[\w-]*|target_value)\s*(?:>=|>|<=|<)\s*[^;)]*?"
+    r"local_(?:deterministic|qualification)_score",
+    re.IGNORECASE,
+)
 
 
 def _markdown_files(root: Path) -> list[Path]:
@@ -58,6 +72,215 @@ def _linked_paths(
 
 def _relative_link(path: Path, base: Path) -> str:
     return Path(os.path.relpath(path.resolve(), base.resolve())).as_posix()
+
+
+def _generated_section(text: str) -> str:
+    if START not in text or END not in text:
+        return ""
+    _, rest = text.split(START, 1)
+    section, _ = rest.split(END, 1)
+    return section
+
+
+def _auto_index_paths(text: str, base: Path, root: Path) -> list[Path]:
+    paths: list[Path] = []
+    section = _generated_section(text)
+    if not section:
+        return paths
+    for raw in LINK_RE.findall(section):
+        target = raw.split("#", 1)[0].strip()
+        if not target or "://" in target or target.startswith("mailto:"):
+            continue
+        if target.startswith("/"):
+            continue
+        candidates: set[Path] = set()
+        for candidate in ((base / target).resolve(), (root / target).resolve()):
+            try:
+                candidate.relative_to(root.resolve())
+            except ValueError:
+                continue
+            candidates.add(candidate)
+        paths.extend(candidates)
+    return paths
+
+
+def _duplicate_paths(
+    docs: list[Path], linked: list[Path], root: Path
+) -> list[str]:
+    counts: dict[Path, int] = {}
+    for path in linked:
+        resolved = path.resolve()
+        counts[resolved] = counts.get(resolved, 0) + 1
+    return sorted(
+        path.relative_to(root).as_posix()
+        for path in docs
+        if counts.get(path.resolve(), 0) > 1
+    )
+
+
+def _walk_pairs(value: Any):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield str(key), item
+            yield from _walk_pairs(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _walk_pairs(item)
+
+
+def _iter_strings(value: Any) -> list[str]:
+    strings: list[str] = []
+    if isinstance(value, dict):
+        for item in value.values():
+            strings.extend(_iter_strings(item))
+    elif isinstance(value, list):
+        for item in value:
+            strings.extend(_iter_strings(item))
+    elif isinstance(value, str):
+        strings.append(value)
+    return strings
+
+
+def _is_local_scoring_contract(path: Path, data: Any) -> bool:
+    name = path.name.lower()
+    if "local_scoring" in name or "local_deterministic_scoring" in name:
+        return True
+    if isinstance(data, dict):
+        schema = str(data.get("schema", "")).lower()
+        contract_name = str(data.get("name", "")).lower()
+        if "local_scoring" in schema or "local_deterministic_scoring" in schema:
+            return True
+        if "local_scoring" in contract_name or "local_deterministic_scoring" in contract_name:
+            return True
+        if "leaderboard_comparison_allowed" in data:
+            return True
+        if str(data.get("score_name", "")).startswith("local_"):
+            return True
+    return any(
+        "local_deterministic_score" in value
+        or "local_qualification_score" in value
+        for value in _iter_strings(data)
+    )
+
+
+def _dimensional_confusion_errors(root: Path) -> list[dict[str, str]]:
+    errors: list[dict[str, str]] = []
+    contracts_dir = root / "contracts"
+    if not contracts_dir.is_dir():
+        return errors
+    for path in sorted(contracts_dir.glob("*.json")):
+        relative = path.relative_to(root).as_posix()
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            errors.append({"path": relative, "error": f"invalid contract JSON: {exc}"})
+            continue
+        local_contract = _is_local_scoring_contract(path, data)
+        for key, value in _walk_pairs(data):
+            if key == "leaderboard_comparison_allowed" and (
+                value is True
+                or (isinstance(value, str) and value.strip().lower() == "true")
+            ):
+                errors.append(
+                    {
+                        "path": relative,
+                        "error": "leaderboard_comparison_allowed must be false",
+                    }
+                )
+            if local_contract and key in ("target_value", "target_metric"):
+                if value not in (None, ""):
+                    errors.append(
+                        {
+                            "path": relative,
+                            "error": f"{key} must be null for local scoring contracts",
+                        }
+                    )
+        for value in _iter_strings(data):
+            if LOCAL_TARGET_COMPARE_RE.search(value) or LOCAL_TARGET_COMPARE_REVERSED_RE.search(value):
+                errors.append(
+                    {
+                        "path": relative,
+                        "error": f"local score compared to leaderboard target: {value[:160]}",
+                    }
+                )
+    return errors
+
+
+def _pin_errors(root: Path) -> list[dict[str, Any]]:
+    workspace = root.parent
+    required = ("premium-discount", "logis-center", "louis-vision")
+    if not all((workspace / name).is_dir() for name in required):
+        return []
+    from . import rust_pins
+
+    try:
+        report = rust_pins.verify_pins(workspace)
+    except Exception as exc:  # fail closed on pin verification errors
+        return [{"check": "rust_pins", "error": str(exc)}]
+    if report.get("ok"):
+        return []
+    errors: list[dict[str, Any]] = []
+    for check in report.get("checks", []):
+        if check.get("ok"):
+            continue
+        entry: dict[str, Any] = {"check": str(check.get("name", "rust_pins"))}
+        if "detail" in check:
+            entry["error"] = str(check["detail"])
+        else:
+            entry["error"] = "pin check failed"
+            for key in (
+                "expected",
+                "actual",
+                "expected_pin",
+                "actual_pins",
+                "expected_drift",
+                "actual_drift",
+            ):
+                if key in check:
+                    entry[key] = check[key]
+        errors.append(entry)
+    if not errors:
+        errors.append({"check": "rust_pins", "error": "pin verification failed"})
+    return errors
+
+
+def _generated_view_errors(root: Path) -> list[dict[str, str]]:
+    errors: list[dict[str, str]] = []
+    generated_dir = root / "docs" / "generated"
+    if not generated_dir.is_dir():
+        return errors
+    from .render_docs import latest_ledger_tip_sha256
+
+    try:
+        expected = latest_ledger_tip_sha256(root)
+    except Exception as exc:
+        return [
+            {
+                "path": "ledger/loop_cards.jsonl",
+                "error": f"cannot read ledger tip: {exc}",
+            }
+        ]
+    for path in sorted(generated_dir.glob("*.md")):
+        if path.name.lower() == "readme.md":
+            continue
+        relative = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        match = GENERATED_TIP_RE.search(text)
+        if not match:
+            errors.append(
+                {"path": relative, "error": "missing source_ledger_tip_sha256"}
+            )
+        elif match.group(1) != expected:
+            errors.append(
+                {
+                    "path": relative,
+                    "error": (
+                        "source_ledger_tip_sha256 mismatch: "
+                        f"expected {expected}, found {match.group(1)}"
+                    ),
+                }
+            )
+    return errors
 
 
 FRONTMATTER_REQUIRED = ("doc_id", "title", "doc_type", "status", "authority")
@@ -154,14 +377,37 @@ def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
         for path in docs
         if path.resolve() not in root_linked
     ]
+    duplicate_docs = _duplicate_paths(
+        docs, _auto_index_paths(docs_text, docs_readme.parent, root), root
+    )
+    duplicate_root = _duplicate_paths(
+        docs, _auto_index_paths(root_text, root, root), root
+    )
     frontmatter_errors = validate_frontmatter(root) if strict else []
+    pin_errors = _pin_errors(root) if strict else []
+    dimensional_confusion_errors = _dimensional_confusion_errors(root)
+    generated_view_errors = _generated_view_errors(root)
     return {
         "root": str(root),
         "documents": len(docs),
         "missing_docs_readme": missing_docs,
         "missing_root_readme": missing_root,
+        "duplicate_docs_readme": duplicate_docs,
+        "duplicate_root_readme": duplicate_root,
         "frontmatter_errors": frontmatter_errors,
-        "ok": not missing_docs and not missing_root and not frontmatter_errors,
+        "pin_errors": pin_errors,
+        "dimensional_confusion_errors": dimensional_confusion_errors,
+        "generated_view_errors": generated_view_errors,
+        "ok": not (
+            missing_docs
+            or missing_root
+            or duplicate_docs
+            or duplicate_root
+            or frontmatter_errors
+            or pin_errors
+            or dimensional_confusion_errors
+            or generated_view_errors
+        ),
     }
 
 

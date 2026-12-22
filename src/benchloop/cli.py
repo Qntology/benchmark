@@ -152,6 +152,44 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{name}: INVALID: {'; '.join(errors)}")
             else:
                 print(f"{name}: ok")
+        from .docs_ssot import lint_docs
+        from .manifest import REPO_ROOT
+
+        docs_report = lint_docs(REPO_ROOT, strict=True)
+        print(
+            "docs: "
+            f"documents={docs_report['documents']} "
+            f"missing_docs_readme={len(docs_report['missing_docs_readme'])} "
+            f"missing_root_readme={len(docs_report['missing_root_readme'])} "
+            f"duplicate_docs_readme={len(docs_report['duplicate_docs_readme'])} "
+            f"duplicate_root_readme={len(docs_report['duplicate_root_readme'])} "
+            f"frontmatter_errors={len(docs_report['frontmatter_errors'])} "
+            f"pin_errors={len(docs_report['pin_errors'])} "
+            f"dimensional_confusion_errors={len(docs_report['dimensional_confusion_errors'])} "
+            f"generated_view_errors={len(docs_report['generated_view_errors'])} "
+            f"ok={docs_report['ok']}"
+        )
+        for path in docs_report.get("missing_docs_readme", []):
+            print(f"  docs/README.md missing: {path}")
+        for path in docs_report.get("missing_root_readme", []):
+            print(f"  README.md missing: {path}")
+        for path in docs_report.get("duplicate_docs_readme", []):
+            print(f"  docs/README.md duplicate: {path}")
+        for path in docs_report.get("duplicate_root_readme", []):
+            print(f"  README.md duplicate: {path}")
+        for error in docs_report.get("frontmatter_errors", []):
+            print(f"  frontmatter {error.get('path')}: {error.get('error')}")
+        for error in docs_report.get("pin_errors", []):
+            print(
+                f"  pin {error.get('check', 'rust_pins')}: "
+                f"{error.get('error', 'pin verification failed')}"
+            )
+        for error in docs_report.get("dimensional_confusion_errors", []):
+            print(f"  dimensional-confusion {error.get('path')}: {error.get('error')}")
+        for error in docs_report.get("generated_view_errors", []):
+            print(f"  generated-view {error.get('path')}: {error.get('error')}")
+        if not docs_report["ok"]:
+            failures += 1
         return 1 if failures else 0
 
     if args.command == "scenarios":
@@ -355,7 +393,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
             return 0
         for row in rows:
-            tier = row.get("scoring_tier", "L1_SPEC_AUDIT(legacy)")
+            tier = row.get("scoring_tier", "L1_SCHEMA_DET(legacy)")
             schema_complete = row.get("schema_complete", row.get("qualified"))
             comparison = row.get("leaderboard_comparison_allowed", True)
             print(

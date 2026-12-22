@@ -4,7 +4,7 @@ title: Benchmark validation runbook
 doc_type: runbook
 status: active
 authority: normative
-scoring_tiers: [L0_PRECOND, L4_INTERNAL_SCENARIO, OFFICIAL_LOOP_R]
+scoring_tiers: [L0_PRECOND, L3_APP_HARNESS, OFFICIAL_LOOP_R]
 contracts_bound: [contracts/task_result.schema.json]
 rust_crates_bound: [premium-discount, logis-center, louis-vision]
 ---

@@ -178,7 +178,7 @@ Colab에서 GitHub 접근 권한이 필요하며, 권한이 없으면 공개 미
 - GFLOPS는 측정값일 뿐 합격 기준이 아니다. 작은 행렬에서는 CPU가 더 빠를 수
   있으며, GPU 가속 여부는 `backend`와 `verified`로 판정한다.
 
-## 7. 현재 호스트 검증 상태
+## 8. 현재 호스트 검증 상태
 
 - Windows + Vulkan: `candle-accel-ffi --features vulkan` 빌드, Python 바인딩
   4개 테스트 통과, RTX 3050에서 `vulkan:0` matmul 검증 완료.

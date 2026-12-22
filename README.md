@@ -103,7 +103,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 
 | 트랙 | 하는 일 | 점수 성격 |
 | :--- | :--- | :--- |
-| 로컬 | 단위 테스트 107개, 로컬 시나리오, 공개 dev judge 실험 | `official:false` |
+| 로컬 | 단위 테스트 167개, 로컬 시나리오, 공개 dev judge 실험 | `official:false` |
 | Colab | AI 보조 어댑터/테스트 개발, preflight·bootstrap, 공식 후보 샤드 | 공식 scorer 증거 전까지 `official_score:null` |
 
 - 로컬 공개 dev judge: `python -m benchloop local-judge --suite mind2web2 --list`
@@ -220,6 +220,7 @@ python scripts/validate_capability_routes.py
 
 ## 자동 문서 색인 (generated)
 
+- [Colab 루프 하네스 벤치마크 개선.md](Colab 루프 하네스 벤치마크 개선.md)
 - [docs/adr/ADR-0001-local-official-boundary.md](docs/adr/ADR-0001-local-official-boundary.md)
 - [docs/adr/README.md](docs/adr/README.md)
 - [docs/architecture/README.md](docs/architecture/README.md)

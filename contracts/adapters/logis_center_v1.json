@@ -1,7 +1,7 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "logis-center",
-  "head": "dfda01a3",
+  "head": "28bdb2d",
   "transport": "jsonl_stdin",
   "status": "implemented",
   "binary_default": "../logis-center/target/release/logis-center-bench-adapter.exe",

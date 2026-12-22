@@ -48,6 +48,26 @@
       "suite": "osworld-v2.1",
       "issue": "82 offline tasks and 108 full-set denominators are mixed",
       "defense": "Every report must name scope=offline|full; offline-only scores are not full-set scores"
+    },
+    {
+      "id": "BI-2026-030",
+      "suite": "osworld-v2.1",
+      "issue": "OSWorld v1 BenchJack: public HF gold URLs, gsettings manipulation, 29 impossible tasks, eval() arbitrary code (a zero-solved agent could score 73%)",
+      "defense": "Local scorers must not call eval(); gold reference assets stay air-gapped from the agent; task hashes are pinned; the official track uses the upstream v2.1 task-class evaluator only",
+      "contract": "contracts/local_scoring_v1.json"
+    },
+    {
+      "id": "BI-2026-032",
+      "suite": "osworld-v2.1",
+      "issue": "OSWorld evaluation-integrity audit grouped with BI-2026-030/033 in the Colab checklist (no separate remediation text in the checklist)",
+      "defense": "Covered by BI-2026-030 (gold air-gap / eval ban) and BI-2026-033 (CDP readiness barrier); the local track stays official:false"
+    },
+    {
+      "id": "BI-2026-033",
+      "suite": "osworld-local",
+      "issue": "Chrome CDP socket not ready, new-tab timeout, VLC natural EOF race -> completed tasks scored 0 (upstream PR #544)",
+      "defense": "wait_for_cdp readiness barrier before browser commands; track newly opened tabs explicitly; separate timeout/unscored_env_error from agent failure",
+      "patch_function": "benchloop.upstream_guard.wait_for_cdp"
     }
   ]
 }

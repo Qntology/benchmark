@@ -1,7 +1,7 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "louis-vision",
-  "head": "5a608ba",
+  "head": "1e243f6",
   "transport": "jsonl_stdin",
   "status": "implemented",
   "binary_default": "../louis-vision/target/release/louis-vision-bench-adapter.exe",

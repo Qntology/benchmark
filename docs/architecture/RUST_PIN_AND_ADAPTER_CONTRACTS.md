@@ -4,7 +4,7 @@ title: Rust pin and adapter contracts
 doc_type: architecture
 status: active
 authority: normative
-scoring_tiers: [L0_PRECOND, L4_INTERNAL_SCENARIO]
+scoring_tiers: [L0_PRECOND, L3_APP_HARNESS]
 contracts_bound: [contracts/rust_pin_manifest_v1.json, contracts/project_routing_v1.json, contracts/adapters/logis_center_v1.json, contracts/adapters/louis_vision_v1.json]
 rust_crates_bound: [premium-discount, logis-center, louis-vision]
 ---
@@ -18,10 +18,10 @@ rust_crates_bound: [premium-discount, logis-center, louis-vision]
 
 | 소비 workspace | 의존 | 핀 | 현재 HEAD 대비 |
 | :--- | :--- | :--- | ---: |
-| logis-center | premium-discount | `39fa4f31` | 29 commits behind |
-| logis-center | louis-vision | `8f4cf10` | 19 commits behind |
-| louis-vision / apps/vision | premium-discount | `05b61481` | 3 commits behind |
-| premium-discount/apps | louis-vision | `3225c8a6` | 6 commits behind |
+| logis-center | premium-discount | `39fa4f31` | 32 commits behind |
+| logis-center | louis-vision | `8f4cf10` | 20 commits behind |
+| louis-vision / apps/vision | premium-discount | `05b61481` | 6 commits behind |
+| premium-discount/apps | louis-vision | `3225c8a6` | 7 commits behind |
 
 검증:
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,7 @@ TRAJECTORY_PATH = SUITE_DIR / "reference_trajectories.json"
 SCENARIO_PATH = SUITE_DIR / "local_scenarios.json"
 BASELINE_PATH = SUITE_DIR / "baseline_outcomes.json"
 LOCAL_RUN_LOG = REPO_ROOT / "ledger" / "online_mind2web_local_runs.jsonl"
+DIFFICULTY_PROFILE = REPO_ROOT / "contracts" / "difficulty_profile_v1.json"
 
 ACTION_RE = re.compile(r"^\[([^\]]*)\]\s*(.*?)\s*->\s*([A-Z]+)(?::\s*(.*))?$")
 KNOWN_OPS = {"CLICK", "TYPE", "SELECT", "HOVER", "ENTER"}
@@ -36,6 +38,36 @@ KNOWN_OPS = {"CLICK", "TYPE", "SELECT", "HOVER", "ENTER"}
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def post_stratified_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
+    """Post-stratify a reviewed local result list by the official difficulty mix.
+
+    Weights are w_h = (N_h / 300) / (n_h / 158) for easy/medium/hard.  The
+    weighted mean is a calibration diagnostic only (never an official score);
+    Kish ESS is reported alongside because the weights are unequal.
+    """
+    from .stats_gate import calibration_weights, kish_ess, weighted_rate
+
+    profile = json.loads(DIFFICULTY_PROFILE.read_text(encoding="utf-8"))
+    official = profile["suites"]["online-mind2web"]["distribution"]
+    local_counts = Counter(
+        str(row.get("difficulty")) for row in results if row.get("difficulty")
+    )
+    if not local_counts:
+        return {
+            "post_stratified_score": None,
+            "kish_ess": None,
+            "post_stratification_weights": {},
+        }
+    weights = calibration_weights(dict(local_counts), official)
+    scores = [float(row.get("score") or 0.0) for row in results]
+    row_weights = [weights.get(str(row.get("difficulty")), 0.0) for row in results]
+    return {
+        "post_stratified_score": round(weighted_rate(scores, row_weights), 4),
+        "kish_ess": round(kish_ess(row_weights), 2),
+        "post_stratification_weights": weights,
+    }
 
 
 def load_reference_trajectories(path: Path | str | None = None) -> dict[str, Any]:
@@ -339,6 +371,7 @@ def run_local_scenarios(
             )
 
     passed_count = sum(1 for row in results if row["status"] == "passed")
+    stratified = post_stratified_metrics(results)
     record = {
         "run_id": run_id,
         "created_at": created_at,
@@ -352,6 +385,7 @@ def run_local_scenarios(
         "failed_count": len(results) - passed_count,
         "score": round(passed_count / len(results), 4) if results else 0.0,
         "all_passed": passed_count == len(results),
+        **stratified,
         "source": trajectories["source"],
         "scenarios": [
             {
@@ -395,6 +429,8 @@ def latest_local_summary() -> dict[str, Any] | None:
         "passed_count": last["passed_count"],
         "all_passed": last["all_passed"],
         "score": last["score"],
+        "post_stratified_score": last.get("post_stratified_score"),
+        "kish_ess": last.get("kish_ess"),
         "official": False,
         "official_score": None,
         "trajectory_mode": last["trajectory_mode"],

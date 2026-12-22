@@ -2,7 +2,7 @@
 
 > 작성일: 2026-12-21
 > 범위: `logis-center`(`logis-llm`, `logis-sds`) + `louis-vision`(`lv-core` Qwen3.5, `lv-sds`)의 자체 LLM 런타임과 SDS(점수 동역학)를 벤치마크 에이전트·심판의 하이브리드 추론에 쓸 수 있는지 검토.
-> 상태: **정적 코드·문서 검토**(실행 검증 아님). logis-center HEAD `dfda01a3`, louis-vision HEAD `3225c8a`.
+> 상태: **정적 코드·문서 검토**(실행 검증 아님). logis-center HEAD `28bdb2d`, louis-vision HEAD `1e243f6`.
 
 ## 0. 결론 요약
 

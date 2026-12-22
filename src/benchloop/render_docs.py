@@ -28,6 +28,17 @@ def _latest(path: Path) -> dict[str, Any] | None:
     return rows[-1] if rows else None
 
 
+def latest_ledger_tip_sha256(root: Path | str | None = None) -> str:
+    """Return the latest loop card ledger_hash, or GENESIS when empty."""
+    root = Path(root) if root is not None else REPO_ROOT
+    cards = _read_jsonl(root / "ledger" / "loop_cards.jsonl")
+    for card in reversed(cards):
+        value = card.get("ledger_hash")
+        if value:
+            return str(value)
+    return "GENESIS"
+
+
 def render_status_and_wip(root: Path | str | None = None) -> str:
     root = Path(root) if root is not None else REPO_ROOT
     manifests = load_manifests(root / "suites")
@@ -40,6 +51,7 @@ def render_status_and_wip(root: Path | str | None = None) -> str:
         "# STATUS AND WIP (generated)",
         "",
         f"Generated at: `{_now()}`.",
+        f"source_ledger_tip_sha256: {latest_ledger_tip_sha256(root)}",
         "",
         "이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.",
         "",
@@ -91,6 +103,7 @@ def render_ledger_summary(root: Path | str | None = None) -> str:
         "# LEDGER RUN SUMMARY (generated)",
         "",
         f"Generated at: `{_now()}`.",
+        f"source_ledger_tip_sha256: {latest_ledger_tip_sha256(root)}",
         "",
         "이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.",
         "",

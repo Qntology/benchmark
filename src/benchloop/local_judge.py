@@ -27,6 +27,7 @@ from typing import Any, Sequence
 
 from .manifest import REPO_ROOT
 from .tasks import load_catalog
+from .upstream_guard import eval_reference_date, sanitize_answer_for_judge
 
 LOCAL_JUDGE_LOG = REPO_ROOT / "ledger" / "local_judge_runs.jsonl"
 ONLINE_SCENARIOS = REPO_ROOT / "suites" / "online-mind2web" / "local_scenarios.json"
@@ -95,12 +96,25 @@ def build_judge_prompt(
 ) -> str:
     ensure_public_dev(suite, task_id)
     task_text = instruction or public_dev_instruction(suite, task_id) or ""
+    # Checklist §3.2: the answer is untrusted input.  Wrap it in an explicit
+    # boundary and flag/escape prompt-injection patterns before it reaches a
+    # judge backend.  Also freeze the evaluation reference date so relative
+    # time-window rubrics do not drift with the wall clock.
+    sanitized = sanitize_answer_for_judge(answer_text)
+    if sanitized["blocked"]:
+        raise LocalJudgeError(
+            "answer contains prompt-injection patterns: "
+            + ", ".join(sanitized["flags"])
+        )
+    reference_date = eval_reference_date(suite)
     return (
         "You are an unofficial development judge. Evaluate the answer against "
         "the public task below. Return ONLY a JSON object with keys: "
         'verdict ("pass" or "fail"), score (0.0-1.0), evidence (string).\n\n'
-        f"Suite: {suite}\nTask ID: {task_id}\nTask: {task_text}\n\n"
-        f"Answer:\n{answer_text}\n"
+        f"Suite: {suite}\nTask ID: {task_id}\n"
+        f"Evaluation reference date: {reference_date.isoformat()}\n"
+        f"Task: {task_text}\n\n"
+        f"Answer:\n{sanitized['text']}\n"
     )
 
 

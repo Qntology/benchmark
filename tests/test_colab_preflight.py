@@ -11,7 +11,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop.colab.preflight import (  # noqa: E402
     collect_preflight,
+    precision_for_compute_cap,
     recommend_runtime,
+    storage_mount_mode,
     write_preflight,
 )
 
@@ -30,6 +32,16 @@ class ColabPreflight(unittest.TestCase):
         self.assertNotIn("sk-secret", serialized)
         self.assertIn("cpu_count", report)
         self.assertIn("disk_free_gb", report)
+        self.assertIn("runtime_profile", report)
+        self.assertIn("precision_policy", report)
+
+    def test_compute_capability_precision_policy(self):
+        self.assertEqual(precision_for_compute_cap(7.5), "fp16_f32_q8")
+        self.assertEqual(precision_for_compute_cap(8.0), "bf16")
+        self.assertEqual(precision_for_compute_cap(9.0), "bf16")
+        self.assertEqual(precision_for_compute_cap(None), "unknown")
+        self.assertEqual(storage_mount_mode("/content/drive/MyDrive/x"), "fuse_direct")
+        self.assertEqual(storage_mount_mode("/content/work"), "local_nvme_staged")
 
     def test_write_preflight(self):
         workdir = ROOT / "ledger" / "evidence" / "_test_colab_preflight"

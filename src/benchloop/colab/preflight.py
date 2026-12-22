@@ -80,7 +80,7 @@ def _gpu_info() -> list[dict[str, Any]]:
         completed = subprocess.run(
             [
                 executable,
-                "--query-gpu=name,memory.total",
+                "--query-gpu=name,memory.total,compute_cap",
                 "--format=csv,noheader,nounits",
             ],
             capture_output=True,
@@ -90,6 +90,20 @@ def _gpu_info() -> list[dict[str, Any]]:
             timeout=15,
             shell=False,
         )
+        if completed.returncode != 0:
+            completed = subprocess.run(
+                [
+                    executable,
+                    "--query-gpu=name,memory.total",
+                    "--format=csv,noheader,nounits",
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+                shell=False,
+            )
     except (OSError, subprocess.TimeoutExpired):
         return []
     if completed.returncode != 0:
@@ -106,8 +120,39 @@ def _gpu_info() -> list[dict[str, Any]]:
                 memory_mib = int(float(parts[1]))
             except ValueError:
                 memory_mib = None
-        gpus.append({"name": name, "memory_mib": memory_mib})
+        compute_cap = None
+        if len(parts) > 2 and parts[2]:
+            try:
+                compute_cap = float(parts[2])
+            except ValueError:
+                compute_cap = None
+        gpus.append(
+            {
+                "name": name,
+                "memory_mib": memory_mib,
+                "compute_cap": compute_cap,
+            }
+        )
     return gpus
+
+
+def precision_for_compute_cap(compute_cap: float | None) -> str:
+    """Checklist §3.1: T4 (sm_75) has no Candle BF16 kernels; sm_80+ may use BF16."""
+    if compute_cap is None:
+        return "unknown"
+    if compute_cap >= 8.0:
+        return "bf16"
+    return "fp16_f32_q8"
+
+
+def storage_mount_mode(workdir: Path | str | None = None) -> str:
+    """A workdir on /content/drive is FUSE (fuse_direct); anything else is local."""
+    if workdir is None:
+        return "local_nvme_staged"
+    text = str(workdir).replace("\\", "/")
+    if "/content/drive" in text:
+        return "fuse_direct"
+    return "local_nvme_staged"
 
 
 def collect_preflight(
@@ -118,6 +163,7 @@ def collect_preflight(
     environment = env if env is not None else os.environ
     root = Path(workdir) if workdir is not None else REPO_ROOT
     is_colab = bool(environment.get("COLAB_RELEASE_TAG")) or Path("/content").is_dir()
+    gpus = _gpu_info()
     return {
         "schema": "colab_preflight_v1",
         "created_at": _now(),
@@ -128,8 +174,22 @@ def collect_preflight(
         "ram_gb": _ram_gb(),
         "disk_free_gb": _disk_gb(root),
         "workdir": str(root),
-        "gpu": _gpu_info(),
+        "gpu": gpus,
         "gpu_backends": detect_gpu_backends(),
+        "runtime_profile": {
+            "os": platform.platform(),
+            "gpu_name": gpus[0]["name"] if gpus else None,
+            "compute_cap": gpus[0].get("compute_cap") if gpus else None,
+            "vram_mib": gpus[0].get("memory_mib") if gpus else None,
+            "storage_mount_mode": storage_mount_mode(root),
+            "phase_shutdown_verified": False,
+        },
+        "precision_policy": {
+            "recommended": precision_for_compute_cap(
+                gpus[0].get("compute_cap") if gpus else None
+            ),
+            "rule": "sm_75 -> fp16_f32_q8 (no BF16 kernels); sm_80+ -> bf16",
+        },
         "secrets_present": {
             name: bool(environment.get(name)) for name in SECRET_NAMES
         },

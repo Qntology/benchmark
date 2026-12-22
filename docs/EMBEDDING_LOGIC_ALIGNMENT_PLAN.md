@@ -14,9 +14,9 @@
 
 | repo | HEAD | 날짜 |
 | :--- | :--- | :--- |
-| `premium-discount` | `63e2e35` | 2026-12-21 |
-| `louis-vision` | `3225c8a` | 2026-12-21 |
-| `logis-center` | `dfda01a3` | 2026-12-19 |
+| `premium-discount` | `7125028` | 2026-12-22 |
+| `louis-vision` | `1e243f6` | 2026-12-22 |
+| `logis-center` | `28bdb2d` | 2026-12-22 |
 
 세 프로젝트 소스는 이번 작업에서 수정하지 않는다. `benchmark` 저장소의 문서·스크립트만 수정한다.
 
@@ -47,9 +47,9 @@
   4계층 피라미드는 **실측 0.999 불변식을 못 지켜 기본 채택되지 않았다** (DEVLOG 16-2).
 - 합성 증류는 임베딩 모델 자체를 다시 학습하는 것이 아니라, 임베딩 특징을 입력으로 받는
   **경량 학생 헤드**(`GemmaDensePatchHead`, MCDH-X, MCTH-X 등)와 그 합성 샤드의 폐루프다.
-- pin 불일치: `logis-center`는 `lv-core` `8f4cf10`(main보다 13커밋 뒤)·
-  `premium-discount` `39fa4f31`(29커밋 뒤)을 pin, `louis-vision`은 `premium-discount`
-  `05b61481`(3커밋 뒤)을 pin. "같은 코드"라고 단정하기 전에 diff 확인 필요.
+- pin 불일치: `logis-center`는 `lv-core` `8f4cf10`(main보다 20커밋 뒤)·
+  `premium-discount` `39fa4f31`(32커밋 뒤)을 pin, `louis-vision`은 `premium-discount`
+  `05b61481`(6커밋 뒤)을 pin. "같은 코드"라고 단정하기 전에 diff 확인 필요.
 
 ## 다음 단계 (P7, 실행은 별도)
 

@@ -69,6 +69,48 @@ def tree_leaf_stats(node: dict[str, Any]) -> dict[str, int]:
     return total
 
 
+def first_blocking_critical_node(node: dict[str, Any]) -> dict[str, Any] | None:
+    """Return the first critical node that short-circuits its parent.
+
+    The walk mirrors ``score_tree``: a sequential node is blocked by its first
+    failing child; any other node is blocked by a critical child scoring < 1.
+    The returned mapping has ``id``, ``path`` (root-to-node ids) and ``score``
+    so a postmortem can attribute the first blocking gate to a concrete node.
+    """
+
+    def _walk(current: dict[str, Any], path: list[Any]) -> dict[str, Any] | None:
+        children = current.get("children") or []
+        if not children:
+            return None
+        scores = [score_tree(child) for child in children]
+        if str(current.get("strategy", "parallel")).lower() == "sequential":
+            for child, score in zip(children, scores):
+                if score < 1.0:
+                    child_path = path + [child.get("id")]
+                    deeper = _walk(child, child_path)
+                    if deeper:
+                        return deeper
+                    return {"id": child.get("id"), "path": child_path, "score": score}
+        for child, score in zip(children, scores):
+            if child.get("critical") and score < 1.0:
+                child_path = path + [child.get("id")]
+                deeper = _walk(child, child_path)
+                if deeper:
+                    return deeper
+                return {"id": child.get("id"), "path": child_path, "score": score}
+        # A non-blocking subtree can still contain a critical grandchild that
+        # blocks its own parent (e.g. a non-critical wrapper around a gate).
+        for child, score in zip(children, scores):
+            if score < 1.0:
+                deeper = _walk(child, path + [child.get("id")])
+                if deeper:
+                    return deeper
+        return None
+
+    root_path = [node.get("id")] if node.get("id") is not None else []
+    return _walk(node, root_path)
+
+
 def validate_judgment(record: dict[str, Any]) -> list[str]:
     errors = [f"missing field: {field}" for field in REQUIRED_FIELDS if field not in record]
     if not isinstance(record.get("tree"), dict):
@@ -79,6 +121,7 @@ def validate_judgment(record: dict[str, Any]) -> list[str]:
 def summarize_judgment(record: dict[str, Any]) -> dict[str, Any]:
     score = score_tree(record["tree"])
     stats = tree_leaf_stats(record["tree"])
+    blocking = first_blocking_critical_node(record["tree"])
     return {
         "judgment_id": record.get("judgment_id"),
         "suite": record.get("suite"),
@@ -89,6 +132,7 @@ def summarize_judgment(record: dict[str, Any]) -> dict[str, Any]:
         "leaves_passed": stats["passed"],
         "leaves_failed": stats["failed"],
         "judge": record.get("judge"),
+        "first_blocking_critical_node": blocking["id"] if blocking else None,
     }
 
 

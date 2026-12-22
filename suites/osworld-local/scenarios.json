@@ -9,10 +9,19 @@
       "seed": "apps/core/tests/e2e/e2e_main.py",
       "priority": 1,
       "status": "passed",
-      "checks": ["accepted submit", "profane text blocked", "sync state consistent"],
+      "checks": [
+        "accepted submit",
+        "profane text blocked",
+        "sync state consistent"
+      ],
       "run_id": "oswl01-20261221T170303",
       "score": 1.0,
-      "checks_passed": 17
+      "checks_passed": 17,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-02",
@@ -20,10 +29,18 @@
       "seed": "apps/core/tests/e2e/ui_e2e.mjs",
       "priority": 3,
       "status": "passed",
-      "checks": ["outbox persisted", "flush after reconnect"],
+      "checks": [
+        "outbox persisted",
+        "flush after reconnect"
+      ],
       "run_id": "oswl02-20261222T102106",
       "score": 1.0,
-      "checks_passed": 11
+      "checks_passed": 11,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-03",
@@ -31,10 +48,19 @@
       "seed": "apps/core/tests/e2e/e2e_main.py",
       "priority": 2,
       "status": "passed",
-      "checks": ["top-1 match", "source labels", "remote_error handling"],
+      "checks": [
+        "top-1 match",
+        "source labels",
+        "remote_error handling"
+      ],
       "run_id": "oswl03-20261222T102252",
       "score": 1.0,
-      "checks_passed": 21
+      "checks_passed": 21,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-04",
@@ -42,10 +68,19 @@
       "seed": "apps/core/tests/e2e/ui_login_e2e.mjs",
       "priority": 4,
       "status": "passed",
-      "checks": ["session.json exists", "0600 mode", "restore after restart"],
+      "checks": [
+        "session.json exists",
+        "0600 mode",
+        "restore after restart"
+      ],
       "run_id": "oswl04-20261222T105242",
       "score": 1.0,
-      "checks_passed": 17
+      "checks_passed": 17,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-05",
@@ -53,10 +88,18 @@
       "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
       "priority": 5,
       "status": "passed",
-      "checks": ["not_ready error", "UI guidance"],
+      "checks": [
+        "not_ready error",
+        "UI guidance"
+      ],
       "run_id": "oswl05-20261222T105502",
       "score": 1.0,
-      "checks_passed": 8
+      "checks_passed": 8,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-06",
@@ -64,10 +107,18 @@
       "seed": "apps/core/tests/e2e/ui_e2e.mjs",
       "priority": 6,
       "status": "passed",
-      "checks": ["DOM state transition", "screenshot evidence"],
+      "checks": [
+        "DOM state transition",
+        "screenshot evidence"
+      ],
       "run_id": "oswl06-20261222T110118",
       "score": 1.0,
-      "checks_passed": 6
+      "checks_passed": 6,
+      "platform_capability": "colab_linux_native",
+      "supported_runtimes": [
+        "windows_host_wddm_4g",
+        "colab_linux_x86_64_cuda"
+      ]
     },
     {
       "id": "OSWL-07",
@@ -75,10 +126,17 @@
       "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
       "priority": 7,
       "status": "passed",
-      "checks": ["WebDriver result", "command round trip"],
+      "checks": [
+        "WebDriver result",
+        "command round trip"
+      ],
       "run_id": "oswl07-20261222T112238",
       "score": 1.0,
-      "checks_passed": 11
+      "checks_passed": 11,
+      "platform_capability": "windows_webview2_only",
+      "supported_runtimes": [
+        "windows_host_wddm_4g"
+      ]
     }
   ]
 }

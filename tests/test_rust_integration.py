@@ -29,10 +29,10 @@ class RustIntegration(unittest.TestCase):
             (ROOT / "contracts" / "rust_pin_manifest_v1.json").read_text(encoding="utf-8")
         )
         self.assertEqual(contract["schema"], "benchmark_rust_pin_manifest_v1")
-        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["premium-discount"], 29)
-        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["louis-vision"], 19)
-        self.assertEqual(contract["effective_crate_pins"]["louis-vision"]["drift_commits"]["premium-discount"], 3)
-        self.assertEqual(contract["effective_crate_pins"]["premium-discount/apps"]["drift_commits"]["louis-vision"], 6)
+        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["premium-discount"], 32)
+        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["louis-vision"], 20)
+        self.assertEqual(contract["effective_crate_pins"]["louis-vision"]["drift_commits"]["premium-discount"], 6)
+        self.assertEqual(contract["effective_crate_pins"]["premium-discount/apps"]["drift_commits"]["louis-vision"], 7)
         self.assertEqual(
             contract["embed_contract"]["model_id"], "google/embeddinggemma-2"
         )

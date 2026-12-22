@@ -4,7 +4,7 @@ title: Task catalogs
 doc_type: reference
 status: active
 authority: normative
-scoring_tiers: [L1_SPEC_AUDIT, L2_CATALOG_COVERAGE]
+scoring_tiers: [L1_SCHEMA_DET]
 contracts_bound: [suites/mind2web2/task_catalog.json, suites/online-mind2web/task_catalog.json, suites/osworld/task_catalog.json, suites/minecraft/task_catalog.json]
 rust_crates_bound: []
 ---

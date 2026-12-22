@@ -45,6 +45,7 @@
 
 ## 자동 문서 색인 (generated)
 
+- [Colab 루프 하네스 벤치마크 개선.md](../Colab 루프 하네스 벤치마크 개선.md)
 - [docs/adr/ADR-0001-local-official-boundary.md](adr/ADR-0001-local-official-boundary.md)
 - [docs/adr/README.md](adr/README.md)
 - [docs/architecture/README.md](architecture/README.md)

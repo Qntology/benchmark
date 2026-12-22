@@ -95,9 +95,12 @@ class UpstreamGuard(unittest.TestCase):
 
     def test_patch_contract(self):
         manifest = upstream_patch_manifest()
-        self.assertEqual(manifest["entries"], 7)
+        self.assertEqual(manifest["entries"], 10)
         self.assertIn("BI-2026-021", manifest["ids"])
         self.assertIn("BI-2026-026", manifest["ids"])
+        self.assertIn("BI-2026-030", manifest["ids"])
+        self.assertIn("BI-2026-032", manifest["ids"])
+        self.assertIn("BI-2026-033", manifest["ids"])
 
 
 if __name__ == "__main__":

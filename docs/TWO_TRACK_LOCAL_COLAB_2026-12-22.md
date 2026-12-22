@@ -4,7 +4,7 @@ title: Local and Colab two-track reorganization
 doc_type: architecture
 status: active
 authority: normative
-scoring_tiers: [L4_INTERNAL_SCENARIO, OFFICIAL_LOOP_R]
+scoring_tiers: [L3_APP_HARNESS, OFFICIAL_LOOP_R]
 contracts_bound: [contracts/rust_pin_manifest_v1.json]
 rust_crates_bound: [premium-discount, logis-center, louis-vision]
 ---
@@ -112,7 +112,7 @@ python scripts/colab_scorer_shard.py --suite mind2web2 `
 ## 3. 승격 흐름
 
 ```text
-로컬 단위 테스트 107개
+로컬 단위 테스트 167개
    ↓
 로컬 시나리오/공개 dev judge 실험 (official:false)
    ↓  코드 리뷰·커밋 고정

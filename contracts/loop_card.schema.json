@@ -20,78 +20,434 @@
     "ledger_hash"
   ],
   "properties": {
-    "loop_id": {"type": "string"},
-    "suite": {"enum": ["mind2web2", "online-mind2web", "osworld-v2.1", "osworld-local", "minecraft"]},
-    "validation_track": {"enum": ["D", "R", "Loop_D", "Loop_R"]},
-    "owner_layer": {"enum": ["OBS", "SCORE", "ACT", "DISTILL", "HARNESS"]},
-    "situation_topology": {"type": "string"},
-    "hypothesis": {"type": "string"},
-    "lever_ids": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string"}},
-    "changed_component": {"type": "string"},
-    "eval_slice": {"type": "object"},
-    "primary_metric": {"type": "string"},
-    "scoring_mode": {"enum": ["native_official", "internal_scenario"]},
+    "schema_version": {
+      "type": "string",
+      "const": "1.2"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "loop_id": {
+      "type": "string"
+    },
+    "suite": {
+      "enum": [
+        "mind2web2",
+        "online-mind2web",
+        "osworld-v2.1",
+        "osworld-local",
+        "minecraft"
+      ]
+    },
+    "validation_track": {
+      "enum": [
+        "D",
+        "R",
+        "Loop_D",
+        "Loop_R"
+      ]
+    },
+    "owner_layer": {
+      "enum": [
+        "OBS",
+        "SCORE",
+        "ACT",
+        "DISTILL",
+        "HARNESS"
+      ]
+    },
+    "situation_topology": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "lever_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^LE-(0[1-9]|1[0-3])$"
+      }
+    },
+    "changed_component": {
+      "type": "string"
+    },
+    "eval_slice": {
+      "type": "object"
+    },
+    "primary_metric": {
+      "type": "string"
+    },
+    "scoring_mode": {
+      "enum": [
+        "native_official",
+        "internal_scenario"
+      ]
+    },
     "scoring_tier": {
       "enum": [
         "L0_PRECOND",
+        "L1_SCHEMA_DET",
+        "L2_REPLAY_FUNC",
+        "L3_APP_HARNESS",
+        "L4_CALIBRATED_SIM",
+        "L5_CALIBRATED_JUDGE",
+        "OFFICIAL_LOOP_R",
         "L1_SPEC_AUDIT",
         "L2_CATALOG_COVERAGE",
         "L3_REPLAY",
-        "L4_INTERNAL_SCENARIO",
-        "L5_CALIBRATED_JUDGE",
-        "OFFICIAL_LOOP_R"
-      ]
+        "L4_INTERNAL_SCENARIO"
+      ],
+      "description": "Canonical tiers first; legacy aliases accepted for reading old ledgers."
     },
-    "eval_reference_date": {"type": "string", "format": "date"},
+    "runtime_profile": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "gpu_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compute_cap": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "vram_mib": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_mount_mode": {
+          "type": "string"
+        },
+        "phase_shutdown_verified": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "effective_crate_pins": {
+      "type": "object",
+      "properties": {
+        "premium_discount_rev": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "louis_vision_rev": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "logis_center_rev": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cargo_patch_overlay_active": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "freeze_id": {
+      "type": "string"
+    },
+    "eval_hygiene": {
+      "type": "object",
+      "properties": {
+        "eval_reference_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "logis_eval_now_ms": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ]
+        },
+        "task_revision_hash": {
+          "type": "string"
+        },
+        "applied_harness_patches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_reads_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "raw_score": {
+          "type": "number"
+        },
+        "post_stratified_score": {
+          "type": "number"
+        },
+        "kish_ess": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rogan_gladen_p_hat": {
+          "type": "number"
+        },
+        "youden_j": {
+          "type": "number"
+        },
+        "delta_j_ci95": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "object",
+              "properties": {
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ]
+            }
+          ]
+        },
+        "paired_bootstrap_ci95_delta": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "object",
+              "properties": {
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ]
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "distill_isolation": {
+      "type": "object",
+      "properties": {
+        "total_eligible_ess": {
+          "type": "number",
+          "minimum": 0
+        },
+        "knots_ties_cka_gain": {
+          "type": "number"
+        },
+        "olora_orthogonality_max_cos": {
+          "type": "number"
+        },
+        "wire_sizes_verified": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "artifact_bundle_sha256": {
+      "type": "string"
+    },
+    "prev_card_sha256": {
+      "type": "string"
+    },
+    "card_sha256": {
+      "type": "string"
+    },
+    "first_blocking_critical_node": {
+      "type": "string"
+    },
+    "eval_reference_date": {
+      "type": "string",
+      "format": "date"
+    },
     "judge_calibration": {
       "type": "object",
       "properties": {
-        "tpr": {"type": "number", "minimum": 0, "maximum": 1},
-        "tnr": {"type": "number", "minimum": 0, "maximum": 1},
-        "youden_j": {"type": "number"},
-        "rogan_gladen_pi_hat": {"type": "number", "minimum": 0, "maximum": 1},
-        "se": {"type": ["number", "null"]},
-        "passes_youden_gate": {"type": "boolean"}
+        "tpr": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tnr": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "youden_j": {
+          "type": "number"
+        },
+        "rogan_gladen_pi_hat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "se": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "passes_youden_gate": {
+          "type": "boolean"
+        }
       }
     },
     "statistical_gate": {
       "type": "object",
       "properties": {
-        "paired_bootstrap_ci_low": {"type": "number"},
-        "paired_bootstrap_ci_high": {"type": "number"},
-        "holm_bonferroni_pass": {"type": "boolean"},
-        "pass_hat_k": {"type": "number", "minimum": 0, "maximum": 1},
-        "promoted": {"type": "boolean"}
+        "paired_bootstrap_ci_low": {
+          "type": "number"
+        },
+        "paired_bootstrap_ci_high": {
+          "type": "number"
+        },
+        "holm_bonferroni_pass": {
+          "type": "boolean"
+        },
+        "pass_hat_k": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "promoted": {
+          "type": "boolean"
+        }
       }
     },
-    "rust_pin_manifest": {"type": "string"},
+    "rust_pin_manifest": {
+      "type": "string"
+    },
     "reproducibility_locks": {
       "type": "object",
       "properties": {
-        "eval_slice": {"type": "object"},
-        "dataset_commit": {"type": "string"},
-        "freeze_id": {"type": "string"},
-        "upstream_patches": {"type": "array", "items": {"type": "string"}}
+        "eval_slice": {
+          "type": "object"
+        },
+        "dataset_commit": {
+          "type": "string"
+        },
+        "freeze_id": {
+          "type": "string"
+        },
+        "upstream_patches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "postmortem_id": {"type": "string"},
-    "debt_ids": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
-    "upstream_patches": {"type": "array", "items": {"type": "string"}},
+    "postmortem_id": {
+      "type": "string"
+    },
+    "debt_ids": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "upstream_patches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "gate": {
       "type": "object",
-      "required": ["result"],
+      "required": [
+        "result"
+      ],
       "properties": {
-        "result": {"enum": ["promoted", "rejected", "rolled_back", "pending"]}
+        "result": {
+          "enum": [
+            "promoted",
+            "rejected",
+            "rolled_back",
+            "pending"
+          ]
+        }
       }
     },
-    "ledger_prev": {"type": "string"},
-    "ledger_hash": {"type": "string"}
+    "ledger_prev": {
+      "type": "string"
+    },
+    "ledger_hash": {
+      "type": "string"
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"suite": {"const": "osworld-local"}}, "required": ["suite"]},
-      "then": {"properties": {"scoring_mode": {"const": "internal_scenario"}}},
-      "else": {"properties": {"scoring_mode": {"const": "native_official"}}}
+      "if": {
+        "properties": {
+          "suite": {
+            "const": "osworld-local"
+          }
+        },
+        "required": [
+          "suite"
+        ]
+      },
+      "then": {
+        "properties": {
+          "scoring_mode": {
+            "const": "internal_scenario"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scoring_mode": {
+            "const": "native_official"
+          }
+        }
+      }
     }
   ],
   "additionalProperties": true

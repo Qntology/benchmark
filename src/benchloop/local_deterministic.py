@@ -1,4 +1,4 @@
-"""L1_SPEC_AUDIT — local deterministic task specification audit.
+"""L1_SCHEMA_DET — local deterministic task specification audit.
 
 Applies a transparent set of deterministic checkpoints to every one of the 430
 official task items (from ``suites/*/task_catalog.json``):
@@ -51,7 +51,8 @@ def _check(item: dict[str, Any], catalog_row: dict[str, Any], cp: dict[str, Any]
         return bool(value), {"field": cp["field"], "present": bool(value)}
 
     if kind == "rubric_sha":
-        return bool(item.get("rubric_available")), {
+        ok = bool(item.get("rubric_available")) and bool(item.get("rubric_sha_matches"))
+        return ok, {
             "rubric_available": bool(item.get("rubric_available")),
             "rubric_sha_matches": bool(item.get("rubric_sha_matches")),
         }
@@ -101,7 +102,7 @@ def deterministic_report(suite: str | None = None) -> list[dict[str, Any]]:
         rows.append(
             {
                 "suite": name,
-                "scoring_tier": "L1_SPEC_AUDIT",
+                "scoring_tier": "L1_SCHEMA_DET",
                 "task_count": len(suite_items),
                 "checkpoints_total": total,
                 "checkpoints_passed": passed,
@@ -142,7 +143,7 @@ def run_all_deterministic_scores() -> dict[str, Any]:
                     "task_id": f"{record['suite']}:spec_audit",
                     "run_id": run_id,
                     "status": "passed" if record["schema_complete"] else "failed",
-                    "scoring_tier": "L1_SPEC_AUDIT",
+                    "scoring_tier": "L1_SCHEMA_DET",
                     "score": record["local_deterministic_score"],
                     "official": False,
                     "official_score": None,

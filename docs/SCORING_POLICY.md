@@ -4,7 +4,7 @@ title: Scoring Policy — native official only
 doc_type: policy
 status: active
 authority: normative
-scoring_tiers: [L1_SPEC_AUDIT, L5_CALIBRATED_JUDGE, OFFICIAL_LOOP_R]
+scoring_tiers: [L1_SCHEMA_DET, L5_CALIBRATED_JUDGE, OFFICIAL_LOOP_R]
 contracts_bound: [contracts/local_deterministic_scoring_v1.json, contracts/loop_card.schema.json]
 rust_crates_bound: []
 ---
@@ -27,16 +27,17 @@ rust_crates_bound: []
 
 | tier | 의미 | 리더보드 비교 |
 | :--- | :--- | :--- |
-| L0_PRECOND | manifest·catalog·capability·핀·어댑터·GPU 백엔드 전제조건 | 금지 |
-| L1_SPEC_AUDIT | task 명세/루브릭 구조 완전성 | **금지** |
-| L2_CATALOG_COVERAGE | 공식 task 430개 커버리지 | 금지 |
-| L3_REPLAY | 참조 궤적·difficulty replay | 금지 |
-| L4_INTERNAL_SCENARIO | OSWorld-local·minecraft_like 등 내부 시나리오 | 금지 |
-| L5_CALIBRATED_JUDGE | 공개 dev 보정 심판·통계 게이트 | 금지 |
-| OFFICIAL_LOOP_R | 공식 native scorer + 공식 task/VM/브라우저 | **허용** |
+| L0_PRECOND | 환경·빌드·핀·에어갭 전제조건 (manifest·catalog·capability·핀·어댑터·GPU) | 금지 |
+| L1_SCHEMA_DET | 정적 카탈로그·계약 스키마 완전성 (task 명세/루브릭 구조 포함) | **금지** |
+| L2_REPLAY_FUNC | 결정론적 참조 궤적·시뮬레이터 재생 (api_assisted 포함) | 금지 |
+| L3_APP_HARNESS | 내부 애플리케이션 E2E 시나리오 (OSWorld-local 등) | 금지 |
+| L4_CALIBRATED_SIM | 무누수 픽셀·캐시 결정론적 에이전트 실행 | 보조 선행 지표 |
+| L5_CALIBRATED_JUDGE | 층화 가중·Rogan-Gladen 보정 심판 평가 | 승격 게이트 |
+| OFFICIAL_LOOP_R | 동결 매니페스트 기반 업스트림 공식 채점 | **허용** |
 
-`local_deterministic_score`는 L1_SPEC_AUDIT이며 리더보드 1위 타깃과 비교하지
-않는다. L4/L5에서 레버가 개입된 실행은 해시 체인 루프 카드로 귀속한다.
+`local_deterministic_score`는 L1_SCHEMA_DET이며 리더보드 1위 타깃과 비교하지
+않는다. L3–L5에서 레버가 개입된 실행은 해시 체인 루프 카드로 귀속한다.
+표준 어휘는 `contracts/scoring_tiers_v1.json`이 단일 원천이다.
 
 ## 벤치마크별 official scorer
 

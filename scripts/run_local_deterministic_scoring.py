@@ -39,7 +39,7 @@ def main() -> int:
         return 0
 
     for row in rows:
-        tier = row.get("scoring_tier", "L1_SPEC_AUDIT(legacy)")
+        tier = row.get("scoring_tier", "L1_SCHEMA_DET(legacy)")
         schema_complete = row.get("schema_complete", row.get("qualified"))
         comparison = row.get("leaderboard_comparison_allowed", True)
         print(

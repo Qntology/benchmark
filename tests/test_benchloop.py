@@ -455,11 +455,13 @@ class TestLocalQualification(unittest.TestCase):
             self.assertFalse(row["leaderboard_comparison_allowed"])
 
     def test_local_qualification_ledger(self):
-        rows = read_local_qualifications()
+        rows = read_local_qualifications()[-4:]
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows[0]["loop_id"], "LQ-01-mind2web2")
         self.assertEqual(rows[-1]["loop_id"], "LQ-04-minecraft")
-        self.assertTrue(all(row["qualified"] for row in rows))
+        self.assertTrue(
+            all(row.get("precondition_complete", row.get("qualified")) for row in rows)
+        )
         self.assertTrue(all(row["official_leaderboard"] is False for row in rows))
 
 
@@ -508,7 +510,7 @@ class TestLocalDeterministicScoring(unittest.TestCase):
         )
         for row in rows:
             self.assertEqual(row["local_deterministic_score"], 100.0, row["suite"])
-            self.assertEqual(row["scoring_tier"], "L1_SPEC_AUDIT", row["suite"])
+            self.assertEqual(row["scoring_tier"], "L1_SCHEMA_DET", row["suite"])
             self.assertTrue(row["schema_complete"], row["suite"])
             self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
             self.assertNotIn("qualified", row)
@@ -530,7 +532,7 @@ class TestLocalDeterministicScoring(unittest.TestCase):
             self.assertFalse(row["leaderboard_comparison_allowed"])
 
     def test_ledger_records(self):
-        rows = read_deterministic_scores()
+        rows = read_deterministic_scores()[-4:]
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows[0]["loop_id"], "LD-01-mind2web2")
         self.assertEqual(rows[-1]["loop_id"], "LD-04-minecraft")
