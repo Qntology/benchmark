@@ -61,6 +61,24 @@ python scripts\create_colab_notebooks.py
   WSL2에서는 candle 저장소의 `scripts/wsl2_gpu_validate.sh`로 먼저 빌드·검증한다.
 - 실제 clone/scorer 실행은 `--execute`를 명시해야 한다.
 
+### Colab CLI + T4 자동화 (2026-12-23)
+
+Colab CLI는 Linux/macOS/WSL에서 실행한다(Windows native 미지원). WSL2 Ubuntu에서
+`uv tool install google-colab-cli`로 설치하고 OAuth를 마친 뒤:
+
+```bash
+COLAB_CLI_EVIDENCE="$PWD/ledger/evidence/colab_cli_t4_20261223" \
+  bash scripts/colab_cli_t4_flow.sh
+```
+
+- `colab_cli_t4_flow.sh` — 세션 `mw2-t4`가 없으면 `colab new --gpu T4`로 만들고,
+  현재 `main`의 git bundle을 업로드 → `colab exec -f colab_cli_t4_driver.py` →
+  증거 zip download. 기본은 세션을 유지한다(`COLAB_CLI_STOP=1`이면 stop).
+- `colab_cli_t4_driver.py` — Colab 안에서 clone → preflight → `bootstrap(execute=True,
+  apply_builtin_overlays=True)` → official gate → 증거 zip. 공식 점수를 만들지 않고
+  게이트 결과만 기록한다.
+- 상세: `docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md`
+
 ## 로컬 시나리오 (official:false)
 
 ```powershell
