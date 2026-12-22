@@ -10,7 +10,7 @@
 | Mind2Web 2 | 리더보드 (official) | 없음 | HF gated dataset·LLM 심판 필요 |
 | Online-Mind2Web v2 | 리더보드 (official) | 없음 | 라이브 브라우저·WebJudge(VLM) |
 | OSWorld 2.1 | **비공식 로컬 (official:false)** | **없음** | `suites/osworld-local/` — premium-discount app logic 기반 local scenario. 공식 OSWorld 아님 |
-| Minecraft | 리더보드 (official) | OS VM 없음(에뮬레이터) | 설계만 |
+| Minecraft | 리더보드 (official) | OS VM 없음(에뮬레이터) | local sim 구현 (`sandbox-game` `minecraft_like`), 공식 trial 없음 |
 
 - OSWorld 2.1은 공식 VM 트랙을 중단하고 **비공식 로컬 시나리오**로 진행한다. 공식 점수·리더보드 비교 불가.
 - 나머지 세 벤치마크는 리더보드 목적의 official 트랙이며 VM 없이 진행한다.
@@ -65,7 +65,16 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   0.60/0.305/0.454. **로컬 subset만 통과, 공식 점수 아님** (`official_score:null`,
   `state:local_subset_target_met_not_official`). 공식 our_best는 여전히 null.
   `docs/DATASET_REVIEW_2026-12-22.md` · `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
-- Online-Mind2Web v2 / Minecraft: 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
+- **Minecraft `minecraft_like` Sim Sandbox 구현 (2026-12-22)**: `louis-vision`
+  `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선(`RuntimeConfig.profile`,
+  `world_new profile=`, `game_action`/`game_snapshot`/`game_oracle_snapshot`).
+  로컬 api_assisted baseline **8/13 rungs = 61.54%** (seeds 1..30 + 20261222) —
+  **official:false, official_score:null**. 공식 CUA-bench Game trial 없음 → 공식 1위 주장 없음.
+  `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` · `ledger/minecraft_local_runs.jsonl`.
+  procedure `benchproc-20261222T085549`: minecraft outcome `local_sim_executed`.
+  **리더보드 타깃 정정**: CUA-bench Game TASK: MINECRAFT #1 **30.00%**
+  (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra 3-way tie). 이전 19.17%는 OVERALL(6게임 평균).
+- Online-Mind2Web v2: 실제 브라우저 trajectory 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
 
 ## 구조
 
@@ -88,7 +97,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 | Online-Mind2Web v2 | `suites/online-mind2web/task_catalog.json` | 300 | 공개 `human_label.json`의 task_id + confirmed_task |
 | OSWorld v2.1 | `suites/osworld/task_catalog.json` | 108 | task_class명·sha256·size·offline 여부(offline 82) |
 | OSWorld v1 legacy | `suites/osworld/legacy_examples_index.json` | 369 | 공개 evaluation_examples JSON 인덱스. **v2.1 task class 아님** |
-| Minecraft | `suites/minecraft/task_catalog.json` | 12 | MC-01..12 (설계만, not_claimed) |
+| Minecraft | `suites/minecraft/task_catalog.json` | 12 | MC-01..12 (내부 계약, not_claimed) |
 
 - OSWorld v2.1의 108개 task class는 공개 GitHub가 아니라 gated HF `xlangai/osworld_v2_tasks`에 있다. 공개 repo에는 task hash manifest와 ID 목록만 있다.
 - Docker/VM은 **환경(VM 이미지·스냅샷)** 이며 task 목록이 아니다. task 정의는 repo/HF dataset에 있다.
@@ -126,11 +135,14 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/LOCAL_SCORING_DESIGN.md](docs/LOCAL_SCORING_DESIGN.md) — 로컬 리더보드 자격 채점 설계 (공식 점수 아님).
 - [docs/OFFICIAL_TASK_LIST_COVERAGE.md](docs/OFFICIAL_TASK_LIST_COVERAGE.md) — 공식 task 430개 전수 대입·task-level 커버리지.
 - [docs/LOCAL_DETERMINISTIC_SCORING.md](docs/LOCAL_DETERMINISTIC_SCORING.md) — AI API 없이 공식 task 430개 deterministic 채점 (공식 점수 아님).
-- [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜.
+- [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — 이 대화에서 수행하는 LLM judge 프로토콜과 막힐 때 컴퓨터 유즈 브라우저 검색을 사용하는 리서치 원칙.
 - [docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md](docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md) — private test 생성 절차 리서치.
 - [docs/LOCAL_DIFFICULTY_CALIBRATION.md](docs/LOCAL_DIFFICULTY_CALIBRATION.md) — 공식 테스트 난이도를 로컬 subset·가중 replay에 반영한 보정 결과.
 - [docs/DATASET_REVIEW_2026-12-22.md](docs/DATASET_REVIEW_2026-12-22.md) — 실행 전 데이터셋 검수 (Online-Mind2Web 173→158, Mind2Web2 dev-4, 경계).
 - [docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md) — 난이도 보정 dev-4 로컬 실행 (conversation judge, 공식 아님).
+- [docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md](docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md) — Rust Minecraft MIT/Apache 라이선스 조사, sim 복제보다 louis-vision sim 모드 확장 권장.
+- [docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md](docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md) — Sim Sandbox에 `sandbox-game`을 추가하고 `minecraft_like` 프로파일을 두는 설계 논의안 (구현 전).
+- [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md) — `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 8/13 baseline, 리더보드 타깃 30.00% 정정.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 

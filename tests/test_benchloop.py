@@ -348,8 +348,12 @@ class TestProcedure(unittest.TestCase):
         self.assertEqual(osw["outcome"], "blocked")
         self.assertIn("official_on_hold_vm_required", osw["blocked_reason"])
         minecraft = run_suite("minecraft")
-        self.assertEqual(minecraft["outcome"], "design_only")
+        self.assertEqual(minecraft["outcome"], "local_sim_executed")
         self.assertNotIn("score", minecraft)
+        baseline = [s for s in minecraft["steps"] if s["name"] == "minecraft_like_local_sim_baseline"][0]
+        self.assertEqual(baseline["status"], "passed")
+        self.assertFalse(baseline["detail"]["official"])
+        self.assertIsNone(baseline["detail"]["official_score"])
 
     def test_procedure_record(self):
         runs = read_procedure_runs()
@@ -376,7 +380,7 @@ class TestLeaderboard(unittest.TestCase):
         self.assertEqual(targets["mind2web2"]["leader"]["value"], 0.305)
         self.assertEqual(targets["online-mind2web"]["leader"]["value"], 75.3)
         self.assertEqual(targets["osworld-v2.1"]["leader"]["value"], 44.33)
-        self.assertEqual(targets["minecraft"]["leader"]["value"], 19.17)
+        self.assertEqual(targets["minecraft"]["leader"]["value"], 30.0)
 
     def test_report_without_official_score(self):
         rows = leaderboard_report()
@@ -425,7 +429,7 @@ class TestLocalQualification(unittest.TestCase):
         self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
         self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
         self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
-        self.assertEqual(rows["minecraft"]["target_value"], 19.17)
+        self.assertEqual(rows["minecraft"]["target_value"], 30.0)
 
     def test_local_qualification_ledger(self):
         rows = read_local_qualifications()
@@ -497,7 +501,7 @@ class TestLocalDeterministicScoring(unittest.TestCase):
         self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
         self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
         self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
-        self.assertEqual(rows["minecraft"]["target_value"], 19.17)
+        self.assertEqual(rows["minecraft"]["target_value"], 30.0)
 
     def test_ledger_records(self):
         rows = read_deterministic_scores()

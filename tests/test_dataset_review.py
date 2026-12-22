@@ -71,12 +71,12 @@ class TestOtherSuitesReview(unittest.TestCase):
         self.assertEqual(row["check_summary"]["failed"], 0)
         self.assertEqual(row["verdict"], "aggregate_profile_only_no_local_task_slice")
 
-    def test_minecraft_is_design_only(self):
+    def test_minecraft_is_local_sim_baseline_only(self):
         row = review_minecraft()
         self.assertEqual(row["local_task_count"], 0)
         self.assertEqual(row["milestone_steps"], 13)
         self.assertEqual(row["check_summary"]["failed"], 0)
-        self.assertEqual(row["verdict"], "design_only_no_local_run")
+        self.assertEqual(row["verdict"], "local_sim_baseline_no_official_task_slice")
 
     def test_all_suites_are_unofficial(self):
         report = dataset_review_report()

@@ -1,7 +1,8 @@
 # Conversation Judge Protocol — LLM 판단을 이 대화에서 하는 방식 (2026-12-22)
 
-> AI API(LLM judge) 호출 대신, **이 대화의 assistant가 판정자**가 되는 방식.
-> 공식 rubric tree(VerificationNode)의 leaf 판정을 대화에서 내리고,
+> AI API(LLM judge) 호출 대신, **이 대화의 assistant가 이 대화 안에서 판정자**가
+> 되는 방식. 판정 입력도 이 대화의 task 설명·answer·공식 rubric leaf·수집한
+> evidence다. 공식 rubric tree(VerificationNode)의 leaf 판정을 대화에서 내리고,
 > 공식 aggregation(gate-then-average / sequential)으로 점수를 계산한다.
 > **공식 리더보드 점수는 아니다** — 공식 심판은 API 호출(o4-mini 등)이다.
 
@@ -105,3 +106,22 @@
 - **경계**: 공개 dev 4/10, 답안 1개/task (pass3=success), 답안 작성자가 공개
   rubric 열람, 심판은 이 대화. 공식 리더보드 점수 아님.
   `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+
+## 8. 벤치마크 개선 리서치·AI 개발의 브라우저 검색 원칙
+
+- **막히면 브라우저 검색을 사용한다.** 벤치마크 개선 리서치나 이를 위한 AI 개발이
+  검색 API 실패(예: `web_search` HTTP 401), 자료 탐색 난항, 동적 페이지 확인
+  등으로 막히면 **컴퓨터 유즈로 브라우저(Brave)를 조작해 Google 등에서 검색**한다.
+  검색으로 찾은 원문은 가능하면 `web_fetch` 등으로 다시 읽고, 근거 URL·확인일·
+  확인한 값을 남긴다.
+- **적용 범위는 리더보드 조사에 한정되지 않는다.** 실제 benchmark task를 푸는
+  과정에도 같은 원칙을 적용한다. 예를 들어 `animation_movies`의 IMDb·Rotten
+  Tomatoes·Wikipedia 검색은 벤치마크 자료 수집이 아니라, Mind2Web 2 문제의
+  감독·개봉일·줄거리·평점·리뷰 링크를 찾는 **실제 task solving 과정**이었다.
+- **경로와 근거를 기록한다.** `web_search` 실패 → 컴퓨터 유즈(Brave) 검색 →
+  원문 확인 순서와 최종 evidence를 실행 문서·ledger에 남긴다. 확인하지 못한
+  값은 추정하지 않고 unknown/미확인으로 둔다.
+- **공식 점수 경계는 유지한다.** 브라우저 검색으로 얻은 정보는 답안 작성과 이
+  대화 판정의 근거일 뿐이다. 이 대화의 LLM judge와 컴퓨터 유즈 검색은 공식
+  Agent-as-a-Judge API를 대체한 공식 채점이 아니므로 `official_score`와 공식
+  `our_best`는 계속 `null`이다.

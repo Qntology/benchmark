@@ -48,7 +48,7 @@
 | 1 | mind2web2 | 40/40 | **100.0** | 30.5 | ✅ |
 | 2 | online-mind2web | 600/600 | **100.0** | 75.3 | ✅ |
 | 3 | osworld-v2.1 | 216/216 | **100.0** | 77.67 | ✅ |
-| 4 | minecraft | 24/24 | **100.0** | 19.17 | ✅ |
+| 4 | minecraft | 24/24 | **100.0** | 30.00 | ✅ |
 
 - 기록: `ledger/local_deterministic_scores.jsonl` (`LD-01-mind2web2` … `LD-04-minecraft`),
   `official_leaderboard:false`, `official_score:null`.

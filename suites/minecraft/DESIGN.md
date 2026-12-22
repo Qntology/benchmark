@@ -4,19 +4,32 @@
 
 리더보드 목적. OS VM 없이 에뮬레이터/게임 서버 기반으로 진행한다.
 
-## 상태
+## 상태 (2026-12-22)
 
-- 설계만. `premium-discount/contracts/benchmark_mc_harness_v1.json`의 MC-01..12는 전부 `not_claimed`.
-- 하네스 구현·환경 어댑터 없음.
-- 설계 문서: `docs/마인크래프트 벤치마크 설계.md`.
+- **local sim 구현**: `louis-vision` `apps/vision/crates/sandbox-game` (`minecraft_like` 프로파일) +
+  `sandbox-runtime` 배선. 상세 `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.
+- 로컬 baseline 8/13 rungs = 61.54% (api_assisted) — **official:false**, 공식 CUA-bench 점수 아님.
+- 리더보드 타깃 **30.00%** (CUA-bench Game TASK: MINECRAFT, 3-way tie; 2026-12-22 정정).
+- `premium-discount/contracts/benchmark_mc_harness_v1.json`의 MC-01..12는 전부 `not_claimed`.
+- continual-harness 환경 어댑터·공식 CUA-bench Game trial 없음.
+- 설계 문서: `docs/마인크래프트 벤치마크 설계.md` ·
+  구현 경로 조사: `docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` ·
+  설계 논의안: `docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md`.
 
 ## 채점
 
 - 프로그램적 L1(마일스톤 사다리·상태). LLM 심판 불필요.
-- vision_only / api_assisted 인터페이스 모드 분리.
+- 공개 CUA-bench 13단 ordered ladder를 그대로 정의. **앞 8단만 실행형 predicate**,
+  9..13은 `supported:false`·`reached:false`(점수 없음).
+  `score_pct = reached_count / 13 * 100` (8/13 = 61.538…).
+- vision_only / api_assisted 인터페이스 모드 분리. 현재 baseline은 api_assisted만.
+- observation(`GameObservation`)과 scoring-only oracle(`GameOracleSnapshot`, sha256 hash) 분리.
 
 ## 다음
 
-1. `continual-harness`에 `mc_env` 어댑터(설계 문서 §4.1).
-2. MC-01..12 계약을 실행형으로 승격(planned_test → test).
-3. 프로그램적 L1 baseline → 루프.
+1. vision_only 트랙 / CPU 렌더러 block overlay (MC-01..04)
+2. rungs 9..13 mechanics
+3. UI 프로파일 선택 패널
+4. 실제 Minecraft 호환성이 필요할 때만 `WorldBackend` 뒤에 MIT/Apache 외부 백엔드 연결
+5. continual-harness 환경 어댑터 → 공식 CUA-bench Game trial
+6. MC-01..12 계약을 실행형으로 승격(planned_test → test)

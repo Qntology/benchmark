@@ -1,11 +1,66 @@
 {
   "suite": "minecraft",
   "order": 4,
-  "status": "design_only",
+  "status": "local_sim_implemented",
   "official": true,
   "objective": "leaderboard",
   "vm_required": false,
   "scoring_mode": "native_official",
-  "eval_reference_date": "2026-12-21",
-  "notes": "MC-01..MC-12 not_claimed; no harness implementation; no upstream clone"
+  "eval_reference_date": "2026-12-22",
+  "notes": "louis-vision sandbox-game minecraft_like Sim Sandbox profile implemented; local api_assisted baseline reaches 8/13 rungs (61.54%) on 31 seeds — LOCAL sim only, official_score null. MC-01..12 still not_claimed.",
+  "implementation": {
+    "repo": "louis-vision",
+    "crate": "apps/vision/crates/sandbox-game",
+    "profile": "minecraft_like",
+    "runtime_wiring": [
+      "RuntimeConfig.profile",
+      "world_new profile arg",
+      "game_action",
+      "game_snapshot",
+      "game_oracle_snapshot"
+    ],
+    "supported_rungs": 8,
+    "ladder_len": 13,
+    "unsupported_rungs": [
+      "kill_hostile_mob",
+      "flint_and_steel",
+      "obsidian",
+      "portal",
+      "enter_nether"
+    ],
+    "local_baseline": {
+      "interface_mode": "api_assisted",
+      "score_pct": 61.54,
+      "seeds": "1..30 + 20261222",
+      "all_seeds_reached_8": true,
+      "ledger": "ledger/minecraft_local_runs.jsonl",
+      "official": false,
+      "official_score": null,
+      "state": "local_sim_target_met_not_official"
+    },
+    "tests": {
+      "sandbox_game": "39 passed",
+      "sandbox_runtime_minecraft_like_profile": "6 passed",
+      "sandbox_runtime_lib": "299 passed",
+      "stage5_ui": "9 passed"
+    }
+  },
+  "research": {
+    "reviewed_at": "2026-12-22",
+    "document": "docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md",
+    "license_policy": "MIT_or_Apache-2.0_only",
+    "recommended_route": "extend_louis_vision_sim_with_isolated_minecraft_like_mode",
+    "copy_route": "not_recommended_except_disposable_prototype",
+    "permissive_candidates": [
+      "valence-rs/valence (MIT)",
+      "azalea-rs/azalea (MIT)",
+      "splashdust/bevy_voxel_world (MIT OR Apache-2.0)",
+      "feather-rs/feather (Apache-2.0, inactive)"
+    ],
+    "excluded_by_license_policy": [
+      "horizon-rust/horizon (LGPL-3.0)",
+      "Pumpkin-MC/Pumpkin (GPL-3.0)"
+    ],
+    "execution_status": "local_sim_baseline_not_official"
+  }
 }
