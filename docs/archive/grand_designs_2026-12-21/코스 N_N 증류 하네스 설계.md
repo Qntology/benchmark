@@ -3,9 +3,10 @@ doc_id: archive-course-nn-distillation-harness-design
 title: premium-discount 코스 N:N 통합 벤치마크 및 과적합 격리형 합성 증류 루프 하네스 설계서
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: null
+authority: historical_snapshot
 ---
+
 # **premium-discount 코스 N:N 통합 벤치마크 및 과적합 격리형 합성 증류 루프 하네스 설계서**
 
 본 설계서는 워크스페이스 스냅샷(index.txt 및 연동 계약·크레이트)의 premium-discount 5대 메타 도메인(D0: WebDocument, D1: NonDomCanvas, D2: DesktopUia, D3: PixelEmbodied, D4: AccessibilityPrivacy), logis-center의 장문 천공 전처리 및 N:N 자연어 검색 파이프라인, 그리고 외부 3대 에이전트 벤치마크(OSWorld v2.1, Online-Mind2Web v2, Mind2Web 2, 2026년 12월 활성 릴리스 기준)를 단일 실행·채점·증류 폐루프로 결합한 벤치마크 루프 하네스(Loop Harness) 아키텍처 명세다. 현재 단위 및 상태 전이 계약으로 고정된 course\_closed\_loop\_v1.json(CL-SD-01..10), course\_overfit\_isolation\_v1.json(CL-OVF-01..08), course\_nav\_team\_v3.json(CN3-TEAM-01..08, CN3-81..88), accessible\_nav\_v1.json(AC-01..06) 및 1차 N:N 가드 슬라이스 course\_nn\_guard\_v1.json(CNN-36, CNN-43, CNN-44, CNN-48)을 넘어, 실행형 벤치마크로 미청구(not\_claimed) 상태였던 CNN-01..35, CNN-37..42, CNN-45..47 전 구간을 무목업 실저장소(TempDir LanceDB \+ LocalDb \+ FakeD1/Workers D1) 위에서 승격 검증한다.  

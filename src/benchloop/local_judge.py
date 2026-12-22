@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
+from .loop_record import record_execution, run_events_path_for
 from .manifest import REPO_ROOT
 from .tasks import load_catalog
 from .upstream_guard import eval_reference_date, sanitize_answer_for_judge
@@ -204,8 +205,16 @@ def record_local_judgment(
     command: Sequence[str] | None = None,
     extra: dict[str, Any] | None = None,
     path: Path | str | None = None,
+    run_events_path: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Append one unofficial public-dev judgment to the local ledger."""
+    """Append one unofficial public-dev judgment to the local ledger.
+
+    The legacy ``ledger/local_judge_runs.jsonl`` record shape is preserved and
+    the same execution is also routed through ``loop_record.record_execution``
+    as an L5_CALIBRATED_JUDGE run event.  When an explicit temp ``path`` is
+    supplied, the run event goes to a sibling ``run_events.jsonl`` unless
+    ``run_events_path`` is given.
+    """
     ensure_public_dev(suite, task_id)
     verdict = verdict.lower()
     if verdict not in {"pass", "fail"}:
@@ -243,6 +252,26 @@ def record_local_judgment(
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    event = {
+        "suite": suite,
+        "task_id": task_id,
+        "run_id": record["judgment_id"],
+        "status": "passed" if verdict == "pass" else "failed",
+        "scoring_tier": "L5_CALIBRATED_JUDGE",
+        "score": final_score,
+        "official": False,
+        "official_score": None,
+        "judge_backend": judge_backend,
+        "verdict": verdict,
+        "public_dev": True,
+        "record_kind": "local_judge",
+    }
+    if isinstance(record.get("lever_ids"), list):
+        event["lever_ids"] = list(record["lever_ids"])
+    record_execution(
+        event,
+        path=run_events_path_for(destination, run_events_path=run_events_path),
+    )
     return record
 
 
@@ -256,6 +285,7 @@ def run_local_judge(
     timeout_s: float = 120.0,
     answer_ref: str | None = None,
     path: Path | str | None = None,
+    run_events_path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Run a public-dev command judge and record the unofficial result."""
     ensure_public_dev(suite, task_id)
@@ -273,6 +303,7 @@ def run_local_judge(
         command_label=command_label,
         command=command,
         path=path,
+        run_events_path=run_events_path,
     )
 
 

@@ -3,9 +3,10 @@ doc_id: archive-course-nn-integrated-benchmark-design
 title: 통합 에이전트 벤치마크 역설계 및 premium-discount 체크포인트·코스 N:N 합성 증류 검증 아키텍처 설계 보고서
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: null
+authority: historical_snapshot
 ---
+
 # **통합 에이전트 벤치마크 역설계 및 premium-discount 체크포인트·코스 N:N 합성 증류 검증 아키텍처 설계 보고서**
 
 데스크톱 장기 제어(OSWorld v2.1), 실시간 라이브 웹 조작(Online-Mind2Web v2 스키마), 심층 에이전틱 웹 리서치(Mind2Web 2\) 3대 공식 벤치마크의 최신 코드베이스와 채점 파이프라인을 역설계하고, 이를 워크스페이스 스냅샷(index.txt 및 연관 계약·크레이트 소스)에서 교차 확인된 premium-discount의 5대 메타 도메인(D0: WebDocument, D1: NonDomCanvas, D2: DesktopUia, D3: PixelEmbodied, D4: AccessibilityPrivacy) 체크포인트·코스 N:N 아키텍처와 통합한 기술 설계 보고서다. 현재 premium-discount는 course\_closed\_loop\_v1.json(CL-SD-01..10), course\_overfit\_isolation\_v1.json(CL-OVF-01..08), course\_nav\_team\_v3.json(CN3-TEAM-01..08, CN3-81..88), accessible\_nav\_v1.json(AC-01..06) 및 1차 N:N 가드 슬라이스인 course\_nn\_guard\_v1.json(CNN-36, CNN-43, CNN-44, CNN-48)을 단위·상태 전이 시험으로 고정하고 있으나, CNN-01..35, CNN-37..42, CNN-45..47 구간은 아직 실행형 벤치마크로 청구(not\_claimed)되지 않은 상태다. 본 설계안은 외부 3대 벤치마크의 격리 런타임과 채점 엔진을 모듈 단위로 분해·결합하여 미청구 N:N 시나리오 전체를 실환경 벤치마크로 승격한다(노트북 스냅샷에서 전문 재조회가 제한된 개별 내부 파일은 스냅샷 내 검증된 계약 JSON과 소유 테스트 함수 시그니처를 기준으로 정합성을 고정했다).  

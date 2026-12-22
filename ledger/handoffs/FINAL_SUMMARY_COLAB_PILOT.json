@@ -1,0 +1,153 @@
+{
+  "schema": "benchmark_colab_pilot_final_summary_v1",
+  "completed_at": "2026-12-23",
+  "status": "completed_local_verified_official_blocked",
+  "agent_sequence": [
+    "SA-E_mind2web2_official",
+    "SA-F_online_mind2web_official",
+    "SA-G_colab_nonofficial",
+    "SA-H_local_verify_final"
+  ],
+  "handoffs": [
+    "ledger/handoffs/SA-E_handoff.json",
+    "ledger/handoffs/SA-F_handoff.json",
+    "ledger/handoffs/SA-G_handoff.json",
+    "ledger/handoffs/SA-H_handoff.json"
+  ],
+  "outcomes": {
+    "mind2web2_official_pilot_wiring": {
+      "agent": "SA-E_mind2web2_official",
+      "status": "wired_fail_closed_blocked_externally",
+      "summary": "Official Mind2Web2 scorer contract, 7-shard manifest helpers (private-120/full-130), generic stdin rollout bridge, and finalize path requiring full official coverage, exact summary tasks, 3 answers/task, evidence hashes, pinned/clean upstream, clean benchmark commit, and official judge/date. Notebooks 02/04 and scripts/colab_mind2web2_official.py + colab_scorer_shard.py expose plan/execute=False defaults. No real official run or leaderboard score was produced.",
+      "tests_at_handoff": "240 tests OK"
+    },
+    "online_mind2web_official_candidate_wiring": {
+      "agent": "SA-F_online_mind2web_official",
+      "status": "wired_fail_closed_blocked_externally",
+      "summary": "Official-candidate Online-Mind2Web v2 wiring: WebJudge scorer contract, 300-task manifest with 6x50 shard plan, one-result-per-task semantics, reference-length resolver rejecting approximate source lengths, raw WebJudge output parser/aggregator, write-interception rollout bridge, clean-egress operator attestation, and finalize path requiring 300 validated results/screenshots, revision, API key, pinned/clean upstream, and clean benchmark commit. Notebooks 03/04 and scripts/colab_online_mind2web_official.py expose plan/execute=False defaults. No real official-candidate run or leaderboard score was produced.",
+      "tests_at_handoff": "260 tests OK"
+    },
+    "colab_nonofficial_entrypoints": {
+      "agent": "SA-G_colab_nonofficial",
+      "status": "wired_plan_and_mock_verified",
+      "summary": "Added non-official plan/execute APIs (src/benchloop/colab/nonofficial.py) for OSWorld v2.1 local scenarios and the Minecraft minecraft_like sandbox-game seed sweep, CLI wrappers scripts/colab_osworld_local.py and scripts/colab_minecraft_sim.py, and notebooks 06_colab_osworld_local.ipynb and 07_colab_minecraft_sim.ipynb (EXECUTE=False default, explicit official:false warnings, no secrets/outputs). Every result carries official=false, official_score=null, official_leaderboard=false, non_official=true; Minecraft marks not_cua_bench_official=true.",
+      "tests_at_handoff": "279 tests OK"
+    },
+    "local_nonofficial_verification": {
+      "agent": "SA-H_local_verify_final",
+      "status": "all_local_tracks_passed_on_windows",
+      "osworld_v21_local": {
+        "run_id": "osw21local-20261223T072436",
+        "exit_code": 0,
+        "scenario_count": 9,
+        "passed_count": 9,
+        "failed_count": 0,
+        "score": 1.0,
+        "official": false,
+        "official_score": null,
+        "scenarios": [
+          "OSW21-000 7/7 passed",
+          "OSW21-004 7/7 passed",
+          "OSW21-008 6/6 passed",
+          "OSW21-024 7/7 passed",
+          "OSW21-035 5/5 passed",
+          "OSW21-052 6/6 passed",
+          "OSW21-053 4/4 passed",
+          "OSW21-098 7/7 passed",
+          "OSW21-103 5/5 passed"
+        ],
+        "note": "Local deterministic scenarios; NOT the official OSWorld v2.1 VM/KVM benchmark."
+      },
+      "osworld_local_windows": {
+        "device": "default CUDA (RTX 3050; no --device cpu)",
+        "execution": "strictly sequential, one scenario at a time",
+        "passed_count": 7,
+        "total_count": 7,
+        "checks_passed": 91,
+        "checks_total": 91,
+        "official": false,
+        "scoring_mode": "internal_scenario",
+        "scenarios": [
+          {"task_id": "OSWL-01", "run_id": "oswl01-20261223T072504", "status": "passed", "exit_code": 0, "checks": "17/17"},
+          {"task_id": "OSWL-02", "run_id": "oswl02-20261223T072516", "status": "passed", "exit_code": 0, "checks": "11/11"},
+          {"task_id": "OSWL-03", "run_id": "oswl03-20261223T072525", "status": "passed", "exit_code": 0, "checks": "21/21"},
+          {"task_id": "OSWL-04", "run_id": "oswl04-20261223T072537", "status": "passed", "exit_code": 0, "checks": "17/17"},
+          {"task_id": "OSWL-05", "run_id": "oswl05-20261223T072542", "status": "passed", "exit_code": 0, "checks": "8/8"},
+          {"task_id": "OSWL-06", "run_id": "oswl06-20261223T072605", "status": "passed", "exit_code": 0, "checks": "6/6"},
+          {"task_id": "OSWL-07", "run_id": "oswl07-20261223T072622", "status": "passed", "exit_code": 0, "checks": "11/11"}
+        ],
+        "failures": [],
+        "note": "Local internal_scenario checks on Windows; not official OSWorld scores."
+      },
+      "minecraft_like_local": {
+        "validation": "PYTHONPATH=src python scripts/record_minecraft_like_local_run.py --print-only",
+        "exit_code": 0,
+        "run_id": "mclike-local-20261222T222630",
+        "profile": "minecraft_like",
+        "interface_mode": "api_assisted",
+        "state": "local_sim_target_met_not_official",
+        "milestones_reached": 13,
+        "ladder_len": 13,
+        "supported_rungs": 13,
+        "unsupported_rungs": [],
+        "score_pct": 100.0,
+        "seed_sweep": {
+          "count": 30,
+          "seeds": "1..30",
+          "all_reached_13": true,
+          "unique_state_hashes": 30,
+          "actions_min": 80,
+          "actions_max": 88,
+          "actions_mean": 85.267,
+          "ticks": [400]
+        },
+        "official_leaderboard": false,
+        "official_score": null,
+        "fresh_seed_run": false,
+        "fresh_seed_note": "No prebuilt ladder_baseline example binary exists; a heavy Rust rebuild was avoided per instructions. Recorded 30-seed sweep was validated and 13/13 rungs reached.",
+        "note": "Local sandbox-game minecraft_like simulator baseline; NOT an official CUA-bench Game trial or native grader score."
+      },
+      "verification_helper": {
+        "script": "scripts/run_local_nonofficial_tracks.py",
+        "tests": "tests/test_local_nonofficial_tracks.py (4 tests OK)",
+        "plan_mode": "exit 0; side-effect free, no subprocess/GPU, official=false, official_score=null",
+        "execute_minecraft_smoke": "exit 0; ok=true, 30 seeds 13/13, official_leaderboard=false, official_score=null"
+      }
+    }
+  },
+  "verification": {
+    "full_unittest": {
+      "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+      "passed": 283,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    "benchloop_commands": {
+      "validate": "exit 0 (5 suites ok; docs ok=True, 34 docs, 0 frontmatter/pin/dimensional/generated/date/adapter errors)",
+      "nn_verify": "exit 0 (8 families ok; CN3-TEAM-05/07 warnings retained)",
+      "ledger_verify": "exit 0 (1 card, hash chain valid)",
+      "procedure": "exit 0 (benchproc-20261222T194413, nn_registry_ok=True, all_local_tracks_passed=True)",
+      "render_docs": "exit 0 (docs/generated/STATUS_AND_WIP.md and LEDGER_RUN_SUMMARY.md regenerated)",
+      "validate_after_render_docs": "exit 0 (5 suites ok; docs ok=True, all error counters 0)"
+    },
+    "ledger_convergence": "blocked/unscored_env_error records were not zero-scored; CN3-TEAM-05/07 warnings preserved.",
+    "generated_docs": "Updated only via benchloop render-docs; auto indexes valid after new local run ledger entries (osworld_v21_local_runs=2 latest osw21local-20261223T072436; run_events=39 latest oswl07-20261223T072622)."
+  },
+  "blockers": [
+    "No HF_TOKEN / gated Mind2Web2 private task IDs or dataset revision, no gated Online-Mind2Web dataset revision, and no official 300-task expected reference-length map.",
+    "No OPENAI_API_KEY or WebJudge API access; no real official LLM/API/network scoring run was attempted.",
+    "No real browser/deep-research rollout agent is bundled; rollout bridges fail closed without an operator-supplied agent command. Online clean-egress readiness remains an operator attestation only.",
+    "Benchmark repo has pre-existing uncommitted working-tree changes; the official gate requires a clean committed benchmark repo whose HEAD matches run_manifest.code.benchmark_commit. No commits or pushes were made.",
+    "Real Colab/Linux GPU (L4/A100/H100) execution of notebooks 00..07 and official runners was not exercised on this Windows host; verified declaratively via unit tests, plan mode, and mocks. Real Colab/GPU remains unverified.",
+    "OSWorld-local OSWL-01..07 passed locally on Windows with default CUDA, but they are internal_scenario checks only, not official OSWorld v2.1 VM/KVM results. No OSWorld-local environment failures occurred in this run.",
+    "Minecraft minecraft_like is a local api_assisted simulator baseline (13/13 rungs, 30 seeds) only; it is not CUA-bench official and no fresh seed was executed.",
+    "Official leaderboard readiness is NOT claimed; official scores remain null/unscored until external credentials, gated data, rollout agent, clean commit, and real Colab/Linux GPU execution are supplied."
+  ],
+  "notes": [
+    "No commits/pushes, no subagents, no Linux VM/Docker/KVM, no --device cpu, no cargo tauri dev, and no heavy Rust rebuilds were used. OSWorld-local scripts ran sequentially on Windows with the default CUDA device. Forbidden large suite JSONs, full Cargo.lock, upstream eval_scripts/**, and ledger/evidence/** contents were not read.",
+    "OSWorld v2.1 local scenarios: 9/9 passed, official=false, official_score=null, exit 0. OSWorld-local OSWL-01..07: 7/7 passed, 91/91 checks, all exit 0, official=false. Minecraft minecraft_like: 30-seed sweep all 13/13, official_leaderboard=false, official_score=null.",
+    "Notebooks 06_colab_osworld_local.ipynb and 07_colab_minecraft_sim.ipynb remain non-official plan/execute=False default entrypoints; notebooks 02/03/04 remain official plan/execute=False defaults with fail-closed gates.",
+    "Generated docs were refreshed via render-docs after new run ledger entries; scenario/ledger/evidence files were appended only by normal command behavior and were not hand-edited."
+  ]
+}

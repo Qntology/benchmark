@@ -19,6 +19,92 @@ from ..manifest import REPO_ROOT
 from .gpu_backend import detect_gpu_backends
 
 SECRET_NAMES = ("HF_TOKEN", "OPENAI_API_KEY")
+ONLINE_CLEAN_EGRESS_ENV = "BENCHLOOP_ONLINE_CLEAN_EGRESS_OK"
+
+
+def online_clean_egress_readiness(
+    *,
+    env: dict[str, str] | None = None,
+    explicit: bool | None = None,
+) -> dict[str, Any]:
+    """Explicit clean-egress/live-web readiness attestation (no probes).
+
+    Online-Mind2Web requires live web access from a clean egress IP.  This
+    helper never performs a network probe; it records an operator attestation
+    from ``BENCHLOOP_ONLINE_CLEAN_EGRESS_OK=1`` or an explicit config value.
+    """
+    environment = env if env is not None else os.environ
+    raw = environment.get(ONLINE_CLEAN_EGRESS_ENV)
+    if explicit is not None:
+        ok = bool(explicit)
+        source = "explicit"
+    elif raw is not None:
+        ok = str(raw).strip() == "1"
+        source = "env"
+    else:
+        ok = False
+        source = "missing"
+    return {
+        "schema": "online_mind2web_readiness_v1",
+        "clean_egress_ok": ok,
+        "source": source,
+        "env_var": ONLINE_CLEAN_EGRESS_ENV,
+        "live_web_required": True,
+        "network_probe_performed": False,
+        "note": (
+            "Operator attestation only; no network probe was performed. "
+            "Official Online-Mind2Web execution requires explicit readiness."
+        ),
+    }
+
+STANDARD_RUNTIME: dict[str, Any] = {
+    "name": "L4",
+    "vram_gb": 24,
+    "role": "default_standard_shard_and_local_webjudge_7b",
+    "rationale": (
+        "NVIDIA L4 (24GB VRAM) is the default standard shard runtime and the "
+        "default local WebJudge-7B execution runtime; it is sufficient for "
+        "quantized WebJudge-7B and Mind2Web 2 / Online-Mind2Web shards without "
+        "reserving scarce A100/H100 capacity."
+    ),
+    "fallbacks": [
+        {
+            "name": "A100-40GB",
+            "vram_gb": 40,
+            "role": "upper_fallback",
+            "rationale": (
+                "Upper fallback when L4 is unavailable or a shard needs more "
+                "VRAM/throughput; also usable for special development."
+            ),
+        },
+        {
+            "name": "A100-80GB",
+            "vram_gb": 80,
+            "role": "upper_fallback",
+            "rationale": (
+                "Upper fallback for larger local models or special development; "
+                "not the default standard shard runtime."
+            ),
+        },
+        {
+            "name": "Pro+ H100",
+            "vram_gb": 80,
+            "role": "upper_fallback_30b_local_coding_model_special_development_only",
+            "rationale": (
+                "Colab Pro+ H100 upper fallback for 30B local coding-model "
+                "serving or special development only; not required for standard "
+                "shards or local WebJudge-7B evaluation."
+            ),
+        },
+    ],
+}
+
+
+def standard_runtime_recommendation() -> dict[str, Any]:
+    """Return a fresh copy of the default L4 standard-runtime policy."""
+    import copy
+
+    return copy.deepcopy(STANDARD_RUNTIME)
 
 
 def _now() -> str:
@@ -137,7 +223,11 @@ def _gpu_info() -> list[dict[str, Any]]:
 
 
 def precision_for_compute_cap(compute_cap: float | None) -> str:
-    """Checklist §3.1: T4 (sm_75) has no Candle BF16 kernels; sm_80+ may use BF16."""
+    """Checklist §3.1: T4 (sm_75) has no Candle BF16 kernels; sm_80+ may use BF16.
+
+    L4 is sm_89, so the default standard runtime uses BF16.  A100 (sm_80)
+    and H100 (sm_90) upper fallbacks also support BF16.
+    """
     if compute_cap is None:
         return "unknown"
     if compute_cap >= 8.0:
@@ -183,32 +273,50 @@ def collect_preflight(
             "vram_mib": gpus[0].get("memory_mib") if gpus else None,
             "storage_mount_mode": storage_mount_mode(root),
             "phase_shutdown_verified": False,
+            "recommended_standard_runtime": "NVIDIA L4 (24GB VRAM)",
         },
         "precision_policy": {
             "recommended": precision_for_compute_cap(
                 gpus[0].get("compute_cap") if gpus else None
             ),
-            "rule": "sm_75 -> fp16_f32_q8 (no BF16 kernels); sm_80+ -> bf16",
+            "rule": (
+                "sm_75 -> fp16_f32_q8 (no BF16 kernels); "
+                "sm_80+ (incl. L4 sm_89, A100 sm_80, H100 sm_90) -> bf16"
+            ),
+            "standard_runtime": "L4",
+            "standard_runtime_precision": "bf16",
         },
         "secrets_present": {
             name: bool(environment.get(name)) for name in SECRET_NAMES
         },
+        "online_mind2web_readiness": online_clean_egress_readiness(env=environment),
         "notes": [
             "secret values are never recorded",
+            "NVIDIA L4 (24GB VRAM) is the default standard shard and local WebJudge-7B execution runtime",
+            "A100-40GB, A100-80GB, and Pro+ H100 are upper fallbacks for 30B local coding-model serving or special development only",
             "H100/Colab Pro is not guaranteed; use measured values",
         ],
     }
 
 
 def recommend_runtime(preflight: dict[str, Any]) -> dict[str, Any]:
-    """Translate measured resources into safe worker/mode recommendations."""
+    """Translate measured resources into safe worker/mode recommendations.
+
+    The runtime recommendation is always explicit: NVIDIA L4 (24GB VRAM) is
+    the default standard shard / local WebJudge-7B execution runtime, with
+    A100-40GB, A100-80GB and Pro+ H100 as ordered upper fallbacks for 30B
+    local coding-model serving or special development only.
+    """
     cpu = int(preflight.get("cpu_count") or 1)
     ram = float(preflight.get("ram_gb") or 0.0)
     disk = float(preflight.get("disk_free_gb") or 0.0)
     gpus = preflight.get("gpu") or []
     local_vlm = any(
-        (gpu.get("memory_mib") or 0) >= 24000
-        or "h100" in str(gpu.get("name", "")).lower()
+        (gpu.get("memory_mib") or 0) >= 22000
+        or any(
+            token in str(gpu.get("name", "")).lower()
+            for token in ("l4", "a100", "h100", "a10g", "v100")
+        )
         for gpu in gpus
     )
     mind2web2_ok = ram >= 8 and disk >= 25
@@ -216,6 +324,16 @@ def recommend_runtime(preflight: dict[str, Any]) -> dict[str, Any]:
     online_workers = 0
     if online_ok:
         online_workers = max(1, min(8, cpu // 2, int(ram // 4)))
+    standard = standard_runtime_recommendation()
+    measured_gpus = [
+        {
+            "name": gpu.get("name"),
+            "memory_mib": gpu.get("memory_mib"),
+            "compute_cap": gpu.get("compute_cap"),
+        }
+        for gpu in gpus
+    ]
+    standard["measured_gpus"] = measured_gpus
     return {
         "mind2web2": {
             "feasible": mind2web2_ok,
@@ -232,6 +350,14 @@ def recommend_runtime(preflight: dict[str, Any]) -> dict[str, Any]:
             ),
         },
         "local_vlm_judge_possible": local_vlm,
+        "local_webjudge_7b_possible": local_vlm,
+        "standard_runtime": standard,
+        "recommended_runtime": standard,
+        "runtime_precision": {
+            "standard_runtime": "L4",
+            "recommended": "bf16",
+            "rule": "L4 sm_89 supports BF16; T4 sm_75 falls back to fp16_f32_q8",
+        },
         "official_score_note": (
             "resource feasibility only; gated access, API keys and official "
             "scorer completion are still required"

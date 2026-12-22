@@ -19,7 +19,7 @@
   "projects": {
     "premium-discount": {
       "kind": "rust",
-      "head": "7125028",
+      "head": "e98c91a",
       "adapter_spec": "contracts/adapters/premium_discount_v1.json",
       "capabilities": [
         "app_jsonl",
@@ -46,7 +46,7 @@
     },
     "louis-vision": {
       "kind": "rust",
-      "head": "40c43e2",
+      "head": "799b398",
       "adapter_spec": "contracts/adapters/louis_vision_v1.json",
       "capabilities": [
         "gemma_embed_core",
@@ -71,7 +71,7 @@
     },
     "logis-center": {
       "kind": "rust",
-      "head": "180d48c",
+      "head": "8dcf628",
       "adapter_spec": "contracts/adapters/logis_center_v1.json",
       "capabilities": [
         "embedding_wrapper",
@@ -141,11 +141,12 @@
             "LE-04"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "nl_search"
-          ]
+          ],
+          "note": "LogisCenterBridge: bench_capabilities / bench_search_scope (hybrid Mrl256Bank+CSLS+AdaptiveScopeBoost, SD-NN-05 line_item_predicate) / bench_pug_extract"
         },
         {
           "id": "MW2-RUST-02",
@@ -155,11 +156,12 @@
             "LE-03"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "doc_preprocess"
-          ]
+          ],
+          "note": "LouisVisionBridge: bench_embed_text / bench_embed_image / bench_embed_score / bench_perforate_text / bench_sandbox_step"
         },
         {
           "id": "MW2-RUST-03",
@@ -174,6 +176,37 @@
           "status": "planned",
           "capability_tags": [
             "distill"
+          ],
+          "note": "premium_discount_v1 app_jsonl adapter does not expose this capability yet"
+        },
+        {
+          "id": "MW2-RUST-04",
+          "project": "premium-discount",
+          "role": "cnn36_l2_step_scoped_predicate",
+          "lever_ids": [
+            "LE-05"
+          ],
+          "owner_layer": "SCORE",
+          "interface": "rust_library",
+          "status": "implemented",
+          "note": "CNN-36 step-scoped conjunctive predicate in premium-discount-eval (course_nn.rs); owner tests passed; not yet exposed by the premium_discount_v1 app_jsonl adapter",
+          "capability_tags": [
+            "sds_verdict"
+          ]
+        },
+        {
+          "id": "MW2-ACT-01",
+          "project": "benchloop",
+          "role": "answer_scaffold_citation_enforcement",
+          "lever_ids": [
+            "LE-12"
+          ],
+          "owner_layer": "ACT",
+          "interface": "python",
+          "status": "planned",
+          "note": "answer scaffold with sentence-level citation URL enforcement (workthrough MW2-EX-04); not yet implemented in the harness",
+          "capability_tags": [
+            "harness"
           ]
         }
       ]
@@ -204,11 +237,12 @@
             "LE-01"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "vision"
-          ]
+          ],
+          "note": "LouisVisionBridge: bench_embed_image / bench_embed_score / bench_embed_text"
         },
         {
           "id": "OMW-RUST-02",
@@ -223,7 +257,8 @@
           "status": "planned",
           "capability_tags": [
             "sds_verdict"
-          ]
+          ],
+          "note": "premium_discount_v1 app_jsonl adapter does not expose this capability yet"
         },
         {
           "id": "OMW-RUST-03",
@@ -233,11 +268,12 @@
             "LE-03"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "doc_preprocess"
-          ]
+          ],
+          "note": "LogisCenterBridge: bench_perforate_text"
         }
       ]
     },
@@ -267,11 +303,12 @@
             "LE-01"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "vision"
-          ]
+          ],
+          "note": "LouisVisionBridge: bench_embed_image / bench_embed_score / bench_embed_text"
         },
         {
           "id": "OSW-RUST-02",
@@ -286,7 +323,8 @@
           "status": "planned",
           "capability_tags": [
             "sds_verdict"
-          ]
+          ],
+          "note": "premium_discount_v1 app_jsonl adapter does not expose this capability yet"
         },
         {
           "id": "OSW-RUST-03",
@@ -296,11 +334,12 @@
             "LE-03"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "planned",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "doc_preprocess"
-          ]
+          ],
+          "note": "LogisCenterBridge: bench_perforate_text"
         }
       ]
     },
@@ -347,12 +386,13 @@
             "LE-04"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "implemented_shared_dependency",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "nl_search",
             "doc_preprocess"
-          ]
+          ],
+          "note": "shared lv-core dependency; LouisVisionBridge: bench_embed_text / bench_perforate_text / bench_sandbox_step"
         }
       ]
     },
@@ -382,11 +422,12 @@
             "LE-01"
           ],
           "owner_layer": "OBS",
-          "interface": "rust_library",
-          "status": "design_only",
+          "interface": "benchbridge_v1",
+          "status": "implemented",
           "capability_tags": [
             "vision"
-          ]
+          ],
+          "note": "LouisVisionBridge: bench_embed_image / bench_sandbox_step (minecraft_like profile); MC benchmark harness remains design_only/not_claimed"
         },
         {
           "id": "MC-RUST-02",

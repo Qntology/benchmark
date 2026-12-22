@@ -13,6 +13,7 @@ from benchloop.colab.preflight import (  # noqa: E402
     collect_preflight,
     precision_for_compute_cap,
     recommend_runtime,
+    standard_runtime_recommendation,
     storage_mount_mode,
     write_preflight,
 )
@@ -76,6 +77,65 @@ class ColabPreflight(unittest.TestCase):
         self.assertFalse(recommendation["online-mind2web"]["feasible"])
         self.assertEqual(recommendation["online-mind2web"]["recommended_workers"], 0)
         self.assertFalse(recommendation["local_vlm_judge_possible"])
+
+    def test_l4_is_default_standard_runtime_with_ordered_fallbacks(self):
+        recommendation = recommend_runtime(
+            {
+                "cpu_count": 8,
+                "ram_gb": 32.0,
+                "disk_free_gb": 100.0,
+                "gpu": [
+                    {
+                        "name": "NVIDIA L4",
+                        "memory_mib": 23034,
+                        "compute_cap": 8.9,
+                    }
+                ],
+            }
+        )
+        for key in ("standard_runtime", "recommended_runtime"):
+            runtime = recommendation[key]
+            self.assertEqual(runtime["name"], "L4")
+            self.assertEqual(runtime["vram_gb"], 24)
+            self.assertTrue(runtime["rationale"])
+            self.assertEqual(
+                [item["name"] for item in runtime["fallbacks"]],
+                ["A100-40GB", "A100-80GB", "Pro+ H100"],
+            )
+            roles = " ".join(item["role"] for item in runtime["fallbacks"])
+            self.assertIn("upper_fallback", roles)
+        self.assertIn("30B", recommendation["standard_runtime"]["fallbacks"][-1]["rationale"])
+        self.assertIn("special development", recommendation["standard_runtime"]["fallbacks"][-1]["rationale"])
+        # L4 reports ~23034 MiB (24GB class); it must support local WebJudge-7B.
+        self.assertTrue(recommendation["local_vlm_judge_possible"])
+        self.assertTrue(recommendation["local_webjudge_7b_possible"])
+        self.assertEqual(recommendation["runtime_precision"]["standard_runtime"], "L4")
+        self.assertEqual(recommendation["runtime_precision"]["recommended"], "bf16")
+
+    def test_standard_runtime_recommendation_is_explicit_even_without_gpu(self):
+        runtime = standard_runtime_recommendation()
+        self.assertEqual(runtime["name"], "L4")
+        self.assertEqual(runtime["vram_gb"], 24)
+        self.assertEqual(
+            [item["name"] for item in runtime["fallbacks"]],
+            ["A100-40GB", "A100-80GB", "Pro+ H100"],
+        )
+
+    def test_collect_preflight_notes_and_precision_mention_l4(self):
+        report = collect_preflight(env={}, workdir=ROOT)
+        notes = " ".join(report["notes"])
+        self.assertIn("L4", notes)
+        self.assertIn("24GB", notes)
+        self.assertIn("A100-40GB", notes)
+        self.assertIn("A100-80GB", notes)
+        self.assertIn("Pro+ H100", notes)
+        self.assertIn("30B", notes)
+        self.assertEqual(report["precision_policy"]["standard_runtime"], "L4")
+        self.assertEqual(report["precision_policy"]["standard_runtime_precision"], "bf16")
+        self.assertIn("L4", report["precision_policy"]["rule"])
+        self.assertEqual(report["runtime_profile"]["recommended_standard_runtime"], "NVIDIA L4 (24GB VRAM)")
+        # L4 is sm_89 -> BF16; T4 remains fp16_f32_q8.
+        self.assertEqual(precision_for_compute_cap(8.9), "bf16")
 
 
 if __name__ == "__main__":

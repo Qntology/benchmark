@@ -1,0 +1,43 @@
+{
+  "agent_id": "SA-H_local_verify_final",
+  "status": "completed_local_verified_official_blocked",
+  "touched_files": [
+    "scripts/run_local_nonofficial_tracks.py",
+    "tests/test_local_nonofficial_tracks.py",
+    "docs/generated/STATUS_AND_WIP.md",
+    "docs/generated/LEDGER_RUN_SUMMARY.md",
+    "ledger/handoffs/SA-H_handoff.json",
+    "ledger/handoffs/FINAL_SUMMARY_COLAB_PILOT.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "PYTHONPATH=src python -m unittest discover -s tests -v: 283 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m benchloop validate: exit 0 (5 suites ok; docs ok=True, 34 docs, 0 frontmatter/pin/dimensional/generated/date/adapter errors)",
+    "PYTHONPATH=src python -m benchloop nn verify: exit 0 (8 families ok; CN3-TEAM-05 and CN3-TEAM-07 owner-test warnings preserved)",
+    "PYTHONPATH=src python -m benchloop ledger verify: exit 0 (1 card, hash chain valid)",
+    "PYTHONPATH=src python -m benchloop procedure: exit 0 (latest benchproc-20261222T194413, nn_registry_ok=True, all_local_tracks_passed=True)",
+    "PYTHONPATH=src python -m benchloop render-docs: exit 0 (STATUS_AND_WIP.md, LEDGER_RUN_SUMMARY.md regenerated)",
+    "PYTHONPATH=src python -m benchloop validate (after render-docs): exit 0 (5 suites ok; docs ok=True, all error counters 0)",
+    "OSWorld v2.1 local scenarios (PYTHONPATH=src python scripts/run_osworld_v21_local_scenarios.py --json): exit 0, run_id osw21local-20261223T072436, 9/9 passed, score 1.0, official=false, official_score=null (checks: OSW21-000 7/7, 004 7/7, 008 6/6, 024 7/7, 035 5/5, 052 6/6, 053 4/4, 098 7/7, 103 5/5)",
+    "OSWorld-local OSWL-01..07 sequential on Windows with default CUDA device: 7/7 passed, 91/91 checks, all exit 0, official=false, scoring_mode=internal_scenario, score 1.0 (OSWL-01 17/17 oswl01-20261223T072504; OSWL-02 11/11 oswl02-20261223T072516; OSWL-03 21/21 oswl03-20261223T072525; OSWL-04 17/17 oswl04-20261223T072537; OSWL-05 8/8 oswl05-20261223T072542; OSWL-06 6/6 oswl06-20261223T072605; OSWL-07 11/11 oswl07-20261223T072622)",
+    "Minecraft minecraft_like recorded seed sweep (PYTHONPATH=src python scripts/record_minecraft_like_local_run.py --print-only): exit 0, 30/30 seeds (1..30) reached 13/13 rungs, unique_state_hashes=30, actions 80..88 mean 85.267, ticks [400], unsupported_rungs=[], profile=minecraft_like, interface_mode=api_assisted, official_leaderboard=false, official_score=null",
+    "New helper scripts/run_local_nonofficial_tracks.py: plan mode exit 0 (no subprocess/GPU, official=false, official_score=null, recorded validations ok); execute --track minecraft exit 0 (ok=true, 30 seeds 13/13); tests/test_local_nonofficial_tracks.py 4 tests OK (plan no-process, mocked sequential 9 commands, failure reporting, main plan JSON)"
+  ],
+  "gpu_released": true,
+  "blockers": [
+    "Official Mind2Web2 and Online-Mind2Web runs remain blocked: no HF_TOKEN, no OPENAI_API_KEY/WebJudge API access, no gated Mind2Web2 private task IDs/revision, no gated Online-Mind2Web dataset revision, and no official 300-task expected reference-length map.",
+    "No real browser/deep-research rollout agent is bundled; rollout bridges fail closed unless the operator supplies an agent command. Online clean-egress readiness is only an operator attestation.",
+    "Benchmark repo working tree is dirty/uncommitted; the official gate requires a clean committed benchmark repo whose commit matches run_manifest.code.benchmark_commit. No commits or pushes were made.",
+    "Real Colab/Linux GPU (L4/A100/H100) execution of the notebooks and official runners was not exercised on this Windows host; wiring is verified declaratively with unit tests, plan mode, and mocks only. No official leaderboard readiness is claimed.",
+    "OSWorld-local OSWL-01..07 are local internal_scenario checks on Windows with the default CUDA device (RTX 3050); they are not official OSWorld v2.1 VM/KVM scores. OSWorld v2.1 local scenarios are local deterministic analogs, not the official VM benchmark.",
+    "Minecraft minecraft_like is a local sandbox-game api_assisted simulator baseline, not an official CUA-bench Game trial or native grader score. No fresh seed was run because no prebuilt ladder_baseline example exists and a heavy rebuild was avoided."
+  ],
+  "notes": [
+    "No commits/pushes, no subagents, no Linux VM/Docker/KVM, no --device cpu, no cargo tauri dev, and no heavy Rust rebuilds were used. OSWorld-local scenarios ran strictly one at a time on Windows with the default CUDA device. Forbidden large suite JSONs, full Cargo.lock, upstream eval_scripts/**, and ledger/evidence/** contents were not read.",
+    "Added scripts/run_local_nonofficial_tracks.py: read-only plan default (no subprocess/GPU), --execute runs OSWorld v2.1 local, OSWL-01..07 sequentially, and Minecraft seed-sweep validation via --print-only; emits one JSON summary with official=false/official_score=null everywhere and reports per-scenario failures without hiding them.",
+    "Added tests/test_local_nonofficial_tracks.py (4 light tests, no heavy work): plan mode starts no process, mocked sequential execution (one subprocess at a time, no --device flags), mocked OSWL failure is surfaced in blockers, and main plan emits valid JSON.",
+    "Scenario commands appended normal run ledgers/evidence and updated docs/generated via render-docs only (no hand-editing of generated docs or evidence); generated views now reflect osworld_v21_local_runs=2 (latest osw21local-20261223T072436) and run_events=39 (latest oswl07-20261223T072622).",
+    "All seven OSWorld-local scenarios passed on this run with no environment failures; checks counts sum to 91/91. Minecraft 13/13 seed-sweep validation matches the recorded 30-seed ledger.",
+    "CN3-TEAM-05 and CN3-TEAM-07 warnings were preserved; blocked/unscored_env_error records were not zero-scored."
+  ]
+}

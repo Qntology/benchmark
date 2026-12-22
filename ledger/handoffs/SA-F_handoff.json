@@ -1,0 +1,55 @@
+{
+  "agent_id": "SA-F_online_mind2web_official",
+  "status": "completed_with_external_blockers",
+  "touched_files": [
+    "contracts/official_scorer_v1.json",
+    "src/benchloop/scorer.py",
+    "src/benchloop/colab/bootstrap.py",
+    "src/benchloop/colab/preflight.py",
+    "src/benchloop/colab/online_official.py",
+    "src/benchloop/colab/runners.py",
+    "src/benchloop/colab/online_rollout.py",
+    "src/benchloop/colab/__init__.py",
+    "scripts/colab_bootstrap.py",
+    "scripts/colab_scorer_shard.py",
+    "scripts/colab_online_mind2web_official.py",
+    "scripts/create_colab_notebooks.py",
+    "notebooks/00_preflight.ipynb",
+    "notebooks/01_bootstrap.ipynb",
+    "notebooks/02_mind2web2_shard.ipynb",
+    "notebooks/03_online_mind2web_shard.ipynb",
+    "notebooks/04_aggregate.ipynb",
+    "notebooks/05_candle_gpu_backend.ipynb",
+    "tests/test_online_mind2web_official.py",
+    "tests/test_mind2web2_official.py",
+    "ledger/handoffs/SA-F_handoff.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "PYTHONPATH=src python -m unittest discover -s tests -v: 260 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m benchloop validate: exit 0 (5 suites ok, docs ok=True, generated/pin/frontmatter errors 0)",
+    "python -m py_compile on all changed/new Python files: exit 0",
+    "python scripts/create_colab_notebooks.py: exit 0 (regenerated 6 notebooks; JSON/no outputs/no secrets validation passed)",
+    "Online official script plan-shards/--help smoke test: 6 shards x 50 tasks, exit 0"
+  ],
+  "gpu_released": true,
+  "blockers": [
+    "Gated HF dataset osunlp/Online-Mind2Web is unavailable and no revision was supplied; BENCHLOOP_ONLINE_MIND2WEB_REVISION or explicit dataset_revision is required, and official bootstrap execute/finalize fail closed while revision_must_be_resolved=true.",
+    "No official 300 expected human reference_length map was supplied; BENCHLOOP_ONLINE_REFERENCE_LENGTHS (or manifest expected_reference_lengths) must cover all 300 tasks. Approximate source_reference_length matches are explicitly rejected as official reference lengths.",
+    "No OPENAI_API_KEY/WebJudge API access was available; no real WebJudge/API/network call was attempted.",
+    "No real browser/agent exists in this repo; the generic rollout bridge fails closed unless --agent-command or BENCHLOOP_ONLINE_MIND2WEB_AGENT_COMMAND is supplied by the operator. Write-interception config/handler is exposed for a real Playwright context, but no real browser rollout was run.",
+    "Clean-egress/live-web readiness is an explicit operator attestation only (BENCHLOOP_ONLINE_CLEAN_EGRESS_OK=1 or clean_egress_ok=True); no network probes were performed.",
+    "Benchmark repo has pre-existing uncommitted working-tree changes; the official gate requires a clean committed benchmark repo whose HEAD matches run_manifest.code.benchmark_commit, so real official scoring remains blocked until the user commits/approves.",
+    "Real Colab/Linux upstream WebJudge execution was not exercised on this Windows host; verified declaratively with unit tests/mocks/fakes."
+  ],
+  "notes": [
+    "No commits/pushes, no subagents, no network/API/scorer calls, no GPU, no Linux VM/Docker/KVM, no cargo tauri dev and no --device cpu were used. Forbidden upstream eval_scripts/** and forbidden suites JSON files were not read.",
+    "Online scorer contract now preserves Windows defaults/legacy argv but adds cwd_posix, command_posix, defaults_posix, required args (--mode WebJudge_Online_Mind2Web_eval, --model gpt-6-luna, --trajectories_dir, --api_key, --output_path, --score_threshold 3, --num_worker), and prerequisite_gate online_mind2web_official_v1. BENCHLOOP_ONLINE_MIND2WEB_ROOT/BENCHLOOP_ONLINE_MIND2WEB_PYTHON or repo-local .venv/bin/python else python fallback is used on Colab/Linux; runner passes run-dir paths, not Windows defaults.",
+    "blocked_gated is fail-closed in scorer and runner; FileNotFoundError/OSError/TimeoutExpired are caught and recorded. Online runner validates artifacts first, computes the official gate, then invokes upstream once per staged shard directory (symlink/copy of only that shard's task folders) because upstream src/run.py scans the whole trajectories_dir and has no task filter.",
+    "Added online_official.py: 300-task manifest and deterministic 6-shard x 50 plan validation; one-result-per-task semantics (suite defaults Mind2Web2=3, Online=1); reference-length loader/resolver (JSON/JSONL mapping or rows; rejects source_reference_length); raw WebJudge JSON/JSONL parser and shard-output aggregator with exact task coverage; finalize_online_mind2web_official_run requiring 300 validated result.json+screenshots, reference lengths, raw output covering all 300, pinned dataset revision, pinned/clean upstream, clean benchmark commit, API key and clean-egress readiness before record_official_score; failures leave official_score null/official false/official_leaderboard false/promoted false and record blocked.",
+    "Added online_rollout.py generic command bridge using stdin JSON task context (never prompt/task id in argv), shell=False, timeout, secret redaction, one result.json + screenshot validation, write-interception config embedded in context and install_online_write_interception helper for a real Playwright-like context, explicit clean-egress gate, and fail-closed missing_agent_command.",
+    "Bootstrap now resolves/preserves dataset revision (SUITE_PINS -> explicit dataset_revision -> BENCHLOOP_ONLINE_MIND2WEB_REVISION -> unresolved revision_must_be_resolved), preserves it in manifest dataset/upstream_pin_evidence, uses suite-specific answers_per_task, and applies Mind2Web2-equivalent plan/execute guardrails to Online (never official/promoted in plan mode; execute fails closed on unresolved revision).",
+    "Added full-set package_online_mind2web_full_submission enforcing all 300 verified folders + reference lengths; wired Online path into scripts/colab_online_mind2web_official.py, colab_scorer_shard.py, colab_bootstrap.py and notebooks 03/04 with execute=False plan defaults, preserving Mind2Web2 path/tests. test_mind2web2_official.py legacy direct online launch-error test updated to pass the now-required prerequisites context (intentional contract change).",
+    "Not leaderboard-ready: external HF revision/data, 300 official reference lengths, API key, live browser agent rollout, clean egress and a committed clean benchmark repo are still required."
+  ]
+}

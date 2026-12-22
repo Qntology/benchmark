@@ -13,7 +13,12 @@ DEFAULT_BINARY = (
 
 
 class LouisVisionBridge(JsonLineProcess):
-    """JSONL client for the planned louis-vision bench adapter binary."""
+    """JSONL client for the implemented louis-vision benchbridge_v1 binary.
+
+    The adapter keeps its embedder lazily resident across commands; call
+    :meth:`shutdown` (``cmd_shutdown``) or :meth:`bench_shutdown` to drop it and
+    release GPU memory before the next Phase A sidecar starts.
+    """
 
     def __init__(
         self,
@@ -49,21 +54,38 @@ class LouisVisionBridge(JsonLineProcess):
         actions: list[dict[str, Any]] | None = None,
         ticks: int = 0,
         include_frame: bool = False,
+        scenario_id: str | None = None,
+        expected_state_hash: str | None = None,
+        expected_reached_count: int | None = None,
+        expected_score_pct: float | None = None,
         timeout: float | None = None,
     ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "seed": seed,
+            "size": size,
+            "profile": profile,
+            "actions": actions or [],
+            "ticks": ticks,
+            "include_frame": include_frame,
+        }
+        if scenario_id is not None:
+            payload["scenario_id"] = scenario_id
+        if expected_state_hash is not None:
+            payload["expected_state_hash"] = expected_state_hash
+        if expected_reached_count is not None:
+            payload["expected_reached_count"] = expected_reached_count
+        if expected_score_pct is not None:
+            payload["expected_score_pct"] = expected_score_pct
         return self.call(
             "bench_sandbox_step",
-            {
-                "seed": seed,
-                "size": size,
-                "profile": profile,
-                "actions": actions or [],
-                "ticks": ticks,
-                "include_frame": include_frame,
-            },
+            payload,
             timeout=timeout,
         )
 
     def shutdown(self, *, timeout: float | None = None) -> dict[str, Any]:
         """Ask the adapter to release its pools and exit (Phase A barrier)."""
         return self.call("cmd_shutdown", {}, timeout=timeout)
+
+    def bench_shutdown(self, *, timeout: float | None = None) -> dict[str, Any]:
+        """Alias command supported by the resident adapter lifecycle."""
+        return self.call("bench_shutdown", {}, timeout=timeout)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,92 @@ FORBIDDEN_DEP_RE = re.compile(
     r"^\s*(lv-[A-Za-z0-9_-]+|lancedb|reqwest)\s*=",
     re.MULTILINE,
 )
+
+
+def _rust_string_list(text: str, const_name: str) -> list[str] | None:
+    """Read a simple `pub const NAME: [&str; N] = [..]` list from Rust source."""
+    match = re.search(
+        rf"pub\s+const\s+{re.escape(const_name)}\s*:\s*\[[^\]]+\]\s*=\s*\[(.*?)\];",
+        text,
+        re.DOTALL,
+    )
+    if not match:
+        return None
+    try:
+        return [
+            json.loads(f'"{raw}"')
+            for raw in re.findall(r'"((?:[^"\\]|\\.)*)"', match.group(1))
+        ]
+    except (TypeError, ValueError):
+        return None
+
+
+def _rust_name_present(text: str, needle: str) -> bool:
+    """Mirror `sandbox_core::bench::names`: identifier edges use word boundaries."""
+    pattern = re.escape(needle)
+    if needle and (needle[0].isalnum() or needle[0] == "_"):
+        pattern = r"(?<!\w)" + pattern
+    if needle and (needle[-1].isalnum() or needle[-1] == "_"):
+        pattern = pattern + r"(?!\w)"
+    return re.search(pattern, text) is not None
+
+
+def check_louis_reference_leaks(workspace: Path | str | None = None) -> dict[str, Any]:
+    """L0 static mirror of louis-vision's `REFERENCE_READS == 0` test.
+
+    The upstream Rust test remains authoritative.  This Python mirror lets the
+    procedure gate fail closed before a GPU sidecar is started when a decision
+    file starts reading reference-axis names.
+    """
+    workspace = Path(workspace) if workspace is not None else REPO_ROOT.parent
+    repo = workspace / "louis-vision"
+    bench = repo / "apps" / "vision" / "crates" / "sandbox-core" / "src" / "bench.rs"
+    checks: list[dict[str, Any]] = []
+    if not bench.is_file():
+        return {
+            "ok": False,
+            "checks": [
+                {
+                    "name": "louis_reference_reads_zero",
+                    "ok": False,
+                    "error": f"missing benchmark source list: {bench}",
+                }
+            ],
+        }
+    text = bench.read_text(encoding="utf-8", errors="replace")
+    decision_files = _rust_string_list(text, "DECISION_FILES")
+    reference_reads = _rust_string_list(text, "REFERENCE_READS")
+    if not decision_files or not reference_reads:
+        return {
+            "ok": False,
+            "checks": [
+                {
+                    "name": "louis_reference_reads_zero",
+                    "ok": False,
+                    "error": "could not parse DECISION_FILES or REFERENCE_READS",
+                }
+            ],
+        }
+    violations: list[str] = []
+    for relative in decision_files:
+        path = repo / "apps" / "vision" / relative
+        if not path.is_file():
+            violations.append(f"{relative}: missing decision file")
+            continue
+        source = path.read_text(encoding="utf-8", errors="replace")
+        for needle in reference_reads:
+            if _rust_name_present(source, needle):
+                violations.append(f"{relative}: {needle}")
+    checks.append(
+        {
+            "name": "louis_reference_reads_zero",
+            "ok": not violations,
+            "decision_files": decision_files,
+            "reference_read_count": len(reference_reads),
+            "violations": violations,
+        }
+    )
+    return {"ok": all(check["ok"] for check in checks), "checks": checks}
 
 
 def _dependency_violations(cargo_toml: Path) -> list[str]:
@@ -65,6 +152,22 @@ def check_tier0(workspace: Path | str | None = None) -> dict[str, Any]:
             "violations": crate_violations,
         }
     )
+    test_path = (
+        repo
+        / "crates"
+        / "premium-discount-vision-eval"
+        / "tests"
+        / "check_tier0.rs"
+    )
+    checks.append(
+        {
+            "name": "premium_check_tier0_test_present",
+            "ok": test_path.is_file(),
+            "path": str(test_path),
+        }
+    )
+    reference_report = check_louis_reference_leaks(workspace)
+    checks.extend(reference_report["checks"])
     return {"ok": all(check["ok"] for check in checks), "checks": checks}
 
 

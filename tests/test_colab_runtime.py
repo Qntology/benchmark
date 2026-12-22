@@ -1,5 +1,7 @@
 """Colab runtime orchestration helpers (staging, env plan, phase barrier)."""
 
+import json
+import re
 import shutil
 import sys
 import tempfile
@@ -91,6 +93,59 @@ class ColabRuntime(unittest.TestCase):
         self.assertFalse(result["all_shutdown_ok"])
         self.assertIsNone(result["phase_b"])
         self.assertFalse(called)
+
+    def test_colab_notebooks_valid_json_no_outputs_no_secrets_defaults(self):
+        expected = [
+            "00_preflight.ipynb",
+            "01_bootstrap.ipynb",
+            "02_mind2web2_shard.ipynb",
+            "03_online_mind2web_shard.ipynb",
+            "04_aggregate.ipynb",
+            "05_candle_gpu_backend.ipynb",
+        ]
+        secret_patterns = [
+            re.compile(r"sk-[A-Za-z0-9_\-]{12,}"),
+            re.compile(r"hf_[A-Za-z0-9]{12,}"),
+        ]
+        texts = {}
+        for filename in expected:
+            path = ROOT / "notebooks" / filename
+            self.assertTrue(path.is_file(), filename)
+            notebook = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(notebook["nbformat"], 4)
+            self.assertTrue(notebook["cells"], filename)
+            cell_text = []
+            for cell in notebook["cells"]:
+                self.assertIn(cell["cell_type"], {"markdown", "code"})
+                if cell["cell_type"] == "code":
+                    self.assertEqual(cell.get("outputs"), [], filename)
+                    self.assertIsNone(cell.get("execution_count"), filename)
+                source = "".join(cell.get("source", []))
+                for pattern in secret_patterns:
+                    self.assertIsNone(pattern.search(source), filename)
+                cell_text.append(source)
+            texts[filename] = "\n".join(cell_text)
+
+        self.assertIn("L4", texts["00_preflight.ipynb"])
+        self.assertIn("A100-40GB", texts["00_preflight.ipynb"])
+        self.assertIn("A100-80GB", texts["00_preflight.ipynb"])
+        self.assertIn("Pro+ H100", texts["00_preflight.ipynb"])
+        self.assertIn("standard_runtime", texts["00_preflight.ipynb"])
+
+        self.assertIn("EXECUTE = False", texts["01_bootstrap.ipynb"])
+        self.assertIn("execute=EXECUTE", texts["01_bootstrap.ipynb"])
+        self.assertNotIn("execute=True", texts["01_bootstrap.ipynb"])
+        self.assertIn("patches=PATCHES", texts["01_bootstrap.ipynb"])
+
+        self.assertIn("run_scorer_shard", texts["02_mind2web2_shard.ipynb"])
+        self.assertIn("execute=False", texts["02_mind2web2_shard.ipynb"])
+        self.assertIn("build_write_interception_config", texts["03_online_mind2web_shard.ipynb"])
+        self.assertIn("validate_online_mind2web_artifact", texts["03_online_mind2web_shard.ipynb"])
+        self.assertIn("execute=False", texts["03_online_mind2web_shard.ipynb"])
+        self.assertIn("promote_run_checkpoint", texts["04_aggregate.ipynb"])
+        self.assertIn("package_submission_zip", texts["04_aggregate.ipynb"])
+        self.assertIn("package_verified_submission", texts["04_aggregate.ipynb"])
+        self.assertIn("run_candle_accel_check", texts["05_candle_gpu_backend.ipynb"])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "louis-vision",
-  "head": "40c43e2",
+  "head": "799b398",
   "transport": "jsonl_stdin",
   "status": "implemented",
   "binary_default": "../louis-vision/target/release/louis-vision-bench-adapter.exe",
@@ -11,10 +11,10 @@
     "windows_host_wddm_4g": "../louis-vision/target/release/louis-vision-bench-adapter.exe",
     "colab_linux_x86_64_cuda": {
       "path": "../louis-vision/target/release/louis-vision-bench-adapter",
-      "status": "planned"
+      "status": "implemented"
     }
   },
-  "implemented_at": "2026-12-22",
+  "implemented_at": "2026-12-23",
   "commands": [
     {
       "cmd": "bench_capabilities",
@@ -76,9 +76,13 @@
         "profile": "string",
         "actions": "array",
         "ticks": "int",
-        "include_frame": "bool"
+        "include_frame": "bool",
+        "scenario_id": "string (MC-01..MC-12, optional)",
+        "expected_state_hash": "string (optional)",
+        "expected_reached_count": "int (optional)",
+        "expected_score_pct": "float (optional)"
       },
-      "status": "implemented_probe",
+      "status": "implemented",
       "lever_ids": [
         "LE-01",
         "LE-04"
@@ -89,11 +93,37 @@
       "args": {},
       "status": "implemented",
       "lever_ids": []
+    },
+    {
+      "cmd": "bench_shutdown",
+      "args": {},
+      "status": "implemented",
+      "lever_ids": [],
+      "alias_of": "cmd_shutdown"
     }
   ],
   "model_env": [
     "BENCH_LOUIS_VISION_MODEL",
     "PD_MODEL_DIR"
   ],
-  "fallback": "deterministic_768 when no model directory is set; response reports backend"
+  "fallback": "deterministic_768 when no model directory is set; response reports backend",
+  "resident_state": "lazy_per_process",
+  "shutdown_commands": [
+    "cmd_shutdown",
+    "bench_shutdown"
+  ],
+  "embed_metadata_fields": [
+    "embed_space_tag",
+    "embed_mode",
+    "backend"
+  ],
+  "response_envelope": {
+    "success": "boolean; deterministic success predicate over valid oracle state hash and optional expected_* checks",
+    "observation": "agent-visible game snapshot; no oracle fields",
+    "oracle": "scoring-only full snapshot with sha256 state_hash",
+    "action_sequence": "echo of applied actions",
+    "state_hash": "oracle canonical sha256",
+    "reached_count": "oracle milestones.reached_count",
+    "score_pct": "oracle milestones.score_pct"
+  }
 }

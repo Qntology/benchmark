@@ -3,9 +3,10 @@ doc_id: archive-osworld-local-oswl-04-06-2026-12-22
 title: OSWorld-local OSWL-04 · 05 · 06 실행 (2026-12-22)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+authority: historical_snapshot
 ---
+
 # OSWorld-local OSWL-04 · 05 · 06 실행 (2026-12-22)
 
 > **official:false / internal_scenario** — OSWorld 2.1 공식 task·VM이 아니다.

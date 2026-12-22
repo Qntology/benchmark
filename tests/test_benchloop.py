@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -251,11 +252,28 @@ class TestBridge(unittest.TestCase):
     def test_scorer_registry(self):
         registry = load_scorer_registry()
         self.assertEqual(set(registry["suites"]), set(load_manifests()))
-        command = render_scorer_command("mind2web2", agent_name="pd_local", task_id="ad_patent")
+        command = render_scorer_command(
+            "mind2web2",
+            agent_name="pd_local",
+            task_id="ad_patent",
+            env={},
+        )
         self.assertEqual(
-            command,
+            command[:8],
             ["uv", "run", "python", "run_eval.py", "--agent_name", "pd_local", "--task_id", "ad_patent"],
         )
+        for flag in (
+            "--answer_folder",
+            "--eval_scripts_root",
+            "--eval_results_root",
+            "--cache_root",
+            "--eval_version",
+        ):
+            self.assertIn(flag, command)
+        self.assertEqual(command[command.index("--eval_version") + 1], "2025_10_23")
+        mind2web2 = registry["suites"]["mind2web2"]
+        if os.name == "nt":
+            self.assertEqual(mind2web2["cwd"], "C:\\Users\\HP\\bench\\Mind2Web-2")
         self.assertIn("OPENAI_API_KEY", missing_requirements("mind2web2", env={}))
         online = render_scorer_command(
             "online-mind2web",

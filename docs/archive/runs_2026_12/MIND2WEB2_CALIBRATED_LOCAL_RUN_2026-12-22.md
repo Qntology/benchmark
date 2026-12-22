@@ -3,9 +3,10 @@ doc_id: archive-mind2web2-calibrated-local-run-2026-12-22
 title: Mind2Web 2 — 난이도 보정 public dev-4 로컬 benchmark 실행 (2026-12-22)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+authority: historical_snapshot
 ---
+
 # Mind2Web 2 — 난이도 보정 public dev-4 로컬 benchmark 실행 (2026-12-22)
 
 > **공식 리더보드 점수가 아니다.** 공개 dev 4과제 · 단일 답안 · 이 대화 심판

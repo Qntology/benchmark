@@ -1,0 +1,46 @@
+{
+  "agent_id": "SA-07_colab_l4_shards",
+  "status": "completed",
+  "touched_files": [
+    "src/benchloop/colab/preflight.py",
+    "src/benchloop/colab/bootstrap.py",
+    "src/benchloop/colab/checkpoint.py",
+    "src/benchloop/colab/runners.py",
+    "src/benchloop/colab/online_schema.py",
+    "src/benchloop/colab/__init__.py",
+    "scripts/create_colab_notebooks.py",
+    "scripts/colab_bootstrap.py",
+    "notebooks/00_preflight.ipynb",
+    "notebooks/01_bootstrap.ipynb",
+    "notebooks/02_mind2web2_shard.ipynb",
+    "notebooks/03_online_mind2web_shard.ipynb",
+    "notebooks/04_aggregate.ipynb",
+    "notebooks/05_candle_gpu_backend.ipynb",
+    "tests/test_colab_preflight.py",
+    "tests/test_colab_checkpoint.py",
+    "tests/test_colab_runners.py",
+    "tests/test_colab_runtime.py",
+    "ledger/handoffs/SA-07_handoff.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "PYTHONPATH=src python -m unittest discover -s tests -p \"test_colab_*.py\" -v: 39 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m unittest discover -s tests -p \"test_candle_gpu_backend.py\" -v: 5 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m unittest discover -s tests -v: 221 tests OK (0 failures/errors), exit 0",
+    "python -m py_compile on all changed/new Python files: OK, exit 0",
+    "python scripts/create_colab_notebooks.py: exit 0, regenerated 00_preflight..05_candle_gpu_backend, notebook JSON/no-outputs/no-secrets validation passed",
+    "PYTHONPATH=src python -m benchloop validate: exit 0 (5 suites ok, docs ok=True, generated_view_errors=0, frontmatter/pin/dimensional/date/adapter errors 0)"
+  ],
+  "gpu_released": true,
+  "blockers": [],
+  "notes": [
+    "No commits/pushes, no subagents, no Linux VM/Docker/KVM, no --device cpu, no cargo tauri dev, no GPU inference, and no cargo build/test were used. Only Python unittest was run.",
+    "Real Colab/L4/A100/H100 execution, live browser write interception, real WebJudge/upstream scorer calls, and real Google Drive FUSE/`.part` promotion were not exercised on this Windows host; those paths are unit-tested declaratively only.",
+    "Preflight now explicitly recommends NVIDIA L4 (24GB VRAM) as standard_runtime/recommended_runtime with rationale and ordered fallbacks A100-40GB, A100-80GB, Pro+ H100 (30B local coding-model serving/special development only), updates notes/precision policy (L4 sm_89 -> bf16), and preserves existing report fields.",
+    "Bootstrap AST-scans Mind2Web 2 eval_scripts without executing upstream code for for-in-len TypeError, retired o4-mini hardcoding, and dynamic year/period windows; records findings/unresolved gaps honestly when no patch is supplied, fails closed on execute, applies compatible overlay .patch files only to a work overlay via git apply --check/--reverse handling, records patch paths/SHA-256/reasons, MIND2WEB2_EVAL_DATE reference date, and gpt-6-luna judge settings while preserving upstream pin identity/evidence; dirty target worktrees set official:false and block OFFICIAL_LOOP_R promotion without silently cleaning/resetting user edits.",
+    "Added strict Online-Mind2Web v2 result.json prevalidation (schema_version, bare task_id, contiguous steps, explicit thought key, NAVIGATE destination url, final TASK_COMPLETE/ANSWER agreement, human reference_length mismatch detection, deterministic screenshot order/existence, additionalProperties false and 9-field schema invariants) and blocked invalid artifacts with score null (never zero-scored).",
+    "Added declarative write-interception route/init-script/exported-JSON policy helpers for Dillard's/DMV/BBB-style live payment/personal-information POST blocking with final-state capture, plus durable atomic checkpoint promotion (/content/work/<run_id> -> .part -> fsync -> os.replace) and deterministic verified submission.zip packaging.",
+    "Regenerated all six notebooks with execute=False planning default (fixed 01 bootstrap), current module names/args, L4 preflight wording, and new bootstrap/checkpoint/validator/write-interception helpers; no outputs or embedded secrets.",
+    "No files outside the SA-07 write whitelist were modified; src/benchloop/upstream_guard.py was inspected and its existing APIs called, not edited."
+  ]
+}

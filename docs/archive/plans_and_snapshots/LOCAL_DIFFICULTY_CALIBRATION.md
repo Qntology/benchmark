@@ -3,9 +3,10 @@ doc_id: archive-local-difficulty-calibration
 title: 로컬 난이도 보정 — 기존 벤치마크 테스트 과정 반영 (2026-12-22)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/DATASET_REVIEW_2026-12-22.md
+authority: historical_snapshot
 ---
+
 # 로컬 난이도 보정 — 기존 벤치마크 테스트 과정 반영 (2026-12-22)
 
 > **2026-12-22 검수 후속**: 자동 복원 라벨 173개를 수동 검수한 결과 의미가

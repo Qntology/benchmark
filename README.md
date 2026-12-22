@@ -49,7 +49,7 @@ GitHub 접근 권한이 필요하다.
   EmbeddingGemma 모델: `C:\Users\HP\bench\models\embeddinggemma-2` (1.49GB).
 - Mind2Web 2: **Windows host에서 `scripts/setup_mind2web2.ps1`로 셋업 필요**.
 - `osunlp/Mind2Web-2` HF dataset: `gated=auto`, 무인증 401 → dev eval script 10개만 있고 task CSV/전체 130과제 스크립트 없음.
-- LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
+- LLM API 키 없음. (자체 런타임 검토는 `docs/adr/ADR-0006-local-runtime-sds-hybrid.md` 참조.)
 - OSWorld-local **7/7 passed** — OSWL-01 `oswl01-20261221T170303` (17) · OSWL-02 `oswl02-20261222T102106` (11) · OSWL-03 `oswl03-20261222T102252` (21) · OSWL-04 `oswl04-20261222T105242` (17) · OSWL-05 `oswl05-20261222T105502` (8) · OSWL-06 `oswl06-20261222T110118` (6) · OSWL-07 `oswl07-20261222T112238` (11) — internal_scenario (official:false).
   `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. 상세 `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
 - 순차 절차 실행 `benchproc-20261222T120828`: mind2web2
@@ -61,7 +61,7 @@ GitHub 접근 권한이 필요하다.
 - 리더보드 1위 타깃: `python -m benchloop leaderboard
 python -m benchloop qualify
 python -m benchloop task-list
-python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
+python -m benchloop det-score` · `docs/policies/LEADERBOARD_TARGETS.md`.
 - **로컬 난이도 보정**: Online-Mind2Web 공개 참조 173과제(easy 70/medium 83/hard 20)를
   공식 83:143:74로 가중 replay(평균 오차 2.59pp) · Mind2Web2 rubric 복잡도 일치 4과제
   (52.25 nodes/33.5 leaves/3.75 depth vs 공식 50/34/4) · OSWorld 집계 시간대+공개 showcase 9.
@@ -72,13 +72,13 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   conversation judge로 partial 1.0 · success 1.0 · pass3 1.0 vs #1 target
   0.60/0.305/0.454. **로컬 subset만 통과, 공식 점수 아님** (`official_score:null`,
   `state:local_subset_target_met_not_official`). 공식 our_best는 여전히 null.
-  `docs/DATASET_REVIEW_2026-12-22.md` · `docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+  `docs/policies/DATASET_REVIEW_2026-12-22.md` · `docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 - **Minecraft `minecraft_like` Sim Sandbox 구현 (2026-12-22)**: `louis-vision`
   `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선(`RuntimeConfig.profile`,
   `world_new profile=`, `game_action`/`game_snapshot`/`game_oracle_snapshot`).
   로컬 api_assisted baseline **13/13 rungs = 100.0%** (seeds 1..30 + 20261222) —
   **official:false, official_score:null**. 공식 CUA-bench Game trial 없음 → 공식 1위 주장 없음.
-  `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` · `ledger/minecraft_local_runs.jsonl`.
+  `docs/architecture/MINECRAFT_SANDBOX_SPEC.md` · `ledger/minecraft_local_runs.jsonl`.
   procedure `benchproc-20261222T085549`: minecraft outcome `local_sim_executed`.
   **리더보드 타깃 정정**: CUA-bench Game TASK: MINECRAFT #1 **30.00%**
   (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra 3-way tie). 이전 19.17%는 OVERALL(6게임 평균).
@@ -95,7 +95,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - **Colab Pro(H100) 공식 후보 실행 설계** — Mind2Web2/Online-Mind2Web을
   샤드·과제 단위 재개로 실행하고, Colab 안에서 AI로 어댑터를 개발하되 공식
   scorer/task/private test를 격리하는 설계. `official_score`는 공식 scorer 완료
-  후에만 기록. `docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
+  후에만 기록. `docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
 - Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
   각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
 
@@ -113,17 +113,17 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   `notebooks/*.ipynb`. 기본은 계획 모드이며 `--execute`로만 실제 clone/scorer 실행.
 - 승격: 로컬 테스트 → 공개 dev 실험 → Colab preflight/bootstrap →
   gated/API 확인 → 공식 scorer 샤드 → 공식 점수 기록.
-- 상세 `docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md` ·
-  `docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
+- 상세 `docs/architecture/TWO_TRACK_AND_COLAB_SHARD_SPEC.md` ·
+  `docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
 
 ## 구조
 
 | 경로 | 내용 |
 | :--- | :--- |
-| `docs/` | 설계 문서 스냅샷(원본: `_benchmark/`) |
+| `docs/` | 5-구역 정준 문서, 자동 생성 뷰, 동결 아카이브 |
 | `suites/<name>/manifest.json` | 핀·상태·채점 모드 |
 | `suites/<name>/README.md` | 진행 메모·다음 작업 |
-| `contracts/` | 루프 카드 스키마(제안) |
+| `contracts/` | 루프 카드 v1.2 스키마·채점 계층·어댑터·핀 계약 |
 | `ledger/` | 루프 카드 원장(`loop_cards.jsonl`)·설정 로그 |
 | `src/benchloop/` | manifest·loop card·ledger CLI 소스 |
 | `suites/<name>/DESIGN.md` | 벤치마크별 설계 |
@@ -150,50 +150,23 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - Docker/VM은 **환경(VM 이미지·스냅샷)** 이며 task 목록이 아니다. task 정의는 repo/HF dataset에 있다.
 - task catalog는 `python -m benchloop tasks <suite> --limit N`으로 조회한다.
 
-## 임베딩 · 합성 증류 · 피라미드 로직
+## 정준 문서 지도
 
-- [docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md](docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md) —
-  세 프로젝트의 멀티모달 임베딩(`google/embeddinggemma-2`, 768d/MRL 256d) 사용법,
-  합성 증류 헤드, 피라미드 용어 분해, 벤치마크 시나리오 매칭, 정합성 체크.
-- [docs/archive/plans_and_snapshots/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md](docs/archive/plans_and_snapshots/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md) — 정렬 계획·Phase.
-- [docs/TASK_COVERAGE_CHECK.md](docs/TASK_COVERAGE_CHECK.md) — task catalog 커버리지 재점검.
-
-## Python ↔ Rust 브리지
-
-- [docs/archive/plans_and_snapshots/PYTHON_RUST_BRIDGE_PLAN.md](docs/archive/plans_and_snapshots/PYTHON_RUST_BRIDGE_PLAN.md) — 브리지 계획·Phase.
-- [docs/PYTHON_RUST_BRIDGE_DESIGN.md](docs/PYTHON_RUST_BRIDGE_DESIGN.md) — `benchbridge_v1` JSONL 프로토콜,
-  suite별 연결, 라우팅 매트릭스, 다중 Rust 프로젝트 매칭.
+- [Loop Harness Contract Specification](docs/architecture/LOOP_HARNESS_CONTRACT_SPEC.md) — 결과 → 역량 태그 → 프로젝트 라우팅 → 단일 레버 → 재평가 → 원장.
+- [Python ↔ Rust Bridge Specification](docs/architecture/PYTHON_RUST_BRIDGE_SPEC.md) — `benchbridge_v1` JSONL 프로토콜과 louis-vision·logis-center 어댑터 연결.
+- [Embedding & Distillation Specification](docs/architecture/EMBEDDING_DISTILL_PYRAMID_SPEC.md) — 멀티모달 임베딩, 합성 증류, 천공·피라미드 로직.
+- [Minecraft Sandbox Specification](docs/architecture/MINECRAFT_SANDBOX_SPEC.md) — `sandbox-game`/`minecraft_like` 구현과 내부 시나리오 경계.
+- [Two-Track & Colab Shard Specification](docs/architecture/TWO_TRACK_AND_COLAB_SHARD_SPEC.md) — Windows No-VM 로컬, Colab L4 기본 런타임, 공식 후보 샤드·승격 경계.
+- [Rust Pin & Adapter Contracts](docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md) — 실효 커밋 핀과 어댑터 계약.
+- [정책](docs/policies/README.md) · [런북](docs/runbooks/README.md) · [ADR](docs/adr/README.md) · [동결 아카이브](docs/archive/README.md).
+- [현재 상태·WIP 자동 뷰](docs/generated/STATUS_AND_WIP.md) · [원장 실행 요약 자동 뷰](docs/generated/LEDGER_RUN_SUMMARY.md).
 - `contracts/project_routing_v1.json` — suite × lever → project → interface → status.
 - `contracts/task_route_validation_v1.json` — task 샘플 ↔ route 정적 매칭.
-- `contracts/adapters/` — 프로젝트별 JSONL adapter 명령 명세(구현/예정).
+- `contracts/adapters/` — 프로젝트별 JSONL adapter 명령 명세.
 - `src/benchloop/bridge/` — `JsonLineProcess`, `PremiumDiscountBridge`, routing loader.
 - `python -m benchloop routes <suite>` / `python -m benchloop routes --lever LE-04`
 - `python -m benchloop match <suite> --task <task_id>` / `python -m benchloop plan <suite> <task_id>`
-- [docs/archive/plans_and_snapshots/TASK_LEVEL_BRIDGE_PLAN.md](docs/archive/plans_and_snapshots/TASK_LEVEL_BRIDGE_PLAN.md) — suite별 task 대조·상세 계획·검증.
-- [docs/CAPABILITY_MATCHING.md](docs/CAPABILITY_MATCHING.md) — capability taxonomy·프로젝트별 적합 task 매칭.
-- [docs/HARNESS_LOOP_WIRING.md](docs/HARNESS_LOOP_WIRING.md) — 결과 → Rust 프로젝트 변경 → 재평가 → ledger 선순환.
-- [docs/WORK_IN_PROGRESS.md](docs/WORK_IN_PROGRESS.md) — 현재 진행 중인 빌드·검증 상태와 다음 작업 방향.
-- [docs/VALIDATION_RUNBOOK.md](docs/VALIDATION_RUNBOOK.md) — suite별 실제 검증 순서·명령·성공 기준.
-- [docs/PROJECT_BENCHMARK_CROSSCHECK.md](docs/PROJECT_BENCHMARK_CROSSCHECK.md) — 프로젝트 × 벤치마크 교차 체크.
-- [docs/NN_TEST_SCENARIOS.md](docs/NN_TEST_SCENARIOS.md) — 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리.
-- [docs/NN_BENCHMARK_PROCEDURE_MAP.md](docs/NN_BENCHMARK_PROCEDURE_MAP.md) — N:N 시나리오 → suite별 벤치마크 절차 대입.
-- [docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md](docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md) — 순차 절차 실행 기록.
-- [docs/LEADERBOARD_TARGETS.md](docs/LEADERBOARD_TARGETS.md) — 리더보드 1위 타깃 스냅샷·1위 달성 루프.
-- [docs/LOCAL_SCORING_DESIGN.md](docs/LOCAL_SCORING_DESIGN.md) — 로컬 리더보드 자격 채점 설계 (공식 점수 아님).
-- [docs/OFFICIAL_TASK_LIST_COVERAGE.md](docs/OFFICIAL_TASK_LIST_COVERAGE.md) — 공식 task 430개 전수 대입·task-level 커버리지.
-- [docs/LOCAL_DETERMINISTIC_SCORING.md](docs/LOCAL_DETERMINISTIC_SCORING.md) — AI API 없이 공식 task 430개 deterministic 채점 (공식 점수 아님).
-- [docs/CONVERSATION_JUDGE_PROTOCOL.md](docs/CONVERSATION_JUDGE_PROTOCOL.md) — 이 대화에서 수행하는 LLM judge 프로토콜과 막힐 때 컴퓨터 유즈 브라우저 검색을 사용하는 리서치 원칙.
-- [docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md](docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md) — private test 생성 절차 리서치.
-- [docs/archive/plans_and_snapshots/LOCAL_DIFFICULTY_CALIBRATION.md](docs/archive/plans_and_snapshots/LOCAL_DIFFICULTY_CALIBRATION.md) — 공식 테스트 난이도를 로컬 subset·가중 replay에 반영한 보정 결과.
-- [docs/DATASET_REVIEW_2026-12-22.md](docs/DATASET_REVIEW_2026-12-22.md) — 실행 전 데이터셋 검수 (Online-Mind2Web 173→158, Mind2Web2 dev-4, 경계).
-- [docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md) — 난이도 보정 dev-4 로컬 실행 (conversation judge, 공식 아님).
-- [docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md](docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md) — 로컬/Colab 2트랙 개편·명령·승격 게이트.
-- [docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md](docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md) — Colab Pro(H100) 공식 후보 실행·AI 개발 설계.
-- [docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md](docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md) — Rust Minecraft MIT/Apache 라이선스 조사, sim 복제보다 louis-vision sim 모드 확장 권장.
-- [docs/archive/plans_and_snapshots/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md](docs/archive/plans_and_snapshots/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md) — Sim Sandbox에 `sandbox-game`을 추가하고 `minecraft_like` 프로파일을 두는 설계 논의안 (구현 전).
-- [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md) — `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 13/13 baseline, 리더보드 타깃 30.00% 정정.
-- [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
-- [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
+- 과거 계획·실행 기록은 `docs/archive/`에만 보존한다. `docs/WORK_IN_PROGRESS.md` 수동 문서는 폐지되었고, 현황은 자동 생성 뷰만 사용한다.
 
 ## 빠른 시작 (Windows PowerShell)
 
@@ -220,36 +193,28 @@ python scripts/validate_capability_routes.py
 
 ## 자동 문서 색인 (generated)
 
-- [Colab 루프 하네스 벤치마크 개선.md](Colab 루프 하네스 벤치마크 개선.md)
 - [docs/adr/ADR-0001-local-official-boundary.md](docs/adr/ADR-0001-local-official-boundary.md)
-- [docs/adr/README.md](docs/adr/README.md)
+- [docs/adr/ADR-0002-private-benchmark-operating-model.md](docs/adr/ADR-0002-private-benchmark-operating-model.md)
+- [docs/adr/ADR-0003-no-vm-architecture.md](docs/adr/ADR-0003-no-vm-architecture.md)
+- [docs/adr/ADR-0004-private-test-procedure.md](docs/adr/ADR-0004-private-test-procedure.md)
+- [docs/adr/ADR-0005-minecraft-rust-sim.md](docs/adr/ADR-0005-minecraft-rust-sim.md)
+- [docs/adr/ADR-0006-local-runtime-sds-hybrid.md](docs/adr/ADR-0006-local-runtime-sds-hybrid.md)
 - [docs/architecture/README.md](docs/architecture/README.md)
-- [docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md](docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md)
-- [docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md](docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md)
-- [docs/archive/grand_designs_2026-12-21/벤치마크 루프 엔지니어링 하네스 설계.md](docs/archive/grand_designs_2026-12-21/벤치마크 루프 엔지니어링 하네스 설계.md)
-- [docs/archive/grand_designs_2026-12-21/벤치마크 종합 설계.md](docs/archive/grand_designs_2026-12-21/벤치마크 종합 설계.md)
-- [docs/archive/grand_designs_2026-12-21/벤치마크별 루프 엔지니어링 하네스 설계.md](docs/archive/grand_designs_2026-12-21/벤치마크별 루프 엔지니어링 하네스 설계.md)
-- [docs/archive/grand_designs_2026-12-21/코스 N_N 증류 하네스 설계.md](docs/archive/grand_designs_2026-12-21/코스 N_N 증류 하네스 설계.md)
-- [docs/archive/grand_designs_2026-12-21/코스 N_N 통합 벤치마크 설계.md](docs/archive/grand_designs_2026-12-21/코스 N_N 통합 벤치마크 설계.md)
-- [docs/archive/README.md](docs/archive/README.md)
-- [docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md](docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md)
-- [docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md](docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md)
-- [docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md](docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md)
-- [docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md](docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md)
-- [docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md](docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md)
-- [docs/CANDLE_GPU_BACKEND_PYTHON.md](docs/CANDLE_GPU_BACKEND_PYTHON.md)
-- [docs/generated/LEDGER_RUN_SUMMARY.md](docs/generated/LEDGER_RUN_SUMMARY.md)
 - [docs/generated/README.md](docs/generated/README.md)
-- [docs/generated/STATUS_AND_WIP.md](docs/generated/STATUS_AND_WIP.md)
-- [docs/NO_VM_ARCHITECTURE.md](docs/NO_VM_ARCHITECTURE.md)
-- [docs/policies/README.md](docs/policies/README.md)
-- [docs/runbooks/README.md](docs/runbooks/README.md)
-- [docs/SCORING_POLICY.md](docs/SCORING_POLICY.md)
-- [docs/TASK_CATALOGS.md](docs/TASK_CATALOGS.md)
-- [docs/벤치마크별 루프 엔지니어링 태스크 워크스루.md](docs/벤치마크별 루프 엔지니어링 태스크 워크스루.md)
-- [docs/비공개 벤치마크 레포 운영 개편.md](docs/비공개 벤치마크 레포 운영 개편.md)
-- [docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md](docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md)
-- [루프 하네스 벤치마크 마크다운 개선.md](루프 하네스 벤치마크 마크다운 개선.md)
-- [루프 하네스 벤치마크 설계 개선.md](루프 하네스 벤치마크 설계 개선.md)
+- [docs/policies/DATASET_REVIEW_2026-12-22.md](docs/policies/DATASET_REVIEW_2026-12-22.md)
+- [docs/policies/LEADERBOARD_TARGETS.md](docs/policies/LEADERBOARD_TARGETS.md)
+- [docs/policies/LOCAL_DETERMINISTIC_SCORING.md](docs/policies/LOCAL_DETERMINISTIC_SCORING.md)
+- [docs/policies/LOCAL_SCORING_DESIGN.md](docs/policies/LOCAL_SCORING_DESIGN.md)
+- [docs/policies/OFFICIAL_TASK_LIST_COVERAGE.md](docs/policies/OFFICIAL_TASK_LIST_COVERAGE.md)
+- [docs/policies/SCORING_POLICY.md](docs/policies/SCORING_POLICY.md)
+- [docs/policies/TASK_CATALOGS.md](docs/policies/TASK_CATALOGS.md)
+- [docs/policies/TASK_COVERAGE_CHECK.md](docs/policies/TASK_COVERAGE_CHECK.md)
+- [docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md](docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md)
+- [docs/runbooks/CONVERSATION_JUDGE_PROTOCOL.md](docs/runbooks/CONVERSATION_JUDGE_PROTOCOL.md)
+- [docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md](docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md)
+- [docs/runbooks/NN_TEST_SCENARIOS.md](docs/runbooks/NN_TEST_SCENARIOS.md)
+- [docs/runbooks/VALIDATION_RUNBOOK.md](docs/runbooks/VALIDATION_RUNBOOK.md)
+- [docs/runbooks/벤치마크별 루프 엔지니어링 태스크 워크스루.md](docs/runbooks/벤치마크별 루프 엔지니어링 태스크 워크스루.md)
+- [루프 하네스 로컬·Colab 벤치마크 설계.md](루프 하네스 로컬·Colab 벤치마크 설계.md)
 
 <!-- AUTO-DOC-INDEX:END -->

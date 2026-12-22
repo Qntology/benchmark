@@ -1,0 +1,52 @@
+{
+  "agent_id": "SA-E_mind2web2_official",
+  "status": "completed_with_external_blockers",
+  "touched_files": [
+    "src/benchloop/scorer.py",
+    "contracts/official_scorer_v1.json",
+    "src/benchloop/colab/bootstrap.py",
+    "src/benchloop/colab/runners.py",
+    "src/benchloop/colab/mind2web2_official.py",
+    "src/benchloop/colab/mind2web2_rollout.py",
+    "src/benchloop/colab/__init__.py",
+    "scripts/colab_scorer_shard.py",
+    "scripts/colab_mind2web2_official.py",
+    "scripts/create_colab_notebooks.py",
+    "notebooks/00_preflight.ipynb",
+    "notebooks/01_bootstrap.ipynb",
+    "notebooks/02_mind2web2_shard.ipynb",
+    "notebooks/03_online_mind2web_shard.ipynb",
+    "notebooks/04_aggregate.ipynb",
+    "notebooks/05_candle_gpu_backend.ipynb",
+    "tests/test_mind2web2_official.py",
+    "tests/test_benchloop.py",
+    "ledger/handoffs/SA-E_handoff.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "PYTHONPATH=src python -m unittest discover -s tests -v: 240 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m benchloop validate: exit 0 (5 suites ok, docs ok=True, generated/pin/frontmatter errors 0)",
+    "python -m py_compile on all changed/new Python files: exit 0",
+    "python scripts/create_colab_notebooks.py: exit 0 (regenerated 6 notebooks; JSON/no outputs/no secrets validation passed)",
+    "python scripts/colab_mind2web2_official.py --help and scripts/colab_scorer_shard.py --help: CLI wiring verified"
+  ],
+  "gpu_released": true,
+  "blockers": [
+    "No real Mind2Web 2 browser/deep-research agent is bundled; the generic command rollout bridge fails closed unless --agent-command or BENCHLOOP_MIND2WEB2_AGENT_COMMAND is supplied by the operator.",
+    "No real OPENAI_API_KEY/HF_TOKEN credentials or gated private-120/full-130 task-ID manifest were available; no actual official LLM/API run or leaderboard score was attempted.",
+    "Benchmark repo has pre-existing uncommitted working-tree changes; the official gate requires a clean committed benchmark repo whose commit matches run_manifest.code.benchmark_commit, so real official scoring remains blocked until the user commits/approves.",
+    "Real Colab/Linux scorer execution (repo-local .venv/uv run, patchright/web cache, upstream run_eval.py summary generation) was not exercised on this Windows host; verified declaratively via unit tests with mocks/fakes."
+  ],
+  "notes": [
+    "No commits/pushes, no subagents, no network/API calls, no GPU, no Linux VM/Docker/KVM, no cargo tauri dev and no --device cpu were used.",
+    "Upstream run_eval.py --help verified required args (--agent_name, --task_id, --answer_folder, --eval_scripts_root, --eval_results_root, --cache_root, --eval_version); contract uses required official --eval_version 2025_10_23 (upstream help still shows legacy default 2025_07_14). Upstream mind2web2/eval_runner.py verified summary format avg_score/success_rate/pass_at_3 and tasks detail; upstream eval_scripts/** and forbidden suites JSON were not read.",
+    "Mind2Web 2 contract now keeps Windows cwd C:\\Users\\HP\\bench\\Mind2Web-2 and uv-run default, plus Colab/Linux override via BENCHLOOP_MIND2WEB2_ROOT with repo-local .venv/bin/python else uv run python; required scorer args are always passed and manifest eval date/judge/overlay are forwarded via env/PYTHONPATH.",
+    "blocked_gated is fail-closed: direct run_official_scorer without a passed prerequisite report is blocked; runner computes the gate (official 120/130 manifest, 7 shards <=20 tasks, 3 non-empty answers/task, OPENAI_API_KEY, pinned/clean upstream, clean benchmark commit, judge/date) and records blocked instead of launching; FileNotFoundError/OSError/TimeoutExpired are caught and recorded as blocked/error.",
+    "Official manifest/shards helpers reject duplicates/unsafe ids/wrong counts, prepare task_ids.json + shard_plan.json (7 shards, 18+17*6 for private-120; 19*4+18*3 for full-130), preserve task_ids_for_suite('mind2web2') public-dev 10 for diagnostics only, and validate answer_1..3.md non-empty for every task.",
+    "Added generic rollout bridge (mind2web2_rollout.py) with stdin JSON task context (never prompt in argv), shell=False, timeout, 3-answer validation, secret redaction, and explicit missing_agent_command fail-closed behavior.",
+    "Added mind2web2_official.py finalize_mind2web2_official_run: requires full official coverage, exact summary tasks/3 answers/task, required metrics, evidence hashes for summary + per-task summary + answers, clean benchmark commit and pinned upstream; only then writes evidence and calls RunStore.record_official_score(); failures leave official_score null and official_leaderboard false and record blocked/gated state. execute=False dry-run is the notebook/CLI default.",
+    "Bootstrap now verifies/checks out the upstream pin before overlay/audit (fails closed if HEAD != pin after checkout) and separates official_candidate/audit_passed from official/promoted (never official=True in plan/audit-only mode).",
+    "Notebooks 02/04 and scripts/colab_scorer_shard.py + new scripts/colab_mind2web2_official.py expose the official manifest/7-shard/rollout/finalize path with plan/execute=False defaults; Online-Mind2Web behavior and all existing tests are preserved.",
+    "test_benchloop.py test_scorer_registry was updated meaningfully to assert the new required Mind2Web2 scorer args and preserved Windows default rather than the old incomplete argv."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "agent_id": "SA-05_opencode_airgap_ledger",
+  "status": "completed",
+  "touched_files": [
+    "opencode.jsonc",
+    ".opencode/plugins/bench-airgap.ts",
+    "scripts/opencode_judge_wrapper.py",
+    "src/benchloop/mcp_bridge.py",
+    "src/benchloop/loop_record.py",
+    "src/benchloop/local_judge.py",
+    "src/benchloop/local_scoring.py",
+    "src/benchloop/results.py",
+    "src/benchloop/cli.py",
+    "contracts/project_routing_v1.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "python -m compileall on all new/changed Python files: OK",
+    "JSONC validation (comment-stripped opencode.jsonc; policies, permissions, array variants, MCP servers, agents) + contracts/project_routing_v1.json JSON/route validation: OK",
+    "python scripts/validate_capability_routes.py / validate_project_benchmark_matrix.py / validate_task_routes.py: OK",
+    "fake-opencode NDJSON wrapper tests: success/default standalone model, stdin prompt + EOF, stale OPENCODE_API_KEY stripped by default and preserved with BENCHLOOP_CLEAR_STALE_OPENCODE_KEY=0, truncated stream rejected, error event -> fail JSON nonzero, malformed/partial lines tolerated, --server/model override, timeout, empty stdin: OK",
+    "mcp_bridge stdio smoke with fake JSONL adapter executable: initialize, notifications/initialized, tools/list, tools/call capabilities/embed_text/embed_image/embed_score/perforate/sandbox_step/search_scope/pug_extract/shutdown, unknown tool/invalid params/parse errors, lazy restart, EOF cleanup, stdout JSON-only: OK",
+    "ledger linkage smoke tests with temp paths: local_judge/results/local_scoring -> loop_record.record_execution run_events, legacy JSONL/return shapes preserved, unscored_env_error score remains None, append_loop_card v1.2 validation + hash chain, record_loop_execution L4/L5 tier gating, append_result high-tier levered loop card: OK",
+    "PYTHONPATH=src python -m unittest tests.test_local_judge tests.test_loop_card_v12 tests.test_benchloop tests.test_render_docs: 75 tests OK",
+    "PYTHONPATH=src python -m unittest tests.test_docs_ssot tests.test_tier0_guard: 14 tests OK",
+    "Node v26 plugin runtime checks (V1 server() tool.execute.before + V2 setup hook, forbidden tokens, OFFICIAL_LOOP_R edit/shell deny, BENCHLOOP_ACTIVE_LEVER_REPO path containment): OK"
+  ],
+  "gpu_released": true,
+  "blockers": [],
+  "notes": [
+    "No commits/pushes made; no GPU inference, VM/Docker/KVM, --device cpu, or cargo tauri dev used.",
+    "OpenCode CLI is not installed on this host, so `opencode debug config` could not be run; opencode.jsonc was validated as JSONC and plugin hooks were executed directly with Node v26 type stripping.",
+    "project_routing_v1.json preserves all existing route IDs; implemented louis-vision/logis-center benchbridge_v1 routes are marked interface=benchbridge_v1/status=implemented. Added MW2-RUST-04 (LE-05 CNN-36 premium-discount L2 predicate, rust_library/implemented) and MW2-ACT-01 (LE-12 benchloop citation-enforcement scaffold, planned/python). Premium-discount app_jsonl routes without matching adapter commands remain planned.",
+    "Pre-existing unrelated failure observed when running tests.test_rust_integration: test_pin_contract_schema expects contracts/rust_pin_manifest_v1.json drift_commits premium-discount=32/louis-vision=21, while the existing working-tree contract has 0/0. That contract/test is outside the SA-05 write whitelist and was not modified."
+  ]
+}

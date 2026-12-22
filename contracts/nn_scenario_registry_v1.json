@@ -3,9 +3,9 @@
   "reviewed_at": "2026-12-21",
   "note": "정적 인벤토리다. 공식 벤치마크 점수가 아니다. 원본 계약이 바뀌면 scripts/build_nn_scenario_registry.py로 재생성 후 python -m benchloop nn verify.",
   "source_commits": {
-    "premium-discount": "71250282c853d83be5e2652fe231bb2fbbe95c46",
-    "louis-vision": "1e243f6ded0577827c6fcb21a39a20e496f7a6ed",
-    "logis-center": "28bdb2df7d7a08ee07fedc41f327cb0b32f4cfd5"
+    "premium-discount": "e98c91a01f357995805bf4829b8eaaeb49346241",
+    "louis-vision": "799b398bbbc550632060eefd95c405141ad81cf0",
+    "logis-center": "8dcf628787a2993f62c3c26a589db6804d99d68d"
   },
   "families": [
     {

@@ -1,0 +1,43 @@
+{
+  "agent_id": "SA-02_pins_and_l0_guard",
+  "status": "completed",
+  "touched_files": [
+    "contracts/rust_pin_manifest_v1.json",
+    "contracts/nn_scenario_registry_v1.json",
+    "src/benchloop/tier0_guard.py",
+    "docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md",
+    "../premium-discount/.github/scripts/verify-pins.py",
+    "../premium-discount/apps/Cargo.toml",
+    "../premium-discount/apps/Cargo.lock",
+    "../louis-vision/Cargo.toml",
+    "../louis-vision/apps/louis/Cargo.toml",
+    "../louis-vision/apps/louis/src-tauri/Cargo.toml",
+    "../louis-vision/apps/vision/Cargo.toml",
+    "../louis-vision/apps/vision/Cargo.lock",
+    "../logis-center/Cargo.toml",
+    "../logis-center/apps/core/Cargo.toml",
+    "../logis-center/crates/logis-sds/Cargo.toml",
+    "../logis-center/tools/cpu-embed-bench/Cargo.toml",
+    "../logis-center/Cargo.lock"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "python scripts/verify_project_pins.py: ok=True, 8 checks, all drift 0",
+    "premium-discount .github/scripts/verify-pins.py --all: PASS tier=all",
+    "python -m benchloop nn verify: ok, 8 families; CN3-TEAM-05/07 warnings retained",
+    "cargo check -p louis-vision-bench-adapter (apps/vision): success",
+    "cargo check -p logis-center-bench-adapter: success; cargo tree shows single premium rev 71250282 after overlay",
+    "cargo check -p lv-core (louis-vision root): success",
+    "cargo test -p premium-discount-vision-eval --test check_tier0: 3 passed",
+    "cargo test -p sandbox-core --test source_split decisions_never_read_reference_axes: 1 passed",
+    "python -m unittest tests/test_tier0_guard.py -v: test_tier0_airgap OK; adapter-binary presence test pending release builds"
+  ],
+  "gpu_released": true,
+  "blockers": [],
+  "notes": [
+    "All pinned repo heads synchronized: premium-discount 71250282, louis-vision 40c43e2f, logis-center 180d48c4.",
+    "logis-center/Cargo.toml has an explicit [patch.\"https://github.com/Qntology/premium-discount\"] sibling path overlay; recorded in manifest local_overlays and allowed only by premium verify-pins.py. Remote git revs remain authoritative.",
+    "tier0_guard now enforces premium check_tier0 presence and Python mirror of louis-vision REFERENCE_READS==0 over DECISION_FILES; procedure L0 already invokes rust_pins/tier0_guard.",
+    "Release adapter binaries remain to be built by SA-03 and SA-04; no GPU inference was performed."
+  ]
+}

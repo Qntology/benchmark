@@ -7,6 +7,8 @@
       "repo": "OSU-NLP-Group/Mind2Web-2",
       "commit": "1fcbfda98bf5c669daa2ed0a27f1d2f2499475ee",
       "cwd": "C:\\Users\\HP\\bench\\Mind2Web-2",
+      "cwd_posix": "/content/work/Mind2Web-2",
+      "cwd_env": "BENCHLOOP_MIND2WEB2_ROOT",
       "command": [
         "uv",
         "run",
@@ -15,19 +17,60 @@
         "--agent_name",
         "{agent_name}",
         "--task_id",
-        "{task_id}"
+        "{task_id}",
+        "--answer_folder",
+        "{answer_folder}",
+        "--eval_scripts_root",
+        "{eval_scripts_root}",
+        "--eval_results_root",
+        "{eval_results_root}",
+        "--cache_root",
+        "{cache_root}",
+        "--eval_version",
+        "{eval_version}"
       ],
+      "command_posix": [
+        "{python}",
+        "run_eval.py",
+        "--agent_name",
+        "{agent_name}",
+        "--task_id",
+        "{task_id}",
+        "--answer_folder",
+        "{answer_folder}",
+        "--eval_scripts_root",
+        "{eval_scripts_root}",
+        "--eval_results_root",
+        "{eval_results_root}",
+        "--cache_root",
+        "{cache_root}",
+        "--eval_version",
+        "{eval_version}"
+      ],
+      "defaults": {
+        "answer_folder": "answers",
+        "eval_scripts_root": "eval_scripts",
+        "eval_results_root": "eval_results",
+        "cache_root": "cache",
+        "eval_version": "2025_10_23"
+      },
       "env_required": [
         "OPENAI_API_KEY"
       ],
+      "env_optional": [
+        "GOOGLE_MAPS_API_KEY"
+      ],
+      "prerequisite_gate": "mind2web2_official_v1",
       "status": "blocked_gated",
-      "notes": "Answer file must exist at answers/<agent_name>/<task_id>/answer_1.md. LLM judge is required."
+      "notes": "Official Mind2Web 2 runner: answers must exist at <answer_folder>/<agent_name>/<task_id>/answer_1..3.md (3 non-empty answers/task required for official coverage). LLM judge requires OPENAI_API_KEY. On Colab/Linux set BENCHLOOP_MIND2WEB2_ROOT to the checkout; repo-local .venv/bin/python is preferred, else `uv run python`. Frozen date/judge/overlay are passed via MIND2WEB2_EVAL_DATE, MIND2WEB2_JUDGE_MODEL, MIND2WEB2_OVERLAY_ROOT/PYTHONPATH. blocked_gated is enforced fail-closed by the runner until prerequisites are verified."
     },
     "online-mind2web": {
       "entrypoint": "src/run.py",
       "repo": "OSU-NLP-Group/Online-Mind2Web",
       "commit": "1a8db93168d5d7870402b7f453160e1c557153c8",
       "cwd": "C:\\Users\\HP\\bench\\Online-Mind2Web",
+      "cwd_posix": "/content/work/Online-Mind2Web",
+      "cwd_env": "BENCHLOOP_ONLINE_MIND2WEB_ROOT",
       "command": [
         "C:\\Users\\HP\\bench\\Online-Mind2Web\\.venv\\Scripts\\python.exe",
         "src/run.py",
@@ -44,18 +87,44 @@
         "--score_threshold",
         "3",
         "--num_worker",
-        "1"
+        "{num_worker}"
+      ],
+      "command_posix": [
+        "{python}",
+        "src/run.py",
+        "--mode",
+        "WebJudge_Online_Mind2Web_eval",
+        "--model",
+        "{judge_model}",
+        "--trajectories_dir",
+        "{trajectories_dir}",
+        "--api_key",
+        "{api_key}",
+        "--output_path",
+        "{output_path}",
+        "--score_threshold",
+        "3",
+        "--num_worker",
+        "{num_worker}"
       ],
       "defaults": {
         "judge_model": "gpt-6-luna",
         "trajectories_dir": "C:\\Users\\HP\\bench\\Online-Mind2Web\\data\\trajectories",
-        "output_path": "C:\\Users\\HP\\bench\\Online-Mind2Web\\data\\eval_results"
+        "output_path": "C:\\Users\\HP\\bench\\Online-Mind2Web\\data\\eval_results",
+        "num_worker": "1"
+      },
+      "defaults_posix": {
+        "judge_model": "gpt-6-luna",
+        "trajectories_dir": "data/trajectories",
+        "output_path": "data/eval_results",
+        "num_worker": "1"
       },
       "env_required": [
         "OPENAI_API_KEY"
       ],
+      "prerequisite_gate": "online_mind2web_official_v1",
       "status": "blocked_gated",
-      "notes": "WebJudge official scorer (src/run.py --mode WebJudge_Online_Mind2Web_eval). GPT-6 Luna is the recommended backbone after o4-mini retired (README WebJudge Model Update). Reads <trajectories_dir>/<task_id>/result.json (online-mind2web-v2 schema supported). Preflight: .venv 생성 + requirements(openai 1.68.2, backoff 2.2.1, Pillow 11.1.0) 설치, src/run.py --help OK (2026-12-21).",
+      "notes": "WebJudge official scorer (src/run.py --mode WebJudge_Online_Mind2Web_eval). GPT-6 Luna is the recommended backbone after o4-mini retired (README WebJudge Model Update). Reads <trajectories_dir>/<task_id>/result.json (online-mind2web-v2 schema supported) for every task directory in trajectories_dir; upstream has no task filter, so the runner stages one shard directory per invocation. On Colab/Linux set BENCHLOOP_ONLINE_MIND2WEB_ROOT (and optionally BENCHLOOP_ONLINE_MIND2WEB_PYTHON); repo-local .venv/bin/python is preferred, else python. Run-dir trajectories/output paths are passed explicitly. blocked_gated is enforced fail-closed by the runner until full 300-task/6-shard manifest, one v2 result per task, reference lengths, pinned dataset revision, clean/pinned upstream, clean benchmark commit, API key and explicit clean-egress readiness are verified. Preflight: .venv 생성 + requirements(openai 1.68.2, backoff 2.2.1, Pillow 11.1.0) 설치, src/run.py --help OK (2026-12-21).",
       "venv": "C:\\Users\\HP\\bench\\Online-Mind2Web\\.venv"
     },
     "osworld-v2.1": {

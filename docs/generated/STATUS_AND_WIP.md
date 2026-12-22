@@ -1,6 +1,6 @@
 # STATUS AND WIP (generated)
 
-Generated at: `2026-12-22T10:44:14.123797+00:00`.
+Generated at: `2026-12-22T22:29:17.667845+00:00`.
 source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115
 
 이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.
@@ -25,8 +25,8 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | ledger | records | latest run_id |
 | :--- | ---: | :--- |
 | `online_mind2web_local_runs.jsonl` | 3 | omwlocal-20261222T120812 |
-| `osworld_v21_local_runs.jsonl` | 1 | osw21local-20261222T120038 |
+| `osworld_v21_local_runs.jsonl` | 2 | osw21local-20261223T072436 |
 | `minecraft_local_runs.jsonl` | 2 | mclike-local-20261222T005216 |
 | `local_benchmark_runs.jsonl` | 1 | mw2local-20261221T223320 |
 | `local_judge_runs.jsonl` | 0 | - |
-| `run_events.jsonl` | 23 | benchproc-20261222T194413 |
+| `run_events.jsonl` | 39 | oswl07-20261223T072622 |

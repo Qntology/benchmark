@@ -3,9 +3,10 @@ doc_id: archive-python-rust-bridge-plan
 title: Python 벤치마크 ↔ Rust 프로젝트 브리지 계획 (2026-12-21)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/PYTHON_RUST_BRIDGE_DESIGN.md
+authority: historical_snapshot
 ---
+
 # Python 벤치마크 ↔ Rust 프로젝트 브리지 계획 (2026-12-21)
 
 ## 문제

@@ -1,0 +1,46 @@
+{
+  "agent_id": "SA-G_colab_nonofficial",
+  "status": "completed_with_local_only_caveats",
+  "touched_files": [
+    "src/benchloop/colab/nonofficial.py",
+    "src/benchloop/colab/__init__.py",
+    "scripts/colab_osworld_local.py",
+    "scripts/colab_minecraft_sim.py",
+    "scripts/create_colab_notebooks.py",
+    "notebooks/00_preflight.ipynb",
+    "notebooks/01_bootstrap.ipynb",
+    "notebooks/02_mind2web2_shard.ipynb",
+    "notebooks/03_online_mind2web_shard.ipynb",
+    "notebooks/04_aggregate.ipynb",
+    "notebooks/05_candle_gpu_backend.ipynb",
+    "notebooks/06_colab_osworld_local.ipynb",
+    "notebooks/07_colab_minecraft_sim.ipynb",
+    "tests/test_colab_nonofficial.py",
+    "ledger/handoffs/SA-G_handoff.json"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "PYTHONPATH=src python -m unittest discover -s tests -v: 279 tests OK (0 failures/errors), exit 0",
+    "PYTHONPATH=src python -m benchloop validate: exit 0 (5 suites ok, docs ok=True, frontmatter/pin/dimensional/generated/date/adapter errors 0)",
+    "python -m py_compile on nonofficial.py, colab/__init__.py, scripts/colab_osworld_local.py, scripts/colab_minecraft_sim.py, scripts/create_colab_notebooks.py, tests/test_colab_nonofficial.py: exit 0",
+    "python scripts/create_colab_notebooks.py: exit 0 (regenerated 00..07 notebooks; valid JSON, no outputs, no secrets)",
+    "CLI plan-mode smoke: scripts/colab_osworld_local.py --json and human plan output; scripts/colab_minecraft_sim.py plan mode with sibling louis-vision (no cargo invoked): exit 0"
+  ],
+  "gpu_released": true,
+  "blockers": [
+    "No real Colab/Linux execution was run on this Windows host; OSWorld v2.1 local execution is verified with a monkeypatched runner and pure-Python plan checks only. OSWorld-local OSWL-07 is Windows/Tauri-only and full OSWorld-local 7/7 is not a Colab target.",
+    "OSWorld v2.1 local execute still writes repo-local ledger/evidence and updates suites/osworld/local_scenarios.json when write_ledger=True (documented in result['writes'] and plan['writes']); no official OSWorld v2.1 score, VM, gated task class, or full official task run is claimed.",
+    "Minecraft simulator execute requires a sibling louis-vision checkout with apps/vision/Cargo.toml and apps/vision/crates/sandbox-game/examples/ladder_baseline.rs (configured via --louis-vision-root or BENCHLOOP_LOUIS_VISION_ROOT); Colab must clone/provide it (no auto-clone in plan mode). Real cargo/simulator execution was not run on this host; mock subprocess tests validate invocation, validation, normalization, and recording.",
+    "Minecraft MC-01..12 remain not_claimed; no official CUA-bench Game trial or native grader was run, and no leaderboard comparison/claim is made.",
+    "Benchmark repo has pre-existing uncommitted working-tree changes; no commits or pushes were made."
+  ],
+  "notes": [
+    "No commits/pushes, no subagents, no network, no GPU, no VM/Docker/KVM, no cargo tauri dev, no --device cpu, and no heavy Rust builds were used. Forbidden suites JSON files, full Cargo.lock, upstream eval_scripts/**, and ledger/evidence/** were not read.",
+    "Added src/benchloop/colab/nonofficial.py with plan/execute APIs for OSWorld v2.1 local scenarios (plan_osworld_local/run_osworld_local + aliases) and the minecraft_like simulator seed sweep (plan_minecraft_sim_sweep/run_minecraft_sim_sweep + aliases), exported from benchloop.colab. Every result carries official=false, official_score=null, official_leaderboard=false, leaderboard_comparison=false, non_official=true; OSWorld local uses scoring_mode=internal_scenario and explicitly marks not_official_osworld=true/full_official_run=false; Minecraft marks not_cua_bench_official=true and profile=minecraft_like/interface_mode=api_assisted.",
+    "OSWorld local wrapper does not read local_scenarios.json in plan mode, validates scenario ids, documents repo-local ledger/evidence/catalog writes, returns the underlying run_local_scenarios record under result['record'], and fails closed if a runner claims official=true/official_score/native_official.",
+    "Minecraft bridge resolves louis-vision root from explicit argument > BENCHLOOP_LOUIS_VISION_ROOT > sibling default ../louis-vision, verifies the sandbox-game ladder_baseline example, and in plan mode emits explicit cargo commands without running them. Execute runs seeds strictly sequentially with subprocess.run(shell=False, timeout=...) and no GPU/CUDA/network/sidecar requirement, normalizes/validates reports (profile, 13-rung order, 13/13 metrics, 64-hex state hash, command audit probe, non-official claims), fails closed on missing repo/example/output, nonzero exit, timeout, or invalid report, and writes normalized per-seed reports + summary.json + JSONL ledger under run_dir (or custom --ledger).",
+    "Added scripts/colab_osworld_local.py and scripts/colab_minecraft_sim.py with --execute default False, clear plan output, and explicit NON-OFFICIAL labels; neither imports bootstrap/suite_pin nor claims official scores.",
+    "Extended scripts/create_colab_notebooks.py with 06_colab_osworld_local.ipynb and 07_colab_minecraft_sim.ipynb (EXECUTE=False default, execute=EXECUTE, no execute=True/--execute literals, explicit official:false warnings, no secrets/outputs) and regenerated all notebooks 00..07; existing 00..05 semantics and tests preserved.",
+    "Added tests/test_colab_nonofficial.py (19 tests) covering non-official guardrail fields, OSWorld local plan/execute shape and fail-closed official claim, Minecraft plan/default seeds/missing repo+example fail-closed/mock sequential execution+validation+recording/missing output/timeout/nonzero/invalid report, no parallel/GPU/sidecar fields, notebook generator 06/07 validation, and CLI plan smoke tests."
+  ]
+}

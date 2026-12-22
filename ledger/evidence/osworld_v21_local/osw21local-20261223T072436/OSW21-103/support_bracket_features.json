@@ -1,0 +1,17 @@
+{
+  "base": {
+    "length": 80,
+    "width": 40,
+    "thickness": 5
+  },
+  "upright": {
+    "height": 60,
+    "width": 40,
+    "thickness": 5
+  },
+  "gusset": {
+    "run": 20,
+    "rise": 20
+  },
+  "mounting_holes": 2
+}

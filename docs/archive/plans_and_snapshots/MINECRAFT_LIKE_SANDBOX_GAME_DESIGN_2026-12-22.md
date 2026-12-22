@@ -3,9 +3,10 @@ doc_id: archive-minecraft-like-sandbox-game-design
 title: sandbox-game + minecraft_like 확장 설계 논의안 (2026-12-22)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md
+authority: historical_snapshot
 ---
+
 # `sandbox-game` + `minecraft_like` 확장 설계 논의안 (2026-12-22)
 
 > **상태: 논의용 초안. 개발 지시서가 아니며 코드·크레이트·테스트를 만들지 않았다.**

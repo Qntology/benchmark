@@ -3,9 +3,10 @@ doc_id: archive-online-mind2web-local-scenarios-2026-12-22
 title: Online-Mind2Web v2 — 로컬 reference trajectory 실행 (2026-12-22)
 doc_type: archive_log
 status: historical_baseline
-authority: non_normative
 superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+authority: historical_snapshot
 ---
+
 # Online-Mind2Web v2 — 로컬 reference trajectory 실행 (2026-12-22)
 
 ## 한 줄 결과

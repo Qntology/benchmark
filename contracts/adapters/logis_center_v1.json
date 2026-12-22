@@ -1,7 +1,7 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "logis-center",
-  "head": "180d48c",
+  "head": "8dcf628",
   "transport": "jsonl_stdin",
   "status": "implemented",
   "binary_default": "../logis-center/target/release/logis-center-bench-adapter.exe",
@@ -11,10 +11,10 @@
     "windows_host_wddm_4g": "../logis-center/target/release/logis-center-bench-adapter.exe",
     "colab_linux_x86_64_cuda": {
       "path": "../logis-center/target/release/logis-center-bench-adapter",
-      "status": "planned"
+      "status": "implemented"
     }
   },
-  "implemented_at": "2026-12-22",
+  "implemented_at": "2026-12-23",
   "commands": [
     {
       "cmd": "bench_capabilities",
@@ -27,9 +27,12 @@
       "args": {
         "query": "string",
         "top_k": "int",
-        "documents": "optional array"
+        "documents": "optional array",
+        "line_item_predicate": "optional object (SD-NN-05: origin_country, hs_prefix, min_unit_price, max_unit_price, keyword, sku)",
+        "in_scope_ids": "optional array",
+        "in_scope": "optional bool"
       },
-      "status": "implemented_probe",
+      "status": "implemented",
       "lever_ids": [
         "LE-04"
       ]
@@ -46,11 +49,64 @@
       ]
     },
     {
+      "cmd": "bench_pug_extract",
+      "args": {
+        "html": "string",
+        "mode": "string (default full_content)",
+        "base_url": "string (optional)"
+      },
+      "status": "implemented",
+      "lever_ids": []
+    },
+    {
       "cmd": "cmd_shutdown",
       "args": {},
       "status": "implemented",
       "lever_ids": []
+    },
+    {
+      "cmd": "bench_shutdown",
+      "args": {},
+      "status": "implemented",
+      "lever_ids": [],
+      "alias_of": "cmd_shutdown"
     }
   ],
-  "notes": "bench_search_scope is a BM25 scope probe over caller-provided documents or a built-in scope corpus; it is not the full LanceDB app index. bench_perforate_text uses lv-core deterministic paragraph selection."
+  "model_env": [
+    "BENCH_LOGIS_CENTER_MODEL",
+    "BENCH_LOUIS_VISION_MODEL",
+    "PD_MODEL_DIR"
+  ],
+  "fallback": "deterministic_768 when no model directory is set; response reports backend, embed_space_tag and embed_mode",
+  "resident_state": "lazy_per_process",
+  "shutdown_commands": [
+    "cmd_shutdown",
+    "bench_shutdown"
+  ],
+  "embed_metadata_fields": [
+    "embed_space_tag",
+    "embed_mode",
+    "backend"
+  ],
+  "hybrid_search": {
+    "method": "hybrid_mrl256_csls_adaptive_scope",
+    "sparse": "logis-search BM25 SparseIndex",
+    "dense": "Mrl256Bank (mrl256_q8_aef_csls) with CSLS cache",
+    "csls": true,
+    "scope_boost": "AdaptiveScopeBoost::CHECKPOINT_L1",
+    "indexing_leaf_label": true,
+    "sd_nn_05": "line_item_predicate evaluated per trade line row via logis_schema::logistics_domain::matches_trade_line_predicates; never across rows",
+    "response_fields": [
+      "method",
+      "backend",
+      "embed_space_tag",
+      "embed_mode",
+      "csls",
+      "csls_k",
+      "scope_boost",
+      "indexing_leaf_label",
+      "matched_lines"
+    ]
+  },
+  "notes": "bench_search_scope is a hybrid BM25 + Mrl256Bank/CSLS + AdaptiveScopeBoost scope search over caller-provided documents or a built-in scope corpus with indexing_leaf_label; it is not the full LanceDB app index. SD-NN-05 line_item_predicate filters per row and returns matched_lines. backend defaults to deterministic_768 when no model directory is set. bench_perforate_text uses lv-core deterministic paragraph selection. bench_pug_extract uses logis-pug scraper HTML5 conversion and the has_data_bearing_descendant guard, preserving form input values."
 }

@@ -1,0 +1,25 @@
+{
+  "agent_id": "SA-03_louis_vision_adapter",
+  "status": "completed",
+  "touched_files": [
+    "../louis-vision/apps/vision/crates/bench-adapter/src/main.rs",
+    "src/benchloop/bridge/louis_vision.py",
+    "contracts/adapters/louis_vision_v1.json",
+    "../louis-vision/target/release/louis-vision-bench-adapter.exe (build artifact)"
+  ],
+  "effective_commits": [],
+  "tests_passed": [
+    "cargo test -p louis-vision-bench-adapter --manifest-path apps/vision/Cargo.toml: 5 passed",
+    "cargo build -p louis-vision-bench-adapter --release --manifest-path apps/vision/Cargo.toml: success",
+    "release JSONL roundtrip bench_capabilities -> bench_perforate_text -> embed_text -> bench_sandbox_step -> cmd_shutdown: ok; process exit code 0; adapter pid absent from nvidia-smi compute-app list before/after",
+    "bench_shutdown alias roundtrip: ok; process exit code 0"
+  ],
+  "gpu_released": true,
+  "blockers": [],
+  "notes": [
+    "Embedder is now lazy per-process resident state (thread_local RefCell); shutdown commands take and explicitly drop it and call release_all_slots_for_hold_gate().",
+    "Embedding responses consistently include embed_space_tag, embed_mode (CanonicalFull/LocalPerforated) and backend (gemma/deterministic_768); capabilities reports both shutdown commands.",
+    "bench_sandbox_step now echoes action_sequence, exposes observation/snapshot/oracle/frame, canonical state_hash, reached_count/score_pct, deterministic success, optional MC-01..12 scenario_id and optional expected_* checks.",
+    "Contract Linux/Colab entrypoint status changed from planned to implemented; bridge docstring and sandbox_step parameters updated."
+  ]
+}

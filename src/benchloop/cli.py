@@ -7,8 +7,8 @@ from pathlib import Path
 
 from .bridge.routing import load_routing, validate_routing
 from .capabilities import routes_for_task, suite_task_ids, task_capability_tags
-from .ledger import append_card, read_cards, verify_chain
-from .loopcard import validate_loop_card
+from .ledger import read_cards, verify_chain
+from .loop_record import append_validated_loop_card
 from .manifest import load_manifests, suite_status, validate_manifest
 from .loop_plan import build_loop_plan
 from .scenarios import load_scenarios
@@ -570,14 +570,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.ledger_command == "append":
             card = json.loads(args.card.read_text(encoding="utf-8-sig"))
-            candidate = dict(card)
-            candidate["ledger_prev"] = "GENESIS"
-            candidate["ledger_hash"] = ""
-            errors = validate_loop_card(candidate)
-            if errors:
-                print("invalid loop card: " + "; ".join(errors))
+            try:
+                appended = append_validated_loop_card(card)
+            except ValueError as exc:
+                print(str(exc))
                 return 1
-            appended = append_card(card)
             print(f"appended {appended['loop_id']} ledger_hash={appended['ledger_hash']}")
             return 0
 

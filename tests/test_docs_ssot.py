@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop.docs_ssot import lint_docs, sync_indexes  # noqa: E402
+from benchloop.docs_ssot import _auto_index_paths, lint_docs, sync_indexes  # noqa: E402
 
 
 class DocsSSOT(unittest.TestCase):
@@ -49,6 +49,52 @@ class DocsSSOT(unittest.TestCase):
         self.assertEqual(
             first_root, (self.root / "README.md").read_text(encoding="utf-8")
         )
+
+    def test_auto_index_discovers_new_disk_document_without_existing_link(self):
+        sync_indexes(self.root)
+        gamma = self.root / "docs" / "gamma.md"
+        gamma.write_text("# gamma\n", encoding="utf-8")
+
+        disk_paths = _auto_index_paths(
+            (self.root / "docs" / "README.md").read_text(encoding="utf-8"),
+            self.root / "docs",
+            self.root,
+        )
+        self.assertIn(gamma.resolve(), [path.resolve() for path in disk_paths])
+
+        report = sync_indexes(self.root)
+        self.assertTrue(report["ok"])
+        self.assertIn(
+            "docs/gamma.md",
+            (self.root / "README.md").read_text(encoding="utf-8"),
+        )
+        self.assertIn(
+            "gamma.md",
+            (self.root / "docs" / "README.md").read_text(encoding="utf-8"),
+        )
+
+    def test_historical_snapshot_is_not_part_of_active_index(self):
+        archive = self.root / "docs" / "archive"
+        archive.mkdir(parents=True)
+        snapshot = archive / "OLD.md"
+        snapshot.write_text(
+            "---\n"
+            "doc_id: old\n"
+            "title: Old\n"
+            "doc_type: archive_log\n"
+            "status: historical_baseline\n"
+            "authority: historical_snapshot\n"
+            "---\n\n# Old\n",
+            encoding="utf-8",
+        )
+        report = sync_indexes(self.root)
+        self.assertTrue(report["ok"], report)
+        self.assertNotIn("OLD.md", (self.root / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(lint_docs(self.root, strict=True)["frontmatter_errors"], [])
+
+        snapshot.write_text("# Old without authority\n", encoding="utf-8")
+        errors = lint_docs(self.root, strict=True)["frontmatter_errors"]
+        self.assertTrue(any(item["path"] == "docs/archive/OLD.md" for item in errors))
 
     def test_strict_frontmatter_validation(self):
         adr = self.root / "docs" / "adr"

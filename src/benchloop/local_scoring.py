@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .loop_record import record_execution
+from .loop_record import record_execution, run_events_path_for
 from .manifest import REPO_ROOT
 from .procedure import read_procedure_runs
 from .scorer import load_scorer_registry
@@ -176,7 +176,11 @@ def local_qualification_report(suite: str | None = None) -> list[dict[str, Any]]
     return rows
 
 
-def run_all_qualifications() -> dict[str, Any]:
+def run_all_qualifications(
+    *,
+    path: Path | str | None = None,
+    run_events_path: Path | str | None = None,
+) -> dict[str, Any]:
     """Evaluate all suites in README order and append to ledger."""
     rows = local_qualification_report()
     created_at = datetime.now(timezone.utc).isoformat()
@@ -191,8 +195,10 @@ def run_all_qualifications() -> dict[str, Any]:
         }
         suites.append(record)
 
-    LOCAL_QUALIFICATION_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with LOCAL_QUALIFICATION_LOG.open("a", encoding="utf-8") as handle:
+    destination = Path(path) if path is not None else LOCAL_QUALIFICATION_LOG
+    events_destination = run_events_path_for(destination, run_events_path=run_events_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("a", encoding="utf-8") as handle:
         for record in suites:
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
             record_execution(
@@ -205,7 +211,8 @@ def run_all_qualifications() -> dict[str, Any]:
                     "score": record["local_qualification_score"],
                     "official": False,
                     "official_score": None,
-                }
+                },
+                path=events_destination,
             )
 
     return {

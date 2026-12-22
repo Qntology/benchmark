@@ -37,11 +37,35 @@ DATE_REPORT_RE = re.compile(r"_20\d{2}-\d{2}-\d{2}\.md$")
 WINDOWS_REF_RE = re.compile(r"\.(?:exe|ps1)\b", re.IGNORECASE)
 
 
-def _markdown_files(root: Path) -> list[Path]:
+def _all_markdown_files(root: Path) -> list[Path]:
     files = [path for path in (root / "docs").rglob("*.md") if path.is_file()]
     files.extend(path for path in root.glob("*.md") if path.is_file())
     excluded = {root / "README.md", root / "docs" / "README.md"}
     return sorted(path for path in files if path not in excluded)
+
+
+def _is_historical_doc(path: Path, root: Path) -> bool:
+    """Return True for frozen snapshots which must stay out of active indexes."""
+    try:
+        relative = path.resolve().relative_to((root / "docs").resolve())
+    except ValueError:
+        return False
+    if relative.parts and relative.parts[0] == "archive":
+        return True
+    try:
+        meta = _frontmatter(path.read_text(encoding="utf-8"))
+    except OSError:
+        return False
+    return bool(meta and meta.get("authority") == "historical_snapshot")
+
+
+def _markdown_files(root: Path) -> list[Path]:
+    """Return the active markdown corpus discovered from disk."""
+    return [
+        path
+        for path in _all_markdown_files(root)
+        if not _is_historical_doc(path, root)
+    ]
 
 
 def _strip_generated(text: str) -> str:
@@ -85,6 +109,19 @@ def _generated_section(text: str) -> str:
 
 
 def _auto_index_paths(text: str, base: Path, root: Path) -> list[Path]:
+    """Return the active corpus from disk, not links already in the index.
+
+    The previous implementation parsed the existing AUTO-DOC-INDEX section.
+    That made newly created documents invisible to duplicate/orphan checks
+    until a human edited the generated block.  The generated block is only
+    a view; disk plus frontmatter is the source of truth.
+    """
+    del text, base
+    return _markdown_files(root)
+
+
+def _index_link_paths(text: str, base: Path, root: Path) -> list[Path]:
+    """Collect link occurrences from the generated block (duplicates included)."""
     paths: list[Path] = []
     section = _generated_section(text)
     if not section:
@@ -299,7 +336,7 @@ DOC_TYPES = {
     "archive_log",
 }
 STATUSES = {"active", "superseded", "historical_baseline", "illustrative"}
-AUTHORITIES = {"normative", "non_normative", "generated_view"}
+AUTHORITIES = {"normative", "non_normative", "generated_view", "historical_snapshot"}
 
 
 def _frontmatter(text: str) -> dict[str, Any] | None:
@@ -327,7 +364,7 @@ def _frontmatter(text: str) -> dict[str, Any] | None:
 
 
 def validate_frontmatter(root: Path | str) -> list[dict[str, str]]:
-    root = Path(root)
+    root = Path(root).resolve()
     errors: list[dict[str, str]] = []
     for zone in ("adr", "architecture", "policies", "runbooks"):
         for path in (root / "docs" / zone).glob("*.md"):
@@ -357,6 +394,30 @@ def validate_frontmatter(root: Path | str) -> list[dict[str, str]]:
                     errors.append(
                         {"path": relative, "error": f"missing crate repo: {crate}"}
                     )
+    archive_dir = root / "docs" / "archive"
+    if archive_dir.is_dir():
+        for path in sorted(archive_dir.rglob("*.md")):
+            if path.name == "README.md":
+                continue
+            relative = path.relative_to(root).as_posix()
+            meta = _frontmatter(path.read_text(encoding="utf-8"))
+            if meta is None:
+                errors.append({"path": relative, "error": "missing frontmatter"})
+                continue
+            for field in FRONTMATTER_REQUIRED:
+                if field not in meta:
+                    errors.append({"path": relative, "error": f"missing {field}"})
+            if meta.get("authority") != "historical_snapshot":
+                errors.append(
+                    {
+                        "path": relative,
+                        "error": "archive authority must be historical_snapshot",
+                    }
+                )
+            if meta.get("doc_type") and meta["doc_type"] not in DOC_TYPES:
+                errors.append({"path": relative, "error": "invalid doc_type"})
+            if meta.get("status") and meta["status"] not in STATUSES:
+                errors.append({"path": relative, "error": "invalid status"})
     return errors
 
 
@@ -461,7 +522,7 @@ def _adapter_symmetry_errors(root: Path) -> list[dict[str, str]]:
 
 
 def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
-    root = Path(root)
+    root = Path(root).resolve()
     docs = _markdown_files(root)
     docs_readme = root / "docs" / "README.md"
     root_readme = root / "README.md"
@@ -480,10 +541,10 @@ def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
         if path.resolve() not in root_linked
     ]
     duplicate_docs = _duplicate_paths(
-        docs, _auto_index_paths(docs_text, docs_readme.parent, root), root
+        docs, _index_link_paths(docs_text, docs_readme.parent, root), root
     )
     duplicate_root = _duplicate_paths(
-        docs, _auto_index_paths(root_text, root, root), root
+        docs, _index_link_paths(root_text, root, root), root
     )
     frontmatter_errors = validate_frontmatter(root) if strict else []
     pin_errors = _pin_errors(root) if strict else []
@@ -539,7 +600,7 @@ def _upsert_section(text: str, section: str) -> str:
 
 def sync_indexes(root: Path | str) -> dict[str, Any]:
     """Link every markdown document from both README entry points."""
-    root = Path(root)
+    root = Path(root).resolve()
     docs_readme = root / "docs" / "README.md"
     root_readme = root / "README.md"
     docs_readme.parent.mkdir(parents=True, exist_ok=True)

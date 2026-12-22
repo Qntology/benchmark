@@ -1,7 +1,7 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "premium-discount",
-  "head": "7125028",
+  "head": "e98c91a",
   "transport": "jsonl_stdin",
   "status": "implemented",
   "binary_default": "../premium-discount/target/debug/premium-discount-app.exe",

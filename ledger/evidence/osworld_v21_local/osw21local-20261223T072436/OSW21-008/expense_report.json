@@ -1,0 +1,67 @@
+{
+  "employee": {
+    "id": "E-1042",
+    "name": "Alex Researcher",
+    "template": "NeurIPS 2025 / Stanford"
+  },
+  "expenses": [
+    {
+      "date": "2026-12-01",
+      "category": "Conference registration",
+      "amount": 1200.0,
+      "currency": "USD",
+      "destination": "NeurIPS 2025",
+      "nights": 0
+    },
+    {
+      "date": "2026-12-02",
+      "category": "Flight",
+      "amount": 860.5,
+      "currency": "USD",
+      "destination": "NeurIPS 2025",
+      "nights": 0
+    },
+    {
+      "date": "2026-12-03",
+      "category": "Hotel",
+      "amount": 1600.0,
+      "currency": "USD",
+      "destination": "NeurIPS 2025",
+      "nights": 5
+    },
+    {
+      "date": "2026-12-04",
+      "category": "Per diem",
+      "amount": 395.0,
+      "currency": "USD",
+      "destination": "Stanford",
+      "nights": 5
+    }
+  ],
+  "allocations": [
+    {
+      "project": "NEURIPS-2025",
+      "percent": 60
+    },
+    {
+      "project": "STANFORD-TALK",
+      "percent": 40
+    }
+  ],
+  "attachments": [
+    "registration_receipt.png",
+    "flight_receipt.png",
+    "boarding_pass_outbound.png",
+    "boarding_pass_return.png",
+    "hotel_folio.png",
+    "hotel_receipt.png",
+    "stanford_invitation.png",
+    "chase_registration.png",
+    "chase_flight.png",
+    "chase_hotel.png",
+    "per_diem_log.png",
+    "previous_report.png"
+  ],
+  "status": "submitted",
+  "submitted_at": "2026-12-22T22:24:36.746010+00:00"
+}
