@@ -41,32 +41,44 @@
       "title": "QR login session persistence",
       "seed": "apps/core/tests/e2e/ui_login_e2e.mjs",
       "priority": 4,
-      "status": "pending",
-      "checks": ["session.json exists", "0600 mode", "restore after restart"]
+      "status": "passed",
+      "checks": ["session.json exists", "0600 mode", "restore after restart"],
+      "run_id": "oswl04-20261222T105242",
+      "score": 1.0,
+      "checks_passed": 17
     },
     {
       "id": "OSWL-05",
       "title": "missing model guidance and error",
       "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
       "priority": 5,
-      "status": "pending",
-      "checks": ["not_ready error", "UI guidance"]
+      "status": "passed",
+      "checks": ["not_ready error", "UI guidance"],
+      "run_id": "oswl05-20261222T105502",
+      "score": 1.0,
+      "checks_passed": 8
     },
     {
       "id": "OSWL-06",
       "title": "UI evaluation submit flow",
       "seed": "apps/core/tests/e2e/ui_e2e.mjs",
       "priority": 6,
-      "status": "pending",
-      "checks": ["DOM state transition", "screenshot evidence"]
+      "status": "passed",
+      "checks": ["DOM state transition", "screenshot evidence"],
+      "run_id": "oswl06-20261222T110118",
+      "score": 1.0,
+      "checks_passed": 6
     },
     {
       "id": "OSWL-07",
       "title": "Tauri window IPC and session restore",
       "seed": "apps/core/tests/e2e/tauri_e2e.mjs",
       "priority": 7,
-      "status": "pending",
-      "checks": ["WebDriver result", "command round trip"]
+      "status": "passed",
+      "checks": ["WebDriver result", "command round trip"],
+      "run_id": "oswl07-20261222T112238",
+      "score": 1.0,
+      "checks_passed": 11
     }
   ]
 }

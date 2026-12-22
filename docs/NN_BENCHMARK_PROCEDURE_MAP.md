@@ -85,7 +85,10 @@ dataset gated. 정적: manifest OK · catalog 300 · capability_route 300/300.
 | OSWL-01 submit/status | 결과 `oswl01-20261221T170303` passed | CUDA dev 빌드 + `editbin /STACK:33554432` + `%TEMP%` 실행 사본 |
 | OSWL-02 offline queue | 결과 `oswl02-20261222T102106` passed (11 checks) | `scripts/run_osworld_local_scenario02.py` |
 | OSWL-03 search ordering | 결과 `oswl03-20261222T102252` passed (21 checks) | `scripts/run_osworld_local_scenario03.py` |
-| OSWL-04..07 | 아직 pending | Playwright UI/Chromium·Tauri WebDriver 필요 |
+| OSWL-04 login session | 결과 `oswl04-20261222T105242` passed (17 checks) | `scripts/run_osworld_local_scenario04.py` |
+| OSWL-05 missing model | 결과 `oswl05-20261222T105502` passed (8 checks) | `scripts/run_osworld_local_scenario05.py` |
+| OSWL-06 UI submit flow | 결과 `oswl06-20261222T110118` passed (6 checks) | `scripts/run_osworld_local_scenario06.py` |
+| OSWL-07 Tauri window IPC | 결과 `oswl07-20261222T112238` passed (11 checks) | `scripts/run_osworld_local_scenario07.py` |
 | 참고 N:N | CNN-43 (ballot ledger), CNN-48 (canary rollback), AC-01..06 (접근성 nav) | 공식 대입 아님 — 같은 premium-discount 앱 코드의 앱 레벨 계약 |
 
 OSWorld-local은 공식 OSWorld가 아니므로 `official:false` / `scoring_mode:internal_scenario`다.
