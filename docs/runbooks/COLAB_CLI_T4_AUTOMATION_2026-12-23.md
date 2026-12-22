@@ -49,6 +49,11 @@ uv tool install google-colab-cli        # 0.8.1
   `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring`을 지정해 파일 기반
   keyring(`~/.local/share/python_keyring/keyring_pass.cfg`)을 사용했다. 이 파일은
   로컬 자격증명이므로 커밋하지 않는다.
+  ```bash
+  ~/.local/bin/uv pip install \
+    --python ~/.local/share/uv/tools/google-colab-cli/bin/python keyrings.alt
+  export PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring
+  ```
 - `colab whoami`로 계정 확인. 이번 실행: `contact@oauth.network` (oauth2).
 - Windows native가 필요하면 WSL 안에서 위 명령을 실행하면 된다.
 
@@ -78,6 +83,9 @@ COLAB_CLI_EVIDENCE="$PWD/ledger/evidence/colab_cli_t4_20261223" \
    apply_builtin_overlays=True)`.
 4. `scripts/colab_mind2web2_official.py gate --run-dir ... --json`.
 5. summary JSON + zip `/content/colab_t4_evidence.zip`.
+
+현재 `mw2-t4` 세션은 IDLE로 유지 중이다. 브라우저로 붙으려면
+`colab url -s mw2-t4 --open`을 쓰고, 정리하려면 `colab stop -s mw2-t4`를 쓴다.
 
 ## 3. T4 실측
 
@@ -127,3 +135,4 @@ COLAB_CLI_EVIDENCE="$PWD/ledger/evidence/colab_cli_t4_20261223" \
   (sha256 `a790fac0b83b8e696b9aa9eb46d56a2d6b5ff5e181b22018dffdd5932a462674`)
 - `colab-mw2-t4-20261222T234634/run_manifest.json`
   (sha256 `a6582bcc9c2d9667e19d0c36b84edd0edb0c930362cd1b3f3ddca2dc4f4faf42`)
+- `flow_run.log` — `scripts/colab_cli_t4_flow.sh` 실행 로그
