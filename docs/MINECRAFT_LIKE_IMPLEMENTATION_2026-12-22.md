@@ -20,6 +20,7 @@ apps/vision/crates/sandbox-game/
 ├─ src/event.rs          GameEvent + GameEventRecord (seq, tick, event)
 ├─ src/observation.rs    GameObservation (agent-visible only; visible_blocks/visible_mobs)
 ├─ src/oracle.rs         GameOracleSnapshot, MilestoneState, sha256 state_hash
+├─ src/render.rs         observation-only top-down RGB tile frame (8px/tile, 136×136)
 ├─ src/worldgen.rs       seed 결정론적 블록 배치 + hostile mob 배치
 ├─ src/baseline.rs       api_assisted 13-rung scripted baseline + LadderOp recorder
 ├─ examples/ladder_baseline.rs   per-seed JSON report
@@ -84,10 +85,12 @@ apps/vision/crates/sandbox-game/
 - `Runtime.game: Option<GameState>` — `default`에서는 `None` (기존 경로 무변경).
 - `world_new` API에 선택적 `profile` 인자: `"default"` | `"minecraft_like"`.
   (`api_world_new_profile`; 기존 `api_world_new` 시그니처는 유지)
-- 신규 명령 3개 (`COMMANDS` 88 → 91):
+- 신규 명령 4개 (`COMMANDS` 88 → 92):
   - `game_action` — `GameAction` JSON을 적용, 새 events + agent-visible observation 반환.
   - `game_snapshot` — `GameObservation` (에이전트 제어 경로용).
   - `game_oracle_snapshot` — `GameOracleSnapshot` (채점 전용; 제어 경로가 읽으면 `truth_reads` 위반).
+  - `game_frame` — observation-only top-down RGB tile frame (`{width,height,format:"rgb8",tile_px,rgb_base64}`).
+    `render_observation(&GameObservation)`이 `visible_blocks`/`visible_mobs`/`player`만으로 그린다(오라클 무열람).
 - `sim_step` 응답에 `game` 요약(profile·tick·milestones_reached·score_pct·next) 추가; default는 `null`.
 - 매 `tick()`마다 `GameState::advance(1)` → 게임 tick이 world tick과 동기, 제련 완료 처리.
 - `reset_with`/`reset_world`에서 프로파일에 따라 `GameState::from_world(&world, seed)` 재생성.
@@ -102,8 +105,8 @@ apps/vision/crates/sandbox-game/
 
 | gate | command | result |
 | :--- | :--- | :--- |
-| sandbox-game 단위·통합 | `cargo test --offline -p sandbox-game` | **44 passed** (lib 13 + replay 4 + milestone 5 + split 4 + isolation 4 + rules 14) |
-| runtime minecraft_like 통합 | `cargo test --offline -p sandbox-runtime --test minecraft_like_profile` | **6 passed** |
+| sandbox-game 단위·통합 | `cargo test --offline -p sandbox-game` | **50 passed** (lib 13 + replay 4 + milestone 5 + split 4 + isolation 4 + rules 14 + render 6) |
+| runtime minecraft_like 통합 | `cargo test --offline -p sandbox-runtime --test minecraft_like_profile` | **7 passed** |
 | runtime lib 회귀 | `cargo test --offline -p sandbox-runtime --lib` | **299 passed** |
 | default 궤적 회귀 게이트 | `cargo test --offline -p sandbox-runtime --test stage5_ui` | **9 passed** (`forecast_off_is_bit_identical` 포함) |
 | Tauri 앱 컴파일 | `cargo check --offline -p vision-sandbox-app --lib` | OK |
@@ -161,10 +164,13 @@ python scripts/record_minecraft_like_local_run.py   # ledger record 생성
 
 ## 5. 한계 / 다음
 
-- 렌더러(CPU raycaster)는 게임 block overlay를 그리지 않는다; 시각 프레임/ID/depth 통합 미착수.
+- 관측 프레임은 top-down 타일(8px/tile, 136×136) first cut이다; 1인칭 복셀 렌더러·ID/depth 통합은 미착수.
 - `vision_only`(픽셀 전용) 에이전트 미착수. baseline은 oracle block map을 읽는 `api_assisted`.
 - 이동은 block 점유만 검사(충돌·높이 없음), 행동은 atomic(채굴 시간은 메타데이터).
 - 공식 CUA-bench Game trial은 continual-harness 어댑터·실제 Minecraft 환경이 필요하다.
+  continual-harness 어댑터는 `minecraft_like_env/`(sungu-che/continual-harness PR #1)로 추가됨:
+  `SandboxRuntimeClient` + `MinecraftLikeEnv(reset/observation/act/step/oracle)`, selftest 5 OK,
+  실 dev-server live smoke OK.
 
 ## 6. 재현
 

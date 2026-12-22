@@ -17,7 +17,8 @@
       "world_new profile arg",
       "game_action",
       "game_snapshot",
-      "game_oracle_snapshot"
+      "game_oracle_snapshot",
+      "game_frame"
     ],
     "ui_profile_selector": true,
     "supported_rungs": 13,
@@ -34,8 +35,8 @@
       "state": "local_sim_target_met_not_official"
     },
     "tests": {
-      "sandbox_game": "44 passed",
-      "sandbox_runtime_minecraft_like_profile": "6 passed",
+      "sandbox_game": "50 passed",
+      "sandbox_runtime_minecraft_like_profile": "7 passed",
       "sandbox_runtime_lib": "299 passed",
       "stage5_ui": "9 passed"
     }
