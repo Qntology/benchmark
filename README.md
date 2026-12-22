@@ -44,8 +44,8 @@
 - Mind2Web 2: **Windows host에서 `scripts/setup_mind2web2.ps1`로 셋업 필요**.
 - `osunlp/Mind2Web-2` HF dataset: `gated=auto`, 무인증 401 → dev eval script 10개만 있고 task CSV/전체 130과제 스크립트 없음.
 - LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
-- OSWorld-local **OSWL-01 passed** (17 checks, score 1.0, internal_scenario) — `oswl01-20261221T170303`.
-  `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. OSWL-02..07은 pending.
+- OSWorld-local **OSWL-01 passed** (17 checks, `oswl01-20261221T170303`) · **OSWL-02 passed** (11 checks, `oswl02-20261222T102106`) · **OSWL-03 passed** (21 checks, `oswl03-20261222T102252`) — 3/7, internal_scenario (official:false).
+  `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. OSWL-04..07은 pending. 상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
 - 순차 절차 실행 `benchproc-20261221T181227`: mind2web2 blocked(OPENAI_API_KEY 없음) →
   online-mind2web blocked(WebJudge GPT-6 Luna scorer 등록, OPENAI_API_KEY 없음) →
   osworld-v2.1 blocked(VM/gated) → osworld-local executed → minecraft design_only.

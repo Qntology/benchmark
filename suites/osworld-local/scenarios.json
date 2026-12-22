@@ -19,16 +19,22 @@
       "title": "offline queue and reconnect flush",
       "seed": "apps/core/tests/e2e/ui_e2e.mjs",
       "priority": 3,
-      "status": "pending",
-      "checks": ["outbox persisted", "flush after reconnect"]
+      "status": "passed",
+      "checks": ["outbox persisted", "flush after reconnect"],
+      "run_id": "oswl02-20261222T102106",
+      "score": 1.0,
+      "checks_passed": 11
     },
     {
       "id": "OSWL-03",
       "title": "local and merged search ordering",
       "seed": "apps/core/tests/e2e/e2e_main.py",
       "priority": 2,
-      "status": "pending",
-      "checks": ["top-1 match", "source labels", "remote_error handling"]
+      "status": "passed",
+      "checks": ["top-1 match", "source labels", "remote_error handling"],
+      "run_id": "oswl03-20261222T102252",
+      "score": 1.0,
+      "checks_passed": 21
     },
     {
       "id": "OSWL-04",

@@ -28,6 +28,7 @@
 | `MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` | Rust Minecraft MIT/Apache 라이선스 조사와 louis-vision sim 복제·확장 경로 비교 |
 | `MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md` | `sandbox-game` 크레이트와 `minecraft_like` 프로파일 확장 설계 논의안 (구현 전) |
 | `MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` | `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 13/13 baseline, 리더보드 타깃 30.00% 정정 |
+| `OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` | OSWorld-local OSWL-02/03 실행 — offline queue·reconnect flush, local/merged search ordering (internal_scenario) |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

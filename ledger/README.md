@@ -5,6 +5,9 @@
     hash `905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115`).
 - `task_results.jsonl` — per-task 결과 (schema: `contracts/task_result.schema.json`).
   - 2026-12-21: `oswl01-20261221T170145` error(stack overflow) → `oswl01-20261221T170303` passed.
+  - 2026-12-22: `oswl02-20261222T102106` passed (11 checks, offline queue/reconnect flush) ·
+    `oswl03-20261222T102252` passed (21 checks, local/merged search ordering) → OSWorld-local 3/7.
+    `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
 - `procedure_runs.jsonl` — suite별 순차 절차 실행 기록
   (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261221T181227` 최신).
 - `nn_test_runs.jsonl` — N:N 소유 cargo/validator 실행 기록 (CNN 8 · CL-SD 42 ·
