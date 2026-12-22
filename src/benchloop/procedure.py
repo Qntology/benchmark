@@ -227,7 +227,7 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
             steps.append(
                 _step(
                     "minecraft_like_local_sim_baseline",
-                    "passed" if baseline.get("all_seeds_reached_8") else "pending",
+                    "passed" if baseline.get("all_seeds_reached_13") else "pending",
                     interface_mode=baseline.get("interface_mode"),
                     score_pct=baseline.get("score_pct"),
                     seeds=baseline.get("seeds"),

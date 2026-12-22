@@ -86,7 +86,7 @@
 - 우리 `MC-01..12`(`contracts/benchmark_mc_harness_v1.json`)는 **내부 하네스 계약**이며
   리더보드 제출용이 아니다. 현재 `not_claimed` / `design_only`.
 - **우리 로컬 `minecraft_like` sim baseline** — `louis-vision` `sandbox-game` 크레이트
-  (`official:false`): 8/13 supported rungs = **61.54%**, api_assisted, seeds 1..30 + 20261222
+  (`official:false`): 13/13 supported rungs = **100.0%**, api_assisted, seeds 1..30 + 20261222
   (`ledger/minecraft_local_runs.jsonl`). **공식 점수 아님**; 공식 our_best는 여전히 null.
 - **타깃 게이트**: CUA-bench Game TASK: MINECRAFT accuracy ≥ 30.00%.
 
@@ -132,11 +132,12 @@
   `MC-01..12 not_claimed` (planned owner tests 24개 없음), continual-harness 환경 어댑터(후속).
 - 2026-12-22: `louis-vision` `sandbox-game` 크레이트에 `minecraft_like` 프로파일 구현.
   블록/아이템/레시피/도구 레지스트리 · 슬롯 인벤토리 · MineBlock/PlaceBlock/Craft/Smelt/Equip ·
-  ordered 13단 마일스톤 상태 오라클(앞 8단 실행형, 9..13 unsupported) · observation/oracle 분리 ·
+  ordered 13단 마일스톤 상태 오라클(**13단 전부 실행형** — mob 처치·flint_and_steel·obsidian·
+  3×3 흑요석 portal·enter_nether 포함) · observation/oracle 분리 ·
   명령어·게임모드 감사 이벤트 · `sandbox-runtime` `RuntimeConfig.profile` + `world_new profile=` +
-  `game_action`/`game_snapshot`/`game_oracle_snapshot`.
+  `game_action`/`game_snapshot`/`game_oracle_snapshot` · UI 프로파일 선택.
   상세 `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.
-- **로컬 sim baseline**: 8/13 rungs = **61.54%** (api_assisted, seeds 1..30 + 20261222,
+- **로컬 sim baseline**: 13/13 rungs = **100.0%** (api_assisted, seeds 1..30 + 20261222,
   `ledger/minecraft_local_runs.jsonl`). **official:false** — 공식 점수가 아니다.
 - next_lever: **LE-01** (vision_only 트랙 / 실제 CUA-bench Game trial로 확장).
 - candidate levers: LE-01 → LE-05/06 → LE-08 → LE-10/11.
@@ -211,7 +212,7 @@ python scripts/run_leaderboard_loops.py --show-last
   (`contracts/leaderboard_targets_v1.json` `snapshot_correction`,
   `ledger/leaderboard_rechecks.jsonl`, `ledger/evidence/minecraft_leaderboard_recheck_2026-12-22.md`).
 - `louis-vision` `sandbox-game` + `sandbox-runtime`에 `minecraft_like` Sim Sandbox
-  프로파일 구현·배선·테스트 완료. 로컬 baseline 8/13 rungs = **61.54%**
+  프로파일 구현·배선·테스트 완료. 로컬 baseline 13/13 rungs = **100.0%**
   (api_assisted, seeds 1..30 + 20261222; `ledger/minecraft_local_runs.jsonl`).
   **official:false, official_score:null** — 공식 CUA-bench Game 점수가 아니다.
   `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.

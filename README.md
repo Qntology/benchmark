@@ -68,7 +68,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - **Minecraft `minecraft_like` Sim Sandbox 구현 (2026-12-22)**: `louis-vision`
   `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선(`RuntimeConfig.profile`,
   `world_new profile=`, `game_action`/`game_snapshot`/`game_oracle_snapshot`).
-  로컬 api_assisted baseline **8/13 rungs = 61.54%** (seeds 1..30 + 20261222) —
+  로컬 api_assisted baseline **13/13 rungs = 100.0%** (seeds 1..30 + 20261222) —
   **official:false, official_score:null**. 공식 CUA-bench Game trial 없음 → 공식 1위 주장 없음.
   `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` · `ledger/minecraft_local_runs.jsonl`.
   procedure `benchproc-20261222T085549`: minecraft outcome `local_sim_executed`.
@@ -142,7 +142,7 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md) — 난이도 보정 dev-4 로컬 실행 (conversation judge, 공식 아님).
 - [docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md](docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md) — Rust Minecraft MIT/Apache 라이선스 조사, sim 복제보다 louis-vision sim 모드 확장 권장.
 - [docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md](docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md) — Sim Sandbox에 `sandbox-game`을 추가하고 `minecraft_like` 프로파일을 두는 설계 논의안 (구현 전).
-- [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md) — `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 8/13 baseline, 리더보드 타깃 30.00% 정정.
+- [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md) — `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 13/13 baseline, 리더보드 타깃 30.00% 정정.
 - [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md)
 - [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
 

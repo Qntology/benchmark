@@ -1,27 +1,36 @@
 {
-  "actions": 37,
+  "actions": 83,
   "audit_command_probe": [
     "command_allowed=false"
   ],
   "event_counts": {
-    "block_broken": 16,
-    "block_placed": 2,
+    "block_broken": 31,
+    "block_placed": 10,
     "command_used": 1,
-    "item_crafted": 8,
-    "item_equipped": 2,
-    "item_smelted": 1,
-    "milestone_reached": 8,
-    "player_moved": 7,
-    "smelt_started": 1
+    "entered_nether": 1,
+    "item_crafted": 11,
+    "item_equipped": 3,
+    "item_smelted": 2,
+    "milestone_reached": 13,
+    "mob_hit": 2,
+    "mob_slain": 1,
+    "player_moved": 21,
+    "portal_ignited": 1,
+    "smelt_started": 2
   },
-  "events": 46,
-  "initial_state_hash": "79a4a725a5936d3d7dcee991f34ad1ba39bae1fc7a12042fd4c74452e5102181",
+  "events": 99,
+  "initial_state_hash": "71ee15ad03fe039eef7a42c684119d23175626f1d663f96a025da30d61f53a90",
   "interface_mode": "api_assisted",
   "inventory": [
     {
-      "count": 3,
+      "count": 1,
       "durability": null,
       "item": "planks"
+    },
+    {
+      "count": 2,
+      "durability": null,
+      "item": "stick"
     },
     {
       "count": 1,
@@ -30,18 +39,23 @@
     },
     {
       "count": 1,
-      "durability": 129,
+      "durability": 122,
       "item": "stone_pickaxe"
     },
     {
       "count": 1,
       "durability": null,
-      "item": "iron_ingot"
+      "item": "flint_and_steel"
+    },
+    {
+      "count": 1,
+      "durability": 242,
+      "item": "iron_pickaxe"
     }
   ],
   "ladder_len": 13,
-  "milestones_reached": 8,
-  "next": "kill_hostile_mob",
+  "milestones_reached": 13,
+  "next": null,
   "note": "local sandbox-game minecraft_like simulator baseline; NOT an official CUA-bench Game score",
   "official_leaderboard": false,
   "official_score": null,
@@ -115,55 +129,55 @@
       "id": "kill_hostile_mob",
       "index": 8,
       "label": "Kill a hostile mob",
-      "reached": false,
-      "reached_tick": null,
-      "supported": false
+      "reached": true,
+      "reached_tick": 100,
+      "supported": true
     },
     {
       "id": "flint_and_steel",
       "index": 9,
       "label": "Craft flint and steel",
-      "reached": false,
-      "reached_tick": null,
-      "supported": false
+      "reached": true,
+      "reached_tick": 100,
+      "supported": true
     },
     {
       "id": "obsidian",
       "index": 10,
       "label": "Obtain obsidian",
-      "reached": false,
-      "reached_tick": null,
-      "supported": false
+      "reached": true,
+      "reached_tick": 400,
+      "supported": true
     },
     {
       "id": "portal",
       "index": 11,
       "label": "Build a Nether portal",
-      "reached": false,
-      "reached_tick": null,
-      "supported": false
+      "reached": true,
+      "reached_tick": 400,
+      "supported": true
     },
     {
       "id": "enter_nether",
       "index": 12,
       "label": "Enter the Nether",
-      "reached": false,
-      "reached_tick": null,
-      "supported": false
+      "reached": true,
+      "reached_tick": 400,
+      "supported": true
     }
   ],
   "schema": "minecraft_like_local_baseline_v1",
-  "score_pct": 61.53846153846154,
+  "score_pct": 100.0,
   "seed": 7,
-  "state_hash": "16ee1a025433319d9de05538c160eeb89ff229e5b7f7eee5355798337777f7a2",
-  "supported_rungs": 8,
-  "tick": 100,
+  "state_hash": "7bbf00c638160e7fc340706c17cbd0156d8132b5f85d931985cd7b86f9ded1b1",
+  "supported_rungs": 13,
+  "tick": 400,
   "world": {
     "block_dims": [
       32,
       32
     ],
-    "blocks_generated": 71,
+    "blocks_generated": 95,
     "cells": 64
   }
 }
