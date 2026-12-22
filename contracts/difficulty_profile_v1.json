@@ -161,7 +161,7 @@
         "previous_value": 19.17
       },
       "sources": [
-        "docs/마인크래프트 벤치마크 설계.md",
+        "docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md",
         "contracts/leaderboard_targets_v1.json"
       ],
       "local_policy": "MC-01..12 are internal design_only contracts, not the CUA-bench Game task set. No official difficulty or score claim."

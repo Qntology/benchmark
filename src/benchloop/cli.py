@@ -135,6 +135,12 @@ def main(argv: list[str] | None = None) -> int:
     append_parser = ledger_sub.add_parser("append", help="append a loop card from JSON file")
     append_parser.add_argument("card", type=Path)
 
+    stats_gate_parser = sub.add_parser(
+        "stats-gate",
+        help="compute the statistical promotion gate from a raw evidence JSON",
+    )
+    stats_gate_parser.add_argument("evidence", type=Path)
+
     args = parser.parse_args(argv)
 
     if args.command == "status":
@@ -167,6 +173,8 @@ def main(argv: list[str] | None = None) -> int:
             f"pin_errors={len(docs_report['pin_errors'])} "
             f"dimensional_confusion_errors={len(docs_report['dimensional_confusion_errors'])} "
             f"generated_view_errors={len(docs_report['generated_view_errors'])} "
+            f"date_report_errors={len(docs_report.get('date_report_errors', []))} "
+            f"adapter_symmetry_errors={len(docs_report.get('adapter_symmetry_errors', []))} "
             f"ok={docs_report['ok']}"
         )
         for path in docs_report.get("missing_docs_readme", []):
@@ -188,6 +196,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  dimensional-confusion {error.get('path')}: {error.get('error')}")
         for error in docs_report.get("generated_view_errors", []):
             print(f"  generated-view {error.get('path')}: {error.get('error')}")
+        for error in docs_report.get("date_report_errors", []):
+            print(f"  date-report {error.get('path')}: {error.get('error')}")
+        for error in docs_report.get("adapter_symmetry_errors", []):
+            print(f"  adapter-symmetry {error.get('path')}: {error.get('error')}")
         if not docs_report["ok"]:
             failures += 1
         return 1 if failures else 0
@@ -568,5 +580,13 @@ def main(argv: list[str] | None = None) -> int:
             appended = append_card(card)
             print(f"appended {appended['loop_id']} ledger_hash={appended['ledger_hash']}")
             return 0
+
+    if args.command == "stats-gate":
+        from .stats_gate import evaluate_statistical_gate
+
+        evidence = json.loads(args.evidence.read_text(encoding="utf-8-sig"))
+        result = evaluate_statistical_gate(evidence)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["statistical_gate"]["promoted"] else 2
 
     return 1

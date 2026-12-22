@@ -1,3 +1,11 @@
+---
+doc_id: archive-minecraft-like-sandbox-game-design
+title: sandbox-game + minecraft_like 확장 설계 논의안 (2026-12-22)
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md
+---
 # `sandbox-game` + `minecraft_like` 확장 설계 논의안 (2026-12-22)
 
 > **상태: 논의용 초안. 개발 지시서가 아니며 코드·크레이트·테스트를 만들지 않았다.**
@@ -351,7 +359,7 @@ CUA-bench 13단계를 곧바로 전부 구현한다고 약속하지 않는다.
 ## 관련 문서
 
 - `docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` — Rust/MIT·Apache 후보와 sim 복제·확장 비교
-- `docs/마인크래프트 벤치마크 설계.md` — MC-01..12와 트랙 분리 원칙
+- `docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md` — MC-01..12와 트랙 분리 원칙
 - `louis-vision/apps/vision/docs/PLAN.md` §4 — 자체 경량 `sandbox-world` 선택 배경
 - `louis-vision/apps/vision/crates/sandbox-world/` — 현재 sim 월드·행동·렌더러
 - `louis-vision/apps/vision/crates/sandbox-runtime/` — 모드 선택과 API 통합 지점

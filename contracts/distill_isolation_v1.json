@@ -1,0 +1,80 @@
+{
+  "schema": "benchmark_distill_isolation_v1",
+  "reviewed_at": "2026-12-22",
+  "source": "Colab loop-harness checklist §3.4 (BM-SD / CL-OVF)",
+  "official": false,
+  "official_score": null,
+  "student_heads": {
+    "MCDH": {
+      "params": 5916672,
+      "params_parts": [5898240, 18432],
+      "f32_mib": 22.57,
+      "role": "personal student head"
+    },
+    "MCTH-X": {
+      "params": 2777088,
+      "params_parts": [2764800, 12288],
+      "f32_mib": 10.59,
+      "role": "team collaborative student head"
+    }
+  },
+  "cl_ovf_stages": [
+    {
+      "stage": 1,
+      "id": "consensus_lock",
+      "constants": {
+        "CONSENSUS_MATCH_COS": 0.88,
+        "CONSENSUS_LOCK_CONFIRMATIONS": 3
+      },
+      "rule": "lock the server checkpoint representative vector only after independent 3-person cosine consensus"
+    },
+    {
+      "stage": 2,
+      "id": "total_eligible_ess",
+      "rule": "organisation merge denominator uses total_eligible_ess, not a raw sample count"
+    },
+    {
+      "stage": 3,
+      "id": "knots_ties",
+      "rule": "KnOTS-TIES: SVD common subspace U over LoRA deltas, then TIES interference removal"
+    },
+    {
+      "stage": 4,
+      "id": "olora_orthogonal_expert_bank",
+      "rule": "O_i^T A_t = 0; orthogonal expert bank fixed at 34816 bytes"
+    },
+    {
+      "stage": 5,
+      "id": "idle_rank_recovery",
+      "rule": "recover idle ranks before the next generation"
+    },
+    {
+      "stage": 6,
+      "id": "wire_size_invariants",
+      "rule": "all five fixed wire struct sizes must be verified byte-for-byte"
+    }
+  ],
+  "wire_sizes_bytes": [36, 124, 944, 2368, 34816],
+  "olora_bank_bytes": 34816,
+  "overfit_thresholds": {
+    "norm_ratio_max": 0.15,
+    "min_shared_clique_ess": 2.0,
+    "heterogeneous_i2_split": 0.50,
+    "shrinkage_zca_lambda": 3.0,
+    "bocpd_half_life_days_max": 5.0,
+    "protected_accessible_traits_hex": "0x0003",
+    "shared_channels": 16,
+    "private_channels": 48
+  },
+  "canary": {
+    "generation": "Gen 2b",
+    "on_detection": ["NormWatchdog automatic rollback", "QuarantineLedger reinstatement"]
+  },
+  "bm_sd_families": ["BM-SD-01", "BM-SD-02", "BM-SD-03", "BM-SD-04", "BM-SD-05", "BM-SD-06"],
+  "lv_vnn_families": [
+    "LV-VNN-01", "LV-VNN-02", "LV-VNN-03", "LV-VNN-04", "LV-VNN-05", "LV-VNN-06",
+    "LV-VNN-07", "LV-VNN-08", "LV-VNN-09", "LV-VNN-10", "LV-VNN-11", "LV-VNN-12",
+    "LV-VNN-13", "LV-VNN-14", "LV-VNN-15", "LV-VNN-16", "LV-VNN-17", "LV-VNN-18"
+  ],
+  "note": "Contract scaffolding for BM-SD / CL-OVF. Runtime execution (GPU, TempDir LanceDB, Candle) happens on Colab; this contract is not an official score."
+}

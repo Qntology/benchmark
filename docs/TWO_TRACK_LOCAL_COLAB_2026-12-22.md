@@ -112,7 +112,7 @@ python scripts/colab_scorer_shard.py --suite mind2web2 `
 ## 3. 승격 흐름
 
 ```text
-로컬 단위 테스트 167개
+로컬 단위 테스트 183개
    ↓
 로컬 시나리오/공개 dev judge 실험 (official:false)
    ↓  코드 리뷰·커밋 고정

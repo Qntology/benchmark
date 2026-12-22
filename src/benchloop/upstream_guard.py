@@ -12,6 +12,7 @@ import os
 import re
 import time
 import urllib.request
+import hashlib
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,30 @@ def patch_buy_monitor_source(source: str) -> tuple[str, bool]:
     if broken not in source:
         return source, False
     return source.replace(broken, fixed), True
+
+
+def apply_buy_monitor_overlay(
+    source_path: Path | str,
+    dest_path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Write the buy_monitor.py:230 overlay to ``dest_path`` (default: in place).
+
+    The upstream checkout is never edited unless the caller explicitly passes
+    it as ``dest_path``.  Returns the patch status and SHA-256 of the result so
+    the hash can be recorded in ``applied_harness_patches``.
+    """
+    source = Path(source_path)
+    destination = Path(dest_path) if dest_path is not None else source
+    text = source.read_text(encoding="utf-8")
+    patched, changed = patch_buy_monitor_source(text)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(patched, encoding="utf-8")
+    return {
+        "changed": changed,
+        "source": str(source),
+        "destination": str(destination),
+        "sha256": hashlib.sha256(patched.encode("utf-8")).hexdigest(),
+    }
 
 
 def eval_reference_date(

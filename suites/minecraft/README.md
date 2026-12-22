@@ -13,7 +13,7 @@
   **공식 1위 달성 주장 없음.**
 - MC-01..12는 여전히 `not_claimed` (내부 계약, 리더보드 제출용 아님). continual-harness 환경 어댑터 없음.
 - 배경: `docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` ·
-  `docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md` (설계 논의안).
+  `docs/archive/plans_and_snapshots/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md` (설계 논의안).
 
 ## 다음
 

@@ -105,7 +105,7 @@
   `state:local_subset_target_met_not_official`, `official_score:null`.
 - **경계**: 공개 dev 4/10, 답안 1개/task (pass3=success), 답안 작성자가 공개
   rubric 열람, 심판은 이 대화. 공식 리더보드 점수 아님.
-  `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+  `docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 
 ## 8. 벤치마크 개선 리서치·AI 개발의 브라우저 검색 원칙
 

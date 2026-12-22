@@ -4,8 +4,8 @@
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
     "premium-discount": "71250282c853d83be5e2652fe231bb2fbbe95c46",
-    "logis-center": "28bdb2df7d7a08ee07fedc41f327cb0b32f4cfd5",
-    "louis-vision": "1e243f6ded0577827c6fcb21a39a20e496f7a6ed"
+    "logis-center": "180d48c406a18841353e5c58ff7717f3fdb7abae",
+    "louis-vision": "40c43e2fb2b7296435ce818cf4f1d637795241f4"
   },
   "effective_crate_pins": {
     "logis-center": {
@@ -13,7 +13,7 @@
       "louis-vision": "8f4cf10ff11f7546b24ef541bd49cd26b1b952f7",
       "drift_commits": {
         "premium-discount": 32,
-        "louis-vision": 20
+        "louis-vision": 21
       }
     },
     "louis-vision": {
@@ -31,7 +31,7 @@
     "premium-discount/apps": {
       "louis-vision": "3225c8a6e9cfb7253e6728217d144e18d7bb6c1d",
       "drift_commits": {
-        "louis-vision": 7
+        "louis-vision": 8
       }
     }
   },

@@ -1,3 +1,11 @@
+---
+doc_id: archive-osworld-local-oswl-02-03-2026-12-22
+title: OSWorld-local OSWL-02 · OSWL-03 실행 (2026-12-22)
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+---
 # OSWorld-local OSWL-02 · OSWL-03 실행 (2026-12-22)
 
 > **official:false / internal_scenario** — OSWorld 2.1 공식 task·VM이 아니다.
@@ -10,7 +18,7 @@
 | OSWL-02 | offline queue and reconnect flush | `oswl02-20261222T102106` | 11/11 | 1.0 |
 | OSWL-03 | local and merged search ordering | `oswl03-20261222T102252` | 21/21 | 1.0 |
 
-- OSWorld-local 통과: OSWL-01 · 02 · 03 = **3/7** (이후 04..07 추가 → 7/7, `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
+- OSWorld-local 통과: OSWL-01 · 02 · 03 = **3/7** (이후 04..07 추가 → 7/7, `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
 - `suites/osworld-local/scenarios.json` status 갱신, `ledger/task_results.jsonl` append.
 - procedure 재실행 `benchproc-20261222T102322`: osworld-local outcome `executed`.
 
@@ -56,4 +64,4 @@ python scripts\run_osworld_local_scenario03.py
 
 - 앱 바이너리: `premium-discount\target\debug\premium-discount-app.exe` (CUDA dev, stack 32MB)
 - 모델: `C:\Users\HP\bench\models\embeddinggemma-2`
-- 같은 날짜의 이전 결과: `docs/PROCEDURE_RUN_2026-12-21.md` (OSWL-01, 17 checks).
+- 같은 날짜의 이전 결과: `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md` (OSWL-01, 17 checks).

@@ -33,4 +33,4 @@ uv run python run_eval.py --agent_name <agent_name> --task_id yu_lineage
   4과제를 선택하면 52.25 / 33.50 / 3.75로 공식 평균의 ±10% 이내다.
 - `buy_monitor`는 upstream 스크립트 `TypeError`로 프로브 실패 → 제외·기록.
 - 답안/LLM judge가 없으므로 이 보정은 실행 점수가 아니라 테스트 구성 난이도다.
-  `rubric_complexity.json`, `docs/LOCAL_DIFFICULTY_CALIBRATION.md` 참조.
+  `rubric_complexity.json`, `docs/archive/plans_and_snapshots/LOCAL_DIFFICULTY_CALIBRATION.md` 참조.

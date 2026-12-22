@@ -275,6 +275,6 @@ python -m benchloop nn verify
 ## 8. 관련 문서
 
 - `docs/NN_BENCHMARK_PROCEDURE_MAP.md` — suite별 절차 대입
-- `docs/PROCEDURE_RUN_2026-12-21.md` — 순차 실행 결과
+- `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md` — 순차 실행 결과
 - `docs/PROJECT_BENCHMARK_CROSSCHECK.md` — 프로젝트 × 벤치마크 교차 체크
 - `docs/CAPABILITY_MATCHING.md`, `docs/HARNESS_LOOP_WIRING.md`

@@ -2,6 +2,7 @@
 
 import json
 import sys
+import tempfile
 import threading
 import unittest
 from datetime import date
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop.upstream_guard import (  # noqa: E402
     UpstreamGuardError,
+    apply_buy_monitor_overlay,
     eval_reference_date,
     normalize_judge_model,
     patch_buy_monitor_source,
@@ -101,6 +103,22 @@ class UpstreamGuard(unittest.TestCase):
         self.assertIn("BI-2026-030", manifest["ids"])
         self.assertIn("BI-2026-032", manifest["ids"])
         self.assertIn("BI-2026-033", manifest["ids"])
+
+    def test_apply_buy_monitor_overlay_writes_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "buy_monitor.py"
+            source.write_text(
+                "for website_index in len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL]):\n",
+                encoding="utf-8",
+            )
+            destination = Path(directory) / "overlay.py"
+            result = apply_buy_monitor_overlay(source, destination)
+            self.assertTrue(result["changed"])
+            self.assertEqual(len(result["sha256"]), 64)
+            self.assertIn(
+                "range(len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL]))",
+                destination.read_text(encoding="utf-8"),
+            )
 
 
 if __name__ == "__main__":

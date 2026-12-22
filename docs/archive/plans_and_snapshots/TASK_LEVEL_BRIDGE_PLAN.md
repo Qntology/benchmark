@@ -1,3 +1,11 @@
+---
+doc_id: archive-task-level-bridge-plan
+title: 벤치마크 task ↔ Rust 프로젝트 연결 상세 계획·검증 (2026-12-21)
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/PYTHON_RUST_BRIDGE_DESIGN.md
+---
 # 벤치마크 task ↔ Rust 프로젝트 연결 상세 계획·검증 (2026-12-21)
 
 ## 0. 먼저 용어 정리: "premium-discount가 모든 벤치마크의 메인"은 아니다

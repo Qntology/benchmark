@@ -3,7 +3,7 @@
 
 NOT an official score: no live website, no WebJudge, no gated trajectory.  See
 ``src/benchloop/online_local.py`` and
-``docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md``.
+``docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md``.
 """
 from __future__ import annotations
 

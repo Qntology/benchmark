@@ -6,7 +6,7 @@
   (`d1f4b37`), gated task/asset·KVM 없음.
 - **로컬 트랙: OSW21 9/9 passed** (`osw21local-20261222T120038`,
   `official:false`) — 공개 showcase 8과제 + 108 task hash manifest 무결성.
-  상세 `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+  상세 `docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 - upstream: `https://github.com/xlang-ai/OSWorld-V2` tag `osworld-v2.1`
 - 자체 호스팅: Task-Web/OSWorld-web@osworld-v2.1 (31개 웹앱), GitLab
 - gated: `xlangai/osworld_v2_tasks@osworld-v2.1`, `xlangai/osworld_v2_assets_gated@osworld-v2.1`

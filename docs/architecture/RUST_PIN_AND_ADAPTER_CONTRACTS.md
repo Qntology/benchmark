@@ -19,9 +19,9 @@ rust_crates_bound: [premium-discount, logis-center, louis-vision]
 | 소비 workspace | 의존 | 핀 | 현재 HEAD 대비 |
 | :--- | :--- | :--- | ---: |
 | logis-center | premium-discount | `39fa4f31` | 32 commits behind |
-| logis-center | louis-vision | `8f4cf10` | 20 commits behind |
+| logis-center | louis-vision | `8f4cf10` | 21 commits behind |
 | louis-vision / apps/vision | premium-discount | `05b61481` | 6 commits behind |
-| premium-discount/apps | louis-vision | `3225c8a6` | 7 commits behind |
+| premium-discount/apps | louis-vision | `3225c8a6` | 8 commits behind |
 
 검증:
 

@@ -1,3 +1,12 @@
+---
+doc_id: minecraft-like-implementation-2026-12-22
+title: `louis-vision` Sim 모드 확장 — `sandbox-game` / `minecraft_like` 구현 기록 (2026-12-22)
+doc_type: architecture
+status: active
+authority: normative
+contracts_bound: []
+rust_crates_bound: []
+---
 # `louis-vision` Sim 모드 확장 — `sandbox-game` / `minecraft_like` 구현 기록 (2026-12-22)
 
 > **상태: 구현·배선·테스트 완료. 로컬 sim baseline 13/13 rungs = 100.0% (api_assisted).**

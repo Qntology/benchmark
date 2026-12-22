@@ -41,3 +41,7 @@ class LogisCenterBridge(JsonLineProcess):
 
     def perforate_text(self, text: str, max_ratio: float = 0.65, *, timeout: float | None = None) -> dict[str, Any]:
         return self.call("bench_perforate_text", {"text": text, "max_ratio": max_ratio}, timeout=timeout)
+
+    def shutdown(self, *, timeout: float | None = None) -> dict[str, Any]:
+        """Ask the adapter to release its pools and exit (Phase A barrier)."""
+        return self.call("cmd_shutdown", {}, timeout=timeout)

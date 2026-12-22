@@ -33,6 +33,8 @@ LOCAL_TARGET_COMPARE_REVERSED_RE = re.compile(
     r"local_(?:deterministic|qualification)_score",
     re.IGNORECASE,
 )
+DATE_REPORT_RE = re.compile(r"_20\d{2}-\d{2}-\d{2}\.md$")
+WINDOWS_REF_RE = re.compile(r"\.(?:exe|ps1)\b", re.IGNORECASE)
 
 
 def _markdown_files(root: Path) -> list[Path]:
@@ -358,6 +360,106 @@ def validate_frontmatter(root: Path | str) -> list[dict[str, str]]:
     return errors
 
 
+def _date_report_errors(root: Path) -> list[dict[str, str]]:
+    errors: list[dict[str, str]] = []
+    docs_dir = root / "docs"
+    if not docs_dir.is_dir():
+        return errors
+    for path in sorted(docs_dir.rglob("*.md")):
+        if not path.is_file():
+            continue
+        try:
+            relative_parts = path.relative_to(docs_dir).parts
+        except ValueError:
+            continue
+        if relative_parts and relative_parts[0] == "archive":
+            continue
+        if not DATE_REPORT_RE.search(path.name):
+            continue
+        relative = path.relative_to(root).as_posix()
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append({"path": relative, "error": f"cannot read file: {exc}"})
+            continue
+        meta = _frontmatter(text)
+        if meta is None:
+            errors.append(
+                {
+                    "path": relative,
+                    "error": (
+                        "date-suffixed doc outside docs/archive requires "
+                        "frontmatter with authority: normative and status: active"
+                    ),
+                }
+            )
+            continue
+        if meta.get("authority") != "normative":
+            errors.append({"path": relative, "error": "authority must be normative"})
+        if meta.get("status") != "active":
+            errors.append({"path": relative, "error": "status must be active"})
+    return errors
+
+
+def _adapter_symmetry_errors(root: Path) -> list[dict[str, str]]:
+    errors: list[dict[str, str]] = []
+    adapters_dir = root / "contracts" / "adapters"
+    if adapters_dir.is_dir():
+        for path in sorted(adapters_dir.glob("*.json")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(root).as_posix()
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError as exc:
+                errors.append(
+                    {"path": relative, "error": f"cannot read adapter contract: {exc}"}
+                )
+                continue
+            if ".exe" in text and "colab_linux_x86_64_cuda" not in text:
+                errors.append(
+                    {
+                        "path": relative,
+                        "error": (
+                            ".exe entrypoint declared without "
+                            "colab_linux_x86_64_cuda"
+                        ),
+                    }
+                )
+    runbooks_dir = root / "docs" / "runbooks"
+    if runbooks_dir.is_dir():
+        for path in sorted(runbooks_dir.glob("*.md")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(root).as_posix()
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError as exc:
+                errors.append(
+                    {"path": relative, "error": f"cannot read runbook: {exc}"}
+                )
+                continue
+            lines = text.splitlines()
+            for index, line in enumerate(lines):
+                if not WINDOWS_REF_RE.search(line):
+                    continue
+                start = max(0, index - 2)
+                end = min(len(lines), index + 3)
+                nearby = "\n".join(lines[start:end]).lower()
+                if "colab" in nearby or "linux" in nearby:
+                    continue
+                errors.append(
+                    {
+                        "path": relative,
+                        "error": (
+                            f"line {index + 1}: Windows-only reference without "
+                            f"nearby Colab/Linux mention: {line.strip()[:120]}"
+                        ),
+                    }
+                )
+    return errors
+
+
 def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
     root = Path(root)
     docs = _markdown_files(root)
@@ -387,6 +489,8 @@ def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
     pin_errors = _pin_errors(root) if strict else []
     dimensional_confusion_errors = _dimensional_confusion_errors(root)
     generated_view_errors = _generated_view_errors(root)
+    date_report_errors = _date_report_errors(root)
+    adapter_symmetry_errors = _adapter_symmetry_errors(root)
     return {
         "root": str(root),
         "documents": len(docs),
@@ -398,6 +502,8 @@ def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
         "pin_errors": pin_errors,
         "dimensional_confusion_errors": dimensional_confusion_errors,
         "generated_view_errors": generated_view_errors,
+        "date_report_errors": date_report_errors,
+        "adapter_symmetry_errors": adapter_symmetry_errors,
         "ok": not (
             missing_docs
             or missing_root
@@ -407,6 +513,8 @@ def lint_docs(root: Path | str, *, strict: bool = False) -> dict[str, Any]:
             or pin_errors
             or dimensional_confusion_errors
             or generated_view_errors
+            or date_report_errors
+            or adapter_symmetry_errors
         ),
     }
 

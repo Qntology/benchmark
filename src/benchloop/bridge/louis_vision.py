@@ -63,3 +63,7 @@ class LouisVisionBridge(JsonLineProcess):
             },
             timeout=timeout,
         )
+
+    def shutdown(self, *, timeout: float | None = None) -> dict[str, Any]:
+        """Ask the adapter to release its pools and exit (Phase A barrier)."""
+        return self.call("cmd_shutdown", {}, timeout=timeout)

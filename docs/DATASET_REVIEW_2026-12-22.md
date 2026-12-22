@@ -1,3 +1,12 @@
+---
+doc_id: dataset-review-2026-12-22
+title: 데이터셋 검수 — 난이도 보정 로컬 벤치마크 (2026-12-22)
+doc_type: policy
+status: active
+authority: normative
+contracts_bound: []
+rust_crates_bound: []
+---
 # 데이터셋 검수 — 난이도 보정 로컬 벤치마크 (2026-12-22)
 
 > 실행 전 검수. `11c95b6`의 난이도 보정 자료를 그대로 신뢰하지 않고,

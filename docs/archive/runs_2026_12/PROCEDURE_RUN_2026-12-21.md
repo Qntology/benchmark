@@ -1,3 +1,11 @@
+---
+doc_id: archive-procedure-run-2026-12-21
+title: 벤치마크 순차 절차 실행 기록 — 2026-12-21
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+---
 # 벤치마크 순차 절차 실행 기록 — 2026-12-21
 
 실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 (official, on hold)

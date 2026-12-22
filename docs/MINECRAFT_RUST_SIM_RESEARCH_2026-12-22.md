@@ -1,3 +1,12 @@
+---
+doc_id: minecraft-rust-sim-research-2026-12-22
+title: Minecraft — Rust/MIT·Apache 오픈소스와 louis-vision sim 고도화 검토 (2026-12-22)
+doc_type: decision
+status: active
+authority: normative
+contracts_bound: []
+rust_crates_bound: []
+---
 # Minecraft — Rust/MIT·Apache 오픈소스와 louis-vision sim 고도화 검토 (2026-12-22)
 
 > **결론: 라이선스상 가능하며, 권장 경로는 sim 모드 복제가 아니라 `louis-vision` sim의 격리된 Minecraft-like 모드 확장이다.**
@@ -104,7 +113,7 @@ UI만 복사하고 백엔드를 공유하는 것은 가능하지만, 소스 전�
 전체 복셀 엔진을 바로 만들지 말고, 벤치마크에 필요한 최소 mechanics부터 추가한다.
 
 > 후속 설계 논의: `sandbox-game` 크레이트의 책임·의존성·MC-01..12 연결을 구체화한
-> `docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md`를 참조한다. 이 문서는 구현 지시가 아니다.
+> `docs/archive/plans_and_snapshots/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md`를 참조한다. 이 문서는 구현 지시가 아니다.
 
 - `WorldProfile` 또는 `GameMode`를 `default`와 `minecraft_like`로 분리.
 - `minecraft_like` 전용 상태:

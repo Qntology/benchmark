@@ -1,3 +1,11 @@
+---
+doc_id: archive-osworld-local-oswl-04-06-2026-12-22
+title: OSWorld-local OSWL-04 · 05 · 06 실행 (2026-12-22)
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/generated/LEDGER_RUN_SUMMARY.md
+---
 # OSWorld-local OSWL-04 · 05 · 06 실행 (2026-12-22)
 
 > **official:false / internal_scenario** — OSWorld 2.1 공식 task·VM이 아니다.
@@ -11,7 +19,7 @@
 | OSWL-05 | missing model guidance and error | `oswl05-20261222T105502` | 8/8 | 1.0 |
 | OSWL-06 | UI evaluation submit flow | `oswl06-20261222T110118` | 6/6 | 1.0 |
 
-OSWorld-local 통과: OSWL-01..06 = **6/7**. OSWL-07(Tauri)은 `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md` → 7/7.
+OSWorld-local 통과: OSWL-01..06 = **6/7**. OSWL-07(Tauri)은 `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md` → 7/7.
 `suites/osworld-local/scenarios.json` status 갱신, `ledger/task_results.jsonl` append.
 
 ## OSWL-04 — QR login session persistence (`scripts/run_osworld_local_scenario04.py`)

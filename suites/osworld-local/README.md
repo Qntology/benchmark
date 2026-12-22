@@ -43,5 +43,5 @@
   05 `oswl05-20261222T105502` · 06 `oswl06-20261222T110118` ·
   07 `oswl07-20261222T112238` (Tauri WebView2 CDP).
   loop card `OSWL-01-L01` promoted.
-  상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
-- 상세: `docs/PROCEDURE_RUN_2026-12-21.md` · `docs/NN_BENCHMARK_PROCEDURE_MAP.md` §2.4
+  상세 `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
+- 상세: `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md` · `docs/NN_BENCHMARK_PROCEDURE_MAP.md` §2.4

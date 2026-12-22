@@ -3,7 +3,7 @@
 > **2026-12-22 (5차) 추가 — 로컬/Colab 2트랙 개편**:
 > 로컬 트랙에 공개 dev 전용 비공식 judge(`local_judge.py`, private task 거부)를,
 > Colab 트랙에 `src/benchloop/colab/`(preflight·checkpoint·bootstrap·scorer
-> 샤드)와 launcher 노트북을 구현. 테스트 167개 통과. 기본은 계획 모드이며
+> 샤드)와 launcher 노트북을 구현. 테스트 183개 통과. 기본은 계획 모드이며
 > `--execute`로만 실제 clone/scorer 실행. 상세
 > `docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md`.
 >
@@ -21,8 +21,8 @@
 > mind2web2 `local_subset_target_met` · online-mind2web
 > `local_scenarios_executed` · osworld-v2.1 `local_scenarios_executed` ·
 > osworld-local `executed` · minecraft `local_sim_executed`.
-> 상세 `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md` ·
-> `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+> 상세 `docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md` ·
+> `docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 >
 > **2026-12-22 (2차) 추가 — Minecraft `minecraft_like` Sim Sandbox 구현**:
 > `louis-vision` `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선 완료.
@@ -40,7 +40,7 @@
 > conversation judge 4/4 pass, partial/success/pass3 = 1.0 vs #1 target
 > 0.60/0.305/0.454. **로컬 subset 결과, 공식 점수 아님** — official our_best는
 > 여전히 null. 상세 `docs/DATASET_REVIEW_2026-12-22.md`,
-> `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+> `docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 
 ## 현재 상태 (19:05 KST)
 
@@ -89,7 +89,7 @@
 
 - `docs/NN_TEST_SCENARIOS.md` — 3개 프로젝트 N:N 테스트 시나리오 인벤토리.
 - `docs/NN_BENCHMARK_PROCEDURE_MAP.md` — N:N → suite별 벤치마크 절차 대입.
-- `docs/PROCEDURE_RUN_2026-12-21.md` — 순차 실행 기록.
+- `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md` — 순차 실행 기록.
 - `contracts/nn_scenario_registry_v1.json` — N:N 8 family 스냅샷.
 - `src/benchloop/nn_scenarios.py` — 레지스트리 로더·원본 대조 검증.
 - `src/benchloop/procedure.py` — suite별 절차 precondition 순차 실행기.
@@ -119,7 +119,7 @@
 ## 바로 다음 단계
 
 0. 1위 타깃: `docs/LEADERBOARD_TARGETS.md` §6 — OPENAI_API_KEY + gated dataset 해제 → baseline → 1위.
-1. OSWL-01..07 — **7/7 passed** (2026-12-22; 04..07 추가 — `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
+1. OSWL-01..07 — **7/7 passed** (2026-12-22; 04..07 추가 — `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
 2. mind2web2 — 로컬 dev-4 통과. 공식은 `OPENAI_API_KEY` + gated dataset
    (`osunlp/Mind2Web-2`) 필요.
 3. online-mind2web — **로컬 reference replay 158/158 passed**. 공식은

@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from benchloop.stats_gate import (  # noqa: E402
     calibration_weights,
     delta_youden_bootstrap,
+    evaluate_statistical_gate,
     holm_bonferroni,
     judge_calibration,
     judge_stability_ok,
@@ -203,6 +204,45 @@ class StatsGate(unittest.TestCase):
         )
         self.assertFalse(weak["checks"]["judge_stability"])
         self.assertFalse(weak["promoted"])
+
+
+class StatisticalGatePipeline(unittest.TestCase):
+    def test_evaluate_statistical_gate_promotes_real_improvement(self):
+        evidence = {
+            "baseline": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            "candidate": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+            "p_values": [0.001, 0.01],
+            "pass_k": 1.0,
+            "min_pass_k": 0.5,
+            "calibration": {
+                "observed_rate": 0.6,
+                "tpr": 0.9,
+                "tnr": 0.8,
+                "n": 100,
+                "m_positive": 50,
+                "m_negative": 40,
+            },
+            "judge_stability": {"youden_j": 0.7, "delta_j_ci95": (-0.05, 0.10)},
+            "n_boot": 200,
+        }
+        result = evaluate_statistical_gate(evidence)
+        self.assertIsNotNone(result["paired_bootstrap_ci"])
+        self.assertIsNotNone(result["holm_bonferroni"])
+        self.assertIn("clipped", result["calibration"])
+        self.assertTrue(result["statistical_gate"]["promoted"])
+
+    def test_evaluate_statistical_gate_rejects_negative_ci(self):
+        evidence = {
+            "baseline": [1.0, 1.0, 1.0, 1.0],
+            "candidate": [0.0, 0.0, 0.0, 0.0],
+            "p_values": [0.001],
+            "pass_k": 1.0,
+            "calibration": {"observed_rate": 0.6, "tpr": 0.9, "tnr": 0.8},
+            "n_boot": 200,
+        }
+        result = evaluate_statistical_gate(evidence)
+        self.assertFalse(result["statistical_gate"]["checks"]["paired_ci_excludes_zero"])
+        self.assertFalse(result["statistical_gate"]["promoted"])
 
 
 if __name__ == "__main__":

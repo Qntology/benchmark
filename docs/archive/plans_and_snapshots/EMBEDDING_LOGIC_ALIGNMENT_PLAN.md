@@ -1,3 +1,11 @@
+---
+doc_id: archive-embedding-logic-alignment-plan
+title: 임베딩 모델 · 합성 증류 · 피라미드 로직 정렬 계획 (2026-12-21)
+doc_type: archive_log
+status: historical_baseline
+authority: non_normative
+superseded_by: docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md
+---
 # 임베딩 모델 · 합성 증류 · 피라미드 로직 정렬 계획 (2026-12-21)
 
 ## 목표

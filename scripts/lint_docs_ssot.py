@@ -39,6 +39,8 @@ def main() -> int:
             f"pin_errors={len(report.get('pin_errors', []))} "
             f"dimensional_confusion_errors={len(report.get('dimensional_confusion_errors', []))} "
             f"generated_view_errors={len(report.get('generated_view_errors', []))} "
+            f"date_report_errors={len(report.get('date_report_errors', []))} "
+            f"adapter_symmetry_errors={len(report.get('adapter_symmetry_errors', []))} "
             f"ok={report['ok']}"
         )
         for path in report["missing_docs_readme"]:
@@ -60,6 +62,10 @@ def main() -> int:
             print(f"  dimensional-confusion {error['path']}: {error['error']}")
         for error in report.get("generated_view_errors", []):
             print(f"  generated-view {error['path']}: {error['error']}")
+        for error in report.get("date_report_errors", []):
+            print(f"  date-report {error['path']}: {error['error']}")
+        for error in report.get("adapter_symmetry_errors", []):
+            print(f"  adapter-symmetry {error['path']}: {error['error']}")
     return 0 if report["ok"] else 1
 
 

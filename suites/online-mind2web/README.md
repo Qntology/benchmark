@@ -6,7 +6,7 @@
   `OPENAI_API_KEY`·gated dataset이 없어 공식 점수는 여전히 없음.
 - **로컬 트랙: reviewed 158/158 passed** (`omwlocal-20261222T120812`,
   `official:false`, `public_reference_replay`). 상세
-  `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+  `docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
 - upstream: `https://github.com/OSU-NLP-Group/Online-Mind2Web`
 - dataset: HF `osunlp/Online-Mind2Web` (gated; 로컬은 공개 Mind2Web reference 사용)
 
@@ -43,6 +43,6 @@
   (easy 70 / medium 83 / hard 20). live update task는 제외.
 - tier별 baseline 성공률을 공식 83:143:74로 가중 replay하면 공개 리더보드와
   평균 2.59pp 차이. 난이도 분포를 유지한 로컬 테스트가 가능하다.
-- 상세: `docs/LOCAL_DIFFICULTY_CALIBRATION.md`, `difficulty_catalog.json`,
+- 상세: `docs/archive/plans_and_snapshots/LOCAL_DIFFICULTY_CALIBRATION.md`, `difficulty_catalog.json`,
   `baseline_outcomes.json`.
 - 나머지 127과제는 난이도 미상(`null`)이며 공식 점수를 만들지 않는다.

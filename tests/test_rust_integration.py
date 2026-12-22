@@ -30,9 +30,9 @@ class RustIntegration(unittest.TestCase):
         )
         self.assertEqual(contract["schema"], "benchmark_rust_pin_manifest_v1")
         self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["premium-discount"], 32)
-        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["louis-vision"], 20)
+        self.assertEqual(contract["effective_crate_pins"]["logis-center"]["drift_commits"]["louis-vision"], 21)
         self.assertEqual(contract["effective_crate_pins"]["louis-vision"]["drift_commits"]["premium-discount"], 6)
-        self.assertEqual(contract["effective_crate_pins"]["premium-discount/apps"]["drift_commits"]["louis-vision"], 7)
+        self.assertEqual(contract["effective_crate_pins"]["premium-discount/apps"]["drift_commits"]["louis-vision"], 8)
         self.assertEqual(
             contract["embed_contract"]["model_id"], "google/embeddinggemma-2"
         )
@@ -87,6 +87,27 @@ class RustIntegration(unittest.TestCase):
             self.assertEqual(
                 sandbox["result"]["snapshot"]["profile"], "minecraft_like"
             )
+
+    def test_adapter_cmd_shutdown_round_trip(self):
+        cases = [
+            (
+                LogisCenterBridge,
+                ROOT.parent / "logis-center" / "target" / "release" / "logis-center-bench-adapter.exe",
+            ),
+            (
+                LouisVisionBridge,
+                ROOT.parent / "louis-vision" / "target" / "release" / "louis-vision-bench-adapter.exe",
+            ),
+        ]
+        for bridge_cls, binary in cases:
+            if not binary.is_file():
+                continue
+            with bridge_cls() as bridge:
+                caps = bridge.capabilities()
+                commands = [cmd["cmd"] for cmd in caps["result"]["commands"]]
+                self.assertIn("cmd_shutdown", commands)
+                response = bridge.shutdown()
+                self.assertTrue(response["ok"])
 
 
 if __name__ == "__main__":

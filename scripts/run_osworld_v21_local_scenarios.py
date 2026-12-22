@@ -3,7 +3,7 @@
 
 NOT the official OSWorld v2.1 VM benchmark.  See
 ``src/benchloop/osworld_v21_local.py`` and
-``docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md``.
+``docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md``.
 """
 from __future__ import annotations
 

@@ -7,12 +7,55 @@
   "binary_default": "../premium-discount/target/debug/premium-discount-app.exe",
   "binary_env": "BENCH_PREMIUM_DISCOUNT_BIN",
   "python_class": "benchloop.bridge.premium_discount.PremiumDiscountBridge",
+  "platform_entrypoints": {
+    "windows_host_wddm_4g": "../premium-discount/target/debug/premium-discount-app.exe",
+    "colab_linux_x86_64_cuda": {
+      "path": "../premium-discount/target/release/premium-discount-app",
+      "status": "planned"
+    }
+  },
   "commands": [
-    {"cmd": "cmd_app_status", "args": {}, "status": "implemented"},
-    {"cmd": "cmd_submit_evaluation", "args": {"text": "string", "cc": "string", "bcc": "string?"}, "status": "implemented"},
-    {"cmd": "cmd_search_local", "args": {"query": "string", "top_k": "int"}, "status": "implemented"},
-    {"cmd": "cmd_search_merged", "args": {"query": "string", "top_k": "int"}, "status": "implemented"},
-    {"cmd": "cmd_sync_cache", "args": {"since": "int"}, "status": "implemented"},
-    {"cmd": "cmd_flush_outbox", "args": {}, "status": "implemented"}
+    {
+      "cmd": "cmd_app_status",
+      "args": {},
+      "status": "implemented"
+    },
+    {
+      "cmd": "cmd_submit_evaluation",
+      "args": {
+        "text": "string",
+        "cc": "string",
+        "bcc": "string?"
+      },
+      "status": "implemented"
+    },
+    {
+      "cmd": "cmd_search_local",
+      "args": {
+        "query": "string",
+        "top_k": "int"
+      },
+      "status": "implemented"
+    },
+    {
+      "cmd": "cmd_search_merged",
+      "args": {
+        "query": "string",
+        "top_k": "int"
+      },
+      "status": "implemented"
+    },
+    {
+      "cmd": "cmd_sync_cache",
+      "args": {
+        "since": "int"
+      },
+      "status": "implemented"
+    },
+    {
+      "cmd": "cmd_flush_outbox",
+      "args": {},
+      "status": "implemented"
+    }
   ]
 }

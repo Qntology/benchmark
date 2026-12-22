@@ -380,3 +380,59 @@ def statistical_gate(
         "promoted": all(checks.values()),
         "note": "statistical gate only; official score still requires native scorer",
     }
+
+
+def evaluate_statistical_gate(evidence: dict[str, Any]) -> dict[str, Any]:
+    """Compute the statistical gate block from raw paired-evaluation evidence.
+
+    Expected keys (all optional except that at least one check input should be
+    present): ``baseline`` and ``candidate`` per-task score lists, ``p_values``
+    for Holm-Bonferroni, ``pass_k`` / ``min_pass_k``, ``calibration`` with
+    ``observed_rate``/``tpr``/``tnr`` (plus optional ``n``, ``m_positive``,
+    ``m_negative``), and ``judge_stability``.
+
+    This is the automatic pipeline behind the ``statistical_gate`` block that
+    ``validate_loop_card`` requires for a promoted L5/OFFICIAL_LOOP_R card.
+    """
+    baseline = [float(value) for value in (evidence.get("baseline") or [])]
+    candidate = [float(value) for value in (evidence.get("candidate") or [])]
+    alpha = float(evidence.get("alpha", 0.05))
+    paired_ci = None
+    if baseline or candidate:
+        if len(baseline) != len(candidate) or not baseline:
+            raise ValueError("baseline and candidate must be equal-length non-empty lists")
+        paired_ci = paired_bootstrap_ci(
+            baseline,
+            candidate,
+            n_boot=int(evidence.get("n_boot", 5000)),
+            alpha=alpha,
+            seed=int(evidence.get("seed", 20261222)),
+        )
+    holm = None
+    if evidence.get("p_values"):
+        holm = holm_bonferroni(evidence["p_values"], alpha=alpha)
+    calibration = None
+    raw_calibration = evidence.get("calibration")
+    if raw_calibration:
+        calibration = judge_calibration(
+            float(raw_calibration["observed_rate"]),
+            float(raw_calibration["tpr"]),
+            float(raw_calibration["tnr"]),
+            n=raw_calibration.get("n"),
+            m_positive=raw_calibration.get("m_positive"),
+            m_negative=raw_calibration.get("m_negative"),
+        )
+    gate = statistical_gate(
+        paired_ci=paired_ci,
+        holm=holm,
+        pass_k=evidence.get("pass_k"),
+        min_pass_k=float(evidence.get("min_pass_k", 0.0)),
+        calibration=calibration,
+        judge_stability=evidence.get("judge_stability"),
+    )
+    return {
+        "paired_bootstrap_ci": paired_ci,
+        "holm_bonferroni": holm,
+        "calibration": calibration,
+        "statistical_gate": gate,
+    }

@@ -257,6 +257,16 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
         cwd = Path(scorer.get("cwd", ""))
         script = cwd / "src" / "run.py" if str(cwd) else None
         script_ok = bool(script and script.is_file())
+        raw_judge_model = (scorer.get("defaults") or {}).get("judge_model")
+        judge_model = raw_judge_model
+        judge_model_error = None
+        if raw_judge_model:
+            try:
+                from .upstream_guard import normalize_judge_model
+
+                judge_model = normalize_judge_model(str(raw_judge_model))
+            except Exception as exc:
+                judge_model_error = str(exc)
         steps.append(
             _step(
                 "official_scorer_preflight",
@@ -264,7 +274,8 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
                 script=str(script) if script else None,
                 script_exists=script_ok,
                 missing_env=missing_env,
-                judge_model=(scorer.get("defaults") or {}).get("judge_model"),
+                judge_model=judge_model,
+                judge_model_error=judge_model_error,
             )
         )
         official_reason = (

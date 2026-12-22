@@ -11,7 +11,7 @@
     `oswl05-20261222T105502` passed (8 checks, missing model guidance) ·
     `oswl06-20261222T110118` passed (6 checks, UI submit flow) ·
     `oswl07-20261222T112238` passed (11 checks, Tauri window IPC) → **OSWorld-local 7/7**.
-    `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
+    `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
 - `procedure_runs.jsonl` — suite별 순차 절차 실행 기록
   (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261222T120828` 최신:
   mind2web2 `local_subset_target_met` · online-mind2web

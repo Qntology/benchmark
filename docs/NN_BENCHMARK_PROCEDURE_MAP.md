@@ -1,13 +1,13 @@
 # N:N 테스트 시나리오 → 벤치마크 절차 대입 (2026-12-21)
 
 입력: `docs/NN_TEST_SCENARIOS.md` · `contracts/nn_scenario_registry_v1.json`
-실행 결과: `docs/PROCEDURE_RUN_2026-12-21.md` · `ledger/procedure_runs.jsonl`
+실행 결과: `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md` · `ledger/procedure_runs.jsonl`
 
 이 문서는 세 프로젝트의 N:N 시나리오를 **각 벤치마크 절차의 어느 단계에 대입하는지**
 고정한다. 공식 점수는 항상 upstream scorer가 내고, N:N 시나리오는 절차의 게이트·전처리·
 채점 불변량으로만 쓴다.
 
-- **명시** = 설계 문서(`벤치마크 종합 설계.md`, `벤치마크별 루프 엔지니어링 하네스 설계.md`,
+- **명시** = 설계 문서(`docs/archive/grand_designs_2026-12-21/벤치마크 종합 설계.md`, `docs/archive/grand_designs_2026-12-21/벤치마크별 루프 엔지니어링 하네스 설계.md`,
   `벤치마크별 루프 엔지니어링 태스크 워크스루.md`)가 이미 연결한 것.
 - **후보** = 이번 인벤토리에서 같은 불변량을 근거로 제안한 것 (아직 실행 안 함).
 
@@ -120,7 +120,7 @@ append했다.
 | 4 | minecraft | design_only | MC-01..12 not_claimed (24 planned owner tests absent) |
 
 - `nn_registry_ok: true` (8 families)
-- 전체 상세는 `docs/PROCEDURE_RUN_2026-12-21.md`.
+- 전체 상세는 `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md`.
 
 ## 4. 대입에서 드러난 배선 갭
 

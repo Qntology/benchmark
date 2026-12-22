@@ -20,7 +20,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop.results import append_result  # noqa: E402
+from benchloop.upstream_guard import wait_for_cdp as _wait_for_cdp_barrier  # noqa: E402
 
 E2E_DIR = ROOT.parent / "premium-discount" / "apps" / "core" / "tests" / "e2e"
 DESKTOP_EXE = ROOT.parent / "premium-discount" / "target" / "debug" / "premium-discount-desktop.exe"
@@ -65,15 +65,7 @@ def _wait_port(port: int, timeout: float = 15.0) -> None:
 
 
 def _wait_cdp(port: int, timeout: float = 120.0) -> bool:
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
-        try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=2) as r:
-                if r.status == 200:
-                    return True
-        except Exception:
-            time.sleep(0.5)
-    return False
+    return _wait_for_cdp_barrier(port, timeout_s=timeout, interval_s=0.5)
 
 
 def _kill(proc: subprocess.Popen | None) -> None:

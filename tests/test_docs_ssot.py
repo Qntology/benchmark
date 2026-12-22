@@ -165,6 +165,128 @@ class DocsSSOT(unittest.TestCase):
         self.assertEqual(report["dimensional_confusion_errors"], [])
         self.assertTrue(report["ok"])
 
+    def test_date_suffixed_doc_outside_archive_requires_active_normative(self):
+        report_doc = self.root / "docs" / "REPORT_2026-12-22.md"
+        report_doc.write_text("# Report\n", encoding="utf-8")
+        sync_indexes(self.root)
+        report = lint_docs(self.root)
+        self.assertFalse(report["ok"])
+        self.assertEqual(
+            [item["path"] for item in report["date_report_errors"]],
+            ["docs/REPORT_2026-12-22.md"],
+        )
+
+        report_doc.write_text(
+            "---\n"
+            "doc_id: report-2026-12-22\n"
+            "title: Report\n"
+            "doc_type: reference\n"
+            "status: active\n"
+            "authority: normative\n"
+            "---\n\n# Report\n",
+            encoding="utf-8",
+        )
+        report = lint_docs(self.root)
+        self.assertEqual(report["date_report_errors"], [])
+        self.assertTrue(report["ok"], report)
+
+        report_doc.write_text(
+            "---\n"
+            "doc_id: report-2026-12-22\n"
+            "title: Report\n"
+            "doc_type: reference\n"
+            "status: historical_baseline\n"
+            "authority: non_normative\n"
+            "---\n\n# Report\n",
+            encoding="utf-8",
+        )
+        report = lint_docs(self.root)
+        self.assertFalse(report["ok"])
+        errors = report["date_report_errors"]
+        self.assertEqual({item["path"] for item in errors}, {"docs/REPORT_2026-12-22.md"})
+        self.assertTrue(any("authority" in item["error"] for item in errors))
+        self.assertTrue(any("status" in item["error"] for item in errors))
+
+        report_doc.write_text(
+            "---\n"
+            "doc_id: report-2026-12-22\n"
+            "title: Report\n"
+            "doc_type: reference\n"
+            "status: active\n"
+            "authority: normative\n"
+            "---\n\n# Report\n",
+            encoding="utf-8",
+        )
+        archive = self.root / "docs" / "archive" / "runs_2026_12"
+        archive.mkdir(parents=True)
+        (archive / "OLD_RUN_2026-12-22.md").write_text("# old\n", encoding="utf-8")
+        sync_indexes(self.root)
+        report = lint_docs(self.root)
+        self.assertEqual(report["date_report_errors"], [])
+        self.assertTrue(report["ok"], report)
+
+    def test_adapter_symmetry_requires_colab_entrypoint(self):
+        adapters = self.root / "contracts" / "adapters"
+        adapters.mkdir(parents=True)
+        adapter = adapters / "demo_v1.json"
+        adapter.write_text(
+            json.dumps({"binary_default": "../demo/target/release/demo.exe"}),
+            encoding="utf-8",
+        )
+        sync_indexes(self.root)
+        report = lint_docs(self.root)
+        self.assertFalse(report["ok"])
+        self.assertEqual(
+            [item["path"] for item in report["adapter_symmetry_errors"]],
+            ["contracts/adapters/demo_v1.json"],
+        )
+
+        adapter.write_text(
+            json.dumps(
+                {
+                    "binary_default": "../demo/target/release/demo.exe",
+                    "platform_entrypoints": {
+                        "windows_host_wddm_4g": "../demo/target/release/demo.exe",
+                        "colab_linux_x86_64_cuda": {
+                            "path": "../demo/target/release/demo",
+                            "status": "planned",
+                        },
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        report = lint_docs(self.root)
+        self.assertEqual(report["adapter_symmetry_errors"], [])
+        self.assertTrue(report["ok"], report)
+
+    def test_runbook_windows_reference_requires_nearby_colab_or_linux(self):
+        runbooks = self.root / "docs" / "runbooks"
+        runbooks.mkdir(parents=True)
+        runbook = runbooks / "SETUP.md"
+        runbook.write_text(
+            "# Setup\n\nRun scripts/setup.ps1 on the host.\n", encoding="utf-8"
+        )
+        sync_indexes(self.root)
+        report = lint_docs(self.root)
+        self.assertFalse(report["ok"])
+        self.assertTrue(
+            any(
+                item["path"] == "docs/runbooks/SETUP.md"
+                for item in report["adapter_symmetry_errors"]
+            )
+        )
+
+        runbook.write_text(
+            "# Setup\n\n"
+            "Windows host: run scripts/setup.ps1.\n\n"
+            "Colab Linux: run scripts/setup.sh instead.\n",
+            encoding="utf-8",
+        )
+        report = lint_docs(self.root)
+        self.assertEqual(report["adapter_symmetry_errors"], [])
+        self.assertTrue(report["ok"], report)
+
 
 if __name__ == "__main__":
     unittest.main()

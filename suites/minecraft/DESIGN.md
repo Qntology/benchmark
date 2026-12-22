@@ -12,9 +12,9 @@
 - 리더보드 타깃 **30.00%** (CUA-bench Game TASK: MINECRAFT, 3-way tie; 2026-12-22 정정).
 - `premium-discount/contracts/benchmark_mc_harness_v1.json`의 MC-01..12는 전부 `not_claimed`.
 - continual-harness 환경 어댑터·공식 CUA-bench Game trial 없음.
-- 설계 문서: `docs/마인크래프트 벤치마크 설계.md` ·
+- 설계 문서: `docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md` ·
   구현 경로 조사: `docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` ·
-  설계 논의안: `docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md`.
+  설계 논의안: `docs/archive/plans_and_snapshots/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md`.
 
 ## 채점
 

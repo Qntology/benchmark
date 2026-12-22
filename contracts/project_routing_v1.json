@@ -46,7 +46,7 @@
     },
     "louis-vision": {
       "kind": "rust",
-      "head": "1e243f6",
+      "head": "40c43e2",
       "adapter_spec": "contracts/adapters/louis_vision_v1.json",
       "capabilities": [
         "gemma_embed_core",
@@ -71,7 +71,7 @@
     },
     "logis-center": {
       "kind": "rust",
-      "head": "28bdb2d",
+      "head": "180d48c",
       "adapter_spec": "contracts/adapters/logis_center_v1.json",
       "capabilities": [
         "embedding_wrapper",

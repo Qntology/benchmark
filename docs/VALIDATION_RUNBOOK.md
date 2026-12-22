@@ -23,7 +23,7 @@ rust_crates_bound: [premium-discount, logis-center, louis-vision]
 ## 1. OSWorld-local — OSWL-01 (2026-12-21 passed) · OSWL-02..07 (2026-12-22 passed → 7/7)
 
 - OSWL-02/03: `scripts/run_osworld_local_scenario02.py` / `...03.py` (JSONL bridge + mock_server).
-  상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
+  상세 `docs/archive/runs_2026_12/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
 
 ### 빌드 (CUDA dev)
 
@@ -77,7 +77,7 @@ python scripts/run_osworld_local_scenario01.py --device cuda
 - 첫 실행 `oswl01-20261221T170145` → `error` (stack overflow).
 - `editbin /STACK:33554432` 후 `oswl01-20261221T170303` → **passed, score 1.0, 17 checks**.
 - loop card `OSWL-01-L01` promoted (owner_layer HARNESS, lever LE-13).
-- 전체 기록: `docs/PROCEDURE_RUN_2026-12-21.md`.
+- 전체 기록: `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md`.
 
 ### 성공 후
 
@@ -121,7 +121,7 @@ python scripts\run_online_mind2web_local_scenarios.py
 
 - reviewed 158개 공개 Mind2Web reference action sequence를 로컬 web state에서
   실행 → **158/158 passed**, `omwlocal-20261222T120812`.
-- 상세 `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+- 상세 `docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
 
 ## 4. OSWorld v2.1 — 공식
 
@@ -137,7 +137,7 @@ python scripts\run_osworld_v21_local_scenarios.py
 
 - 공개 showcase 8과제 + 108 task hash manifest 무결성 → **9/9 passed**,
   `osw21local-20261222T120038`.
-- 상세 `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+- 상세 `docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 
 ## 5. loop card 자동 작성
 
@@ -160,4 +160,4 @@ python -m benchloop procedure --run   # 4+1 suite 순차 precondition 실행
 
 - 인벤토리: `docs/NN_TEST_SCENARIOS.md`
 - 절차 대입: `docs/NN_BENCHMARK_PROCEDURE_MAP.md`
-- 실행 기록: `ledger/procedure_runs.jsonl` · `docs/PROCEDURE_RUN_2026-12-21.md`
+- 실행 기록: `ledger/procedure_runs.jsonl` · `docs/archive/runs_2026_12/PROCEDURE_RUN_2026-12-21.md`

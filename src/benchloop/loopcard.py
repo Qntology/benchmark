@@ -128,8 +128,10 @@ def validate_loop_card(card: dict[str, Any]) -> list[str]:
     if distill_isolation is not None:
         if not isinstance(distill_isolation, dict):
             errors.append("distill_isolation must be an object")
-        elif distill_isolation.get("wire_sizes_verified") is False:
-            errors.append("distill_isolation.wire_sizes_verified must be true")
+        else:
+            from .distill_isolation import validate_distill_isolation
+
+            errors.extend(validate_distill_isolation(distill_isolation))
 
     debt_ids = card.get("debt_ids")
     if debt_ids is not None:

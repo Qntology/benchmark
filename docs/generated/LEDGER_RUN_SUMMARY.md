@@ -1,6 +1,6 @@
 # LEDGER RUN SUMMARY (generated)
 
-Generated at: `2026-12-22T09:19:58.360144+00:00`.
+Generated at: `2026-12-22T10:44:14.126321+00:00`.
 source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115
 
 이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.
@@ -24,8 +24,8 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | `nn_test_runs.jsonl` | 5 | nntest-sdnn-20261221 | FAIL_KNOWN_GAP |
 | `online_mind2web_local_runs.jsonl` | 3 | omwlocal-20261222T120812 | - |
 | `osworld_v21_local_runs.jsonl` | 1 | osw21local-20261222T120038 | - |
-| `procedure_runs.jsonl` | 13 | benchproc-20261222T180032 | - |
-| `run_events.jsonl` | 18 | localdet-20261222T180039 | passed |
+| `procedure_runs.jsonl` | 14 | benchproc-20261222T194413 | - |
+| `run_events.jsonl` | 23 | benchproc-20261222T194413 | passed |
 | `task_list_coverage.jsonl` | 1 | tasklist-20261221T184544 | - |
 | `task_list_items.jsonl` | 430 | - | - |
 | `task_results.jsonl` | 499 | omwlocal-20261222T120812 | passed |
@@ -36,6 +36,6 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | :--- | ---: |
 | L0_PRECOND | 4 |
 | L1_SCHEMA_DET | 4 |
-| L2_REPLAY_FUNC | 4 |
-| L3_APP_HARNESS | 4 |
-| L5_CALIBRATED_JUDGE | 2 |
+| L2_REPLAY_FUNC | 6 |
+| L3_APP_HARNESS | 6 |
+| L5_CALIBRATED_JUDGE | 3 |

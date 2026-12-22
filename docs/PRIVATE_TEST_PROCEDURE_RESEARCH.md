@@ -99,4 +99,4 @@
 - Mind2Web 2 dataset (gated): https://huggingface.co/datasets/osunlp/Mind2Web-2
 - Online-Mind2Web paper: https://arxiv.org/abs/2504.01382 · repo: https://github.com/OSU-NLP-Group/Online-Mind2Web
 - OSWorld 2.0 paper: https://arxiv.org/abs/2606.29537 · release: `benchmark_releases/osworld-v2.1.json`
-- CUA-bench / Minecraft: `docs/마인크래프트 벤치마크 설계.md` §2.2, `contracts/leaderboard_targets_v1.json`
+- CUA-bench / Minecraft: `docs/archive/grand_designs_2026-12-21/마인크래프트 벤치마크 설계.md` §2.2, `contracts/leaderboard_targets_v1.json`

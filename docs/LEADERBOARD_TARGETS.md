@@ -207,7 +207,7 @@ python scripts/run_leaderboard_loops.py --show-last
   (target 0.60/0.305/0.454). **로컬 subset 결과이며 공식 점수 아님** —
   `official_leaderboard:false`, `official_score:null`,
   `state:local_subset_target_met_not_official`.
-  `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
+  `docs/archive/runs_2026_12/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 - 공식 점수 상태는 바뀌지 않았다: `python -m benchloop leaderboard`의
   `our_best`는 4 suite 모두 `null`, state는 `no_official_score`.
 
@@ -238,11 +238,11 @@ python scripts/run_leaderboard_loops.py --show-last
   sequence를 로컬 web state에서 replay → **158/158 passed**
   (`omwlocal-20261222T120812`). `official:false`, `official_score:null`,
   `trajectory_mode:public_reference_replay`. 라이브 웹·WebJudge 아님.
-  `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+  `docs/archive/runs_2026_12/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
 - OSWorld v2.1: 공개 showcase 8과제 + 108 task hash manifest 무결성 →
   **9/9 passed** (`osw21local-20261222T120038`). `official:false`,
   `official_score:null`. VM/gated task 아님.
-  `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+  `docs/archive/runs_2026_12/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 - procedure `benchproc-20261222T120828`: 다섯 suite 모두 로컬 실행 outcome
   (`local_subset_target_met` / `local_scenarios_executed` / `executed` /
   `local_sim_executed`). 공식 `leaderboard`의 `our_best`는 여전히 4 suite
