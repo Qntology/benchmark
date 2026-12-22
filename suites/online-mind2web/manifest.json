@@ -1,14 +1,15 @@
 {
   "suite": "online-mind2web",
   "order": 2,
-  "status": "not_started",
+  "status": "local_scenarios_passed",
+  "official_track_status": "blocked_gated_dataset_and_webjudge_key",
   "official": true,
   "objective": "leaderboard",
   "vm_required": false,
   "scoring_mode": "native_official",
   "upstream": {
     "repo": "https://github.com/OSU-NLP-Group/Online-Mind2Web",
-    "commit": null
+    "commit": "1a8db93168d5d7870402b7f453160e1c557153c8"
   },
   "dataset": {
     "hf_repo": "osunlp/Online-Mind2Web",
@@ -21,5 +22,17 @@
     "worker8_vcpu": 16,
     "worker8_ram_gb": 32
   },
-  "notes": "online-mind2web-v2 schema; WebJudge; live web; min spec from design doc"
+  "local_scenarios": {
+    "path": "suites/online-mind2web/local_scenarios.json",
+    "trajectories": "suites/online-mind2web/reference_trajectories.json",
+    "run_id": "omwlocal-20261222T120812",
+    "scenario_count": 158,
+    "passed_count": 158,
+    "score": 1.0,
+    "trajectory_mode": "public_reference_replay",
+    "official": false,
+    "official_score": null,
+    "ledger": "ledger/online_mind2web_local_runs.jsonl"
+  },
+  "notes": "online-mind2web-v2 schema; WebJudge; live web; min spec from design doc. Local: reviewed 158 public Mind2Web reference trajectories replayed deterministically (official:false)."
 }

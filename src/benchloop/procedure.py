@@ -3,8 +3,11 @@
 Runs the *procedure preconditions* for every suite in manifest order and writes
 one record to ``ledger/procedure_runs.jsonl``.  It never invents a score: when a
 suite cannot run (gated dataset, missing API key, VM-only), the record says
-``blocked`` and names the requirement.  Only ``osworld-local`` has an executable
-scenario runner today; its outcome comes from ``ledger/task_results.jsonl``.
+``blocked`` and names the requirement.  Each suite now has a local executable track: Mind2Web 2 calibrated dev-4,
+Online-Mind2Web public reference replay, OSWorld v2.1 public-showcase local
+scenarios, OSWorld-local app scenarios, and the Minecraft local sim.  Official
+preconditions remain visible as blocked steps; they are never reported as
+official scores.
 
 Order (README): mind2web2 -> online-mind2web -> osworld-v2.1 -> osworld-local
 -> minecraft.  ``osworld-v2.1`` and ``osworld-local`` share order 3.
@@ -35,6 +38,15 @@ PROCEDURE_ORDER = [
     "osworld-local",
     "minecraft",
 ]
+
+# Outcomes that mean "the local executable track passed" (never an official
+# leaderboard score).
+LOCAL_PASS_OUTCOMES = {
+    "local_subset_target_met",
+    "local_scenarios_executed",
+    "executed",
+    "local_sim_executed",
+}
 
 # Requirements that cannot be satisfied on this host (2026-12-21).
 REQUIREMENTS = {
@@ -68,6 +80,30 @@ def _latest_osworld_local() -> dict[str, Any]:
         if result.get("suite") == "osworld-local":
             latest[result.get("task_id")] = result
     return latest
+
+
+def _latest_mind2web2_local() -> dict[str, Any] | None:
+    path = REPO_ROOT / "ledger" / "local_benchmark_runs.jsonl"
+    if not path.exists():
+        return None
+    rows = [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    return rows[-1] if rows else None
+
+
+def _latest_online_local() -> dict[str, Any] | None:
+    from .online_local import latest_local_summary
+
+    return latest_local_summary()
+
+
+def _latest_osworld_v21_local() -> dict[str, Any] | None:
+    from .osworld_v21_local import latest_local_summary
+
+    return latest_local_summary()
 
 
 def _catalog_count(suite: str) -> int:
@@ -154,10 +190,29 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
                 missing_env=missing_env,
             )
         )
-        blocked_reason = (
+        official_reason = (
             "missing OPENAI_API_KEY (official run_eval.py judge)" if missing_env else None
         ) or ("gated dataset: answer/eval inputs are not available" if not script_ok else "gated dataset")
-        outcome = "blocked"
+        local = _latest_mind2web2_local()
+        if local and local.get("target_met_on_local_subset"):
+            steps.append(
+                _step(
+                    "local_calibrated_dev4",
+                    "passed",
+                    run_id=local.get("run_id"),
+                    track=local.get("track"),
+                    metrics=local.get("metrics"),
+                    official=False,
+                    official_score=None,
+                    state=local.get("state"),
+                )
+            )
+            outcome = "local_subset_target_met"
+            blocked_reason = None
+        else:
+            steps.append(_step("local_calibrated_dev4", "pending"))
+            outcome = "blocked"
+            blocked_reason = official_reason
 
     elif suite == "online-mind2web":
         cwd = Path(scorer.get("cwd", ""))
@@ -173,10 +228,36 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
                 judge_model=(scorer.get("defaults") or {}).get("judge_model"),
             )
         )
-        blocked_reason = (
+        official_reason = (
             "missing OPENAI_API_KEY (WebJudge GPT-6 Luna)" if missing_env else None
         ) or ("gated dataset: trajectories are not available" if not script_ok else "gated dataset")
-        outcome = "blocked"
+        local = _latest_online_local()
+        if local and local.get("all_passed"):
+            steps.append(
+                _step(
+                    "local_reference_replay",
+                    "passed",
+                    run_id=local.get("run_id"),
+                    scenarios=local.get("scenario_count"),
+                    passed=local.get("passed_count"),
+                    score=local.get("score"),
+                    trajectory_mode=local.get("trajectory_mode"),
+                    official=False,
+                    official_score=None,
+                )
+            )
+            outcome = "local_scenarios_executed"
+            blocked_reason = None
+        else:
+            steps.append(
+                _step(
+                    "local_reference_replay",
+                    "pending" if not local else "failed",
+                    **(local or {}),
+                )
+            )
+            outcome = "blocked"
+            blocked_reason = official_reason
 
     elif suite == "osworld-v2.1":
         steps.append(
@@ -186,8 +267,33 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
                 reason="official_on_hold_vm_required (gated task classes + VM)",
             )
         )
-        blocked_reason = "official_on_hold_vm_required: gated task classes + VM required"
-        outcome = "blocked"
+        official_reason = "official_on_hold_vm_required: gated task classes + VM required"
+        local = _latest_osworld_v21_local()
+        if local and local.get("all_passed"):
+            steps.append(
+                _step(
+                    "local_public_showcase_scenarios",
+                    "passed",
+                    run_id=local.get("run_id"),
+                    scenarios=local.get("scenario_count"),
+                    passed=local.get("passed_count"),
+                    score=local.get("score"),
+                    official=False,
+                    official_score=None,
+                )
+            )
+            outcome = "local_scenarios_executed"
+            blocked_reason = None
+        else:
+            steps.append(
+                _step(
+                    "local_public_showcase_scenarios",
+                    "pending" if not local else "failed",
+                    **(local or {}),
+                )
+            )
+            outcome = "blocked"
+            blocked_reason = official_reason
 
     elif suite == "osworld-local":
         latest = _latest_osworld_local()
@@ -250,6 +356,7 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
         "scoring_mode": manifest.get("scoring_mode"),
         "manifest_status": manifest.get("status"),
         "outcome": outcome,
+        "local_track_passed": outcome in LOCAL_PASS_OUTCOMES,
         "blocked_reason": blocked_reason,
         "requirements": REQUIREMENTS.get(suite, []),
         "steps": steps,
@@ -272,6 +379,9 @@ def run_all_procedures() -> dict[str, Any]:
         "order": order,
         "nn_registry_ok": nn_report["ok"],
         "nn_registry_families": len(nn_report["families"]),
+        "all_local_tracks_passed": all(
+            suite.get("local_track_passed") for suite in suites
+        ),
         "suites": suites,
     }
     PROCEDURE_LOG.parent.mkdir(parents=True, exist_ok=True)

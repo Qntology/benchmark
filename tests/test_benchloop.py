@@ -345,8 +345,14 @@ class TestProcedure(unittest.TestCase):
 
     def test_blocked_and_design_only(self):
         osw = run_suite("osworld-v2.1")
-        self.assertEqual(osw["outcome"], "blocked")
-        self.assertIn("official_on_hold_vm_required", osw["blocked_reason"])
+        self.assertEqual(osw["outcome"], "local_scenarios_executed")
+        self.assertIsNone(osw["blocked_reason"])
+        local_step = [
+            s for s in osw["steps"] if s["name"] == "local_public_showcase_scenarios"
+        ][0]
+        self.assertEqual(local_step["status"], "passed")
+        self.assertFalse(local_step["detail"]["official"])
+        self.assertIsNone(local_step["detail"]["official_score"])
         minecraft = run_suite("minecraft")
         self.assertEqual(minecraft["outcome"], "local_sim_executed")
         self.assertNotIn("score", minecraft)
@@ -362,12 +368,26 @@ class TestProcedure(unittest.TestCase):
         self.assertEqual(last["order"], PROCEDURE_ORDER)
         self.assertTrue(last["nn_registry_ok"])
         self.assertEqual([s["suite"] for s in last["suites"]], PROCEDURE_ORDER)
+        self.assertTrue(last["all_local_tracks_passed"])
+        self.assertTrue(all(s["local_track_passed"] for s in last["suites"]))
 
     def test_online_mind2web_scorer_registered(self):
         suite = run_suite("online-mind2web")
         preflight = [s for s in suite["steps"] if s["name"] == "official_scorer_preflight"][0]
         self.assertTrue(preflight["detail"]["script_exists"])
         self.assertEqual(preflight["detail"]["judge_model"], "gpt-6-luna")
+        self.assertEqual(suite["outcome"], "local_scenarios_executed")
+        local_step = [s for s in suite["steps"] if s["name"] == "local_reference_replay"][0]
+        self.assertEqual(local_step["status"], "passed")
+        self.assertEqual(local_step["detail"]["passed"], 158)
+        self.assertFalse(local_step["detail"]["official"])
+
+    def test_mind2web2_local_subset_track(self):
+        suite = run_suite("mind2web2")
+        self.assertEqual(suite["outcome"], "local_subset_target_met")
+        local_step = [s for s in suite["steps"] if s["name"] == "local_calibrated_dev4"][0]
+        self.assertEqual(local_step["status"], "passed")
+        self.assertEqual(local_step["detail"]["metrics"]["pass3"], 1.0)
 
 
 class TestLeaderboard(unittest.TestCase):

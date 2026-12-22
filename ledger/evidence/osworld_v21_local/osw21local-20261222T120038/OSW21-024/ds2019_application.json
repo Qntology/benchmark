@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "division": "Computer Science",
+    "education_level": "Bachelor",
+    "birth_city": "Busan",
+    "birth_country": "Korea",
+    "citizenship": "Korea",
+    "residency": "Korea",
+    "visit_purpose": "J-1 Study",
+    "visa_type": "J-1",
+    "occupation": "Student",
+    "sevis_transfer": false,
+    "change_of_level": false,
+    "dependents": false
+  },
+  "funding": {
+    "personal_funds_usd": 18000,
+    "other_funds_usd": 0
+  },
+  "completion": {
+    "learning_module_completed": true,
+    "signed": true,
+    "delivery_status": "digital"
+  },
+  "uploads": {
+    "admission_letter": "d6d73a87323c4197c111652fe2b4c620f67f8837af43938ad265248a4910105c",
+    "passport": "587a207ba99066740f0ebfe495f39e06f71eb577af941b7c7a3e0d8888791bc8",
+    "deposit_certificate": "4ca0298252b499787cbd29db064fa62a8f146cc5c5ece620a0dd0492f1157637"
+  },
+  "submitted": true
+}

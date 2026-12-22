@@ -102,10 +102,32 @@ run_official_scorer("mind2web2", agent_name="pd_local", task_id="ad_patent")
 - `.venv` + requirements 설치 완료, `src/run.py --help` OK (2026-12-21).
 - `python -m benchloop leaderboard`로 1위 타깃(75.3, MolmoWeb2) 대비 gap 확인.
 
+### 로컬 reference replay (2026-12-22, official:false)
+
+```powershell
+$env:PYTHONPATH = "src"
+python scripts\run_online_mind2web_local_scenarios.py
+```
+
+- reviewed 158개 공개 Mind2Web reference action sequence를 로컬 web state에서
+  실행 → **158/158 passed**, `omwlocal-20261222T120812`.
+- 상세 `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+
 ## 4. OSWorld v2.1 — 공식
 
 - gated task class(`xlangai/osworld_v2_tasks`) + VM 필요 → no-VM 결정에 따라 미실행.
 - 공개 task hash/ID 108개만 catalog에 있음.
+
+### 로컬 공개 showcase 시나리오 (2026-12-22, official:false)
+
+```powershell
+$env:PYTHONPATH = "src"
+python scripts\run_osworld_v21_local_scenarios.py
+```
+
+- 공개 showcase 8과제 + 108 task hash manifest 무결성 → **9/9 passed**,
+  `osw21local-20261222T120038`.
+- 상세 `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 
 ## 5. loop card 자동 작성
 

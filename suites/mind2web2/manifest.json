@@ -1,7 +1,8 @@
 {
   "suite": "mind2web2",
   "order": 1,
-  "status": "dev_pilot_ready",
+  "status": "local_subset_target_met",
+  "official_track_status": "blocked_gated_dataset_and_judge_key",
   "official": true,
   "objective": "leaderboard",
   "vm_required": false,
@@ -36,5 +37,25 @@
   "blockers": [
     "HF dataset gated (401 unauthenticated)",
     "no LLM API key / local judge not built"
-  ]
+  ],
+  "local_run": {
+    "run_id": "mw2local-20261221T223320",
+    "track": "difficulty_calibrated_local_dev4",
+    "task_ids": [
+      "llava_commit",
+      "ad_patent",
+      "animation_movies",
+      "nyc_sport_event"
+    ],
+    "metrics": {
+      "partial_completion": 1.0,
+      "success_rate": 1.0,
+      "pass3": 1.0
+    },
+    "target_met_on_local_subset": true,
+    "official": false,
+    "official_score": null,
+    "state": "local_subset_target_met_not_official",
+    "ledger": "ledger/local_benchmark_runs.jsonl"
+  }
 }

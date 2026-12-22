@@ -189,7 +189,8 @@ python scripts/run_leaderboard_loops.py --show-last
   (Brave/Google 검색)로 진행했다. 기록: `ledger/leaderboard_rechecks.jsonl`.
 - 데이터셋 검수 `datasetreview-20261221T221400`: Mind2Web2 dev-4 rubric
   복잡도 검수 7/7 · Online-Mind2Web 173 라벨 → 15개 semantic mismatch 제외
-  reviewed 158 · OSWorld/Minecraft는 로컬 task slice 없음.
+  reviewed 158 · OSWorld/Minecraft는 당시 로컬 task slice 없음
+  (후속 로컬 시나리오는 §9 Minecraft, §10 OSWorld v2.1 참조).
   `docs/DATASET_REVIEW_2026-12-22.md`.
 - 로컬 실행 `mw2local-20261221T223320`: 난이도 보정 public dev-4에서
   conversation judge로 **partial 1.0 · success 1.0 · pass3 1.0**
@@ -220,3 +221,19 @@ python scripts/run_leaderboard_loops.py --show-last
   blocked_reason `official CUA-bench Game Minecraft trial + native grader not run`.
   `python -m benchloop leaderboard`: minecraft target=30.0, leader=Claude Opus 5.5,
   our_best=null, state=no_official_score (공식 점수는 여전히 없음).
+
+## 10. 2026-12-22(3차) Online-Mind2Web · OSWorld v2.1 로컬 시나리오 통과
+
+- Online-Mind2Web: 공개 Mind2Web `test.zip`의 reviewed 158개 reference action
+  sequence를 로컬 web state에서 replay → **158/158 passed**
+  (`omwlocal-20261222T120812`). `official:false`, `official_score:null`,
+  `trajectory_mode:public_reference_replay`. 라이브 웹·WebJudge 아님.
+  `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+- OSWorld v2.1: 공개 showcase 8과제 + 108 task hash manifest 무결성 →
+  **9/9 passed** (`osw21local-20261222T120038`). `official:false`,
+  `official_score:null`. VM/gated task 아님.
+  `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+- procedure `benchproc-20261222T120828`: 다섯 suite 모두 로컬 실행 outcome
+  (`local_subset_target_met` / `local_scenarios_executed` / `executed` /
+  `local_sim_executed`). 공식 `leaderboard`의 `our_best`는 여전히 4 suite
+  모두 null이다.

@@ -1,12 +1,12 @@
 {
   "suite": "osworld-local",
   "order": 3,
-  "status": "partially_executed",
+  "status": "local_scenarios_passed",
   "official": false,
   "objective": "unofficial_local_scenario",
   "scoring_mode": "internal_scenario",
   "vm_required": false,
   "host_os": "Windows 11",
   "seed": "premium-discount/apps/core/tests/e2e",
-  "notes": "OSWorld 2.1 공식 task/VM/evaluator를 쓰지 않는 비공식 로컬 시나리오 벤치마크. premium-discount application logic e2e 흐름을 OSWorld 스타일 task로 재구성한다. 2026-12-21: OSWL-01 passed (run_id oswl01-20261221T170303, 17 checks, score 1.0), 1/7."
+  "notes": "OSWorld 2.1 공식 task/VM/evaluator를 쓰지 않는 비공식 로컬 시나리오 벤치마크. premium-discount application logic e2e 흐름을 OSWorld 스타일 task로 재구성한다. 2026-12-22: OSWL-01..07 = 7/7 passed (internal_scenario, official:false), latest OSWL-07 run_id oswl07-20261222T112238."
 }

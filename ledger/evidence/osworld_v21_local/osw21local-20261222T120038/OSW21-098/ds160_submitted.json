@@ -1,0 +1,33 @@
+{
+  "submitted": true,
+  "fields": {
+    "surname": "Researcher",
+    "given_name": "Alex",
+    "passport_number": "M12345678",
+    "passport_country": "Korea",
+    "birth_date": "2000-01-02",
+    "birth_city": "Busan",
+    "nationality": "Korea",
+    "purpose": "F-1 Study",
+    "arrival_date": "2027-08-20",
+    "address_us": "123 College Ave, Boston, MA",
+    "phone": "+1-617-555-0100",
+    "email": "alex@example.org",
+    "contact_us_name": "Jane Advisor",
+    "contact_us_phone": "+1-617-555-0101",
+    "father_name": "Min Researcher",
+    "mother_name": "Soo Researcher",
+    "spouse_name": "N/A",
+    "occupation": "Student",
+    "employer": "N/A",
+    "education_level": "Bachelor",
+    "school_name": "Busan University",
+    "sevis_id": "N0012345678",
+    "previous_visa": "None",
+    "additional_contact": "Kim Friend",
+    "emergency_contact": "Min Researcher",
+    "emergency_phone": "+82-10-1234-5678",
+    "social_media": "@alex_research"
+  },
+  "form_views": 1
+}

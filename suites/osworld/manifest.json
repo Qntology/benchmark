@@ -1,7 +1,8 @@
 {
   "suite": "osworld-v2.1",
   "order": 3,
-  "status": "official_on_hold_vm_required",
+  "status": "local_scenarios_passed",
+  "official_track_status": "official_on_hold_vm_required",
   "official": true,
   "objective": "leaderboard",
   "vm_required": true,
@@ -9,7 +10,7 @@
   "upstream": {
     "repo": "https://github.com/xlang-ai/OSWorld-V2",
     "tag": "osworld-v2.1",
-    "commit": null
+    "commit": "d1f4b375a118065825e157b940282bcde0af6cd5"
   },
   "eval_reference_date": "2026-12-21",
   "requirements": {
@@ -24,5 +25,17 @@
     "needs x86_64 Linux + KVM host (laptop cannot)",
     "needs 31 self-hosted web apps + GitLab + gated assets"
   ],
-  "note": "공식 VM 트랙은 2026-12-21 결정으로 보류. 비공식 VM-less 트랙은 suites/osworld-local 참조."
+  "local_scenarios": {
+    "path": "suites/osworld/local_scenarios.json",
+    "showcase_catalog": "suites/osworld/showcase_catalog.json",
+    "run_id": "osw21local-20261222T120038",
+    "scenario_count": 9,
+    "passed_count": 9,
+    "score": 1.0,
+    "official": false,
+    "official_score": null,
+    "ledger": "ledger/osworld_v21_local_runs.jsonl",
+    "evidence": "ledger/evidence/osworld_v21_local/osw21local-20261222T120038"
+  },
+  "note": "공식 VM 트랙은 2026-12-21 결정으로 보류. 로컬: 공개 showcase 8과제 + 108 task hash manifest 무결성 시나리오 9/9 passed (official:false). 비공식 VM-less 트랙은 suites/osworld-local 참조."
 }

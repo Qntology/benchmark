@@ -13,7 +13,10 @@
     `oswl07-20261222T112238` passed (11 checks, Tauri window IPC) → **OSWorld-local 7/7**.
     `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
 - `procedure_runs.jsonl` — suite별 순차 절차 실행 기록
-  (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261221T181227` 최신).
+  (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261222T120828` 최신:
+  mind2web2 `local_subset_target_met` · online-mind2web
+  `local_scenarios_executed` · osworld-v2.1 `local_scenarios_executed` ·
+  osworld-local `executed` · minecraft `local_sim_executed`).
 - `nn_test_runs.jsonl` — N:N 소유 cargo/validator 실행 기록 (CNN 8 · CL-SD 42 ·
   CN3+CL-OVF · LV-VNN 18 PASS; SD-NN selfcheck FAIL 1 known gap).
 - `leaderboard_loops.jsonl` — 1위 타깃 순차 루프 레코드 4개 (`LB-01-mind2web2` … `LB-04-minecraft`).
@@ -59,6 +62,17 @@
   (`mw2local-20261221T223320`): conversation judge 4/4 pass,
   partial/success/pass3 = 1.0 vs #1 target 0.60/0.305/0.454.
   `state: local_subset_target_met_not_official`, `official_score:null`.
+- `online_mind2web_local_runs.jsonl` — **로컬** 공개 Mind2Web reference
+  trajectory replay (`omwlocal-20261222T120812`): reviewed 158/158 passed,
+  score 1.0, `official:false`, `official_score:null`,
+  `trajectory_mode:public_reference_replay`.
+  시나리오 정의 `suites/online-mind2web/local_scenarios.json`,
+  원본 action `suites/online-mind2web/reference_trajectories.json`.
+- `osworld_v21_local_runs.jsonl` — **로컬** OSWorld v2.1 공개 showcase/task
+  manifest 시나리오 (`osw21local-20261222T120038`): 9/9 passed, score 1.0,
+  `official:false`, `official_score:null`.
+  시나리오 정의 `suites/osworld/local_scenarios.json`,
+  evidence `evidence/osworld_v21_local/<run_id>/`.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

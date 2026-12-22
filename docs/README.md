@@ -31,6 +31,8 @@
 | `OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` | OSWorld-local OSWL-02/03 실행 — offline queue·reconnect flush, local/merged search ordering (internal_scenario) |
 | `OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` | OSWorld-local OSWL-04/05/06 실행 — QR login session, missing model guidance, Chromium UI submit flow |
 | `OSWORLD_LOCAL_OSWL_07_2026-12-22.md` | OSWorld-local OSWL-07 — Tauri WebView2 CDP: window IPC·command round trip·session restore |
+| `ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md` | Online-Mind2Web 공개 reference trajectory 158개 로컬 replay — 158/158 passed (공식 아님) |
+| `OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md` | OSWorld v2.1 공개 showcase 8과제 + task hash manifest 로컬 시나리오 9/9 passed (공식 아님) |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

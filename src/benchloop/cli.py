@@ -232,7 +232,11 @@ def main(argv: list[str] | None = None) -> int:
                 print("no procedure runs yet: python -m benchloop procedure --run")
                 return 1
             record = runs[-1]
-        print(f"run_id={record['run_id']} order={','.join(record['order'])} nn_registry_ok={record['nn_registry_ok']}")
+        print(
+            f"run_id={record['run_id']} order={','.join(record['order'])} "
+            f"nn_registry_ok={record['nn_registry_ok']} "
+            f"all_local_tracks_passed={record.get('all_local_tracks_passed')}"
+        )
         for suite in record["suites"]:
             reason = suite.get("blocked_reason") or ""
             print(f"  {suite['suite']:<16} outcome={suite['outcome']:<12} {reason}")

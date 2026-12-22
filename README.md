@@ -34,7 +34,7 @@
 
 즉, "내부 채점 제거"로 줄어드는 것은 LLM 심판 호출·내부 Rust 테스트 정도이고 **VM/브라우저 롤아웃 비용은 그대로**다. 공식 scorer도 Mind2Web 2·Online-Mind2Web은 LLM 심판을 쓴다.
 
-## 현재 상태 (2026-12-21, Windows host)
+## 현재 상태 (2026-12-22, Windows host)
 
 - Windows 11, 12 logical CPU, 7.3GB RAM, RTX 3050 Laptop 4GB.
 - Python 3.14.6, uv 0.13.15, Node v24.18.0, cargo 1.97.1.
@@ -46,10 +46,12 @@
 - LLM API 키 없음. (자체 런타임 검토는 `docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md` 참조.)
 - OSWorld-local **7/7 passed** — OSWL-01 `oswl01-20261221T170303` (17) · OSWL-02 `oswl02-20261222T102106` (11) · OSWL-03 `oswl03-20261222T102252` (21) · OSWL-04 `oswl04-20261222T105242` (17) · OSWL-05 `oswl05-20261222T105502` (8) · OSWL-06 `oswl06-20261222T110118` (6) · OSWL-07 `oswl07-20261222T112238` (11) — internal_scenario (official:false).
   `ledger/loop_cards.jsonl` `OSWL-01-L01` promoted. 상세 `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
-- 순차 절차 실행 `benchproc-20261221T181227`: mind2web2 blocked(OPENAI_API_KEY 없음) →
-  online-mind2web blocked(WebJudge GPT-6 Luna scorer 등록, OPENAI_API_KEY 없음) →
-  osworld-v2.1 blocked(VM/gated) → osworld-local executed → minecraft design_only.
-  상세 `docs/PROCEDURE_RUN_2026-12-21.md`.
+- 순차 절차 실행 `benchproc-20261222T120828`: mind2web2
+  `local_subset_target_met` → online-mind2web `local_scenarios_executed` →
+  osworld-v2.1 `local_scenarios_executed` → osworld-local `executed` →
+  minecraft `local_sim_executed`, **`all_local_tracks_passed=True`**.
+  공식 VM/WebJudge/gated 트랙은 각 suite의 preflight step에 blocked로 남는다.
+  과거 기록 `docs/PROCEDURE_RUN_2026-12-21.md`.
 - 리더보드 1위 타깃: `python -m benchloop leaderboard
 python -m benchloop qualify
 python -m benchloop task-list
@@ -74,7 +76,18 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   procedure `benchproc-20261222T085549`: minecraft outcome `local_sim_executed`.
   **리더보드 타깃 정정**: CUA-bench Game TASK: MINECRAFT #1 **30.00%**
   (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra 3-way tie). 이전 19.17%는 OVERALL(6게임 평균).
-- Online-Mind2Web v2: 실제 브라우저 trajectory 미착수. OSWorld 2.1 공식 VM 트랙은 보류.
+- **Online-Mind2Web 로컬 reference replay 158/158 passed** —
+  `omwlocal-20261222T120812`. 공개 Mind2Web test.zip의 reviewed 158개
+  action sequence를 로컬 web state에서 실행. 라이브 웹·WebJudge 아님
+  (`official:false`, `official_score:null`).
+  `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
+- **OSWorld v2.1 로컬 시나리오 9/9 passed** — `osw21local-20261222T120038`.
+  공개 showcase 8과제 + 108 task hash manifest 무결성. VM/gated task 아님
+  (`official:false`, `official_score:null`).
+  `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+  공식 VM 트랙은 계속 보류.
+- Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
+  각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
 
 ## 구조
 
@@ -98,6 +111,13 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 | OSWorld v2.1 | `suites/osworld/task_catalog.json` | 108 | task_class명·sha256·size·offline 여부(offline 82) |
 | OSWorld v1 legacy | `suites/osworld/legacy_examples_index.json` | 369 | 공개 evaluation_examples JSON 인덱스. **v2.1 task class 아님** |
 | Minecraft | `suites/minecraft/task_catalog.json` | 12 | MC-01..12 (내부 계약, not_claimed) |
+
+로컬 실행 시나리오(공식 task catalog와 별도, `official:false`):
+
+| suite | local scenario | 개수 | 실행 결과 |
+| :--- | :--- | ---: | :--- |
+| Online-Mind2Web | `suites/online-mind2web/local_scenarios.json` | 158 | 공개 reference trajectory replay 158/158 passed |
+| OSWorld v2.1 | `suites/osworld/local_scenarios.json` | 9 | 공개 showcase 8 + task manifest 무결성 9/9 passed |
 
 - OSWorld v2.1의 108개 task class는 공개 GitHub가 아니라 gated HF `xlangai/osworld_v2_tasks`에 있다. 공개 repo에는 task hash manifest와 ID 목록만 있다.
 - Docker/VM은 **환경(VM 이미지·스냅샷)** 이며 task 목록이 아니다. task 정의는 repo/HF dataset에 있다.
@@ -157,6 +177,8 @@ python -m benchloop leaderboard
 python -m benchloop difficulty
 python -m benchloop dataset-review
 python -m benchloop routes osworld-local
+python scripts/run_online_mind2web_local_scenarios.py
+python scripts/run_osworld_v21_local_scenarios.py
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py
 ```

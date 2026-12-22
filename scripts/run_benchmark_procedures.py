@@ -37,7 +37,10 @@ def main() -> int:
         print(json.dumps(record, ensure_ascii=False, indent=2))
         return 0
 
-    print(f"run_id={record['run_id']} nn_registry_ok={record['nn_registry_ok']}")
+    print(
+        f"run_id={record['run_id']} nn_registry_ok={record['nn_registry_ok']} "
+        f"all_local_tracks_passed={record.get('all_local_tracks_passed')}"
+    )
     for suite in record["suites"]:
         reason = suite.get("blocked_reason") or ""
         print(f"  {suite['suite']:<16} order={suite['order']} outcome={suite['outcome']:<12} {reason}")

@@ -1,5 +1,16 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
+> **2026-12-22 (3차) 추가 — 남은 두 suite 로컬 시나리오 통과**:
+> Online-Mind2Web 공개 reference trajectory **158/158 passed**
+> (`omwlocal-20261222T120812`) · OSWorld v2.1 공개 showcase/task manifest
+> **9/9 passed** (`osw21local-20261222T120038`). 둘 다 `official:false`,
+> `official_score:null`. procedure `benchproc-20261222T120828`에서
+> mind2web2 `local_subset_target_met` · online-mind2web
+> `local_scenarios_executed` · osworld-v2.1 `local_scenarios_executed` ·
+> osworld-local `executed` · minecraft `local_sim_executed`.
+> 상세 `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md` ·
+> `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
+>
 > **2026-12-22 (2차) 추가 — Minecraft `minecraft_like` Sim Sandbox 구현**:
 > `louis-vision` `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선 완료.
 > 로컬 api_assisted baseline **13/13 rungs = 100.0%** (seeds 1..30 + 20261222) —
@@ -96,9 +107,12 @@
 
 0. 1위 타깃: `docs/LEADERBOARD_TARGETS.md` §6 — OPENAI_API_KEY + gated dataset 해제 → baseline → 1위.
 1. OSWL-01..07 — **7/7 passed** (2026-12-22; 04..07 추가 — `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
-2. mind2web2 — `OPENAI_API_KEY` + gated dataset (`osunlp/Mind2Web-2`).
-3. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; OPENAI_API_KEY + gated dataset 필요.
-4. osworld-v2.1 — gated task class + VM (no-VM 결정으로 보류).
+2. mind2web2 — 로컬 dev-4 통과. 공식은 `OPENAI_API_KEY` + gated dataset
+   (`osunlp/Mind2Web-2`) 필요.
+3. online-mind2web — **로컬 reference replay 158/158 passed**. 공식은
+   WebJudge GPT-6 Luna + OPENAI_API_KEY + gated dataset 필요.
+4. osworld-v2.1 — **로컬 showcase/manifest 9/9 passed**. 공식은 gated task
+   class + VM (no-VM 결정으로 보류).
 5. minecraft — `sandbox-game` `minecraft_like` 구현·runtime 배선·테스트 완료. 로컬
    api_assisted baseline 13/13 rungs = 100.0% (official:false). **타깃 30.00%로 정정.**
    다음: vision_only/렌더러 block overlay(MC-01..04) · rungs 9..13 · UI 프로파일 선택 ·

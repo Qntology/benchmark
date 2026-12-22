@@ -1,0 +1,97 @@
+{
+  "run_id": "osw21local-20261222T120038",
+  "created_at": "2026-12-22T03:00:38.531321+00:00",
+  "suite": "osworld-v2.1",
+  "official": false,
+  "official_score": null,
+  "scoring_mode": "internal_scenario",
+  "scenario_count": 9,
+  "passed_count": 9,
+  "failed_count": 0,
+  "score": 1.0,
+  "all_passed": true,
+  "evidence_dir": "C:\\Users\\HP\\Documents\\GitHub\\benchmark\\ledger\\evidence\\osworld_v21_local\\osw21local-20261222T120038",
+  "scenarios": [
+    {
+      "scenario_id": "OSW21-000",
+      "showcase_task_id": null,
+      "kind": "task_manifest_integrity",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 7,
+      "checks_total": 7
+    },
+    {
+      "scenario_id": "OSW21-004",
+      "showcase_task_id": "004",
+      "kind": "pptx_section_format",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 7,
+      "checks_total": 7
+    },
+    {
+      "scenario_id": "OSW21-008",
+      "showcase_task_id": "008",
+      "kind": "expense_report",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 6,
+      "checks_total": 6
+    },
+    {
+      "scenario_id": "OSW21-024",
+      "showcase_task_id": "024",
+      "kind": "ds2019_application",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 7,
+      "checks_total": 7
+    },
+    {
+      "scenario_id": "OSW21-035",
+      "showcase_task_id": "035",
+      "kind": "purchase_order_workbook",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5
+    },
+    {
+      "scenario_id": "OSW21-052",
+      "showcase_task_id": "052",
+      "kind": "travel_booking_web",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 6,
+      "checks_total": 6
+    },
+    {
+      "scenario_id": "OSW21-053",
+      "showcase_task_id": "053",
+      "kind": "video_mask",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 4,
+      "checks_total": 4
+    },
+    {
+      "scenario_id": "OSW21-098",
+      "showcase_task_id": "098",
+      "kind": "ds160_web_form",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 7,
+      "checks_total": 7
+    },
+    {
+      "scenario_id": "OSW21-103",
+      "showcase_task_id": "103",
+      "kind": "cad_bracket",
+      "status": "passed",
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5
+    }
+  ]
+}

@@ -35,6 +35,31 @@ python scripts\run_benchmark_procedures.py     # 4+1 suite 순차 precondition �
 - OSWorld-local 실행: `python scripts\run_osworld_local_scenario01.py --device cuda`.
 - 검증: `python -m benchloop nn verify`, `python -m benchloop procedure`.
 
+## 로컬 시나리오 (official:false)
+
+```powershell
+# Online-Mind2Web: reviewed 158 public reference trajectories
+$env:PYTHONPATH = "src"
+python scripts\run_online_mind2web_local_scenarios.py
+
+# OSWorld v2.1: public showcase 8 + task manifest integrity = 9 scenarios
+python scripts\run_osworld_v21_local_scenarios.py
+
+# 공개 showcase metadata 갱신 (네트워크)
+python scripts\build_osworld_v21_showcase_catalog.py
+
+# 공개 Mind2Web reference action 추출 (네트워크, 대용량)
+uv --cache-dir .uvcache run --no-project --with remotezip --with ijson `
+  python scripts\extract_online_mind2web_reference_trajectories.py
+```
+
+- `run_online_mind2web_local_scenarios.py` — 158/158 passed
+  (`omwlocal-20261222T120812`), `ledger/online_mind2web_local_runs.jsonl`.
+- `run_osworld_v21_local_scenarios.py` — 9/9 passed
+  (`osw21local-20261222T120038`), `ledger/osworld_v21_local_runs.jsonl`,
+  evidence `ledger/evidence/osworld_v21_local/<run_id>/`.
+- 둘 다 공식 점수가 아니다. 상세는 각 `docs/*LOCAL_SCENARIOS_2026-12-22.md`.
+
 ## 난이도 보정
 
 ```powershell

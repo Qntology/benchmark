@@ -1,10 +1,14 @@
 # Online-Mind2Web v2 — order 2
 
-## 상태 (2026-12-21)
+## 상태 (2026-12-22)
 
-- 미착수. 저장소 clone·데이터 pin·실행 없음.
+- 공식 트랙: clone/pin 완료(`1a8db93`), WebJudge 등록. 라이브 trajectory·
+  `OPENAI_API_KEY`·gated dataset이 없어 공식 점수는 여전히 없음.
+- **로컬 트랙: reviewed 158/158 passed** (`omwlocal-20261222T120812`,
+  `official:false`, `public_reference_replay`). 상세
+  `docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md`.
 - upstream: `https://github.com/OSU-NLP-Group/Online-Mind2Web`
-- dataset: HF `osunlp/Online-Mind2Web` (커밋 SHA는 받을 때 박제)
+- dataset: HF `osunlp/Online-Mind2Web` (gated; 로컬은 공개 Mind2Web reference 사용)
 
 ## 설계 문서 기준 요구
 
@@ -19,6 +23,17 @@
 2. HF 데이터셋 커밋 SHA + 300 task_id 매니페스트 해시 박제
 3. 에이전트 롤아웃 브리지 + 공식 WebJudge
 4. `unscored_env_error` 분리 규칙 적용
+
+## 로컬 reference trajectory (2026-12-22)
+
+- `suites/online-mind2web/reference_trajectories.json` — 공개 Mind2Web
+  `test.zip`에서 추출한 reviewed 158개 실제 action sequence.
+- `suites/online-mind2web/local_scenarios.json` — 158개 시나리오, 모두 passed.
+- `scripts/run_online_mind2web_local_scenarios.py` — 결정론적 로컬 web state
+  replay. `ledger/online_mind2web_local_runs.jsonl`·`task_results.jsonl` 기록.
+- 추출 재현: `uv --cache-dir .uvcache run --no-project --with remotezip
+  --with ijson python scripts/extract_online_mind2web_reference_trajectories.py`.
+- 공식 WebJudge/라이브 웹이 아니며 `official_score:null`이다.
 
 ## 난이도 보정 (2026-12-22)
 

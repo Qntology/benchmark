@@ -1,11 +1,27 @@
 # OSWorld v2.1 — order 3
 
-## 상태 (2026-12-21)
+## 상태 (2026-12-22)
 
-- 미착수. clone·데이터·실행 없음.
+- 공식 VM 트랙: 보류(`official_on_hold_vm_required`). clone/pin 완료
+  (`d1f4b37`), gated task/asset·KVM 없음.
+- **로컬 트랙: OSW21 9/9 passed** (`osw21local-20261222T120038`,
+  `official:false`) — 공개 showcase 8과제 + 108 task hash manifest 무결성.
+  상세 `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
 - upstream: `https://github.com/xlang-ai/OSWorld-V2` tag `osworld-v2.1`
 - 자체 호스팅: Task-Web/OSWorld-web@osworld-v2.1 (31개 웹앱), GitLab
 - gated: `xlangai/osworld_v2_tasks@osworld-v2.1`, `xlangai/osworld_v2_assets_gated@osworld-v2.1`
+
+## 로컬 시나리오 (2026-12-22)
+
+- `suites/osworld/showcase_catalog.json` — 공개 showcase 8과제의
+  instruction·category·rubric.
+- `suites/osworld/local_scenarios.json` — `OSW21-000` + showcase 8과제,
+  모두 passed.
+- `scripts/run_osworld_v21_local_scenarios.py` — PPTX/XLSX/PDF/DOCX/PNG/AVI/STL
+  로컬 artifact를 만들고 loopback HTTP 앱을 실행한다.
+- `ledger/osworld_v21_local_runs.jsonl` · `task_results.jsonl` ·
+  `ledger/evidence/osworld_v21_local/<run_id>/`.
+- 공식 VM/task class/evaluator를 쓰지 않으며 `official_score:null`이다.
 
 ## 요구 (설계 문서 기준)
 
