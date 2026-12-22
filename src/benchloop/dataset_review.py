@@ -435,7 +435,7 @@ def review_osworld() -> dict[str, Any]:
 
 
 def review_minecraft() -> dict[str, Any]:
-    """Review the design-only Minecraft contract boundary."""
+    """Review the Minecraft contract boundary (internal contract, not a CUA-bench task slice)."""
     profile = load_difficulty_profile()["suites"]["minecraft"]
     checks = [
         _check(
@@ -446,13 +446,13 @@ def review_minecraft() -> dict[str, Any]:
         _check(
             "MC-02",
             profile.get("official_leaderboard") is False,
-            "there is no single official Minecraft leaderboard in this snapshot",
+            "there is no single official Minecraft leaderboard; the Vals AI CUA-bench Game TASK: MINECRAFT tab is the reference view",
         ),
         _check(
             "MC-03",
-            profile["leader_reference"]["name"] == "GPT-6 Astra"
-            and profile["leader_reference"]["score_pct"] == 19.17,
-            "reference leader snapshot is GPT-6 Astra 19.17% (CUA-bench Game)",
+            profile["leader_reference"]["name"] == "Claude Opus 5.5"
+            and profile["leader_reference"]["score_pct"] == 30.0,
+            "reference leader snapshot is Claude Opus 5.5 30.00% (CUA-bench Game TASK: MINECRAFT; 3-way tie, 2026-12-22 corrected)",
         ),
     ]
     return {
@@ -461,12 +461,13 @@ def review_minecraft() -> dict[str, Any]:
         "milestone_steps": profile["milestone_steps"],
         "local_task_count": 0,
         "notes": [
-            "MC-01..12 are internal design_only contracts, not the CUA-bench Game task set.",
+            "MC-01..12 are internal contracts, not the CUA-bench Game task set.",
+            "The louis-vision sandbox-game minecraft_like sim baseline is a LOCAL simulator result (official:false), not an official CUA-bench score.",
             "No official difficulty or score claim can be made from the internal contracts.",
         ],
         "checks": checks,
         "check_summary": _count_passed(checks),
-        "verdict": "design_only_no_local_run",
+        "verdict": "local_sim_baseline_no_official_task_slice",
         "official_leaderboard": False,
         "official_score": None,
     }

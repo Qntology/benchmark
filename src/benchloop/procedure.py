@@ -222,8 +222,26 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
                 planned_owner_tests=24,
             )
         )
-        outcome = "design_only"
-        blocked_reason = "MC-01..12 not_claimed (24 planned owner tests absent)"
+        baseline = (manifest.get("implementation") or {}).get("local_baseline") or {}
+        if baseline:
+            steps.append(
+                _step(
+                    "minecraft_like_local_sim_baseline",
+                    "passed" if baseline.get("all_seeds_reached_8") else "pending",
+                    interface_mode=baseline.get("interface_mode"),
+                    score_pct=baseline.get("score_pct"),
+                    seeds=baseline.get("seeds"),
+                    official=False,
+                    official_score=None,
+                    ledger=baseline.get("ledger"),
+                    note="LOCAL simulator baseline only; not an official CUA-bench Game score",
+                )
+            )
+            outcome = "local_sim_executed"
+            blocked_reason = "official CUA-bench Game Minecraft trial + native grader not run"
+        else:
+            outcome = "design_only"
+            blocked_reason = "MC-01..12 not_claimed (24 planned owner tests absent)"
 
     return {
         "suite": suite,

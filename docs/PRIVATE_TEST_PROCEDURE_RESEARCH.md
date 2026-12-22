@@ -64,8 +64,8 @@
 
 ## 5. Minecraft — 공식 리더보드 없음
 
-- 단일 공식 리더보드가 없다. 참고: CUA-bench Game (Vals AI) 13-step milestone ladder
-  (1위 GPT-6 Astra 19.17%) — task set은 별개.
+- 단일 공식 리더보드가 없다. 참고: CUA-bench Game (Vals AI) TASK: MINECRAFT 13-step
+  milestone ladder (1위 Claude Opus 5.5 30.00%, 3-way tie — 2026-12-22 정정) — task set은 별개.
 - 우리 MC-01..12는 `premium-discount/contracts/benchmark_mc_harness_v1.json` 내부 설계 계약
   (design_only, not_claimed). private test 없음.
 

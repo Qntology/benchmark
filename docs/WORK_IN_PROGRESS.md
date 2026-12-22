@@ -1,5 +1,16 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
+> **2026-12-22 (2차) 추가 — Minecraft `minecraft_like` Sim Sandbox 구현**:
+> `louis-vision` `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선 완료.
+> 로컬 api_assisted baseline **8/13 rungs = 61.54%** (seeds 1..30 + 20261222) —
+> **official:false, official_score:null**. 공식 CUA-bench Game trial 미실행 →
+> 공식 1위 달성 주장 없음.
+> **리더보드 타깃 정정: CUA-bench Game TASK: MINECRAFT #1 30.00%**
+> (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra 3-way tie; 19.17%는 OVERALL 6게임 평균이었음).
+> 상세 `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` ·
+> `ledger/minecraft_local_runs.jsonl` · `ledger/leaderboard_rechecks.jsonl`.
+> procedure `benchproc-20261222T085549` minecraft outcome `local_sim_executed`.
+
 > **2026-12-22 추가**: 데이터셋 검수(`datasetreview-20261221T221400`) →
 > 난이도 보정 public dev-4 로컬 실행(`mw2local-20261221T223320`) 완료.
 > conversation judge 4/4 pass, partial/success/pass3 = 1.0 vs #1 target
@@ -25,7 +36,8 @@
   (Tier 0 air-gap 포함) 전부 PASS.
 - **리더보드 1위 타깃** — `contracts/leaderboard_targets_v1.json`, `python -m benchloop leaderboard`.
   mind2web2 QUEST-35B 0.305 · online-mind2web MolmoWeb2 75.3%(GPT-6 Luna) ·
-  osworld-v2.1 Claude Opus 5 max 44.33%/77.67% · minecraft GPT-6 Astra 19.17%.
+  osworld-v2.1 Claude Opus 5 max 44.33%/77.67% · minecraft ~~GPT-6 Astra 19.17%~~
+  → **30.00% (Claude Opus 5.5, 3-way tie)로 2026-12-22 정정**.
   우리 공식 점수는 아직 없음(no_official_score) — blocked.
 - **Online-Mind2Web WebJudge scorer 등록** — `OSU-NLP-Group/Online-Mind2Web` commit `1a8db93`
   (`C:\Users\HP\bench\Online-Mind2Web`), `src/run.py --mode WebJudge_Online_Mind2Web_eval`,
@@ -87,7 +99,12 @@
 2. mind2web2 — `OPENAI_API_KEY` + gated dataset (`osunlp/Mind2Web-2`).
 3. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; OPENAI_API_KEY + gated dataset 필요.
 4. osworld-v2.1 — gated task class + VM (no-VM 결정으로 보류).
-5. minecraft — MC-01..12 not_claimed (planned owner tests 24개).
+5. minecraft — `sandbox-game` `minecraft_like` 구현·runtime 배선·테스트 완료. 로컬
+   api_assisted baseline 8/13 rungs = 61.54% (official:false). **타깃 30.00%로 정정.**
+   다음: vision_only/렌더러 block overlay(MC-01..04) · rungs 9..13 · UI 프로파일 선택 ·
+   continual-harness 어댑터 → 공식 CUA-bench Game trial · MC-01..12 not_claimed 유지.
+   `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` ·
+   `docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md`.
 6. louis-vision / logis-center adapter binary — 아직 planned.
 
 ## 하지 말 것 / 주의

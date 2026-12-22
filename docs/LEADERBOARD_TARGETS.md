@@ -1,6 +1,8 @@
-# 리더보드 1위 타깃 스냅샷 · 1위 달성 루프 (2026-12-21)
+# 리더보드 1위 타깃 스냅샷 · 1위 달성 루프 (2026-12-21, minecraft 2026-12-22 정정)
 
 > 2026-12-21 조회 스냅샷. 리더보드는 수시로 변한다.
+> **2026-12-22 정정: Minecraft 타깃은 30.00%(3-way tie)다. 19.17%는 CUA-bench Game
+> OVERALL(6게임 평균) 값이었다.** 상세 §2.4·§8.
 > 기계 판독 원본: `contracts/leaderboard_targets_v1.json`.
 > 우리 공식 점수는 `ledger/task_results.jsonl`의 `official:true` 행에서만 읽는다
 > (`python -m benchloop leaderboard`).
@@ -13,7 +15,7 @@
 | mind2web2 | Mind2Web 2 Leaderboard | **QUEST-35B** | Success Rate | **0.305** | 0.28 | 없음 |
 | online-mind2web | Online-Mind2Web — GPT-6 Luna judge | **MolmoWeb2** | Average SR | **75.3%** | 50.3% | 없음 |
 | osworld-v2.1 | OSWorld v2.1 Leaderboard | **Claude Opus 5** (max) | Binary accuracy | **44.33%** | 39.25% | 없음 |
-| minecraft | CUA-bench Game (Vals AI) 13-step ladder | **GPT-6 Astra** | milestone score | **19.17%** | 14.00% | 없음 |
+| minecraft | CUA-bench Game (Vals AI) **TASK: MINECRAFT** 13-step ladder | **Claude Opus 5.5** (3-way tie) | milestone score | **30.00%** | 25.00% (Claude Fable 5.1) | 없음 |
 
 - "우리 공식 점수 없음"은 **0점이 아니다** — 아직 공식 scorer를 돌리지 못한 blocked 상태다.
   `benchloop leaderboard`의 `state`는 모두 `no_official_score`.
@@ -62,16 +64,31 @@
   **공식(verified) 1위는 Claude Opus 5 max**.
 - **타깃 게이트**: binaryAccuracy ≥ 44.33 **그리고** partialScore ≥ 77.67.
 
-### 2.4 Minecraft
+### 2.4 Minecraft — 2026-12-22 정정
 
-- 단일 공식 리더보드는 없다. 설계 문서(`마인크래프트 벤치마크 설계.md` §2.2)의 스냅샷:
-  - **CUA-bench Game (Vals AI)** 13단 마일스톤 사다리(100점): **GPT-6 Astra 19.17%**
-    (2026-10-13) → Claude Opus 5.5 14.00% → Claude Fable 5.1 13.17%.
-  - minecraftbench.com: Claude Opus 5.5(max) 네더 진입 2.0%.
-  - LiveCraft: Claude Opus 5.5 stage 30.3 / 10.8 Lite.
+- 단일 공식 리더보드는 없다. 공개 기준 뷰는 Vals AI **CUA-bench Game**의
+  **TASK: MINECRAFT** 탭이다: `https://www.vals.ai/benchmarks/cua_bench?task=minecraft_nether`
+  (page UPDATED 10/13/2026; 2026-12-22 브라우저 재확인).
+- **#1 = 30.00%** — **Claude Opus 5.5 · Claude Opus 5 · GPT-6 Astra** 3-way tie.
+  다음: Claude Fable 5.1 25.00% → GPT-5.6 Sol 20.00% → Wonder 15.00% ·
+  Muse Spark 1.3 Max 15.00% · Gemini 4 Argon 15.00% → Gemini 3.8 Flash 5.00% (9 systems).
+- **정정**: 2026-12-21 스냅샷의 **19.17%(GPT-6 Astra)는 CUA-bench Game OVERALL
+  accuracy(6게임 평균)** 이었다 — Minecraft 탭이 아니다. 2026-12-22 computer-use
+  브라우저로 TASK: MINECRAFT 탭을 읽어 타깃을 30.00%로 정정했다
+  (`ledger/leaderboard_rechecks.jsonl` correction record ·
+  `ledger/evidence/minecraft_leaderboard_recheck_2026-12-22.md`).
+- 13단 ordered ladder: log, crafting table, wooden pickaxe, cobblestone, stone pickaxe,
+  furnace, iron ore, iron ingot, kill a hostile mob, flint and steel, obsidian, portal,
+  enter the Nether. “Milestones are credited in order: a later rung never pays before
+  the rungs under it.”
+- 참고(비교 불가): minecraftbench.com: Claude Opus 5.5(max) 네더 진입 2.0% ·
+  LiveCraft: Claude Opus 5.5 stage 30.3 / 10.8 Lite.
 - 우리 `MC-01..12`(`contracts/benchmark_mc_harness_v1.json`)는 **내부 하네스 계약**이며
   리더보드 제출용이 아니다. 현재 `not_claimed` / `design_only`.
-- **타깃 게이트(참고)**: CUA-bench 13-step score ≥ 19.17%.
+- **우리 로컬 `minecraft_like` sim baseline** — `louis-vision` `sandbox-game` 크레이트
+  (`official:false`): 8/13 supported rungs = **61.54%**, api_assisted, seeds 1..30 + 20261222
+  (`ledger/minecraft_local_runs.jsonl`). **공식 점수 아님**; 공식 our_best는 여전히 null.
+- **타깃 게이트**: CUA-bench Game TASK: MINECRAFT accuracy ≥ 30.00%.
 
 ## 3. 1위 달성 루프 게이트 규칙
 
@@ -110,11 +127,20 @@
   LE-07/08 → LE-09/10/11/12.
 - 1위 조건: binaryAccuracy ≥ 44.33% + partialScore ≥ 77.67%.
 
-### 4.4 `LB-04-minecraft` — state `no_official_score` (design_only)
-- blocked_by: `MC-01..12 not_claimed` (planned owner tests 24개 없음), continual-harness 환경 어댑터.
-- next_lever: **LE-01** (비전 트랙 MC-01..04 구현 착수).
+### 4.4 `LB-04-minecraft` — state `no_official_score` (local_sim_implemented)
+- blocked_by: 공식 CUA-bench Game Minecraft trial + native grader 미실행,
+  `MC-01..12 not_claimed` (planned owner tests 24개 없음), continual-harness 환경 어댑터(후속).
+- 2026-12-22: `louis-vision` `sandbox-game` 크레이트에 `minecraft_like` 프로파일 구현.
+  블록/아이템/레시피/도구 레지스트리 · 슬롯 인벤토리 · MineBlock/PlaceBlock/Craft/Smelt/Equip ·
+  ordered 13단 마일스톤 상태 오라클(앞 8단 실행형, 9..13 unsupported) · observation/oracle 분리 ·
+  명령어·게임모드 감사 이벤트 · `sandbox-runtime` `RuntimeConfig.profile` + `world_new profile=` +
+  `game_action`/`game_snapshot`/`game_oracle_snapshot`.
+  상세 `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.
+- **로컬 sim baseline**: 8/13 rungs = **61.54%** (api_assisted, seeds 1..30 + 20261222,
+  `ledger/minecraft_local_runs.jsonl`). **official:false** — 공식 점수가 아니다.
+- next_lever: **LE-01** (vision_only 트랙 / 실제 CUA-bench Game trial로 확장).
 - candidate levers: LE-01 → LE-05/06 → LE-08 → LE-10/11.
-- 1위 조건(참고): CUA-bench 13-step score ≥ 19.17%.
+- 1위 조건: CUA-bench Game TASK: MINECRAFT accuracy ≥ 30.00% (3-way tie).
 
 ## 5. 이번 턴(2026-12-21) 실제로 진행한 것
 
@@ -156,7 +182,8 @@ python scripts/run_leaderboard_loops.py --show-last
   (partial 0.60은 Tencent Youtu, pass3 0.454는 QUEST-35B) ·
   Online-Mind2Web GPT-6 Luna **MolmoWeb2 75.3** (85.0/76.6/63.3) ·
   OSWorld v2.1 **Claude Opus 5 max 44.33/77.67** · Minecraft 참고
-  **GPT-6 Astra 19.17**. 네 suite 모두 2026-12-21 스냅샷과 일치.
+  **GPT-6 Astra 19.17** ← **이 값은 OVERALL(6게임 평균)이었다. 2026-12-22 §9에서
+  30.00%로 정정.**
 - `web_search` API가 401로 실패해 라이브 확인은 `web_fetch`와 컴퓨터 유즈
   (Brave/Google 검색)로 진행했다. 기록: `ledger/leaderboard_rechecks.jsonl`.
 - 데이터셋 검수 `datasetreview-20261221T221400`: Mind2Web2 dev-4 rubric
@@ -171,3 +198,24 @@ python scripts/run_leaderboard_loops.py --show-last
   `docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md`.
 - 공식 점수 상태는 바뀌지 않았다: `python -m benchloop leaderboard`의
   `our_best`는 4 suite 모두 `null`, state는 `no_official_score`.
+
+## 9. 2026-12-22(2차) Minecraft 타깃 정정 · minecraft_like sim 구현
+
+- `web_search` 401 → 컴퓨터 유즈 브라우저(Brave → Google → vals.ai)로
+  CUA-bench Game 페이지 재확인. **TASK: MINECRAFT** 탭(9 systems):
+  **Claude Opus 5.5 30.00% · Claude Opus 5 30.00% · GPT-6 Astra 30.00%** (3-way tie) →
+  Claude Fable 5.1 25.00% → GPT-5.6 Sol 20.00% → Wonder/Muse Spark 1.3 Max/Gemini 4 Argon 15.00%
+  → Gemini 3.8 Flash 5.00%.
+- 기본 **TASK: OVERALL** 뷰의 #1 19.17%(GPT-6 Astra)는 6게임 평균이었다. 2026-12-21
+  스냅샷은 이 OVERALL 값을 Minecraft 타깃으로 잘못 기록했다 → **타깃 30.00%로 정정**
+  (`contracts/leaderboard_targets_v1.json` `snapshot_correction`,
+  `ledger/leaderboard_rechecks.jsonl`, `ledger/evidence/minecraft_leaderboard_recheck_2026-12-22.md`).
+- `louis-vision` `sandbox-game` + `sandbox-runtime`에 `minecraft_like` Sim Sandbox
+  프로파일 구현·배선·테스트 완료. 로컬 baseline 8/13 rungs = **61.54%**
+  (api_assisted, seeds 1..30 + 20261222; `ledger/minecraft_local_runs.jsonl`).
+  **official:false, official_score:null** — 공식 CUA-bench Game 점수가 아니다.
+  `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.
+- procedure 재실행 `benchproc-20261222T085549`: minecraft outcome `local_sim_executed`,
+  blocked_reason `official CUA-bench Game Minecraft trial + native grader not run`.
+  `python -m benchloop leaderboard`: minecraft target=30.0, leader=Claude Opus 5.5,
+  our_best=null, state=no_official_score (공식 점수는 여전히 없음).

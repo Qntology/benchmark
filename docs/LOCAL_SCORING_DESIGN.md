@@ -43,7 +43,7 @@ qualified = true  ⇔  gate 통과
   - mind2web2 `success_rate` 30.5 (=0.305×100)
   - online-mind2web `average_sr` 75.3 (GPT-6 Luna judge)
   - osworld-v2.1 44.33(`binaryAccuracy`)·77.67(`partialScore`) 중 **엄격한 쪽 77.67**
-  - minecraft `milestone_score_pct` 19.17 (CUA-bench Game)
+  - minecraft `milestone_score_pct` 30.00 (CUA-bench Game TASK: MINECRAFT, 3-way tie; 2026-12-22 정정 — 이전 19.17은 OVERALL 6게임 평균)
 - `official_blockers`는 점수에 넣지 않고 별도 기록한다. `official_score: null`,
   `official_leaderboard: false`.
 
@@ -90,7 +90,7 @@ official_blockers: `OPENAI_API_KEY`, gated dataset.
 → 5/5, local_score **100.0**, qualified **true**.
 official_blockers: gated task classes, VM. (capability_route 0/108 expected_gap은 gated이라 점수에서 제외.)
 
-### minecraft — target 19.17
+### minecraft — target 30.00 (2026-12-22 정정)
 | id | 체크 | 증거 |
 | :--- | :--- | :--- |
 | MC-Q1 | manifest valid | procedure step |
@@ -101,7 +101,7 @@ official_blockers: gated task classes, VM. (capability_route 0/108 expected_gap�
 | MC-Q6 | CNN PASS (evaluation track basis) | nn_test_runs |
 
 → 6/6, local_score **100.0**, qualified **true**.
-official_blockers: MC-01..12 not_claimed, 환경 어댑터.
+official_blockers: 공식 CUA-bench Game Minecraft trial/native grader 미실행, MC-01..12 not_claimed, continual-harness 환경 어댑터(후속). (`sandbox-game` minecraft_like sim은 구현됨 — local only)
 
 ## 4. 실행 결과 (`localqual-20261221T183808`)
 
@@ -110,7 +110,7 @@ official_blockers: MC-01..12 not_claimed, 환경 어댑터.
 | 1 | mind2web2 | 100.0 | 30.5 | ✅ | 8/8 |
 | 2 | online-mind2web | 100.0 | 75.3 | ✅ | 7/7 |
 | 3 | osworld-v2.1 | 100.0 | 77.67 | ✅ | 5/5 |
-| 4 | minecraft | 100.0 | 19.17 | ✅ | 6/6 |
+| 4 | minecraft | 100.0 | 30.00 | ✅ | 6/6 |
 
 - `ledger/local_qualifications.jsonl`: 4 records, `loop_id` = `LQ-01-mind2web2` …
   `LQ-04-minecraft`, `official_leaderboard:false`, `official_score:null`.

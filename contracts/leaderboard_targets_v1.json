@@ -1,7 +1,7 @@
 {
   "schema": "benchmark_leaderboard_targets_v1",
-  "reviewed_at": "2026-12-21",
-  "note": "2026-12-21에 공개 리더보드에서 조회한 1위 스냅샷. target = 리더보드 기본 뷰의 1위(비-인간) 점수. 우리 공식 점수는 여기 저장하지 않고 ledger/task_results.jsonl에서 읽는다 (python -m benchloop leaderboard).",
+  "reviewed_at": "2026-12-22",
+  "note": "2026-12-21에 공개 리더보드에서 조회한 1위 스냅샷. 2026-12-22 minecraft 타깃 정정: CUA-bench Game OVERALL(6게임 평균) 19.17%가 아니라 TASK: MINECRAFT 탭 1위 30.00%가 Minecraft 리더보드 타깃이다. target = 리더보드 기본 뷰의 1위(비-인간) 점수. 우리 공식 점수는 여기 저장하지 않고 ledger/task_results.jsonl에서 읽는다 (python -m benchloop leaderboard).",
   "suites": {
     "mind2web2": {
       "leaderboard_url": "https://osu-nlp-group.github.io/Mind2Web-2/#leaderboard",
@@ -98,26 +98,39 @@
       "blocked_by": ["gated task classes xlangai/osworld_v2_tasks", "OSWorld v2.1 VM (no-VM 결정으로 공식 트랙 보류)"]
     },
     "minecraft": {
-      "leaderboard_url": null,
-      "source": "docs/마인크래프트 벤치마크 설계.md §2.2 (2026-12-21 스냅샷)",
-      "retrieved_at": "2026-12-21",
-      "scope": "CUA-bench Game (Vals AI) Minecraft 13-step milestone ladder, 100점 배점",
+      "leaderboard_url": "https://www.vals.ai/benchmarks/cua_bench?task=minecraft_nether",
+      "source": "Vals AI CUA-bench Game leaderboard — TASK: MINECRAFT tab (page UPDATED 10/13/2026; read live 2026-12-22 via computer-use browser)",
+      "retrieved_at": "2026-12-22",
+      "scope": "CUA-bench Game (Vals AI), TASK: MINECRAFT view — 13-rung ordered milestone ladder, 100점; 9 systems",
       "primary_metric": "milestone_score_pct",
-      "primary_metric_label": "CUA-bench Game Minecraft milestone score",
+      "primary_metric_label": "CUA-bench Game Minecraft task accuracy",
       "metric_unit": "percent",
       "metric_direction": "higher_is_better",
-      "leader": {"name": "GPT-6 Astra", "value": 19.17, "date": "2026-10-13"},
-      "top3_by_primary_metric": [
-        {"name": "GPT-6 Astra", "value": 19.17, "date": "2026-10-13"},
-        {"name": "Claude Opus 5.5", "value": 14.0},
-        {"name": "Claude Fable 5.1", "value": 13.17}
+      "leader": {"name": "Claude Opus 5.5", "value": 30.0, "date": "2026-10-13", "tied_with": ["Claude Opus 5", "GPT-6 Astra"]},
+      "top_by_primary_metric": [
+        {"rank": 1, "name": "Claude Opus 5.5", "value": 30.0},
+        {"rank": 2, "name": "Claude Opus 5", "value": 30.0},
+        {"rank": 3, "name": "GPT-6 Astra", "value": 30.0},
+        {"rank": 4, "name": "Claude Fable 5.1", "value": 25.0},
+        {"rank": 5, "name": "GPT-5.6 Sol", "value": 20.0},
+        {"rank": 6, "name": "Wonder", "value": 15.0},
+        {"rank": 7, "name": "Muse Spark 1.3 Max", "value": 15.0},
+        {"rank": 8, "name": "Gemini 4 Argon", "value": 15.0},
+        {"rank": 9, "name": "Gemini 3.8 Flash", "value": 5.0}
       ],
       "other_references": [
         {"suite": "minecraftbench.com", "leader": "Claude Opus 5.5 (max)", "metric": "네더 진입", "value": 2.0},
         {"suite": "LiveCraft", "leader": "Claude Opus 5.5", "metric": "stage mean / 10.8 Lite", "value": 30.3}
       ],
-      "notes": "단일 공식 리더보드는 없다. 우리 MC-01..12(contracts/benchmark_mc_harness_v1.json)는 내부 하네스 계약이며 리더보드 제출용이 아니다. 현재 design_only / not_claimed.",
-      "blocked_by": ["MC-01..12 not_claimed (planned owner tests 24개 없음)", "continual-harness 환경 어댑터"]
+      "snapshot_correction": {
+        "previous_value": 19.17,
+        "previous_leader": "GPT-6 Astra",
+        "what_was_wrong": "19.17 was the CUA-bench Game OVERALL accuracy (mean of six games) from the default OVERALL view, not the Minecraft task score. The TASK: MINECRAFT view shows #1 = 30.00% (three-way tie).",
+        "corrected_at": "2026-12-22",
+        "evidence": "ledger/leaderboard_rechecks.jsonl (2026-12-22 minecraft correction record)"
+      },
+      "notes": "Vals AI CUA-bench Game TASK: MINECRAFT tab (2026-12-22 recheck): #1 30.00%, three-way tie Claude Opus 5.5 / Claude Opus 5 / GPT-6 Astra. The earlier 19.17 was the six-game OVERALL mean and is superseded. Our local sandbox-game minecraft_like sim baseline reaches 8/13 rungs (61.54%, api_assisted) — a LOCAL sim result, official:false. MC-01..12 are internal harness contracts, not the CUA-bench task set.",
+      "blocked_by": ["official CUA-bench Game Minecraft trial + official native grader not run (no real Minecraft harness here)", "MC-01..12 not_claimed (24 planned owner tests absent) — internal contract, not a leaderboard score", "continual-harness environment adapter (follow-up)"]
     }
   }
 }

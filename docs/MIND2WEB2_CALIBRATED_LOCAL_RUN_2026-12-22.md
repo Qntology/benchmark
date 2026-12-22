@@ -35,8 +35,10 @@ leaderboard 순위·제출 결과가 아니다.
   골랐다 (mean 52.25 nodes / 33.5 leaves / depth 3.75 vs official 50/34/4).
 - 우리는 그 4과제의 **공개 task description만 보고** 답안을 만들고, 공개
   official eval script의 rubric tree로 채점했다.
-- 검색: `web_search` API가 HTTP 401로 실패해 **컴퓨터 유즈(Brave)의 Google
-  검색**과 `web_fetch`를 사용했다 (사용자 지시).
+- 검색·리서치: 벤치마크 개선을 위한 AI 개발 중 `web_search` API가 HTTP 401로
+  막혀, 운영 원칙에 따라 **컴퓨터 유즈(Brave)의 Google 검색**과 `web_fetch`를
+  사용했다. 특히 `animation_movies`의 IMDb·Rotten Tomatoes·Wikipedia 검색은
+  벤치마크 자료 수집이 아니라 **해당 Mind2Web 2 문제를 실제로 푸는 과정**이었다.
 - 답안 작성자는 이 대화의 DeepSeek Harness assistant이며, 공개 rubric을
   열람한 상태다. 따라서 **blind agent 평가가 아니다**. 공식 Agent-as-a-Judge
   (LLM API) 대신 이 대화가 심판하는 local proxy다.

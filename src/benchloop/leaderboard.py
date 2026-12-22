@@ -70,7 +70,8 @@ def target_value_100(suite: str) -> float:
     - mind2web2 success_rate 0.305 -> 30.5
     - online-mind2web average_sr 75.3 -> 75.3
     - osworld-v2.1: strictest of binaryAccuracy 44.33 and partialScore 77.67 -> 77.67
-    - minecraft milestone_score_pct 19.17 -> 19.17
+    - minecraft milestone_score_pct 30.00 -> 30.00 (CUA-bench Game TASK: MINECRAFT tab;
+      the earlier 19.17 was the six-game OVERALL mean and was corrected 2026-12-22)
     """
     target = load_targets()["suites"][suite]
     leader = target["leader"]

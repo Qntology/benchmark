@@ -16,15 +16,18 @@
 | `NN_TEST_SCENARIOS.md` | 3개 프로젝트 N:N 테스트 시나리오 전수 인벤토리 (2026-12-21) |
 | `NN_BENCHMARK_PROCEDURE_MAP.md` | N:N 시나리오 → suite별 벤치마크 절차 대입 |
 | `PROCEDURE_RUN_2026-12-21.md` | 순차 절차 실행 기록 (OSWL-01 passed, 나머지 blocked/design_only) |
-| `LEADERBOARD_TARGETS.md` | 리더보드 1위 타깃 스냅샷(Mind2Web2/OMW/OSWorld v2.1/Minecraft)과 1위 달성 루프 |
+| `LEADERBOARD_TARGETS.md` | 리더보드 1위 타깃 스냅샷(Mind2Web2/OMW/OSWorld v2.1/Minecraft)과 1위 달성 루프 — **Minecraft 타깃 30.00%로 정정 (2026-12-22)** |
 | `LOCAL_SCORING_DESIGN.md` | Local Leaderboard Qualification — 로컬 채점 설계 (공식 점수 아님) |
 | `OFFICIAL_TASK_LIST_COVERAGE.md` | 공식 task 430개 전수 대입 — task-level 커버리지·차단 사유 |
 | `LOCAL_DETERMINISTIC_SCORING.md` | AI API 없이 공식 task 430개 deterministic 체크포인트 채점 (공식 아님) |
-| `CONVERSATION_JUDGE_PROTOCOL.md` | LLM 판단을 이 대화에서 하는 공식 rubric 판정 프로토콜 |
+| `CONVERSATION_JUDGE_PROTOCOL.md` | 이 대화에서 수행하는 LLM judge 프로토콜과 막힐 때 컴퓨터 유즈 브라우저 검색을 사용하는 리서치 원칙 |
 | `PRIVATE_TEST_PROCEDURE_RESEARCH.md` | private test 생성 절차 리서치 — 공식 private test는 우리가 만들 수 없음 |
 | `LOCAL_DIFFICULTY_CALIBRATION.md` | 공식 난이도 분포를 로컬 subset·가중 replay에 반영한 보정 결과 |
 | `DATASET_REVIEW_2026-12-22.md` | 실행 전 데이터셋 검수 — Mind2Web2 dev-4, Online-Mind2Web 173→158 라벨, OSWorld/MC 경계 |
 | `MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md` | 난이도 보정 public dev-4 로컬 실행 — conversation judge 4/4 pass (공식 아님) |
+| `MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md` | Rust Minecraft MIT/Apache 라이선스 조사와 louis-vision sim 복제·확장 경로 비교 |
+| `MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md` | `sandbox-game` 크레이트와 `minecraft_like` 프로파일 확장 설계 논의안 (구현 전) |
+| `MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` | `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 8/13 baseline, 리더보드 타깃 30.00% 정정 |
 | `WORK_IN_PROGRESS.md` | 현재 진행 상태와 다음 작업 |
 | `VALIDATION_RUNBOOK.md` | suite별 검증 순서·명령 |
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |

@@ -36,7 +36,18 @@
 - `leaderboard_rechecks.jsonl` — 2026-12-22 라이브 1위 재확인
   (`lbrecheck-20261221T221543`): Mind2Web2 QUEST-35B 0.305 ·
   Online-Mind2Web MolmoWeb2 75.3 · OSWorld v2.1 Claude Opus 5 max 44.33/77.67 ·
-  Minecraft GPT-6 Astra 19.17. 스냅샷과 모두 일치.
+  Minecraft GPT-6 Astra 19.17 ← OVERALL 값이었음.
+  + `lbrecheck-20261222-minecraft-correction` (2026-12-22, computer-use 브라우저):
+  CUA-bench Game **TASK: MINECRAFT** #1 **30.00%** (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra
+  3-way tie). 근거 `evidence/minecraft_leaderboard_recheck_2026-12-22.md`.
+- `minecraft_local_runs.jsonl` — **LOCAL** `minecraft_like` sim baseline
+  (`mclike-local-20261221T235511`): 8/13 rungs = 61.54%, api_assisted,
+  seeds 1..30 + 20261222, `official_leaderboard:false`, `official_score:null`,
+  `state:local_sim_target_met_not_official`.
+  - `minecraft_like_seed_20261222.json` — default seed 상세 리포트.
+  - `minecraft_like_seeds/seed_1..30.json` — 30-seed sweep 리포트.
+  - `evidence/minecraft_leaderboard_recheck_2026-12-22.md` — 리더보드 30.00% 재확인 근거.
+  - `cargo_test_*.log` — sandbox-game/runtime 테스트 로그 (*.log는 gitignore).
 - `local_benchmark_runs.jsonl` — 난이도 보정 public dev-4 로컬 실행
   (`mw2local-20261221T223320`): conversation judge 4/4 pass,
   partial/success/pass3 = 1.0 vs #1 target 0.60/0.305/0.454.

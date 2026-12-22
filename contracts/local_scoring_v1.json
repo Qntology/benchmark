@@ -54,8 +54,8 @@
     },
     "minecraft": {
       "target_metric": "milestone_score_pct",
-      "target_value": 19.17,
-      "target_source": "contracts/leaderboard_targets_v1.json#/suites/minecraft/leader/value (CUA-bench Game)",
+      "target_value": 30.0,
+      "target_source": "contracts/leaderboard_targets_v1.json#/suites/minecraft/leader/value (CUA-bench Game TASK: MINECRAFT, 2026-12-22 corrected)",
       "checks": [
         {"id": "MC-Q1", "kind": "procedure_step", "step": "manifest", "weight": 1, "description": "suite manifest valid"},
         {"id": "MC-Q2", "kind": "procedure_step", "step": "catalog", "weight": 1, "description": "12 task catalog"},

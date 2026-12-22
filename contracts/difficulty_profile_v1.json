@@ -153,9 +153,12 @@
       "milestone_steps": 13,
       "official_leaderboard": false,
       "leader_reference": {
-        "name": "GPT-6 Astra",
-        "score_pct": 19.17,
-        "date": "2026-10-13"
+        "name": "Claude Opus 5.5",
+        "score_pct": 30.0,
+        "date": "2026-10-13",
+        "tied_with": ["Claude Opus 5", "GPT-6 Astra"],
+        "corrected_at": "2026-12-22",
+        "previous_value": 19.17
       },
       "sources": [
         "docs/마인크래프트 벤치마크 설계.md",
