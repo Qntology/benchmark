@@ -51,7 +51,7 @@ colab exec -s "$SESSION" --timeout 1800 -f "$DRIVER"
 
 mkdir -p "$EVIDENCE_DIR"
 colab download -s "$SESSION" /content/colab_t4_evidence.zip "$EVIDENCE_DIR/colab_t4_evidence.zip"
-colab download -s "$SESSION" /content/colab_t4_summary.json "$EVIDENCE_DIR/colab_t4_summary.json"
+colab download -s "$SESSION" /content/benchmark-runs/colab_cli_t4_summary.json "$EVIDENCE_DIR/colab_t4_summary.json"
 
 echo "[flow] evidence: $EVIDENCE_DIR/colab_t4_evidence.zip"
 if [ "${COLAB_CLI_STOP:-0}" = "1" ]; then

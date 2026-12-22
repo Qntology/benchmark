@@ -188,7 +188,6 @@ def main() -> int:
         for path in sorted(RUN_ROOT.rglob("*")):
             if path.is_file():
                 archive.write(path, path.relative_to(RUN_ROOT))
-        archive.write(summary_path, SUMMARY_NAME)
 
     print(json.dumps({
         "run_id": run_id,
