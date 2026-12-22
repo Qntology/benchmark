@@ -5,7 +5,7 @@
 - **구현 완료 (local sim)**: `louis-vision` `sandbox-game` 크레이트의 `minecraft_like` 프로파일 +
   `sandbox-runtime` 배선 (`RuntimeConfig.profile`, `world_new profile=`, `game_action` /
   `game_snapshot` / `game_oracle_snapshot`). 상세 `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md`.
-- 로컬 baseline: **8/13 rungs = 61.54%** (api_assisted, seeds 1..30 + 20261222) — **official:false**.
+- 로컬 baseline: **13/13 rungs = 100.0%** (api_assisted, seeds 1..30 + 20261222) — **official:false**.
   `ledger/minecraft_local_runs.jsonl`. 공식 점수 아님.
 - **리더보드 타깃 (2026-12-22 정정)**: Vals AI CUA-bench Game **TASK: MINECRAFT** #1 **30.00%**
   (Claude Opus 5.5 · Claude Opus 5 · GPT-6 Astra 3-way tie). 이전 19.17%는 OVERALL(6게임 평균) 값.

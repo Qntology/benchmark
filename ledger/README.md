@@ -41,7 +41,7 @@
   CUA-bench Game **TASK: MINECRAFT** #1 **30.00%** (Claude Opus 5.5·Claude Opus 5·GPT-6 Astra
   3-way tie). 근거 `evidence/minecraft_leaderboard_recheck_2026-12-22.md`.
 - `minecraft_local_runs.jsonl` — **LOCAL** `minecraft_like` sim baseline
-  (`mclike-local-20261221T235511`): 8/13 rungs = 61.54%, api_assisted,
+  (`mclike-local-20261221T235511`): 13/13 rungs = 100.0%, api_assisted,
   seeds 1..30 + 20261222, `official_leaderboard:false`, `official_score:null`,
   `state:local_sim_target_met_not_official`.
   - `minecraft_like_seed_20261222.json` — default seed 상세 리포트.

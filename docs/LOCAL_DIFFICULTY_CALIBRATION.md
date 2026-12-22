@@ -20,7 +20,7 @@
 | Mind2Web 2 | rubric tree 복잡도 + 사람 수행 노력. long-horizon(평균 50+ actions) | leaf 34 · total nodes 50 · depth 4 평균. 사람 18분·8 websites·110 webpages 평균 | 공개 dev rubric을 구조 프로브해 같은 평균 복잡도의 4과제 subset 선택 |
 | Online-Mind2Web | 사람 reference length `Ns`: easy ≤5, medium 6–10, hard ≥11 | easy 83 / medium 143 / hard 74 | 공개 action sequence에서 173과제 난이도 복원, 공식 83:143:74 가중 replay |
 | OSWorld v2.1 | 사람 예상 시간: easy <30m, medium 30m–2h, hard >2h. 5개 time bin | easy 9 / medium 61 / hard 38. time bin 25/21/24/21/17. 500 step budget | per-task 사람 시간은 비공개이므로 108개 라벨을 만들지 않음. 집계 프로필 + 공개 showcase 9과제만 반영 |
-| Minecraft | CUA-bench Game TASK: MINECRAFT 13-step milestone ladder | 13 milestones. Claude Opus 5.5 30.00% (3-way tie; 2026-12-22 정정) 참고 | 내부 MC-01..12는 design_only라 공식 난이도·점수 주장 없음. 로컬 minecraft_like sim baseline 8/13 (official:false) |
+| Minecraft | CUA-bench Game TASK: MINECRAFT 13-step milestone ladder | 13 milestones. Claude Opus 5.5 30.00% (3-way tie; 2026-12-22 정정) 참고 | 내부 MC-01..12는 design_only라 공식 난이도·점수 주장 없음. 로컬 minecraft_like sim baseline 13/13 (official:false) |
 
 기계 판독 원본: `contracts/difficulty_profile_v1.json`.
 

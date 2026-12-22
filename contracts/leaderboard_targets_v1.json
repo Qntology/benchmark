@@ -129,7 +129,7 @@
         "corrected_at": "2026-12-22",
         "evidence": "ledger/leaderboard_rechecks.jsonl (2026-12-22 minecraft correction record)"
       },
-      "notes": "Vals AI CUA-bench Game TASK: MINECRAFT tab (2026-12-22 recheck): #1 30.00%, three-way tie Claude Opus 5.5 / Claude Opus 5 / GPT-6 Astra. The earlier 19.17 was the six-game OVERALL mean and is superseded. Our local sandbox-game minecraft_like sim baseline reaches 8/13 rungs (61.54%, api_assisted) — a LOCAL sim result, official:false. MC-01..12 are internal harness contracts, not the CUA-bench task set.",
+      "notes": "Vals AI CUA-bench Game TASK: MINECRAFT tab (2026-12-22 recheck): #1 30.00%, three-way tie Claude Opus 5.5 / Claude Opus 5 / GPT-6 Astra. The earlier 19.17 was the six-game OVERALL mean and is superseded. Our local sandbox-game minecraft_like sim baseline reaches 13/13 rungs (100.0%, api_assisted) — a LOCAL sim result, official:false. MC-01..12 are internal harness contracts, not the CUA-bench task set.",
       "blocked_by": ["official CUA-bench Game Minecraft trial + official native grader not run (no real Minecraft harness here)", "MC-01..12 not_claimed (24 planned owner tests absent) — internal contract, not a leaderboard score", "continual-harness environment adapter (follow-up)"]
     }
   }

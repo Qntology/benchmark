@@ -26,15 +26,15 @@ class TestMinecraftLocalRun(unittest.TestCase):
         self.assertIsNone(last["official_score"])
         self.assertEqual(last["state"], "local_sim_target_met_not_official")
         self.assertTrue(last["target_met_on_local_sim"])
-        self.assertEqual(last["metrics"]["milestones_reached"], 8)
+        self.assertEqual(last["metrics"]["milestones_reached"], 13)
         self.assertEqual(last["metrics"]["ladder_len"], 13)
-        self.assertEqual(last["metrics"]["supported_rungs"], 8)
-        self.assertAlmostEqual(last["metrics"]["score_pct"], 8 * 100.0 / 13.0)
+        self.assertEqual(last["metrics"]["supported_rungs"], 13)
+        self.assertEqual(last["metrics"]["score_pct"], 100.0)
         self.assertEqual(last["seed_sweep"]["count"], 30)
         self.assertEqual(last["seed_sweep"]["seeds"], list(range(1, 31)))
-        self.assertTrue(last["seed_sweep"]["all_reached_8"])
+        self.assertTrue(last["seed_sweep"]["all_reached_13"])
         self.assertEqual(last["seed_sweep"]["unique_state_hashes"], 30)
-        self.assertEqual(len(last["unsupported_rungs"]), 5)
+        self.assertEqual(last["unsupported_rungs"], [])
 
     def test_corrected_target_is_30_and_not_the_overall_19_17(self):
         mc = json.loads(TARGETS.read_text(encoding="utf-8"))["suites"]["minecraft"]
@@ -59,18 +59,22 @@ class TestMinecraftLocalRun(unittest.TestCase):
     def test_default_seed_report_is_consistent_with_the_ledger(self):
         report = json.loads((ROOT / "ledger" / "minecraft_like_seed_20261222.json").read_text(encoding="utf-8"))
         self.assertEqual(report["seed"], 20261222)
-        self.assertEqual(report["milestones_reached"], 8)
-        self.assertEqual(report["supported_rungs"], 8)
+        self.assertEqual(report["milestones_reached"], 13)
+        self.assertEqual(report["supported_rungs"], 13)
+        self.assertEqual(report["score_pct"], 100.0)
         self.assertFalse(report["official_leaderboard"])
         self.assertIsNone(report["official_score"])
         reached = [r["id"] for r in report["rungs"] if r["reached"]]
         self.assertEqual(
             reached,
-            ["log", "crafting_table", "wooden_pickaxe", "cobblestone", "stone_pickaxe", "furnace", "iron_ore", "iron_ingot"],
+            [
+                "log", "crafting_table", "wooden_pickaxe", "cobblestone", "stone_pickaxe", "furnace", "iron_ore", "iron_ingot",
+                "kill_hostile_mob", "flint_and_steel", "obsidian", "portal", "enter_nether",
+            ],
         )
-        for rung in report["rungs"][8:]:
-            self.assertFalse(rung["supported"])
-            self.assertFalse(rung["reached"])
+        for rung in report["rungs"]:
+            self.assertTrue(rung["supported"])
+            self.assertTrue(rung["reached"])
 
 
 if __name__ == "__main__":

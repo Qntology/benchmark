@@ -38,8 +38,13 @@ REQUIRED_RUNGS = [
     "furnace",
     "iron_ore",
     "iron_ingot",
+    "kill_hostile_mob",
+    "flint_and_steel",
+    "obsidian",
+    "portal",
+    "enter_nether",
 ]
-UNSUPPORTED_RUNGS = ["kill_hostile_mob", "flint_and_steel", "obsidian", "portal", "enter_nether"]
+UNSUPPORTED_RUNGS: list[str] = []
 
 
 def _load(path: Path) -> dict:
@@ -51,19 +56,18 @@ def _validate_report(report: dict) -> None:
         raise SystemExit(f"{report.get('seed')}: not a minecraft_like report")
     if report.get("official_leaderboard") is not False or report.get("official_score") is not None:
         raise SystemExit(f"{report.get('seed')}: a local sim report must not claim an official score")
-    if report.get("ladder_len") != 13 or report.get("supported_rungs") != 8:
+    if report.get("ladder_len") != 13 or report.get("supported_rungs") != 13:
         raise SystemExit(f"{report.get('seed')}: unexpected ladder shape")
-    if report.get("milestones_reached") != 8:
-        raise SystemExit(f"{report.get('seed')}: reached {report.get('milestones_reached')} rungs, expected 8")
-    expected = 8 * 100.0 / 13.0
-    if abs(float(report.get("score_pct", 0.0)) - expected) > 1e-9:
+    if report.get("milestones_reached") != 13:
+        raise SystemExit(f"{report.get('seed')}: reached {report.get('milestones_reached')} rungs, expected 13")
+    if abs(float(report.get("score_pct", 0.0)) - 100.0) > 1e-9:
         raise SystemExit(f"{report.get('seed')}: unexpected score_pct {report.get('score_pct')}")
     reached = [r["id"] for r in report["rungs"] if r.get("reached")]
     if reached != REQUIRED_RUNGS:
         raise SystemExit(f"{report.get('seed')}: reached rungs {reached}")
     for rung in report["rungs"]:
-        if rung["id"] in UNSUPPORTED_RUNGS and (rung["supported"] or rung["reached"]):
-            raise SystemExit(f"{report.get('seed')}: unsupported rung {rung['id']} claimed")
+        if not rung["supported"] or not rung["reached"]:
+            raise SystemExit(f"{report.get('seed')}: rung {rung['id']} not supported+reached")
     if not report.get("state_hash") or len(report["state_hash"]) != 64:
         raise SystemExit(f"{report.get('seed')}: missing 64-hex state hash")
     if "command_allowed=false" not in report.get("audit_command_probe", []):
@@ -90,10 +94,10 @@ def build_record(seeds_dir: Path, default_report: Path) -> dict:
     targets = _load(TARGET_PATH)["suites"]["minecraft"]
     target = float(targets["leader"]["value"])
     metrics = {
-        "milestones_reached": 8,
+        "milestones_reached": 13,
         "ladder_len": 13,
-        "supported_rungs": 8,
-        "score_pct": 8 * 100.0 / 13.0,
+        "supported_rungs": 13,
+        "score_pct": 100.0,
     }
     now = datetime.now(timezone.utc)
     return {
@@ -120,7 +124,7 @@ def build_record(seeds_dir: Path, default_report: Path) -> dict:
         "seed_sweep": {
             "seeds": seeds,
             "count": len(seeds),
-            "all_reached_8": all(r["milestones_reached"] == 8 for r in reports),
+            "all_reached_13": all(r["milestones_reached"] == 13 for r in reports),
             "unique_state_hashes": len(set(hashes)),
             "actions_min": min(r["actions"] for r in reports),
             "actions_max": max(r["actions"] for r in reports),
@@ -139,8 +143,7 @@ def build_record(seeds_dir: Path, default_report: Path) -> dict:
         "unsupported_rungs": UNSUPPORTED_RUNGS,
         "caveats": [
             "LOCAL sandbox-game minecraft_like simulator baseline, api_assisted (reads the oracle block map); NOT vision_only and NOT an official CUA-bench Game trial.",
-            "Score is the ordered-prefix fraction of the public 13-rung ladder: 8 supported rungs / 13 = 61.54%.",
-            "Rungs 9..13 (kill a hostile mob, flint and steel, obsidian, portal, enter the Nether) are unsupported and never pay.",
+            "Score is the ordered-prefix fraction of the public 13-rung ladder: 13/13 rungs = 100.0% (all 13 rungs now have executable predicates).",
             "official_leaderboard=false and official_score=null: the official CUA-bench Game trial + native grader has not been run.",
         ],
     }

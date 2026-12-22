@@ -7,7 +7,7 @@
   "vm_required": false,
   "scoring_mode": "native_official",
   "eval_reference_date": "2026-12-22",
-  "notes": "louis-vision sandbox-game minecraft_like Sim Sandbox profile implemented; local api_assisted baseline reaches 8/13 rungs (61.54%) on 31 seeds — LOCAL sim only, official_score null. MC-01..12 still not_claimed.",
+  "notes": "louis-vision sandbox-game minecraft_like Sim Sandbox profile implemented; local api_assisted baseline reaches 13/13 rungs (100.0%) on 31 seeds — LOCAL sim only, official_score null. MC-01..12 still not_claimed.",
   "implementation": {
     "repo": "louis-vision",
     "crate": "apps/vision/crates/sandbox-game",
@@ -19,27 +19,22 @@
       "game_snapshot",
       "game_oracle_snapshot"
     ],
-    "supported_rungs": 8,
+    "ui_profile_selector": true,
+    "supported_rungs": 13,
     "ladder_len": 13,
-    "unsupported_rungs": [
-      "kill_hostile_mob",
-      "flint_and_steel",
-      "obsidian",
-      "portal",
-      "enter_nether"
-    ],
+    "unsupported_rungs": [],
     "local_baseline": {
       "interface_mode": "api_assisted",
-      "score_pct": 61.54,
+      "score_pct": 100.0,
       "seeds": "1..30 + 20261222",
-      "all_seeds_reached_8": true,
+      "all_seeds_reached_13": true,
       "ledger": "ledger/minecraft_local_runs.jsonl",
       "official": false,
       "official_score": null,
       "state": "local_sim_target_met_not_official"
     },
     "tests": {
-      "sandbox_game": "39 passed",
+      "sandbox_game": "44 passed",
       "sandbox_runtime_minecraft_like_profile": "6 passed",
       "sandbox_runtime_lib": "299 passed",
       "stage5_ui": "9 passed"

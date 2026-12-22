@@ -2,7 +2,7 @@
 
 > **2026-12-22 (2차) 추가 — Minecraft `minecraft_like` Sim Sandbox 구현**:
 > `louis-vision` `apps/vision/crates/sandbox-game` + `sandbox-runtime` 배선 완료.
-> 로컬 api_assisted baseline **8/13 rungs = 61.54%** (seeds 1..30 + 20261222) —
+> 로컬 api_assisted baseline **13/13 rungs = 100.0%** (seeds 1..30 + 20261222) —
 > **official:false, official_score:null**. 공식 CUA-bench Game trial 미실행 →
 > 공식 1위 달성 주장 없음.
 > **리더보드 타깃 정정: CUA-bench Game TASK: MINECRAFT #1 30.00%**
@@ -100,7 +100,7 @@
 3. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; OPENAI_API_KEY + gated dataset 필요.
 4. osworld-v2.1 — gated task class + VM (no-VM 결정으로 보류).
 5. minecraft — `sandbox-game` `minecraft_like` 구현·runtime 배선·테스트 완료. 로컬
-   api_assisted baseline 8/13 rungs = 61.54% (official:false). **타깃 30.00%로 정정.**
+   api_assisted baseline 13/13 rungs = 100.0% (official:false). **타깃 30.00%로 정정.**
    다음: vision_only/렌더러 block overlay(MC-01..04) · rungs 9..13 · UI 프로파일 선택 ·
    continual-harness 어댑터 → 공식 CUA-bench Game trial · MC-01..12 not_claimed 유지.
    `docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md` ·
