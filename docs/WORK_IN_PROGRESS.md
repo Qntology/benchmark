@@ -1,5 +1,18 @@
 # 작업 중 기록 — 2026-12-21 (다음 작업 참고용)
 
+> **2026-12-22 (5차) 추가 — 로컬/Colab 2트랙 개편**:
+> 로컬 트랙에 공개 dev 전용 비공식 judge(`local_judge.py`, private task 거부)를,
+> Colab 트랙에 `src/benchloop/colab/`(preflight·checkpoint·bootstrap·scorer
+> 샤드)와 launcher 노트북을 구현. 테스트 107개 통과. 기본은 계획 모드이며
+> `--execute`로만 실제 clone/scorer 실행. 상세
+> `docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md`.
+>
+> **2026-12-22 (4차) 추가 — Colab Pro(H100) 공식 후보 실행·AI 개발 설계**:
+> Mind2Web2/Online-Mind2Web을 Colab에서 샤드·재개 방식으로 실행하는 설계를
+> `docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`에 작성.
+> H100은 로컬 에이전트/VLM용 선택 사항이고, gated 접근·API 키·공식 scorer
+> 무결성·private test 격리가 선행 조건이다. OSWorld v2.1/Minecraft 공식은 범위 밖.
+>
 > **2026-12-22 (3차) 추가 — 남은 두 suite 로컬 시나리오 통과**:
 > Online-Mind2Web 공개 reference trajectory **158/158 passed**
 > (`omwlocal-20261222T120812`) · OSWorld v2.1 공개 showcase/task manifest
@@ -56,7 +69,7 @@
 - **리더보드 루프 레코드** — `ledger/leaderboard_loops.jsonl` (`LB-01-mind2web2` … `LB-04-minecraft`).
 - **로컬 리더보드 자격 채점** — `contracts/local_scoring_v1.json` + `python -m benchloop qualify`.
   `localqual-20261221T183808`: 4 suite local_qualification_score 100.0 vs #1 target,
-  qualified=true, checks 8/8 · 7/7 · 5/5 · 6/6. **공식 점수 아님** (`official_leaderboard:false`).
+  precondition_complete=true, checks 8/8 · 7/7 · 5/5 · 6/6. **공식 점수 아님** (`official_leaderboard:false`, `leaderboard_comparison_allowed:false`).
   `ledger/local_qualifications.jsonl` (`LQ-01-mind2web2` … `LQ-04-minecraft`).
 - **공식 task list 430개 전수 대입** — `tasklist-20261221T184544`.
   instruction 310 · rubric 10 (Mind2Web2 dev, 134 nodes) · locally_runnable 0.
@@ -68,7 +81,7 @@
   `ledger/conversation_judgments.jsonl` · `conversation_judge_summary.jsonl`.
   `src/benchloop/conversation_judge.py`, `docs/CONVERSATION_JUDGE_PROTOCOL.md`.
 - **AI API 없는 로컬 deterministic 채점** — `localdet-20261221T190458`.
-  `local_deterministic_score=100.0` (checkpoints 40 · 600 · 216 · 24), qualified=true,
+  `local_deterministic_score=100.0` (checkpoints 40 · 600 · 216 · 24), L1 `schema_complete:true`,
   `official_leaderboard:false`. `ledger/local_deterministic_scores.jsonl` (`LD-01` … `LD-04`).
   공식 LLM judge(Verifier/WebJudge) 대신 task 명세·루브릭 구조 체크포인트만 채점.
 

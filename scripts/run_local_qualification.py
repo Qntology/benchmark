@@ -40,9 +40,13 @@ def main() -> int:
         return 0
 
     for row in rows:
+        complete = row.get("precondition_complete", row.get("qualified"))
+        comparison = row.get("leaderboard_comparison_allowed", True)
         print(
             f"{row['suite']:<16} local_score={row['local_qualification_score']:<6} "
-            f"target={row['target_value']:<6} qualified={row['qualified']} "
+            f"tier={row.get('scoring_tier', 'L0_PRECOND(legacy)')} "
+            f"precondition_complete={complete} "
+            f"leaderboard_comparison_allowed={comparison} "
             f"checks={row['checks_passed']}/{row['checks_total']}"
         )
     return 0

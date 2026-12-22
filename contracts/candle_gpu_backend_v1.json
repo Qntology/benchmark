@@ -1,0 +1,41 @@
+{
+  "schema": "benchmark_candle_gpu_backend_v1",
+  "reviewed_at": "2026-12-22",
+  "official": false,
+  "official_score": null,
+  "purpose": "Verify that the Python benchmark runtime can execute candle-rocm-vulkan CUDA/ROCm/Vulkan kernels on Linux/Colab. This is an environment gate, not a benchmark score.",
+  "candle_repo": "../candle-rocm-vulkan",
+  "ffi_crate": "candle-accel-ffi",
+  "python_package": "candle_accel",
+  "build": {
+    "cuda": "cargo build --release -p candle-accel-ffi --features cuda",
+    "rocm": "cargo build --release -p candle-accel-ffi --features rocm",
+    "vulkan": "cargo build --release -p candle-accel-ffi --features vulkan",
+    "cpu": "cargo build --release -p candle-accel-ffi",
+    "combined_example": "cargo build --release -p candle-accel-ffi --features cuda,vulkan"
+  },
+  "python_api": [
+    "candle_accel.backend_info()",
+    "candle_accel.available_backends()",
+    "candle_accel.matmul(a, b, backend='auto')",
+    "candle_accel.matmul_with_report(a, b, backend='auto')",
+    "candle_accel.benchmark_matmul(backend='auto', m=1024, iters=20)"
+  ],
+  "environment": {
+    "CANDLE_ACCEL_LIB": "path to libcandle_accel_ffi.so/.dll/.dylib",
+    "CANDLE_VULKAN_NATIVE": "defaults to 1 in the Python binding so Vulkan does not silently use the CPU heuristic",
+    "CUDA_COMPUTE_CAP": "optional CUDA arch override, e.g. 90 for H100",
+    "NVCC_CCBIN": "optional host compiler path for nvcc"
+  },
+  "verification": {
+    "correctness_gate": "max_abs_err <= 1e-3 against the CPU reference",
+    "gpu_gate": "benchmark result backend starts with cuda/rocm/vulkan and verified=true",
+    "performance": "GFLOPS is measured, not compared to a leaderboard or another project score",
+    "fallback": "auto may select CPU; --require-gpu or gpu_verified=false makes that explicit"
+  },
+  "linux_checks": {
+    "cuda": ["nvidia-smi", "nvcc --version", "CUDA_COMPUTE_CAP"],
+    "rocm": ["rocminfo", "hipcc --version", "ROCM_PATH/HIP_PATH", "rocblas"],
+    "vulkan": ["vulkaninfo --summary", "ldconfig -p | grep libvulkan", "Vulkan 1.1+ driver"]
+  }
+}

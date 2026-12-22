@@ -17,6 +17,8 @@
 | `NN_BENCHMARK_PROCEDURE_MAP.md` | N:N 시나리오 → suite별 벤치마크 절차 대입 |
 | `PROCEDURE_RUN_2026-12-21.md` | 순차 절차 실행 기록 (OSWL-01 passed, 나머지 blocked/design_only) |
 | `LEADERBOARD_TARGETS.md` | 리더보드 1위 타깃 스냅샷(Mind2Web2/OMW/OSWorld v2.1/Minecraft)과 1위 달성 루프 — **Minecraft 타깃 30.00%로 정정 (2026-12-22)** |
+| `COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md` | Colab Pro(H100)에서 Mind2Web2/Online-Mind2Web 공식 후보를 샤드·재개 방식으로 실행하고 AI로 개발하는 설계 |
+| `TWO_TRACK_LOCAL_COLAB_2026-12-22.md` | 로컬(공개 dev judge·로컬 시나리오)과 Colab(AI 개발·공식 후보 샤드) 2트랙 개편·명령·승격 게이트 |
 | `LOCAL_SCORING_DESIGN.md` | Local Leaderboard Qualification — 로컬 채점 설계 (공식 점수 아님) |
 | `OFFICIAL_TASK_LIST_COVERAGE.md` | 공식 task 430개 전수 대입 — task-level 커버리지·차단 사유 |
 | `LOCAL_DETERMINISTIC_SCORING.md` | AI API 없이 공식 task 430개 deterministic 체크포인트 채점 (공식 아님) |
@@ -38,3 +40,70 @@
 | `HARNESS_LOOP_WIRING.md` | 결과 → 프로젝트 변경 → 재평가 → ledger |
 
 > 이 저장소는 **공식(native) 채점만** 1차 점수로 쓴다. 위 설계 문서의 Tri-Modal Evaluator·내부 루프는 참고 문서이며, primary score로 채택하지 않는다.
+
+<!-- AUTO-DOC-INDEX:START -->
+
+## 자동 문서 색인 (generated)
+
+- [docs/adr/ADR-0001-local-official-boundary.md](adr/ADR-0001-local-official-boundary.md)
+- [docs/adr/README.md](adr/README.md)
+- [docs/architecture/README.md](architecture/README.md)
+- [docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md](architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md)
+- [docs/archive/README.md](archive/README.md)
+- [docs/CANDLE_GPU_BACKEND_PYTHON.md](CANDLE_GPU_BACKEND_PYTHON.md)
+- [docs/CAPABILITY_MATCHING.md](CAPABILITY_MATCHING.md)
+- [docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md](COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md)
+- [docs/CONVERSATION_JUDGE_PROTOCOL.md](CONVERSATION_JUDGE_PROTOCOL.md)
+- [docs/DATASET_REVIEW_2026-12-22.md](DATASET_REVIEW_2026-12-22.md)
+- [docs/EMBEDDING_DISTILL_PYRAMID_GUIDE.md](EMBEDDING_DISTILL_PYRAMID_GUIDE.md)
+- [docs/EMBEDDING_LOGIC_ALIGNMENT_PLAN.md](EMBEDDING_LOGIC_ALIGNMENT_PLAN.md)
+- [docs/generated/LEDGER_RUN_SUMMARY.md](generated/LEDGER_RUN_SUMMARY.md)
+- [docs/generated/README.md](generated/README.md)
+- [docs/generated/STATUS_AND_WIP.md](generated/STATUS_AND_WIP.md)
+- [docs/HARNESS_LOOP_WIRING.md](HARNESS_LOOP_WIRING.md)
+- [docs/LEADERBOARD_TARGETS.md](LEADERBOARD_TARGETS.md)
+- [docs/LOCAL_DETERMINISTIC_SCORING.md](LOCAL_DETERMINISTIC_SCORING.md)
+- [docs/LOCAL_DIFFICULTY_CALIBRATION.md](LOCAL_DIFFICULTY_CALIBRATION.md)
+- [docs/LOCAL_SCORING_DESIGN.md](LOCAL_SCORING_DESIGN.md)
+- [docs/LOGIS_CENTER_BENCHMARK_INTEGRATION.md](LOGIS_CENTER_BENCHMARK_INTEGRATION.md)
+- [docs/LOUIS_VISION_BENCHMARK_INTEGRATION.md](LOUIS_VISION_BENCHMARK_INTEGRATION.md)
+- [docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md)
+- [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md)
+- [docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md](MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md)
+- [docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md](MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md)
+- [docs/NN_BENCHMARK_PROCEDURE_MAP.md](NN_BENCHMARK_PROCEDURE_MAP.md)
+- [docs/NN_TEST_SCENARIOS.md](NN_TEST_SCENARIOS.md)
+- [docs/NO_VM_ARCHITECTURE.md](NO_VM_ARCHITECTURE.md)
+- [docs/OFFICIAL_TASK_LIST_COVERAGE.md](OFFICIAL_TASK_LIST_COVERAGE.md)
+- [docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md](ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md](OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md](OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md](OSWORLD_LOCAL_OSWL_07_2026-12-22.md)
+- [docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md](OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md)
+- [docs/policies/README.md](policies/README.md)
+- [docs/PRIVATE_TEST_PROCEDURE_RESEARCH.md](PRIVATE_TEST_PROCEDURE_RESEARCH.md)
+- [docs/PROCEDURE_RUN_2026-12-21.md](PROCEDURE_RUN_2026-12-21.md)
+- [docs/PROJECT_BENCHMARK_CROSSCHECK.md](PROJECT_BENCHMARK_CROSSCHECK.md)
+- [docs/PYTHON_RUST_BRIDGE_DESIGN.md](PYTHON_RUST_BRIDGE_DESIGN.md)
+- [docs/PYTHON_RUST_BRIDGE_PLAN.md](PYTHON_RUST_BRIDGE_PLAN.md)
+- [docs/runbooks/README.md](runbooks/README.md)
+- [docs/SCORING_POLICY.md](SCORING_POLICY.md)
+- [docs/TASK_CATALOGS.md](TASK_CATALOGS.md)
+- [docs/TASK_COVERAGE_CHECK.md](TASK_COVERAGE_CHECK.md)
+- [docs/TASK_LEVEL_BRIDGE_PLAN.md](TASK_LEVEL_BRIDGE_PLAN.md)
+- [docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md](TWO_TRACK_LOCAL_COLAB_2026-12-22.md)
+- [docs/VALIDATION_RUNBOOK.md](VALIDATION_RUNBOOK.md)
+- [docs/WORK_IN_PROGRESS.md](WORK_IN_PROGRESS.md)
+- [docs/마인크래프트 벤치마크 설계.md](마인크래프트 벤치마크 설계.md)
+- [docs/벤치마크 루프 엔지니어링 하네스 설계.md](벤치마크 루프 엔지니어링 하네스 설계.md)
+- [docs/벤치마크 종합 설계.md](벤치마크 종합 설계.md)
+- [docs/벤치마크별 루프 엔지니어링 태스크 워크스루.md](벤치마크별 루프 엔지니어링 태스크 워크스루.md)
+- [docs/벤치마크별 루프 엔지니어링 하네스 설계.md](벤치마크별 루프 엔지니어링 하네스 설계.md)
+- [docs/비공개 벤치마크 레포 운영 개편.md](비공개 벤치마크 레포 운영 개편.md)
+- [docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md](자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md)
+- [docs/코스 N_N 증류 하네스 설계.md](코스 N_N 증류 하네스 설계.md)
+- [docs/코스 N_N 통합 벤치마크 설계.md](코스 N_N 통합 벤치마크 설계.md)
+- [루프 하네스 벤치마크 마크다운 개선.md](../루프 하네스 벤치마크 마크다운 개선.md)
+- [루프 하네스 벤치마크 설계 개선.md](../루프 하네스 벤치마크 설계 개선.md)
+
+<!-- AUTO-DOC-INDEX:END -->

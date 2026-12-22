@@ -39,3 +39,27 @@ class LouisVisionBridge(JsonLineProcess):
 
     def perforate_text(self, text: str, max_ratio: float = 0.65, *, timeout: float | None = None) -> dict[str, Any]:
         return self.call("bench_perforate_text", {"text": text, "max_ratio": max_ratio}, timeout=timeout)
+
+    def sandbox_step(
+        self,
+        *,
+        seed: int = 20261222,
+        size: int = 64,
+        profile: str = "minecraft_like",
+        actions: list[dict[str, Any]] | None = None,
+        ticks: int = 0,
+        include_frame: bool = False,
+        timeout: float | None = None,
+    ) -> dict[str, Any]:
+        return self.call(
+            "bench_sandbox_step",
+            {
+                "seed": seed,
+                "size": size,
+                "profile": profile,
+                "actions": actions or [],
+                "ticks": ticks,
+                "include_frame": include_frame,
+            },
+            timeout=timeout,
+        )

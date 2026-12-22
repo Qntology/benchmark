@@ -1,5 +1,11 @@
 # louis-vision × 벤치마크 연결 설계 (2026-12-21)
 
+> **2026-12-22 구현 업데이트**: `apps/vision/crates/bench-adapter` JSONL
+> 어댑터를 추가했다. `bench_capabilities`·`bench_embed_text`·
+> `bench_embed_image`·`bench_embed_score`·`bench_perforate_text` 구현·테스트·
+> release 빌드 완료. 모델 디렉터리가 없으면 `deterministic_768`을 명시적으로
+> 보고한다. 계약 `contracts/adapters/louis_vision_v1.json` 상태 `implemented`.
+
 ## 1. 역할
 
 `louis-vision`은 공유 멀티모달 임베딩 코어

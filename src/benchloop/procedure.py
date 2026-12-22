@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from .capabilities import routes_for_task, suite_task_ids, task_capability_tags
+from .loop_record import record_execution
 from .manifest import REPO_ROOT, load_manifests, validate_manifest
 from .results import read_results
 from .scenarios import load_scenarios
@@ -46,6 +47,14 @@ LOCAL_PASS_OUTCOMES = {
     "local_scenarios_executed",
     "executed",
     "local_sim_executed",
+}
+
+LOCAL_SCORING_TIERS = {
+    "mind2web2": "L5_CALIBRATED_JUDGE",
+    "online-mind2web": "L3_REPLAY",
+    "osworld-v2.1": "L4_INTERNAL_SCENARIO",
+    "osworld-local": "L4_INTERNAL_SCENARIO",
+    "minecraft": "L4_INTERNAL_SCENARIO",
 }
 
 # Requirements that cannot be satisfied on this host (2026-12-21).
@@ -141,6 +150,36 @@ def run_suite(suite: str, manifests: dict[str, dict[str, Any]] | None = None) ->
     steps.append(
         _step("manifest", "failed" if errors else "passed", errors=errors, order=manifest.get("order"))
     )
+    try:
+        from .rust_pins import cached_pin_report
+        from .tier0_guard import cached_adapter_report, cached_tier0_report
+
+        pin_report = cached_pin_report()
+        steps.append(
+            _step(
+                "rust_pins",
+                "passed" if pin_report["ok"] else "failed",
+                checks=pin_report["checks"],
+            )
+        )
+        tier0 = cached_tier0_report()
+        steps.append(
+            _step(
+                "tier0_airgap",
+                "passed" if tier0["ok"] else "failed",
+                checks=tier0["checks"],
+            )
+        )
+        adapters = cached_adapter_report()
+        steps.append(
+            _step(
+                "rust_adapters",
+                "passed" if adapters["ok"] else "failed",
+                checks=adapters["checks"],
+            )
+        )
+    except Exception as exc:  # pragma: no cover - defensive for missing workspaces
+        steps.append(_step("rust_workspace_guards", "failed", error=str(exc)))
 
     count = _catalog_count(suite)
     steps.append(
@@ -387,6 +426,19 @@ def run_all_procedures() -> dict[str, Any]:
     PROCEDURE_LOG.parent.mkdir(parents=True, exist_ok=True)
     with PROCEDURE_LOG.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    for suite in suites:
+        record_execution(
+            {
+                "suite": suite["suite"],
+                "task_id": f"{suite['suite']}:procedure",
+                "run_id": record["run_id"],
+                "status": "passed" if suite.get("local_track_passed") else "blocked",
+                "scoring_tier": LOCAL_SCORING_TIERS.get(suite["suite"], "L0_PRECOND"),
+                "official": False,
+                "official_score": None,
+                "outcome": suite.get("outcome"),
+            }
+        )
     return record
 
 

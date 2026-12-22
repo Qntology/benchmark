@@ -22,13 +22,13 @@
 - `leaderboard_loops.jsonl` — 1위 타깃 순차 루프 레코드 4개 (`LB-01-mind2web2` … `LB-04-minecraft`).
   타깃 스냅샷은 `contracts/leaderboard_targets_v1.json`.
 - `local_qualifications.jsonl` — 로컬 리더보드 자격 채점 4 suite (`localqual-20261221T183808`).
-  `local_qualification_score=100` vs leaderboard #1 target, `qualified:true`, `official_leaderboard:false`.
+  `local_qualification_score=100`, L0 `precondition_complete:true`, `official_leaderboard:false` (구 기록의 `qualified:true`는 폐기된 리더보드 비교 게이트).
 - `task_list_items.jsonl` — 공식 task 430개 항목별 레코드 (instruction/rubric 가용성·blocked 사유).
 - `task_list_coverage.jsonl` — 공식 task list 커버리지 aggregate (`tasklist-20261221T184544`):
   430 tasks · instruction 310 · rubric 10 (134 nodes) · locally_runnable 0.
 - `local_deterministic_scores.jsonl` — AI API 없는 로컬 deterministic 채점 4 suite
   (`localdet-20261221T190458`, `LD-01-mind2web2` … `LD-04-minecraft`): 100.0 vs #1 target,
-  qualified:true, `official_leaderboard:false`.
+  L1 `schema_complete:true`, `leaderboard_comparison_allowed:false`, `official_leaderboard:false` (구 기록의 `qualified:true`는 폐기).
 - `conversation_judgments.jsonl` — 이 대화에서 내린 공식 rubric leaf 판정 + 공식 aggregation
   (CJ-20261222-01..09: dev 3 task × 예시 답안 3개 = 9 판정;
   CJ-20261222-10..13: 난이도 보정 dev-4 × deepseek-harness 답안 1개 = 4 판정, 모두 1.0).
@@ -73,6 +73,18 @@
   `official:false`, `official_score:null`.
   시나리오 정의 `suites/osworld/local_scenarios.json`,
   evidence `evidence/osworld_v21_local/<run_id>/`.
+- `run_events.jsonl` — L0–L3 정규화 실행 이벤트 원장
+  (`benchloop.loop_record.record_execution`). L4/L5/OFFICIAL_LOOP_R 레버 실행은
+  `loop_cards.jsonl`로 승격한다.
+- `candle_gpu_backend_runs.jsonl` — candle-rocm-vulkan CUDA/ROCm/Vulkan Python
+  백엔드 검증(`official:false`, L0 환경 게이트).
+- `local_judge_runs.jsonl` — 공개 dev 전용 비공식 judge 실험
+  (`local_judge.py` / `python -m benchloop local-judge`). Mind2Web2 공개 dev
+  10개와 Online-Mind2Web reviewed 158개만 허용하고 private/gated task는 거부한다.
+  모든 레코드 `official:false`, `official_score:null`.
+- Colab 런 원장 — 저장소 밖 Drive `benchmark-runs/<run_id>/`에
+  `run_manifest.json`·`tasks.jsonl`·`resume_token.json`·`scorer/`를 보관한다.
+  공식 점수는 공식 scorer 출력 파일이 있을 때만 기록한다.
 - `setup_log.md` — 설정·환경 작업의 시간순 기록.
 - `build_premium_discount_app_cuda_dev.log` — CUDA dev 빌드 로그 (*.log는 gitignore).
 

@@ -1,3 +1,13 @@
+---
+doc_id: scoring-policy
+title: Scoring Policy — native official only
+doc_type: policy
+status: active
+authority: normative
+scoring_tiers: [L1_SPEC_AUDIT, L5_CALIBRATED_JUDGE, OFFICIAL_LOOP_R]
+contracts_bound: [contracts/local_deterministic_scoring_v1.json, contracts/loop_card.schema.json]
+rust_crates_bound: []
+---
 # Scoring Policy — native official only
 
 2026-12-21 확정. 이 저장소의 1차 점수는 **벤치마크 공식 scorer의 출력**뿐이다.
@@ -10,6 +20,23 @@
 4. 루프 엔지니어링의 신호는 공식 per-task 결과 + 공식 evaluator의 세부 출력 + 실행 메타데이터(스텝 수·시간·env error)에서 얻는다.
 5. official 트랙 `manifest.json`의 `scoring_mode`는 `native_official`이다. 예외: OSWorld 2.1은 비공식 로컬 시나리오(`suites/osworld-local`, `official:false`, `scoring_mode: internal_scenario`)로 진행한다.
 6. 로컬 LLM 심판(예: logis-llm Qwen3.5)으로 평가한 결과는 `local_judge_dev`로 라벨링하며 공식 점수와 섞지 않는다.
+7. `local_judge` 공개 dev 실험은 `official:false`·`official_score:null`만 허용한다. OpenCode CLI 같은 명령 백엔드는 공개 dev에서만 쓰고, 공식 judge API를 대체하지 않는다.
+8. Colab 트랙의 `official_candidate` 실행도 공식 scorer 원본 출력이 `scorer/`에 생기기 전까지 `official_score:null`이다. 계획 모드·로컬 시나리오·공개 dev judge를 공식 점수로 승격하지 않는다.
+
+## 채점 계층 (L0–L5 + OFFICIAL_LOOP_R)
+
+| tier | 의미 | 리더보드 비교 |
+| :--- | :--- | :--- |
+| L0_PRECOND | manifest·catalog·capability·핀·어댑터·GPU 백엔드 전제조건 | 금지 |
+| L1_SPEC_AUDIT | task 명세/루브릭 구조 완전성 | **금지** |
+| L2_CATALOG_COVERAGE | 공식 task 430개 커버리지 | 금지 |
+| L3_REPLAY | 참조 궤적·difficulty replay | 금지 |
+| L4_INTERNAL_SCENARIO | OSWorld-local·minecraft_like 등 내부 시나리오 | 금지 |
+| L5_CALIBRATED_JUDGE | 공개 dev 보정 심판·통계 게이트 | 금지 |
+| OFFICIAL_LOOP_R | 공식 native scorer + 공식 task/VM/브라우저 | **허용** |
+
+`local_deterministic_score`는 L1_SPEC_AUDIT이며 리더보드 1위 타깃과 비교하지
+않는다. L4/L5에서 레버가 개입된 실행은 해시 체인 루프 카드로 귀속한다.
 
 ## 벤치마크별 official scorer
 

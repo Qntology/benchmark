@@ -1,0 +1,53 @@
+{
+  "schema": "benchmark_upstream_patches_v1",
+  "reviewed_at": "2026-12-22",
+  "policy": "Upstream defects are defended by explicit overlays/guards. Never edit the upstream checkout silently; record patched source hashes.",
+  "entries": [
+    {
+      "id": "BI-2026-020",
+      "suite": "online-mind2web",
+      "issue": "Task replacement and semantic drift (2025-11-03 36 tasks; later updates)",
+      "defense": "Pin task/repo revisions, reviewed 158 subset, site-disjoint dev/val/sealed_local_holdout split",
+      "contract": "suites/online-mind2web/local_split_v1.json"
+    },
+    {
+      "id": "BI-2026-021",
+      "suite": "mind2web2",
+      "issue": "buy_monitor.py:230 iterates an integer (TypeError)",
+      "defense": "Overlay patch: for website_index in range(len(...))",
+      "upstream_file": "eval_scripts/dev_set/buy_monitor.py",
+      "patch_function": "benchloop.upstream_guard.patch_buy_monitor_source"
+    },
+    {
+      "id": "BI-2026-022",
+      "suite": "online-mind2web",
+      "issue": "o4-mini retired 2026-10-23; WebJudge false-positive bias",
+      "defense": "Require explicit non-retired judge model; record TPR/TNR, Youden J, Rogan-Gladen calibration",
+      "recommended_judge": "gpt-6-luna"
+    },
+    {
+      "id": "BI-2026-023",
+      "suite": "mind2web2",
+      "issue": "Dynamic year/period windows drift with wall-clock date",
+      "defense": "Freeze eval_reference_date via LOGIS_EVAL_NOW_MS or MIND2WEB2_EVAL_DATE"
+    },
+    {
+      "id": "BI-2026-024",
+      "suite": "osworld-local",
+      "issue": "CDP endpoint timing race during UI startup",
+      "defense": "wait_for_cdp barrier before issuing browser commands"
+    },
+    {
+      "id": "BI-2026-025",
+      "suite": "mind2web2",
+      "issue": "Prompt injection inside agent answers passed to a judge",
+      "defense": "sanitize_answer_for_judge + explicit XML-like answer boundary"
+    },
+    {
+      "id": "BI-2026-026",
+      "suite": "osworld-v2.1",
+      "issue": "82 offline tasks and 108 full-set denominators are mixed",
+      "defense": "Every report must name scope=offline|full; offline-only scores are not full-set scores"
+    }
+  ]
+}

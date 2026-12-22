@@ -39,9 +39,13 @@ def main() -> int:
         return 0
 
     for row in rows:
+        tier = row.get("scoring_tier", "L1_SPEC_AUDIT(legacy)")
+        schema_complete = row.get("schema_complete", row.get("qualified"))
+        comparison = row.get("leaderboard_comparison_allowed", True)
         print(
             f"{row['suite']:<16} local_deterministic_score={row['local_deterministic_score']:<6} "
-            f"target={row['target_value']:<6} qualified={row['qualified']} "
+            f"tier={tier} schema_complete={schema_complete} "
+            f"leaderboard_comparison_allowed={comparison} "
             f"checkpoints={row['checkpoints_passed']}/{row['checkpoints_total']}"
         )
     return 0

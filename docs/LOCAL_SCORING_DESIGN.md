@@ -14,8 +14,10 @@
 
 - 공식 하네스가 막혀 있어도 **리더보드 1위가 요구하는 로컬 전제조건**은 채점할 수 있다.
 - `local_qualification_score = 100 * passed_weight / total_weight` (0–100).
-- gate: `local_qualification_score >= leaderboard #1 target_value` (둘 다 0–100).
-- 4 suite 순차 실행 결과 **전부 `qualified:true`** — `localqual-20261221T183808`.
+- gate: `precondition_complete = (local_qualification_score >= 100.0)`.
+  **리더보드 1위 타깃과 비교하지 않는다** (`leaderboard_comparison_allowed:false`).
+- 4 suite 순차 실행 결과 **전부 `precondition_complete:true`** — `localqual-20261221T183808`.
+  (구 기록의 `qualified:true`는 차원 불일치 게이트였으므로 폐기.)
   `ledger/local_qualifications.jsonl` (4줄, `LQ-01-mind2web2` … `LQ-04-minecraft`).
 
 ## 1. 왜 로컬 채점인가
@@ -35,11 +37,12 @@
 
 ```
 local_qualification_score = 100 * passed_weight / total_weight      (모든 weight = 1)
-gate:  local_qualification_score >= target_value
-qualified = true  ⇔  gate 통과
+gate:  local_qualification_score >= 100.0
+precondition_complete = true  ⇔  모든 전제조건 체크 통과
 ```
 
-- `target_value` = `contracts/leaderboard_targets_v1.json`의 리더보드 #1 값(0–100 스케일).
+- `target_value`는 더 이상 L0 게이트에 쓰지 않는다. 공식 1위 타깃은
+  `contracts/leaderboard_targets_v1.json`에 별도 보관한다.
   - mind2web2 `success_rate` 30.5 (=0.305×100)
   - online-mind2web `average_sr` 75.3 (GPT-6 Luna judge)
   - osworld-v2.1 44.33(`binaryAccuracy`)·77.67(`partialScore`) 중 **엄격한 쪽 77.67**
@@ -49,7 +52,7 @@ qualified = true  ⇔  gate 통과
 
 ## 3. suite별 체크 (`contracts/local_scoring_v1.json`)
 
-### mind2web2 — target 30.5
+### mind2web2 — L0 precondition
 | id | 체크 | 증거 |
 | :--- | :--- | :--- |
 | MW2-Q1 | manifest valid | procedure step `manifest` passed |
@@ -61,10 +64,10 @@ qualified = true  ⇔  gate 통과
 | MW2-Q7 | CL-SD closed loop | CL-SD PASS (42) |
 | MW2-Q8 | official `run_eval.py` command registered + script exists | scorer registry + file |
 
-→ 8/8, local_score **100.0**, qualified **true**.
+→ 8/8, local_score **100.0**, precondition_complete **true**.
 official_blockers: `OPENAI_API_KEY`, gated dataset.
 
-### online-mind2web — target 75.3
+### online-mind2web — L0 precondition
 | id | 체크 | 증거 |
 | :--- | :--- | :--- |
 | OMW-Q1 | manifest valid | procedure step |
@@ -75,10 +78,10 @@ official_blockers: `OPENAI_API_KEY`, gated dataset.
 | OMW-Q6 | CNN PASS | nn_test_runs |
 | OMW-Q7 | CL-SD PASS | nn_test_runs |
 
-→ 7/7, local_score **100.0**, qualified **true**.
+→ 7/7, local_score **100.0**, precondition_complete **true**.
 official_blockers: `OPENAI_API_KEY`, gated dataset.
 
-### osworld-v2.1 — target 77.67 (strictest of binary 44.33 / partial 77.67)
+### osworld-v2.1 — L0 precondition
 | id | 체크 | 증거 |
 | :--- | :--- | :--- |
 | OSW-Q1 | manifest valid | procedure step |
@@ -87,10 +90,10 @@ official_blockers: `OPENAI_API_KEY`, gated dataset.
 | OSW-Q4 | CNN PASS | nn_test_runs |
 | OSW-Q5 | CL-SD PASS | nn_test_runs |
 
-→ 5/5, local_score **100.0**, qualified **true**.
+→ 5/5, local_score **100.0**, precondition_complete **true**.
 official_blockers: gated task classes, VM. (capability_route 0/108 expected_gap은 gated이라 점수에서 제외.)
 
-### minecraft — target 30.00 (2026-12-22 정정)
+### minecraft — L0 precondition
 | id | 체크 | 증거 |
 | :--- | :--- | :--- |
 | MC-Q1 | manifest valid | procedure step |
@@ -100,12 +103,12 @@ official_blockers: gated task classes, VM. (capability_route 0/108 expected_gap�
 | MC-Q5 | LV-VNN PASS (vision track basis) | nn_test_runs |
 | MC-Q6 | CNN PASS (evaluation track basis) | nn_test_runs |
 
-→ 6/6, local_score **100.0**, qualified **true**.
+→ 6/6, local_score **100.0**, precondition_complete **true**.
 official_blockers: 공식 CUA-bench Game Minecraft trial/native grader 미실행, MC-01..12 not_claimed, continual-harness 환경 어댑터(후속). (`sandbox-game` minecraft_like sim은 구현됨 — local only)
 
 ## 4. 실행 결과 (`localqual-20261221T183808`)
 
-| 순서 | suite | local_score | target | qualified | checks |
+| 순서 | suite | local_score | tier | precondition_complete | checks |
 | ---: | :--- | ---: | ---: | :---: | :---: |
 | 1 | mind2web2 | 100.0 | 30.5 | ✅ | 8/8 |
 | 2 | online-mind2web | 100.0 | 75.3 | ✅ | 7/7 |
@@ -128,7 +131,7 @@ official_blockers: 공식 CUA-bench Game Minecraft trial/native grader 미실행
 
 ## 6. 해석 주의 (반드시)
 
-- `qualified:true`는 **"로컬 자격 체크를 모두 통과"**라는 뜻이지 공식 1위가 아니다.
+- `precondition_complete:true`는 **"로컬 전제조건 체크를 모두 통과"**라는 뜻이지 공식 1위가 아니다.
 - 공식 점수는 아직 `null`이다. `python -m benchloop leaderboard`의 `our_best`도 `null`.
 - 공식 점수가 생기면 `ledger/task_results.jsonl`에 `official:true`로 기록하고
   `benchloop leaderboard`가 gap을 계산한다. 그때 `gate`는 `official_score >= target_value`.
@@ -145,7 +148,7 @@ python scripts/run_local_qualification.py --show-last
 
 ## 8. 관련 파일
 
-- `contracts/local_scoring_v1.json` — 체크 정의·가중치·target
+- `contracts/local_scoring_v1.json` — 체크 정의·가중치 (L0_PRECOND, 리더보드 비교 금지)
 - `src/benchloop/local_scoring.py` — 채점기
 - `ledger/local_qualifications.jsonl` — 실행 기록
 - `contracts/leaderboard_targets_v1.json` — 1위 타깃 스냅샷

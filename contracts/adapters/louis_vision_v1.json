@@ -1,17 +1,86 @@
 {
   "schema": "benchbridge_adapter_v1",
   "project": "louis-vision",
-  "head": "3225c8a",
+  "head": "5a608ba",
   "transport": "jsonl_stdin",
-  "status": "planned",
+  "status": "implemented",
   "binary_default": "../louis-vision/target/release/louis-vision-bench-adapter.exe",
   "binary_env": "BENCH_LOUIS_VISION_BIN",
   "python_class": "benchloop.bridge.louis_vision.LouisVisionBridge",
+  "implemented_at": "2026-12-22",
   "commands": [
-    {"cmd": "bench_capabilities", "args": {}, "status": "planned", "lever_ids": []},
-    {"cmd": "bench_embed_text", "args": {"text": "string", "role": "string"}, "status": "planned", "lever_ids": ["LE-03", "LE-04"]},
-    {"cmd": "bench_embed_image", "args": {"path": "string", "role": "string"}, "status": "planned", "lever_ids": ["LE-01"]},
-    {"cmd": "bench_embed_score", "args": {"anchors": "object", "candidate": "string"}, "status": "planned", "lever_ids": ["LE-01", "LE-09"]},
-    {"cmd": "bench_perforate_text", "args": {"text": "string", "max_ratio": "float"}, "status": "planned", "lever_ids": ["LE-03"]}
-  ]
+    {
+      "cmd": "bench_capabilities",
+      "args": {},
+      "status": "implemented",
+      "lever_ids": []
+    },
+    {
+      "cmd": "bench_embed_text",
+      "args": {
+        "text": "string",
+        "role": "string"
+      },
+      "status": "implemented",
+      "lever_ids": [
+        "LE-03",
+        "LE-04"
+      ]
+    },
+    {
+      "cmd": "bench_embed_image",
+      "args": {
+        "path": "string",
+        "role": "string"
+      },
+      "status": "implemented",
+      "lever_ids": [
+        "LE-01"
+      ]
+    },
+    {
+      "cmd": "bench_embed_score",
+      "args": {
+        "anchors": "object",
+        "candidate": "string"
+      },
+      "status": "implemented",
+      "lever_ids": [
+        "LE-01",
+        "LE-09"
+      ]
+    },
+    {
+      "cmd": "bench_perforate_text",
+      "args": {
+        "text": "string",
+        "max_ratio": "float"
+      },
+      "status": "implemented",
+      "lever_ids": [
+        "LE-03"
+      ]
+    },
+    {
+      "cmd": "bench_sandbox_step",
+      "args": {
+        "seed": "int",
+        "size": "int",
+        "profile": "string",
+        "actions": "array",
+        "ticks": "int",
+        "include_frame": "bool"
+      },
+      "status": "implemented_probe",
+      "lever_ids": [
+        "LE-01",
+        "LE-04"
+      ]
+    }
+  ],
+  "model_env": [
+    "BENCH_LOUIS_VISION_MODEL",
+    "PD_MODEL_DIR"
+  ],
+  "fallback": "deterministic_768 when no model directory is set; response reports backend"
 }

@@ -1,4 +1,4 @@
-"""Local deterministic task scoring (no AI API / no LLM judge).
+"""L1_SPEC_AUDIT — local deterministic task specification audit.
 
 Applies a transparent set of deterministic checkpoints to every one of the 430
 official task items (from ``suites/*/task_catalog.json``):
@@ -9,10 +9,11 @@ official task items (from ``suites/*/task_catalog.json``):
 - task_class / sha256 present (OSWorld),
 - axis / track present (Minecraft).
 
-``local_deterministic_score = 100 * passed / total`` per suite; the gate compares
-it with the leaderboard #1 target on the same 0-100 scale.  This is **not** an
-official leaderboard score: the official scorers are LLM judges (Mind2Web 2
-Verifier, WebJudge) or gated evaluators, and remain unrun.
+``local_deterministic_score = 100 * passed / total`` per suite and
+``schema_complete`` says whether the L1 specification audit is complete.  This
+is **not** a performance score and must never be compared with a leaderboard
+#1 target: the official scorers are LLM judges (Mind2Web 2 Verifier, WebJudge)
+or gated evaluators, and remain unrun.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .leaderboard import load_targets, target_value_100
+from .loop_record import record_execution
 from .manifest import REPO_ROOT
 from .task_list import task_list_items
 from .tasks import load_catalog
@@ -72,9 +73,9 @@ def _check(item: dict[str, Any], catalog_row: dict[str, Any], cp: dict[str, Any]
 
 def deterministic_report(suite: str | None = None) -> list[dict[str, Any]]:
     spec = load_deterministic_spec()
-    targets = load_targets()["suites"]
     items = task_list_items()
     names = [suite] if suite else [name for name in DET_ORDER if name in spec["suites"]]
+    required = float(spec.get("schema_completeness_required", 100.0))
 
     rows: list[dict[str, Any]] = []
     for name in names:
@@ -97,17 +98,19 @@ def deterministic_report(suite: str | None = None) -> list[dict[str, Any]]:
                 {"task_id": item["task_id"], "passed": task_passed, "total": len(checkpoints)}
             )
         score = round(100.0 * passed / total, 2) if total else 0.0
-        target = target_value_100(name)
         rows.append(
             {
                 "suite": name,
+                "scoring_tier": "L1_SPEC_AUDIT",
                 "task_count": len(suite_items),
                 "checkpoints_total": total,
                 "checkpoints_passed": passed,
                 "local_deterministic_score": score,
-                "target_metric": targets[name].get("primary_metric"),
-                "target_value": target,
-                "qualified": score >= target,
+                "schema_completeness_required": required,
+                "schema_complete": score >= required,
+                "leaderboard_comparison_allowed": False,
+                "target_metric": None,
+                "target_value": None,
                 "per_task": per_task,
                 "official_leaderboard": False,
                 "official_score": None,
@@ -133,6 +136,18 @@ def run_all_deterministic_scores() -> dict[str, Any]:
     with LOCAL_DETERMINISTIC_LOG.open("a", encoding="utf-8") as handle:
         for record in suites:
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+            record_execution(
+                {
+                    "suite": record["suite"],
+                    "task_id": f"{record['suite']}:spec_audit",
+                    "run_id": run_id,
+                    "status": "passed" if record["schema_complete"] else "failed",
+                    "scoring_tier": "L1_SPEC_AUDIT",
+                    "score": record["local_deterministic_score"],
+                    "official": False,
+                    "official_score": None,
+                }
+            )
     return {
         "run_id": run_id,
         "created_at": created_at,

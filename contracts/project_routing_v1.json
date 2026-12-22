@@ -1,6 +1,6 @@
 {
   "schema": "benchmark_project_routing_v1",
-  "reviewed_at": "2026-12-21",
+  "reviewed_at": "2026-12-22",
   "boundary": {
     "protocol": "benchbridge_v1",
     "transport": "stdin/stdout JSON Lines",
@@ -11,7 +11,9 @@
       "logis-center"
     ],
     "implemented": [
-      "premium-discount.app_jsonl"
+      "premium-discount.app_jsonl",
+      "logis-center.bench_adapter",
+      "louis-vision.bench_adapter"
     ]
   },
   "projects": {
@@ -44,14 +46,28 @@
     },
     "louis-vision": {
       "kind": "rust",
-      "head": "3225c8a",
+      "head": "5a608ba",
       "adapter_spec": "contracts/adapters/louis_vision_v1.json",
       "capabilities": [
         "gemma_embed_core",
         "vision_pyramid",
         "embed_scorer"
       ],
-      "entrypoints": []
+      "entrypoints": [
+        {
+          "name": "bench_adapter",
+          "interface": "jsonl_stdin",
+          "path": "../louis-vision/target/release/louis-vision-bench-adapter.exe",
+          "status": "implemented",
+          "commands": [
+            "bench_capabilities",
+            "bench_embed_text",
+            "bench_embed_image",
+            "bench_embed_score",
+            "bench_perforate_text"
+          ]
+        }
+      ]
     },
     "logis-center": {
       "kind": "rust",
@@ -64,7 +80,19 @@
         "lang_route",
         "doc_vision"
       ],
-      "entrypoints": []
+      "entrypoints": [
+        {
+          "name": "bench_adapter",
+          "interface": "jsonl_stdin",
+          "path": "../logis-center/target/release/logis-center-bench-adapter.exe",
+          "status": "implemented",
+          "commands": [
+            "bench_capabilities",
+            "bench_search_scope",
+            "bench_perforate_text"
+          ]
+        }
+      ]
     },
     "benchloop": {
       "kind": "python",

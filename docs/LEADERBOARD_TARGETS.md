@@ -1,3 +1,13 @@
+---
+doc_id: leaderboard-targets
+title: Leaderboard targets
+doc_type: reference
+status: active
+authority: non_normative
+scoring_tiers: [OFFICIAL_LOOP_R]
+contracts_bound: [contracts/leaderboard_targets_v1.json]
+rust_crates_bound: []
+---
 # 리더보드 1위 타깃 스냅샷 · 1위 달성 루프 (2026-12-21, minecraft 2026-12-22 정정)
 
 > 2026-12-21 조회 스냅샷. 리더보드는 수시로 변한다.

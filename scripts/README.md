@@ -35,6 +35,32 @@ python scripts\run_benchmark_procedures.py     # 4+1 suite 순차 precondition �
 - OSWorld-local 실행: `python scripts\run_osworld_local_scenario01.py --device cuda`.
 - 검증: `python -m benchloop nn verify`, `python -m benchloop procedure`.
 
+## 로컬 · Colab 2트랙 (2026-12-22)
+
+```powershell
+# 로컬 공개 dev judge (official:false)
+python -m benchloop local-judge --suite mind2web2 --list
+python scripts\local_judge.py --suite mind2web2 --task ad_patent `
+  --answer answers\deepseek-harness\ad_patent\answer_1.md --verdict pass
+
+# Colab preflight / bootstrap / scorer shard (기본은 계획 모드)
+python scripts\colab_preflight.py --json
+python scripts\colab_bootstrap.py --suite mind2web2 --run-id colab-mw2-... --json
+python scripts\colab_scorer_shard.py --suite mind2web2 --run-dir <run_dir> `
+  --agent-name my-agent --task-ids task_ids.json --json
+python scripts\create_colab_notebooks.py
+```
+
+- `local_judge.py` — 공개 dev 전용 비공식 judge. private/gated task는 거부.
+- `colab_preflight.py` — 자원·secret 존재 여부 측정(값은 기록하지 않음).
+- `colab_bootstrap.py` — 고정 upstream clone 계획/실행, run manifest 생성.
+- `colab_scorer_shard.py` — 답변/trajectory 준비 확인 후 공식 scorer 샤드.
+- `create_colab_notebooks.py` — 비밀값 없는 얇은 launcher 노트북 6개 생성.
+- `colab_gpu_backend_check.py` — candle-rocm-vulkan CUDA/ROCm/Vulkan Python
+  백엔드 검증. `--build --features cuda`로 빌드 후 `ledger/candle_gpu_backend_runs.jsonl`에 기록.
+  WSL2에서는 candle 저장소의 `scripts/wsl2_gpu_validate.sh`로 먼저 빌드·검증한다.
+- 실제 clone/scorer 실행은 `--execute`를 명시해야 한다.
+
 ## 로컬 시나리오 (official:false)
 
 ```powershell
@@ -79,3 +105,26 @@ $env:PYTHONPATH = "src"; python -m benchloop difficulty --run
   Online-Mind2Web 173과제 난이도 catalog를 만든다(네트워크 불필요).
 - `extract_mind2web2_rubric_complexity.py` — LLM 없이 공개 dev rubric 구조를 프로브한다.
 - `benchloop difficulty` — 공식 난이도 분포와 로컬 보정/replay 결과를 조회·기록한다.
+
+## 문서·핀·통계 게이트 (2026-12-22)
+
+```powershell
+python scripts\lint_docs_ssot.py --strict
+python scripts\lint_docs_ssot.py --fix --strict
+python scripts\verify_project_pins.py
+python scripts\build_online_mind2web_split.py
+python scripts\render_docs.py
+python -m benchloop render-docs
+```
+
+- `lint_docs_ssot.py` — docs/README와 루트 README 양쪽에 모든 문서 링크가 있는지
+  검사하고 `--fix`로 자동 색인을 동기화한다. `--strict`는 구역 문서 프론트매터·
+  계약 바인딩도 검증한다.
+- `verify_project_pins.py` — 세 Rust 저장소 HEAD·Cargo 핀·드리프트를
+  `contracts/rust_pin_manifest_v1.json`과 대조한다. 핀을 자동 갱신하지 않는다.
+- `build_online_mind2web_split.py` — 158 reviewed task를 사이트 서로소
+  48/50/60 dev/val/sealed_local_holdout으로 분할하고 공식 난이도 보정 가중치를 기록한다.
+- `render_docs.py` / `benchloop render-docs` — 원장에서
+  `docs/generated/STATUS_AND_WIP.md`, `LEDGER_RUN_SUMMARY.md`를 생성한다.
+- `add_doc_frontmatter.py` — 규범 문서에 doc_id/doc_type/authority/
+  contracts_bound 프론트매터를 추가한다(멱등).

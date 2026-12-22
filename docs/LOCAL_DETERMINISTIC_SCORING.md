@@ -1,15 +1,28 @@
-# Local Deterministic Task Scoring — AI API 없이 공식 task 430개 채점 (2026-12-21)
+---
+doc_id: local-deterministic-scoring
+title: L1_SPEC_AUDIT — local deterministic task scoring
+doc_type: policy
+status: active
+authority: normative
+scoring_tiers: [L1_SPEC_AUDIT]
+contracts_bound: [contracts/local_deterministic_scoring_v1.json]
+rust_crates_bound: []
+---
+# L1_SPEC_AUDIT — AI API 없이 공식 task 430개 명세 감사 (2026-12-21, 2026-12-22 개편)
 
-> **경계**: AI API(LLM judge) 없이 만든 **로컬 deterministic 대체 스코어**다.
+> **경계**: AI API(LLM judge) 없이 만든 **L1 사양 감사**다.
 > 공식 리더보드 점수가 아니며 `official_leaderboard:false`, `official_score:null`이다.
+> **리더보드 1위 타깃과 대소 비교하지 않는다** (`leaderboard_comparison_allowed:false`).
 > 공식 채점은 아래 1절처럼 LLM judge / gated evaluator가 필수다.
 
 ## 0. 요약
 
 - 공식 task 430개(10 + 300 + 108 + 12)에 **deterministic 체크포인트**를 적용했다.
 - `local_deterministic_score = 100 * passed_checkpoints / total_checkpoints` (0–100).
-- gate: `local_deterministic_score >= leaderboard #1 target` (0–100 스케일).
-- 실행 `localdet-20261221T190458` — 4 suite 전부 **100.0**, `qualified:true`.
+- gate: `schema_complete = (local_deterministic_score >= 100.0)`.
+  **성능·리더보드 게이트가 아니다.**
+- 실행 `localdet-20261221T190458` — 4 suite 전부 **100.0**, `schema_complete:true`.
+  (구 기록의 `qualified:true`는 차원 불일치 게이트였으므로 폐기.)
 - `ledger/local_deterministic_scores.jsonl` — `LD-01-mind2web2` … `LD-04-minecraft`.
 
 ## 1. 왜 "로컬 deterministic"인가 (공식 채점과의 차이)
@@ -43,16 +56,19 @@
 
 ## 3. 실행 결과 — `localdet-20261221T190458`
 
-| 순서 | suite | checkpoints | local_deterministic_score | #1 target | qualified |
-| ---: | :--- | ---: | ---: | ---: | :---: |
-| 1 | mind2web2 | 40/40 | **100.0** | 30.5 | ✅ |
-| 2 | online-mind2web | 600/600 | **100.0** | 75.3 | ✅ |
-| 3 | osworld-v2.1 | 216/216 | **100.0** | 77.67 | ✅ |
-| 4 | minecraft | 24/24 | **100.0** | 30.00 | ✅ |
+| 순서 | suite | checkpoints | local_deterministic_score | schema_complete |
+| ---: | :--- | ---: | ---: | :---: |
+| 1 | mind2web2 | 40/40 | **100.0** | ✅ |
+| 2 | online-mind2web | 600/600 | **100.0** | ✅ |
+| 3 | osworld-v2.1 | 216/216 | **100.0** | ✅ |
+| 4 | minecraft | 24/24 | **100.0** | ✅ |
 
 - 기록: `ledger/local_deterministic_scores.jsonl` (`LD-01-mind2web2` … `LD-04-minecraft`),
-  `official_leaderboard:false`, `official_score:null`.
+  `official_leaderboard:false`, `official_score:null`,
+  `leaderboard_comparison_allowed:false`.
 - 각 레코드에 `per_task` (task별 passed/total) 포함.
+- **주의**: 이 표의 100.0은 리더보드 1위 타깃(30.5/75.3/77.67/30.0)과
+  비교하는 값이 아니다. 비교 게이트는 폐기했다.
 
 ## 4. 무엇을 채점했나 / 안 했나
 

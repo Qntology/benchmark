@@ -3,6 +3,12 @@
 비공개 벤치마크 루프 엔지니어링 저장소.
 실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 → 4) Minecraft**.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Qntology/benchmark/blob/main/notebooks/05_candle_gpu_backend.ipynb)
+
+Colab 링크를 열면 노트북이 `benchmark`와 `candle-rocm-vulkan`을 자동으로
+clone하고 CUDA/ROCm/Vulkan 백엔드를 빌드·검증한다. 비공개 저장소는 Colab에서
+GitHub 접근 권한이 필요하다.
+
 ## 목표 모드 (2026-12-21 사용자 결정)
 
 | suite | 목표 | VM | 비고 |
@@ -86,8 +92,29 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
   (`official:false`, `official_score:null`).
   `docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md`.
   공식 VM 트랙은 계속 보류.
+- **Colab Pro(H100) 공식 후보 실행 설계** — Mind2Web2/Online-Mind2Web을
+  샤드·과제 단위 재개로 실행하고, Colab 안에서 AI로 어댑터를 개발하되 공식
+  scorer/task/private test를 격리하는 설계. `official_score`는 공식 scorer 완료
+  후에만 기록. `docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
 - Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
   각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
+
+## 로컬 · Colab 2트랙 (2026-12-22 개편)
+
+| 트랙 | 하는 일 | 점수 성격 |
+| :--- | :--- | :--- |
+| 로컬 | 단위 테스트 107개, 로컬 시나리오, 공개 dev judge 실험 | `official:false` |
+| Colab | AI 보조 어댑터/테스트 개발, preflight·bootstrap, 공식 후보 샤드 | 공식 scorer 증거 전까지 `official_score:null` |
+
+- 로컬 공개 dev judge: `python -m benchloop local-judge --suite mind2web2 --list`
+  (공개 dev만 허용, private/gated task는 백엔드 호출 전 거부).
+  `src/benchloop/local_judge.py` · `ledger/local_judge_runs.jsonl`.
+- Colab 실행 기반: `src/benchloop/colab/` · `scripts/colab_*.py` ·
+  `notebooks/*.ipynb`. 기본은 계획 모드이며 `--execute`로만 실제 clone/scorer 실행.
+- 승격: 로컬 테스트 → 공개 dev 실험 → Colab preflight/bootstrap →
+  gated/API 확인 → 공식 scorer 샤드 → 공식 점수 기록.
+- 상세 `docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md` ·
+  `docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md`.
 
 ## 구조
 
@@ -160,6 +187,8 @@ python -m benchloop det-score` · `docs/LEADERBOARD_TARGETS.md`.
 - [docs/LOCAL_DIFFICULTY_CALIBRATION.md](docs/LOCAL_DIFFICULTY_CALIBRATION.md) — 공식 테스트 난이도를 로컬 subset·가중 replay에 반영한 보정 결과.
 - [docs/DATASET_REVIEW_2026-12-22.md](docs/DATASET_REVIEW_2026-12-22.md) — 실행 전 데이터셋 검수 (Online-Mind2Web 173→158, Mind2Web2 dev-4, 경계).
 - [docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md](docs/MIND2WEB2_CALIBRATED_LOCAL_RUN_2026-12-22.md) — 난이도 보정 dev-4 로컬 실행 (conversation judge, 공식 아님).
+- [docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md](docs/TWO_TRACK_LOCAL_COLAB_2026-12-22.md) — 로컬/Colab 2트랙 개편·명령·승격 게이트.
+- [docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md](docs/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md) — Colab Pro(H100) 공식 후보 실행·AI 개발 설계.
 - [docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md](docs/MINECRAFT_RUST_SIM_RESEARCH_2026-12-22.md) — Rust Minecraft MIT/Apache 라이선스 조사, sim 복제보다 louis-vision sim 모드 확장 권장.
 - [docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md](docs/MINECRAFT_LIKE_SANDBOX_GAME_DESIGN_2026-12-22.md) — Sim Sandbox에 `sandbox-game`을 추가하고 `minecraft_like` 프로파일을 두는 설계 논의안 (구현 전).
 - [docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md](docs/MINECRAFT_LIKE_IMPLEMENTATION_2026-12-22.md) — `sandbox-game`/`minecraft_like` 구현·runtime 배선·테스트·로컬 13/13 baseline, 리더보드 타깃 30.00% 정정.
@@ -177,10 +206,49 @@ python -m benchloop leaderboard
 python -m benchloop difficulty
 python -m benchloop dataset-review
 python -m benchloop routes osworld-local
+python -m benchloop local-judge --suite mind2web2 --list
 python scripts/run_online_mind2web_local_scenarios.py
 python scripts/run_osworld_v21_local_scenarios.py
+python scripts/colab_preflight.py --json
 python scripts/validate_task_routes.py
 python scripts/validate_capability_routes.py
 ```
 
 소스 설치·테스트는 `pyproject.toml`과 `tests/` 참조.
+
+<!-- AUTO-DOC-INDEX:START -->
+
+## 자동 문서 색인 (generated)
+
+- [docs/adr/ADR-0001-local-official-boundary.md](docs/adr/ADR-0001-local-official-boundary.md)
+- [docs/adr/README.md](docs/adr/README.md)
+- [docs/architecture/README.md](docs/architecture/README.md)
+- [docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md](docs/architecture/RUST_PIN_AND_ADAPTER_CONTRACTS.md)
+- [docs/archive/README.md](docs/archive/README.md)
+- [docs/CANDLE_GPU_BACKEND_PYTHON.md](docs/CANDLE_GPU_BACKEND_PYTHON.md)
+- [docs/generated/LEDGER_RUN_SUMMARY.md](docs/generated/LEDGER_RUN_SUMMARY.md)
+- [docs/generated/README.md](docs/generated/README.md)
+- [docs/generated/STATUS_AND_WIP.md](docs/generated/STATUS_AND_WIP.md)
+- [docs/NO_VM_ARCHITECTURE.md](docs/NO_VM_ARCHITECTURE.md)
+- [docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md](docs/ONLINE_MIND2WEB_LOCAL_SCENARIOS_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md](docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md](docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md)
+- [docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md](docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md)
+- [docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md](docs/OSWORLD_V21_LOCAL_SCENARIOS_2026-12-22.md)
+- [docs/policies/README.md](docs/policies/README.md)
+- [docs/runbooks/README.md](docs/runbooks/README.md)
+- [docs/SCORING_POLICY.md](docs/SCORING_POLICY.md)
+- [docs/TASK_CATALOGS.md](docs/TASK_CATALOGS.md)
+- [docs/마인크래프트 벤치마크 설계.md](docs/마인크래프트 벤치마크 설계.md)
+- [docs/벤치마크 루프 엔지니어링 하네스 설계.md](docs/벤치마크 루프 엔지니어링 하네스 설계.md)
+- [docs/벤치마크 종합 설계.md](docs/벤치마크 종합 설계.md)
+- [docs/벤치마크별 루프 엔지니어링 태스크 워크스루.md](docs/벤치마크별 루프 엔지니어링 태스크 워크스루.md)
+- [docs/벤치마크별 루프 엔지니어링 하네스 설계.md](docs/벤치마크별 루프 엔지니어링 하네스 설계.md)
+- [docs/비공개 벤치마크 레포 운영 개편.md](docs/비공개 벤치마크 레포 운영 개편.md)
+- [docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md](docs/자체 LLM 런타임·SDS 하이브리드 벤치마크 적용 검토.md)
+- [docs/코스 N_N 증류 하네스 설계.md](docs/코스 N_N 증류 하네스 설계.md)
+- [docs/코스 N_N 통합 벤치마크 설계.md](docs/코스 N_N 통합 벤치마크 설계.md)
+- [루프 하네스 벤치마크 마크다운 개선.md](루프 하네스 벤치마크 마크다운 개선.md)
+- [루프 하네스 벤치마크 설계 개선.md](루프 하네스 벤치마크 설계 개선.md)
+
+<!-- AUTO-DOC-INDEX:END -->

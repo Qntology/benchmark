@@ -1,3 +1,13 @@
+---
+doc_id: no-vm-architecture
+title: No-VM architecture
+doc_type: architecture
+status: active
+authority: normative
+scoring_tiers: [L4_INTERNAL_SCENARIO, OFFICIAL_LOOP_R]
+contracts_bound: [contracts/project_routing_v1.json]
+rust_crates_bound: [premium-discount, logis-center, louis-vision]
+---
 # No-VM 벤치마크 하네스 아키텍처 (2026-12-21)
 
 ## 결정

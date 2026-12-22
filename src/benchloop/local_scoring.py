@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .loop_record import record_execution
 from .manifest import REPO_ROOT
 from .procedure import read_procedure_runs
 from .scorer import load_scorer_registry
@@ -153,11 +154,17 @@ def local_qualification_report(suite: str | None = None) -> list[dict[str, Any]]
         rows.append(
             {
                 "suite": name,
+                "scoring_tier": "L0_PRECOND",
                 "score_name": doc.get("score_name", "local_qualification_score"),
                 "local_qualification_score": score,
-                "target_metric": spec.get("target_metric"),
-                "target_value": spec.get("target_value"),
-                "qualified": score >= float(spec.get("target_value", 0)),
+                "precondition_complete_required": float(
+                    doc.get("precondition_complete_required", 100.0)
+                ),
+                "precondition_complete": score
+                >= float(doc.get("precondition_complete_required", 100.0)),
+                "leaderboard_comparison_allowed": False,
+                "target_metric": None,
+                "target_value": None,
                 "checks_passed": sum(1 for item in results if item["passed"]),
                 "checks_total": len(results),
                 "checks": results,
@@ -188,6 +195,18 @@ def run_all_qualifications() -> dict[str, Any]:
     with LOCAL_QUALIFICATION_LOG.open("a", encoding="utf-8") as handle:
         for record in suites:
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+            record_execution(
+                {
+                    "suite": record["suite"],
+                    "task_id": f"{record['suite']}:precondition",
+                    "run_id": run_id,
+                    "status": "passed" if record["precondition_complete"] else "failed",
+                    "scoring_tier": "L0_PRECOND",
+                    "score": record["local_qualification_score"],
+                    "official": False,
+                    "official_score": None,
+                }
+            )
 
     return {
         "run_id": run_id,

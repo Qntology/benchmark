@@ -3,13 +3,15 @@
   "project": "logis-center",
   "head": "dfda01a3",
   "transport": "jsonl_stdin",
-  "status": "planned",
+  "status": "implemented",
   "binary_default": "../logis-center/target/release/logis-center-bench-adapter.exe",
   "binary_env": "BENCH_LOGIS_CENTER_BIN",
   "python_class": "benchloop.bridge.logis_center.LogisCenterBridge",
+  "implemented_at": "2026-12-22",
   "commands": [
-    {"cmd": "bench_capabilities", "args": {}, "status": "planned", "lever_ids": []},
-    {"cmd": "bench_search_scope", "args": {"query": "string", "top_k": "int"}, "status": "planned", "lever_ids": ["LE-04"]},
-    {"cmd": "bench_perforate_text", "args": {"text": "string", "max_ratio": "float"}, "status": "planned", "lever_ids": ["LE-03"]}
-  ]
+    {"cmd": "bench_capabilities", "args": {}, "status": "implemented", "lever_ids": []},
+    {"cmd": "bench_search_scope", "args": {"query": "string", "top_k": "int", "documents": "optional array"}, "status": "implemented_probe", "lever_ids": ["LE-04"]},
+    {"cmd": "bench_perforate_text", "args": {"text": "string", "max_ratio": "float"}, "status": "implemented", "lever_ids": ["LE-03"]}
+  ],
+  "notes": "bench_search_scope is a BM25 scope probe over caller-provided documents or a built-in scope corpus; it is not the full LanceDB app index. bench_perforate_text uses lv-core deterministic paragraph selection."
 }

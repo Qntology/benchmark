@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="show suite manifest status")
     sub.add_parser("validate", help="validate all suite manifests")
+    sub.add_parser(
+        "render-docs", help="regenerate docs/generated status and ledger views"
+    )
     sub.add_parser("scenarios", help="list OSWorld-local scenarios")
     tasks_parser = sub.add_parser("tasks", help="list official task catalog entries for a suite")
     tasks_parser.add_argument("suite", choices=sorted(CATALOGS))
@@ -101,6 +104,28 @@ def main(argv: list[str] | None = None) -> int:
     review_parser.add_argument("--json", action="store_true")
     review_parser.add_argument(
         "--run", action="store_true", help="append the dataset review record to ledger"
+    )
+
+    local_judge_parser = sub.add_parser(
+        "local-judge",
+        help="public-dev-only unofficial judge experiment (NOT an official score)",
+    )
+    local_judge_parser.add_argument(
+        "--suite", required=True, choices=["mind2web2", "online-mind2web"]
+    )
+    local_judge_parser.add_argument("--task")
+    local_judge_parser.add_argument("--answer", type=Path)
+    local_judge_parser.add_argument(
+        "--backend", choices=["conversation", "command"], default="conversation"
+    )
+    local_judge_parser.add_argument("--command", dest="judge_command")
+    local_judge_parser.add_argument("--command-label", default="local-command")
+    local_judge_parser.add_argument("--verdict", choices=["pass", "fail"])
+    local_judge_parser.add_argument("--score", type=float)
+    local_judge_parser.add_argument("--evidence", default="")
+    local_judge_parser.add_argument("--timeout", type=float, default=120.0)
+    local_judge_parser.add_argument(
+        "--list", action="store_true", help="list public dev task ids"
     )
 
     ledger_parser = sub.add_parser("ledger", help="inspect or append loop cards")
@@ -274,9 +299,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
             return 0
         for row in rows:
+            complete = row.get("precondition_complete", row.get("qualified"))
+            comparison = row.get("leaderboard_comparison_allowed", True)
             print(
                 f"{row['suite']:<16} local_score={row['local_qualification_score']:<6} "
-                f"target={row['target_value']:<6} qualified={row['qualified']} "
+                f"tier={row.get('scoring_tier', 'L0_PRECOND(legacy)')} "
+                f"precondition_complete={complete} "
+                f"leaderboard_comparison_allowed={comparison} "
                 f"checks={row['checks_passed']}/{row['checks_total']}"
             )
         return 0
@@ -326,9 +355,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
             return 0
         for row in rows:
+            tier = row.get("scoring_tier", "L1_SPEC_AUDIT(legacy)")
+            schema_complete = row.get("schema_complete", row.get("qualified"))
+            comparison = row.get("leaderboard_comparison_allowed", True)
             print(
                 f"{row['suite']:<16} local_deterministic_score={row['local_deterministic_score']:<6} "
-                f"target={row['target_value']:<6} qualified={row['qualified']} "
+                f"tier={tier} schema_complete={schema_complete} "
+                f"leaderboard_comparison_allowed={comparison} "
                 f"checkpoints={row['checkpoints_passed']}/{row['checkpoints_total']}"
             )
         return 0
@@ -409,6 +442,66 @@ def main(argv: list[str] | None = None) -> int:
                 if check["passed"] is not True:
                     mark = "SKIP" if check["passed"] is None else "FAIL"
                     print(f"  {mark} {check['id']}: {check['detail']}")
+        return 0
+
+    if args.command == "render-docs":
+        from .render_docs import render_all
+
+        for path in render_all():
+            print(path)
+        return 0
+
+    if args.command == "local-judge":
+        import shlex
+
+        from .local_judge import (
+            command_from_env,
+            public_dev_task_ids,
+            record_local_judgment,
+            run_local_judge,
+        )
+
+        if args.list:
+            for task_id in sorted(public_dev_task_ids(args.suite)):
+                print(task_id)
+            return 0
+        if not args.task or not args.answer:
+            print("local-judge requires --task and --answer (or --list)")
+            return 1
+        answer_text = args.answer.read_text(encoding="utf-8")
+        if args.backend == "command":
+            command = (
+                shlex.split(args.judge_command)
+                if args.judge_command
+                else command_from_env()
+            )
+            if not command:
+                print("command backend needs --command or LOCAL_JUDGE_COMMAND")
+                return 1
+            record = run_local_judge(
+                suite=args.suite,
+                task_id=args.task,
+                answer_text=answer_text,
+                command=command,
+                command_label=args.command_label,
+                timeout_s=args.timeout,
+                answer_ref=str(args.answer),
+            )
+        else:
+            if not args.verdict:
+                print("conversation backend requires --verdict pass|fail")
+                return 1
+            record = record_local_judgment(
+                suite=args.suite,
+                task_id=args.task,
+                answer_text=answer_text,
+                judge_backend="conversation",
+                verdict=args.verdict,
+                score=args.score,
+                evidence=args.evidence,
+                answer_ref=str(args.answer),
+            )
+        print(json.dumps(record, ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "ledger":

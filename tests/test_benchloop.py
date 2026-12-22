@@ -430,7 +430,7 @@ class TestLeaderboard(unittest.TestCase):
 
 
 class TestLocalQualification(unittest.TestCase):
-    def test_all_suites_qualified(self):
+    def test_all_suites_precondition_complete(self):
         rows = local_qualification_report()
         self.assertEqual(
             [row["suite"] for row in rows],
@@ -438,18 +438,21 @@ class TestLocalQualification(unittest.TestCase):
         )
         for row in rows:
             self.assertEqual(row["local_qualification_score"], 100.0, row["suite"])
-            self.assertTrue(row["qualified"], row["suite"])
+            self.assertEqual(row["scoring_tier"], "L0_PRECOND", row["suite"])
+            self.assertTrue(row["precondition_complete"], row["suite"])
+            self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
+            self.assertNotIn("qualified", row)
             self.assertEqual(row["checks_passed"], row["checks_total"])
             self.assertFalse(row["official_leaderboard"])
             self.assertIsNone(row["official_score"])
             self.assertTrue(row["official_blockers"])
 
-    def test_target_values_are_leaderboard_number_one(self):
+    def test_targets_are_not_compared(self):
         rows = {row["suite"]: row for row in local_qualification_report()}
-        self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
-        self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
-        self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
-        self.assertEqual(rows["minecraft"]["target_value"], 30.0)
+        for row in rows.values():
+            self.assertIsNone(row["target_value"])
+            self.assertIsNone(row["target_metric"])
+            self.assertFalse(row["leaderboard_comparison_allowed"])
 
     def test_local_qualification_ledger(self):
         rows = read_local_qualifications()
@@ -497,7 +500,7 @@ class TestTaskListCoverage(unittest.TestCase):
 
 
 class TestLocalDeterministicScoring(unittest.TestCase):
-    def test_all_suites_qualified(self):
+    def test_all_suites_schema_complete(self):
         rows = deterministic_report()
         self.assertEqual(
             [row["suite"] for row in rows],
@@ -505,7 +508,10 @@ class TestLocalDeterministicScoring(unittest.TestCase):
         )
         for row in rows:
             self.assertEqual(row["local_deterministic_score"], 100.0, row["suite"])
-            self.assertTrue(row["qualified"], row["suite"])
+            self.assertEqual(row["scoring_tier"], "L1_SPEC_AUDIT", row["suite"])
+            self.assertTrue(row["schema_complete"], row["suite"])
+            self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
+            self.assertNotIn("qualified", row)
             self.assertFalse(row["official_leaderboard"])
             self.assertIsNone(row["official_score"])
 
@@ -516,12 +522,12 @@ class TestLocalDeterministicScoring(unittest.TestCase):
         self.assertEqual(rows["osworld-v2.1"]["checkpoints_total"], 216)
         self.assertEqual(rows["minecraft"]["checkpoints_total"], 24)
 
-    def test_targets_are_scaled_to_100(self):
+    def test_targets_are_not_compared(self):
         rows = {row["suite"]: row for row in deterministic_report()}
-        self.assertEqual(rows["mind2web2"]["target_value"], 30.5)
-        self.assertEqual(rows["online-mind2web"]["target_value"], 75.3)
-        self.assertEqual(rows["osworld-v2.1"]["target_value"], 77.67)
-        self.assertEqual(rows["minecraft"]["target_value"], 30.0)
+        for row in rows.values():
+            self.assertIsNone(row["target_value"])
+            self.assertIsNone(row["target_metric"])
+            self.assertFalse(row["leaderboard_comparison_allowed"])
 
     def test_ledger_records(self):
         rows = read_deterministic_scores()

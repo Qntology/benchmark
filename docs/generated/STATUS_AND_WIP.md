@@ -1,0 +1,31 @@
+# STATUS AND WIP (generated)
+
+Generated at: `2026-12-22T06:16:35.806141+00:00`.
+
+이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.
+
+## Suite status
+
+| suite | manifest status | official | scoring mode | latest local outcome |
+| :--- | :--- | :--- | :--- | :--- |
+| mind2web2 | local_subset_target_met | True | native_official | local_subset_target_met |
+| minecraft | local_sim_implemented | True | native_official | local_sim_executed |
+| online-mind2web | local_scenarios_passed | True | native_official | local_scenarios_executed |
+| osworld-v2.1 | local_scenarios_passed | True | native_official | local_scenarios_executed |
+| osworld-local | local_scenarios_passed | False | internal_scenario | executed |
+
+## Latest procedure
+
+- run_id: `benchproc-20261222T142349`
+- all_local_tracks_passed: `True`
+
+## Local run ledgers
+
+| ledger | records | latest run_id |
+| :--- | ---: | :--- |
+| `online_mind2web_local_runs.jsonl` | 3 | omwlocal-20261222T120812 |
+| `osworld_v21_local_runs.jsonl` | 1 | osw21local-20261222T120038 |
+| `minecraft_local_runs.jsonl` | 2 | mclike-local-20261222T005216 |
+| `local_benchmark_runs.jsonl` | 1 | mw2local-20261221T223320 |
+| `local_judge_runs.jsonl` | 0 | - |
+| `run_events.jsonl` | 5 | benchproc-20261222T142349 |

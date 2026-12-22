@@ -1,3 +1,13 @@
+---
+doc_id: task-catalogs
+title: Task catalogs
+doc_type: reference
+status: active
+authority: normative
+scoring_tiers: [L1_SPEC_AUDIT, L2_CATALOG_COVERAGE]
+contracts_bound: [suites/mind2web2/task_catalog.json, suites/online-mind2web/task_catalog.json, suites/osworld/task_catalog.json, suites/minecraft/task_catalog.json]
+rust_crates_bound: []
+---
 # Task catalogs — 실제 벤치마크 테스트 시나리오 반영
 
 2026-12-21. 공개 접근 가능한 공식 task 목록을 수집해 suite별 catalog로 반영했다.

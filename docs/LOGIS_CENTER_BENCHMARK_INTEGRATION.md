@@ -1,5 +1,10 @@
 # logis-center × 벤치마크 연결 설계 (2026-12-21)
 
+> **2026-12-22 구현 업데이트**: `apps/bench-adapter` JSONL 어댑터를 추가했다.
+> `bench_capabilities`·`bench_perforate_text`·`bench_search_scope`(BM25 probe)
+> 구현·테스트·release 빌드 완료. 계약 `contracts/adapters/logis_center_v1.json`
+> 상태 `implemented`. 전체 LanceDB 앱 검색은 후속 과제다.
+
 ## 1. 역할
 
 `logis-center`는 **자연어 검색 스코프·문서 천공·단계별 LLM 분해**의 담당이다.
