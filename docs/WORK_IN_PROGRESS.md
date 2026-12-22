@@ -95,7 +95,7 @@
 ## 바로 다음 단계
 
 0. 1위 타깃: `docs/LEADERBOARD_TARGETS.md` §6 — OPENAI_API_KEY + gated dataset 해제 → baseline → 1위.
-1. OSWL-04..07 — pending (Playwright UI/Chromium·Tauri WebDriver). OSWL-01..03 passed (OSWL-02/03 2026-12-22, `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`).
+1. OSWL-01..07 — **7/7 passed** (2026-12-22; 04..07 추가 — `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
 2. mind2web2 — `OPENAI_API_KEY` + gated dataset (`osunlp/Mind2Web-2`).
 3. online-mind2web — WebJudge GPT-6 Luna scorer 등록 완료; OPENAI_API_KEY + gated dataset 필요.
 4. osworld-v2.1 — gated task class + VM (no-VM 결정으로 보류).

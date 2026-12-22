@@ -16,7 +16,7 @@ class OSworldLocalRuns(unittest.TestCase):
         scenarios = json.loads((ROOT / "suites" / "osworld-local" / "scenarios.json").read_text(encoding="utf-8"))
         by_id = {s["id"]: s for s in scenarios["scenarios"]}
         rows = _jsonl(ROOT / "ledger" / "task_results.jsonl")
-        for sid in ("OSWL-01", "OSWL-02", "OSWL-03"):
+        for sid in ("OSWL-01", "OSWL-02", "OSWL-03", "OSWL-04", "OSWL-05", "OSWL-06", "OSWL-07"):
             scenario = by_id[sid]
             self.assertEqual(scenario["status"], "passed", sid)
             self.assertEqual(scenario["score"], 1.0, sid)
@@ -29,11 +29,13 @@ class OSworldLocalRuns(unittest.TestCase):
             self.assertEqual(len(last["details"]["checks"]), scenario["checks_passed"])
             self.assertTrue(all(c["ok"] for c in last["details"]["checks"]))
 
-    def test_remaining_scenarios_are_still_pending(self):
+    def test_all_seven_scenarios_are_passed(self):
         scenarios = json.loads((ROOT / "suites" / "osworld-local" / "scenarios.json").read_text(encoding="utf-8"))
         by_id = {s["id"]: s for s in scenarios["scenarios"]}
-        for sid in ("OSWL-04", "OSWL-05", "OSWL-06", "OSWL-07"):
-            self.assertEqual(by_id[sid]["status"], "pending", sid)
+        self.assertEqual(len(by_id), 7)
+        for sid in ("OSWL-01", "OSWL-02", "OSWL-03", "OSWL-04", "OSWL-05", "OSWL-06", "OSWL-07"):
+            self.assertEqual(by_id[sid]["status"], "passed", sid)
+            self.assertEqual(by_id[sid]["score"], 1.0, sid)
 
 
 if __name__ == "__main__":

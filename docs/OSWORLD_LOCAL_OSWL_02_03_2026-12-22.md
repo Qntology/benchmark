@@ -10,8 +10,7 @@
 | OSWL-02 | offline queue and reconnect flush | `oswl02-20261222T102106` | 11/11 | 1.0 |
 | OSWL-03 | local and merged search ordering | `oswl03-20261222T102252` | 21/21 | 1.0 |
 
-- OSWorld-local 통과: OSWL-01 · 02 · 03 = **3/7**. OSWL-04..07은 pending
-  (Playwright UI/Chromium·Tauri WebDriver 필요).
+- OSWorld-local 통과: OSWL-01 · 02 · 03 = **3/7** (이후 04..07 추가 → 7/7, `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`).
 - `suites/osworld-local/scenarios.json` status 갱신, `ledger/task_results.jsonl` append.
 - procedure 재실행 `benchproc-20261222T102322`: osworld-local outcome `executed`.
 

@@ -10,7 +10,7 @@
 - per-task 결과는 `ledger/task_results.jsonl` (schema:
   `contracts/task_result.schema.json`).
 
-## 1. OSWorld-local — OSWL-01 (2026-12-21 passed) · OSWL-02/03 (2026-12-22 passed)
+## 1. OSWorld-local — OSWL-01 (2026-12-21 passed) · OSWL-02..07 (2026-12-22 passed → 7/7)
 
 - OSWL-02/03: `scripts/run_osworld_local_scenario02.py` / `...03.py` (JSONL bridge + mock_server).
   상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.

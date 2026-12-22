@@ -6,8 +6,12 @@
 - `task_results.jsonl` — per-task 결과 (schema: `contracts/task_result.schema.json`).
   - 2026-12-21: `oswl01-20261221T170145` error(stack overflow) → `oswl01-20261221T170303` passed.
   - 2026-12-22: `oswl02-20261222T102106` passed (11 checks, offline queue/reconnect flush) ·
-    `oswl03-20261222T102252` passed (21 checks, local/merged search ordering) → OSWorld-local 3/7.
-    `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
+    `oswl03-20261222T102252` passed (21 checks, local/merged search ordering) ·
+    `oswl04-20261222T105242` passed (17 checks, QR login session persistence) ·
+    `oswl05-20261222T105502` passed (8 checks, missing model guidance) ·
+    `oswl06-20261222T110118` passed (6 checks, UI submit flow) ·
+    `oswl07-20261222T112238` passed (11 checks, Tauri window IPC) → **OSWorld-local 7/7**.
+    `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
 - `procedure_runs.jsonl` — suite별 순차 절차 실행 기록
   (`benchproc-20261221T170656` 첫 실행 → `benchproc-20261221T181227` 최신).
 - `nn_test_runs.jsonl` — N:N 소유 cargo/validator 실행 기록 (CNN 8 · CL-SD 42 ·

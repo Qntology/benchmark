@@ -37,9 +37,11 @@
 - 공식 VM 불필요. Windows host에서 실행.
 - 시드 e2e는 실제 `EmbeddingGemma` 모델(약 1.5GB)과 빌드된 `premium-discount-app` 바이너리, Node/Playwright(또는 Tauri/WebKitGTK)를 요구한다.
 - **현재 상태 (2026-12-22)**: CUDA dev 빌드 + `editbin /STACK:33554432` 적용 후
-  **OSWL-01 passed** (17 checks, `oswl01-20261221T170303`) ·
-  **OSWL-02 passed** (11 checks, `oswl02-20261222T102106`) ·
-  **OSWL-03 passed** (21 checks, `oswl03-20261222T102252`) — 3/7.
-  OSWL-04..07은 pending. loop card `OSWL-01-L01` promoted.
-  상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md`.
+  **OSWL-01..07 = 7/7 passed** (internal_scenario, official:false).
+  OSWL-01 `oswl01-20261221T170303` · 02 `oswl02-20261222T102106` ·
+  03 `oswl03-20261222T102252` · 04 `oswl04-20261222T105242` ·
+  05 `oswl05-20261222T105502` · 06 `oswl06-20261222T110118` ·
+  07 `oswl07-20261222T112238` (Tauri WebView2 CDP).
+  loop card `OSWL-01-L01` promoted.
+  상세 `docs/OSWORLD_LOCAL_OSWL_02_03_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_04_06_2026-12-22.md` · `docs/OSWORLD_LOCAL_OSWL_07_2026-12-22.md`.
 - 상세: `docs/PROCEDURE_RUN_2026-12-21.md` · `docs/NN_BENCHMARK_PROCEDURE_MAP.md` §2.4
