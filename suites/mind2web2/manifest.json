@@ -31,6 +31,23 @@
     "evidence": "ledger/evidence/colab_mind2web2_20261222T230506/attempt_summary.json",
     "report": "docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_ATTEMPT_2026-12-23.md"
   },
+  "colab_cli_t4_attempt": {
+    "run_id": "colab-mw2-t4-20261222T234634",
+    "attempted_at": "2026-12-23",
+    "session": "mw2-t4",
+    "gpu": "Tesla T4",
+    "vram_mib": 15360,
+    "compute_cap": 7.5,
+    "benchmark_commit": "30065bdd44ce43dd94afdd62a242fb3c108d7c40",
+    "apply_builtin_overlays": true,
+    "remaining_findings": 13,
+    "audit_passed": false,
+    "official_loop_r_blocked": true,
+    "official": false,
+    "official_score": null,
+    "evidence": "ledger/evidence/colab_cli_t4_20261223/colab_t4_summary.json",
+    "report": "docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md"
+  },
   "environment": {
     "host": "Windows 11 (setup pending)",
     "python": "3.14.6",

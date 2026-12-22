@@ -103,6 +103,14 @@ python -m benchloop det-score` · `docs/policies/LEADERBOARD_TARGETS.md`.
   OPENAI_API_KEY 없음. run `colab-mw2-20261222T230506`;
   evidence `ledger/evidence/colab_mind2web2_20261222T230506/`;
   report `docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_ATTEMPT_2026-12-23.md`.
+- **Mind2Web 2 Colab CLI + T4 자동화 (2026-12-23)** — WSL2에서 google-colab-cli 0.8.1로
+  `mw2-t4` 세션(Tesla T4 15,360 MiB, compute_cap 7.5, CUDA)을 만들고
+  `scripts/colab_cli_t4_flow.sh`로 bundle 업로드 → preflight →
+  `bootstrap(execute=True, apply_builtin_overlays=True)` → gate → 증거 download까지 자동화.
+  built-in overlay로 buy_monitor finding 1건을 해소했지만 13 findings·`audit_passed:false`로
+  `official_loop_r_blocked:true`, `official_score:null`. run `colab-mw2-t4-20261222T234634`;
+  evidence `ledger/evidence/colab_cli_t4_20261223/`;
+  runbook `docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md`.
 - Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
   각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
 
@@ -216,6 +224,7 @@ python scripts/validate_capability_routes.py
 - [docs/policies/SCORING_POLICY.md](docs/policies/SCORING_POLICY.md)
 - [docs/policies/TASK_CATALOGS.md](docs/policies/TASK_CATALOGS.md)
 - [docs/policies/TASK_COVERAGE_CHECK.md](docs/policies/TASK_COVERAGE_CHECK.md)
+- [docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md](docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md)
 - [docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md](docs/runbooks/COLAB_PRO_H100_OFFICIAL_BENCHMARK_DESIGN_2026-12-22.md)
 - [docs/runbooks/CONVERSATION_JUDGE_PROTOCOL.md](docs/runbooks/CONVERSATION_JUDGE_PROTOCOL.md)
 - [docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md](docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md)

@@ -1,0 +1,112 @@
+{
+  "schema": "colab_cli_t4_summary_v1",
+  "started_at": "2026-12-22T23:46:34.211530+00:00",
+  "finished_at": "2026-12-22T23:46:34.875850+00:00",
+  "run_id": "colab-mw2-t4-20261222T234634",
+  "run_dir": "/content/benchmark-runs/colab-mw2-t4-20261222T234634",
+  "repo": {
+    "head": "30065bdd44ce43dd94afdd62a242fb3c108d7c40",
+    "clean": true,
+    "status_porcelain": ""
+  },
+  "runtime": {
+    "is_colab": true,
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 12.67,
+    "disk_free_gb": 112.52,
+    "gpu": [
+      {
+        "name": "Tesla T4",
+        "memory_mib": 15360,
+        "compute_cap": 7.5
+      }
+    ],
+    "gpu_backend": "Tesla T4",
+    "vram_mib": 15360,
+    "compute_cap": 7.5,
+    "runtime_profile": {
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "gpu_name": "Tesla T4",
+      "compute_cap": 7.5,
+      "vram_mib": 15360,
+      "storage_mount_mode": "local_nvme_staged",
+      "phase_shutdown_verified": false,
+      "recommended_standard_runtime": "NVIDIA L4 (24GB VRAM)"
+    },
+    "precision_policy": {
+      "recommended": "fp16_f32_q8",
+      "rule": "sm_75 -> fp16_f32_q8 (no BF16 kernels); sm_80+ (incl. L4 sm_89, A100 sm_80, H100 sm_90) -> bf16",
+      "standard_runtime": "L4",
+      "standard_runtime_precision": "bf16"
+    },
+    "secrets_present": {
+      "HF_TOKEN": false,
+      "OPENAI_API_KEY": false
+    },
+    "recommendation_mind2web2": {
+      "feasible": true,
+      "recommended_workers": 1,
+      "note": "official judge can use API; local GPU is optional"
+    }
+  },
+  "bootstrap": {
+    "execute": true,
+    "apply_builtin_overlays": true,
+    "blocked": true,
+    "error": "BootstrapBlockedError: unresolved Mind2Web 2 AST audit findings or overlay patch failure",
+    "audit_passed": false,
+    "official_loop_r_blocked": true,
+    "official": false,
+    "official_score": null,
+    "unresolved_gaps_count": 14,
+    "remaining_findings_total": 13,
+    "remaining_findings_by_kind": {
+      "dynamic_year_period_window": 2,
+      "retired_judge_o4_mini": 11
+    },
+    "applied_harness_patches": [
+      {
+        "path": "/content/work/Mind2Web-2/eval_scripts/dev_set/buy_monitor.py",
+        "reason": "built-in upstream_guard overlay BI-2026-021 (buy_monitor for-in-len)",
+        "sha256": "b63840b47aa138cf6e12090775a01139c4916e8136190785a55c8bf2484f43bc",
+        "applied": true,
+        "effective": true,
+        "already_applied": false,
+        "status": "applied",
+        "reverse_check": false,
+        "target_files": [
+          "eval_scripts/dev_set/buy_monitor.py"
+        ],
+        "overlay_root": "/content/work/overlays/colab-mw2-t4-20261222T234634",
+        "overlay_sha256": {
+          "eval_scripts/dev_set/buy_monitor.py": "80dfb8fb5ec216f026587a2265fad9613eda8e1197af9b109c9141990fcef2d7"
+        },
+        "upstream_unchanged": true,
+        "error": null
+      }
+    ],
+    "manifest_status": "running"
+  },
+  "official_gate": {
+    "passed": false,
+    "errors": [
+      "bootstrap audit_passed is not true; run bootstrap and resolve audit findings first",
+      "official task manifest not prepared: /content/benchmark-runs/colab-mw2-t4-20261222T234634/task_ids.json is missing; run prepare_official_task_manifest() with the gated private-120/full-130 ids"
+    ],
+    "checks_keys": [
+      "audit_passed",
+      "eval_reference_date",
+      "judge_model",
+      "suite",
+      "upstream_commit_matches_pin"
+    ],
+    "returncode": 0
+  },
+  "artifacts": {
+    "preflight": "/content/benchmark-runs/preflight_t4.json",
+    "run_manifest": "/content/benchmark-runs/colab-mw2-t4-20261222T234634/run_manifest.json",
+    "summary": "/content/benchmark-runs/colab-mw2-t4-20261222T234634/artifacts/colab_cli_t4_summary.json",
+    "evidence_zip": "/content/colab_t4_evidence.zip"
+  }
+}
