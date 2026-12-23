@@ -46,8 +46,21 @@ echo "[flow] bundling $(git -C "$ROOT" rev-parse --short HEAD)"
 git -C "$ROOT" bundle create "$BUNDLE" main >/dev/null
 colab upload -s "$SESSION" "$BUNDLE" /content/benchmark.bundle
 
+ENV_ARGS=()
+if [ -f "$ROOT/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT/.env"
+  set +a
+fi
+for name in HF_TOKEN OPENAI_API_KEY OPENAI_BASE_URL CORALBRICKS_MODEL MIND2WEB2_JUDGE_MODEL; do
+  if [ -n "${!name:-}" ]; then
+    ENV_ARGS+=(--env "$name=${!name}")
+  fi
+done
+
 echo "[flow] running driver via colab exec"
-colab exec -s "$SESSION" --timeout 1800 -f "$DRIVER"
+colab exec -s "$SESSION" --timeout 1800 "${ENV_ARGS[@]}" -f "$DRIVER"
 
 mkdir -p "$EVIDENCE_DIR"
 colab download -s "$SESSION" /content/colab_t4_evidence.zip "$EVIDENCE_DIR/colab_t4_evidence.zip"

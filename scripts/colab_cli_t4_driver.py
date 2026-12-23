@@ -92,6 +92,15 @@ def main() -> int:
     run_id = "colab-mw2-t4-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
     run_dir = RUN_ROOT / run_id
 
+    overlay_patch = REPO / "contracts" / "overlays" / "mind2web2_eval_guard_2026-12-23.patch"
+    patches = [overlay_patch] if overlay_patch.is_file() else []
+    judge_model = (
+        os.environ.get("CORALBRICKS_MODEL")
+        or os.environ.get("MIND2WEB2_JUDGE_MODEL")
+        or ""
+    ).strip() or None
+    use_builtin_overlay = not patches
+
     bootstrap_error = None
     bootstrap_result = None
     try:
@@ -101,7 +110,9 @@ def main() -> int:
             work_root=str(WORK),
             drive_root=str(RUN_ROOT),
             execute=True,
-            apply_builtin_overlays=True,
+            judge_model=judge_model,
+            patches=patches,
+            apply_builtin_overlays=use_builtin_overlay,
         )
     except Exception as exc:  # BootstrapBlockedError is the expected gate outcome.
         bootstrap_error = f"{type(exc).__name__}: {exc}"
@@ -148,7 +159,9 @@ def main() -> int:
         },
         "bootstrap": {
             "execute": True,
-            "apply_builtin_overlays": True,
+            "apply_builtin_overlays": use_builtin_overlay,
+            "overlay_patch": str(overlay_patch) if patches else None,
+            "judge_model": judge_model,
             "blocked": bool(bootstrap_error),
             "error": bootstrap_error,
             "audit_passed": manifest.get("audit_passed"),

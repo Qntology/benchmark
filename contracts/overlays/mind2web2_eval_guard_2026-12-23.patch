@@ -1,0 +1,188 @@
+--- a/eval_scripts/dev_set/ad_patent.py
++++ b/eval_scripts/dev_set/ad_patent.py
+@@ -17,7 +17,7 @@
+ Find three U.S. patents or patent applications in the field of autonomous driving that were published in the last year, regardless of whether they have been granted. For each, include the title, the inventors' names, the organization or assignee, the filing date, the publication date, and a link to the corresponding Google Patents page.
+ """
+ 
+-LAST_YEAR = datetime.utcnow().year - 1
++LAST_YEAR = datetime.fromisoformat(__import__("os").environ.get("MIND2WEB2_EVAL_DATE", "2026-12-21")).year - 1
+ 
+ # --------------------------------------------------------------------------- #
+ # Data models for extracted info                                              #
+@@ -352,7 +352,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate a single answer for the find_ad_patent task and return a structured result dictionary.
+--- a/eval_scripts/dev_set/animation_movies.py
++++ b/eval_scripts/dev_set/animation_movies.py
+@@ -391,7 +391,7 @@
+     cache: CacheFileSys,
+     semaphore: asyncio.Semaphore,
+     logger: logging.Logger,
+-    model: str = "o4-mini"
++    model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate a single answer and return a structured result dictionary.
+--- a/eval_scripts/dev_set/buy_monitor.py
++++ b/eval_scripts/dev_set/buy_monitor.py
+@@ -227,7 +227,7 @@
+     while len(monitor.websites) < REQUIRED_WEBSITES_PER_MODEL:
+         monitor.websites.append(Website())
+     
+-    for website_index in len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL]):
++    for website_index in range(len(monitor.websites[:REQUIRED_WEBSITES_PER_MODEL])):
+         await verify_single_website(
+             evaluator=evaluator,
+             parent_node=websites_node,
+@@ -249,7 +249,7 @@
+     cache: CacheFileSys,
+     semaphore: asyncio.Semaphore,
+     logger: logging.Logger,
+-    model: str = "o4-mini"
++    model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate a single answer and return a structured result dictionary.
+--- a/eval_scripts/dev_set/find_parks.py
++++ b/eval_scripts/dev_set/find_parks.py
+@@ -262,7 +262,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict[str, Any]:
+     """Main evaluation function for state parks task"""
+ 
+--- a/eval_scripts/dev_set/llava_commit.py
++++ b/eval_scripts/dev_set/llava_commit.py
+@@ -343,7 +343,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict[str, Any]:
+     """
+     Main evaluation function for the LLaVA commit finding task.
+--- a/eval_scripts/dev_set/lol_sylas.py
++++ b/eval_scripts/dev_set/lol_sylas.py
+@@ -22,7 +22,7 @@
+ EVALUATION_INSTRUCTIONS = """
+ for the player, just compare the ground truth is faker. this is the first step to verify, and the answer should give sources where the sources actually indicate or explicitly mention faker used sylas to do something incredible in that game, where the game is the S-series final in that year. 
+ """
+-JUDGE_MODEL = "o4-mini"
++JUDGE_MODEL = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ 
+ 
+ # --------------------------------------------------------------------------- #
+@@ -262,7 +262,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict[str, Any]:
+     """
+     Evaluate a single answer and return a structured result dictionary.
+--- a/eval_scripts/dev_set/nyc_sport_event.py
++++ b/eval_scripts/dev_set/nyc_sport_event.py
+@@ -28,7 +28,7 @@
+ 
+ # Constants for evaluation
+ ORIGIN_ADDRESS = "485 Marin Blvd, Jersey City, NJ"
+-CURRENT_DATE = datetime.datetime.now()
++CURRENT_DATE = datetime.datetime.fromisoformat(__import__("os").environ.get("MIND2WEB2_EVAL_DATE", "2026-12-21"))
+ TWO_MONTHS_LATER = CURRENT_DATE + datetime.timedelta(days=60)
+ 
+ 
+@@ -425,7 +425,7 @@
+     cache: CacheFileSys,
+     semaphore: asyncio.Semaphore,
+     logger: logging.Logger,
+-    model: str = "o4-mini"
++    model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate a single answer and return a structured result dictionary.
+--- a/eval_scripts/dev_set/overleaf_template.py
++++ b/eval_scripts/dev_set/overleaf_template.py
+@@ -123,7 +123,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate a single answer and return a structured result dictionary.
+--- a/eval_scripts/dev_set/spotify_artists.py
++++ b/eval_scripts/dev_set/spotify_artists.py
+@@ -232,7 +232,7 @@
+     cache: CacheFileSys,
+     semaphore: asyncio.Semaphore,
+     logger: logging.Logger,
+-    model: str = "o4-mini"
++    model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict[str, Any]:
+     """
+     Evaluate an answer to the Spotify artists task.
+--- a/eval_scripts/dev_set/yu_lineage.py
++++ b/eval_scripts/dev_set/yu_lineage.py
+@@ -174,7 +174,7 @@
+         cache: CacheFileSys,
+         semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        model: str = "o4-mini"
++        model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value")
+ ) -> Dict:
+     """
+     Evaluate an answer for the Yu Su academic lineage task.
+--- a/mind2web2/eval_runner.py
++++ b/mind2web2/eval_runner.py
+@@ -141,7 +141,7 @@
+             cache=cache,
+             semaphore=dual_semaphore,
+             logger=logger,
+-            model="o4-mini",
++            model=__import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value"),
+         )
+ 
+         logger.info(
+--- a/mind2web2/evaluator.py
++++ b/mind2web2/evaluator.py
+@@ -114,7 +114,7 @@
+         self.extractor, self.verifier = create_evaluator(**evaluator_kwargs)
+ 
+         # Record model information
+-        default_model = evaluator_kwargs.get('default_model', 'o4-mini')
++        default_model = evaluator_kwargs.get('default_model', __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value"))
+         self._judge_model = evaluator_kwargs.get('verify_model', default_model)
+         self._extract_model = evaluator_kwargs.get('extract_model', default_model)
+ 
+--- a/mind2web2/eval_toolkit.py
++++ b/mind2web2/eval_toolkit.py
+@@ -54,7 +54,7 @@
+             global_cache: CacheFileSys,
+             global_semaphore: asyncio.Semaphore,
+             logger: logging.Logger,
+-            model="o4-mini",
++            model=__import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value"),
+             config: Optional[EvaluatorConfig] = None,
+             browser_manager: Optional[BatchBrowserManager] = None,
+     ) -> None:
+@@ -960,7 +960,7 @@
+         global_cache: CacheFileSys,
+         global_semaphore: asyncio.Semaphore,
+         logger: logging.Logger,
+-        default_model: str = "o4-mini",
++        default_model: str = __import__("os").environ.get("MIND2WEB2_JUDGE_MODEL", "deepseek-v4.1-flash-value"),
+         extract_model: Optional[str] = None,
+         verify_model: Optional[str] = None,
+         config: Optional[EvaluatorConfig] = None,
