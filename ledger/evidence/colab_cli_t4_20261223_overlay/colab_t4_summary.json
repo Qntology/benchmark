@@ -1,0 +1,149 @@
+{
+  "schema": "colab_cli_t4_summary_v1",
+  "started_at": "2026-12-23T01:06:44.309917+00:00",
+  "finished_at": "2026-12-23T01:06:44.807657+00:00",
+  "run_id": "colab-mw2-t4-20261223T010644",
+  "run_dir": "/content/benchmark-runs/colab-mw2-t4-20261223T010644",
+  "repo": {
+    "head": "c601f52879d120b20ff09e13d5a8c1799dabee39",
+    "clean": true,
+    "status_porcelain": ""
+  },
+  "runtime": {
+    "is_colab": true,
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 12.67,
+    "disk_free_gb": 112.51,
+    "gpu": [
+      {
+        "name": "Tesla T4",
+        "memory_mib": 15360,
+        "compute_cap": 7.5
+      }
+    ],
+    "gpu_backend": "Tesla T4",
+    "vram_mib": 15360,
+    "compute_cap": 7.5,
+    "runtime_profile": {
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "gpu_name": "Tesla T4",
+      "compute_cap": 7.5,
+      "vram_mib": 15360,
+      "storage_mount_mode": "local_nvme_staged",
+      "phase_shutdown_verified": false,
+      "recommended_standard_runtime": "NVIDIA L4 (24GB VRAM)"
+    },
+    "precision_policy": {
+      "recommended": "fp16_f32_q8",
+      "rule": "sm_75 -> fp16_f32_q8 (no BF16 kernels); sm_80+ (incl. L4 sm_89, A100 sm_80, H100 sm_90) -> bf16",
+      "standard_runtime": "L4",
+      "standard_runtime_precision": "bf16"
+    },
+    "secrets_present": {
+      "HF_TOKEN": true,
+      "OPENAI_API_KEY": true
+    },
+    "recommendation_mind2web2": {
+      "feasible": true,
+      "recommended_workers": 1,
+      "note": "official judge can use API; local GPU is optional"
+    }
+  },
+  "bootstrap": {
+    "execute": true,
+    "apply_builtin_overlays": false,
+    "overlay_patch": "/content/work/benchmark/contracts/overlays/mind2web2_eval_guard_2026-12-23.patch",
+    "judge_model": "deepseek-v4.1-flash-value",
+    "blocked": false,
+    "error": null,
+    "audit_passed": true,
+    "official_loop_r_blocked": false,
+    "official": false,
+    "official_score": null,
+    "unresolved_gaps_count": 0,
+    "remaining_findings_total": 0,
+    "remaining_findings_by_kind": {},
+    "applied_harness_patches": [
+      {
+        "path": "/content/work/benchmark/contracts/overlays/mind2web2_eval_guard_2026-12-23.patch",
+        "reason": "compatible overlay patch: mind2web2_eval_guard_2026-12-23.patch",
+        "sha256": "4dceb787fc679c61419e50d4d348cecf34e358bff4cfc63158b5379b92c0e8aa",
+        "applied": true,
+        "effective": true,
+        "already_applied": false,
+        "status": "applied",
+        "reverse_check": false,
+        "target_files": [
+          "eval_scripts/dev_set/ad_patent.py",
+          "eval_scripts/dev_set/animation_movies.py",
+          "eval_scripts/dev_set/buy_monitor.py",
+          "eval_scripts/dev_set/find_parks.py",
+          "eval_scripts/dev_set/llava_commit.py",
+          "eval_scripts/dev_set/lol_sylas.py",
+          "eval_scripts/dev_set/nyc_sport_event.py",
+          "eval_scripts/dev_set/overleaf_template.py",
+          "eval_scripts/dev_set/spotify_artists.py",
+          "eval_scripts/dev_set/yu_lineage.py",
+          "mind2web2/eval_runner.py",
+          "mind2web2/evaluator.py",
+          "mind2web2/eval_toolkit.py"
+        ],
+        "overlay_root": "/content/work/overlays/colab-mw2-t4-20261223T010644",
+        "upstream_sha256": {
+          "eval_scripts/dev_set/ad_patent.py": "ad24dfc7a74739cda3117cbd629c7628f09af5f50481cb3772be512fe93b097f",
+          "eval_scripts/dev_set/animation_movies.py": "be0bfb1359aec408b9dffc0d5701cfda69db5e99fabb85c07dc9e7573ce3f170",
+          "eval_scripts/dev_set/buy_monitor.py": "b63840b47aa138cf6e12090775a01139c4916e8136190785a55c8bf2484f43bc",
+          "eval_scripts/dev_set/find_parks.py": "74cf54565f45e31f214a6887abe264ec2683cea43a8690cdb4c5098685973ad9",
+          "eval_scripts/dev_set/llava_commit.py": "7ca53bc50272fcfc34fa9279d08c0aebdc03d82ba96de0e15a748216b3c5dbf7",
+          "eval_scripts/dev_set/lol_sylas.py": "047f5e12aee631bf1728780e7d8119e71fe58d9b13c656b32453a70d44bc4d77",
+          "eval_scripts/dev_set/nyc_sport_event.py": "3f7601715090871891d43c0844bd065003044e8fbf89e5f61c0a5f18b9422039",
+          "eval_scripts/dev_set/overleaf_template.py": "fbd8cc290d6ccce30a3b55699b6fa94baf1a98b088506bd4b2d61e16d38deabb",
+          "eval_scripts/dev_set/spotify_artists.py": "57a05942960230d4516bf24b6025082b18785c445e359ab45a1fdf892d4fbb90",
+          "eval_scripts/dev_set/yu_lineage.py": "18796703ecd3c87dae8a50fcebda146453ef083b9265c9ce09530320c3b4edcf",
+          "mind2web2/eval_runner.py": "e36908ceb5bf544d4ce7e0f8c39c65bb58c23dcb5da1338c155b815d5483ce06",
+          "mind2web2/evaluator.py": "80a4087f9f3c04d3883f32e8d7e545653ccd26d532b71394ce145dc946c2a416",
+          "mind2web2/eval_toolkit.py": "ad58580edb4b54c413b07eee5544845fbe1aea369ee849eee7baf728f598c369"
+        },
+        "overlay_sha256": {
+          "eval_scripts/dev_set/ad_patent.py": "41b4ad3391009fe738fdeefde11de506948d8f2b2f62d887747dde34d0e50e54",
+          "eval_scripts/dev_set/animation_movies.py": "9f01a9ed94adb09d9eb96e0117c6e53ee0fea812dde412f059fb111c1179ec86",
+          "eval_scripts/dev_set/buy_monitor.py": "7815e512bfb4ea8f3d0ace66bc68e38e189a05896fc8189c20035a00438a11e2",
+          "eval_scripts/dev_set/find_parks.py": "48b632f8a04302d75b75027980ce685332f31b237e7a69f55367160367a5b318",
+          "eval_scripts/dev_set/llava_commit.py": "250ea04228736a1cad6dce7222dc726f27601e4fd44df764fc4836e3c7bf48c2",
+          "eval_scripts/dev_set/lol_sylas.py": "fe4f28db088dd7e8f984fb547c9bfa57fe5f764177c32bbf0830eef657560aa9",
+          "eval_scripts/dev_set/nyc_sport_event.py": "6b8a5237ddc13150900dd820f687648a4c7ba1761ac2d40af3987a0ff78732b2",
+          "eval_scripts/dev_set/overleaf_template.py": "2d8291bf0ef1dedf97e2a0d4cafec7307e88dd4900b82bf94fa6b09e28116e44",
+          "eval_scripts/dev_set/spotify_artists.py": "331562599006a76010b6076f7822f7f6c2537f0c7f6a9b599ccb1b6a6edacea5",
+          "eval_scripts/dev_set/yu_lineage.py": "c9de9f23ad96489cdd5fe1cd3973197193124f2150404e78e0793aae51c9e85c",
+          "mind2web2/eval_runner.py": "50914def22df5e205edeb4f0410a8a54835844cda2f6620850f986ee36093e87",
+          "mind2web2/evaluator.py": "e6634bd50dadec4d4d61d60942a6032df10bea31e3bb464fc40b02fb66c07a16",
+          "mind2web2/eval_toolkit.py": "8fe1b4481e48b5252d743b2e10152688554910f4b93f6b2e5742b476b88cbe1e"
+        },
+        "upstream_unchanged": true,
+        "error": null
+      }
+    ],
+    "manifest_status": "running"
+  },
+  "official_gate": {
+    "passed": false,
+    "errors": [
+      "official task manifest not prepared: /content/benchmark-runs/colab-mw2-t4-20261223T010644/task_ids.json is missing; run prepare_official_task_manifest() with the gated private-120/full-130 ids"
+    ],
+    "checks_keys": [
+      "audit_passed",
+      "eval_reference_date",
+      "judge_model",
+      "suite",
+      "upstream_commit_matches_pin"
+    ],
+    "returncode": 0
+  },
+  "artifacts": {
+    "preflight": "/content/benchmark-runs/preflight_t4.json",
+    "run_manifest": "/content/benchmark-runs/colab-mw2-t4-20261223T010644/run_manifest.json",
+    "summary": "/content/benchmark-runs/colab-mw2-t4-20261223T010644/artifacts/colab_cli_t4_summary.json",
+    "evidence_zip": "/content/colab_t4_evidence.zip"
+  }
+}

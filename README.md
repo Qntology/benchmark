@@ -111,6 +111,14 @@ python -m benchloop det-score` · `docs/policies/LEADERBOARD_TARGETS.md`.
   `official_loop_r_blocked:true`, `official_score:null`. run `colab-mw2-t4-20261222T234634`;
   evidence `ledger/evidence/colab_cli_t4_20261223/`;
   runbook `docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md`.
+- **Mind2Web 2 Colab 공식 트랙 진행 (2026-12-23, 키 투입 후)** — HF gated dataset
+  동의·official task manifest 120/7 shards 확보, overlay patch로 `audit_passed:true`,
+  judge `deepseek-v4.1-flash-value` (coralbricks OpenAI-compatible). gate는
+  missing 357 answers만 남음. `boston_celtics` 3 answers official scorer smoke:
+  avg 1.0·success 1.0·pass@3 1.0 (single-task, `official_score:null`).
+  run `colab-mw2-t4-20261223T010644`; evidence
+  `ledger/evidence/colab_cli_t4_20261223_overlay/`;
+  report `docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_PROGRESS_2026-12-23.md`.
 - Online-Mind2Web 공식 라이브 trajectory·OSWorld v2.1 공식 VM 트랙은
   각각 WebJudge 키/gated dataset, KVM/gated task 때문에 보류.
 

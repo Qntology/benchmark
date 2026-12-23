@@ -2,7 +2,7 @@
   "suite": "mind2web2",
   "order": 1,
   "status": "local_subset_target_met",
-  "official_track_status": "blocked_audit_gated_dataset_and_judge_key",
+  "official_track_status": "blocked_answers_remaining_357",
   "official": true,
   "objective": "leaderboard",
   "vm_required": false,
@@ -48,6 +48,30 @@
     "evidence": "ledger/evidence/colab_cli_t4_20261223/colab_t4_summary.json",
     "report": "docs/runbooks/COLAB_CLI_T4_AUTOMATION_2026-12-23.md"
   },
+  "colab_cli_t4_official_progress": {
+    "run_id": "colab-mw2-t4-20261223T010644",
+    "attempted_at": "2026-12-23",
+    "agent_name": "opencode-deepseek-v41",
+    "judge_model": "deepseek-v4.1-flash-value",
+    "audit_passed": true,
+    "official_loop_r_blocked": false,
+    "task_count": 120,
+    "shard_count": 7,
+    "answers_present": 3,
+    "answers_required": 360,
+    "answers_missing": 357,
+    "scorer_smoke": {
+      "task_id": "boston_celtics",
+      "num_runs": 3,
+      "avg_score": 1.0,
+      "success_rate": 1.0,
+      "pass_at_3": 1.0
+    },
+    "official": false,
+    "official_score": null,
+    "evidence": "ledger/evidence/colab_cli_t4_20261223_overlay/colab_t4_official_progress.json",
+    "report": "docs/archive/runs_2026_12/MIND2WEB2_COLAB_OFFICIAL_PROGRESS_2026-12-23.md"
+  },
   "environment": {
     "host": "Windows 11 (setup pending)",
     "python": "3.14.6",
@@ -63,8 +87,8 @@
     "recommended_ram_gb": 16
   },
   "blockers": [
-    "HF dataset gated (401 unauthenticated)",
-    "no LLM API key / local judge not built"
+    "357 of 360 answers missing (only boston_celtics has 3 answers)",
+    "judge is coralbricks deepseek-v4.1-flash-value, not repo-recommended gpt-6-luna (coralbricks does not offer gpt-6-luna)"
   ],
   "local_run": {
     "run_id": "mw2local-20261221T223320",

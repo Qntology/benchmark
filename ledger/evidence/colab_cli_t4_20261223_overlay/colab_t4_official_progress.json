@@ -1,0 +1,91 @@
+{
+  "schema": "colab_t4_official_progress_v1",
+  "run_id": "colab-mw2-t4-20261223T010644",
+  "run_dir": "/content/benchmark-runs/colab-mw2-t4-20261223T010644",
+  "agent_name": "opencode-deepseek-v41",
+  "official": false,
+  "official_score": null,
+  "note": "single-task official-scorer smoke only; not a full-run official score",
+  "audit_passed": true,
+  "official_loop_r_blocked": false,
+  "judge_model": "deepseek-v4.1-flash-value",
+  "eval_reference_date": "2026-12-21",
+  "task_count": 120,
+  "coverage": "private_120",
+  "shard_count": 7,
+  "applied_harness_patches": [
+    {
+      "path": "/content/work/benchmark/contracts/overlays/mind2web2_eval_guard_2026-12-23.patch",
+      "sha256": "4dceb787fc679c61419e50d4d348cecf34e358bff4cfc63158b5379b92c0e8aa",
+      "status": "applied",
+      "target_files": [
+        "eval_scripts/dev_set/ad_patent.py",
+        "eval_scripts/dev_set/animation_movies.py",
+        "eval_scripts/dev_set/buy_monitor.py",
+        "eval_scripts/dev_set/find_parks.py",
+        "eval_scripts/dev_set/llava_commit.py",
+        "eval_scripts/dev_set/lol_sylas.py",
+        "eval_scripts/dev_set/nyc_sport_event.py",
+        "eval_scripts/dev_set/overleaf_template.py",
+        "eval_scripts/dev_set/spotify_artists.py",
+        "eval_scripts/dev_set/yu_lineage.py",
+        "mind2web2/eval_runner.py",
+        "mind2web2/evaluator.py",
+        "mind2web2/eval_toolkit.py"
+      ],
+      "upstream_unchanged": true
+    }
+  ],
+  "answers": {
+    "expected": 360,
+    "present": 3,
+    "missing": 357
+  },
+  "official_gate": {
+    "passed": false,
+    "errors": [
+      "missing 357 required answer file(s) (3 non-empty answers/task required)"
+    ],
+    "checks": {
+      "audit_passed": true,
+      "judge_model": "deepseek-v4.1-flash-value",
+      "eval_reference_date": "2026-12-21",
+      "upstream_commit_matches_pin": true,
+      "env_present": {
+        "OPENAI_API_KEY": true
+      }
+    }
+  },
+  "scorer_smoke": {
+    "task_id": "boston_celtics",
+    "num_runs": 3,
+    "avg_score": 1.0,
+    "success_rate": 1.0,
+    "pass_at_3": 1.0,
+    "per_answer": [
+      {
+        "answer_name": "answer_1.md",
+        "score": 1.0,
+        "success": true
+      },
+      {
+        "answer_name": "answer_2.md",
+        "score": 1.0,
+        "success": true
+      },
+      {
+        "answer_name": "answer_3.md",
+        "score": 1.0,
+        "success": true
+      }
+    ]
+  },
+  "scoring_copy": {
+    "path": "/content/work/Mind2Web-2-scoring",
+    "eval_scripts_root": "/content/work/mind2web2_gated/eval_scripts",
+    "env_root": "BENCHLOOP_MIND2WEB2_ROOT",
+    "headless_browser_patch": "eval_toolkit.py: headless=False -> headless=True for Colab (no X server)",
+    "gated_scripts_patched": 130,
+    "gated_scripts_audit_findings": 0
+  }
+}
