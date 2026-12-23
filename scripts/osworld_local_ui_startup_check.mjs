@@ -5,12 +5,13 @@
 import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
 const [OUT, PORT] = process.argv.slice(2)
-const devServer = process.env.PD_DEV_SERVER || 'C:/Users/HP/Documents/GitHub/premium-discount/web/desktop/dev-server.mjs'
+const devServer = process.env.PD_DEV_SERVER || fileURLToPath(new URL('../../premium-discount/web/desktop/dev-server.mjs', import.meta.url))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 mkdirSync(OUT, { recursive: true })
 
