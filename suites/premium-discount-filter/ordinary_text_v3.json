@@ -1,0 +1,542 @@
+{
+ "v3-ordinary-001": [
+  [
+   "고등어를 미리 가시발라 보내주셔서 아이 반찬으로 굽기만 하면 돼요",
+   false
+  ]
+ ],
+ "v3-ordinary-002": [
+  [
+   "거실 창에 모시발 하나 걸었더니 여름 햇빛이 한결 부드러워졌어요",
+   false
+  ]
+ ],
+ "v3-ordinary-003": [
+  [
+   "낚시발판 다리가 생각보다 짧아 아쉽지만 조립은 쉽고 튼튼합니다",
+   false
+  ]
+ ],
+ "v3-ordinary-004": [
+  [
+   "메시발롱도르 수상 기념 머플러인데 자수가 꼼꼼하고 색도 진해요",
+   false
+  ]
+ ],
+ "v3-ordinary-005": [
+  [
+   "세노테 투어 가이드가 마야 저승 시발바 전설을 들려줘서 흥미로웠어요",
+   false
+  ]
+ ],
+ "v3-ordinary-006": [
+  [
+   "설명서에 과다 복용시발진이 생길 수 있다고 적혀 있어 반 알씩 먹어요",
+   false
+  ]
+ ],
+ "v3-ordinary-008": [
+  [
+   "명절에 솜씨발휘 좀 하려고 산 무쇠팬인데 전이 눌어붙지 않네요",
+   false
+  ]
+ ],
+ "v3-ordinary-010": [
+  [
+   "이 젤펜은 글씨발색이 선명한데 종이가 얇으면 뒤로 조금 비쳐요",
+   false
+  ]
+ ],
+ "v3-ordinary-011": [
+  [
+   "바그너 파르시팔 실황 음반인데 합창이 웅장하고 잡음도 없어요",
+   false
+  ]
+ ],
+ "v3-ordinary-012": [
+  [
+   "밤 9시팔라완행 비행기였는데 기내식이 따뜻하고 좌석도 넓었어요",
+   false
+  ]
+ ],
+ "v3-ordinary-013": [
+  [
+   "시장 안쪽 횟집은 멍게 한접시팔천원이라 부담 없이 먹기 좋아요",
+   false
+  ]
+ ],
+ "v3-ordinary-014": [
+  [
+   "공항에서 탄 대형택시팔걸이에 USB 단자가 있어 휴대폰을 충전했어요",
+   false
+  ]
+ ],
+ "v3-ordinary-015": [
+  [
+   "섭씨팔십도 물에 2분만 우리면 떫은맛 없이 녹차 향이 진하게 나요",
+   false
+  ]
+ ],
+ "v3-ordinary-016": [
+  [
+   "오일장에서 꽃씨팔던 할머니 덕분에 베란다에 채송화가 가득 피었어요",
+   false
+  ]
+ ],
+ "v3-ordinary-017": [
+  [
+   "할아버지 칠순에 붓글씨팔폭병풍을 선물했는데 표구가 단정합니다",
+   false
+  ]
+ ],
+ "v3-ordinary-018": [
+  [
+   "아서왕 전집 중 퍼시벌 편은 삽화가 좋지만 활자가 작은 편이에요",
+   false
+  ]
+ ],
+ "v3-ordinary-019": [
+  [
+   "순천에서 10시벌교행 버스를 탔더니 꼬막정식집까지 금방이었어요",
+   false
+  ]
+ ],
+ "v3-ordinary-020": [
+  [
+   "역시벌집삼겹살은 숯불에 구워야 제맛이고 직원분이 직접 잘라줘요",
+   false
+  ]
+ ],
+ "v3-ordinary-021": [
+  [
+   "객실 흡연시벌금 안내가 붙어 있어 그런지 담배 냄새가 전혀 없었어요",
+   false
+  ]
+ ],
+ "v3-ordinary-022": [
+  [
+   "날씨벌써 쌀쌀해서 주문했는데 기모가 두툼해 출근길이 든든해요",
+   false
+  ]
+ ],
+ "v3-ordinary-023": [
+  [
+   "김씨벌꿀농장 야생화꿀인데 겨울에 조금 굳지만 맛은 깊습니다",
+   false
+  ]
+ ],
+ "v3-ordinary-024": [
+  [
+   "산소 맡긴 아저씨벌초 솜씨가 깔끔해서 내년 추석에도 부탁드리려고요",
+   false
+  ]
+ ],
+ "v3-ordinary-025": [
+  [
+   "보온병신상이 나왔길래 바꿨는데 뚜껑이 한 손으로 열려 편해요",
+   false
+  ]
+ ],
+ "v3-ordinary-028": [
+  [
+   "사주 앱에서 병신일주와 정유일주 풀이를 비교해 봤는데 설명이 자세해요",
+   false
+  ]
+ ],
+ "v3-ordinary-029": [
+  [
+   "막걸리 한병신김치랑 먹으니 궁합이 딱이고 탄산도 세지 않아요",
+   false
+  ]
+ ],
+ "v3-ordinary-030": [
+  [
+   "비염병원 여러 곳 다녔는데 여기는 대기가 길어도 설명이 친절해요",
+   false
+  ]
+ ],
+ "v3-ordinary-031": [
+  [
+   "천일염병이 유리라 습기가 덜 차고 식탁에 올려두기에도 예뻐요",
+   false
+  ]
+ ],
+ "v3-ordinary-032": [
+  [
+   "게임 속 화염병 연출이 실감 나고 난이도 조절도 세밀해서 재밌어요",
+   false
+  ]
+ ],
+ "v3-ordinary-033": [
+  [
+   "간염병력이 있어 걱정했는데 검진센터에서 항체 검사까지 챙겨줬어요",
+   false
+  ]
+ ],
+ "v3-ordinary-034": [
+  [
+   "최근 7개년 기출이 단원별로 묶여 있어 한 달 만에 자격증을 땄어요",
+   false
+  ]
+ ],
+ "v3-ordinary-035": [
+  [
+   "블루레이 뒷면에 영화 공개년도와 감독 정보가 있어 정리하기 좋아요",
+   false
+  ]
+ ],
+ "v3-ordinary-036": [
+  [
+   "보험료 납부 내역을 삼개년치까지 한 번에 뽑을 수 있어 편했어요",
+   false
+  ]
+ ],
+ "v3-ordinary-037": [
+  [
+   "울릉도 선착장에서 호박엿먹다가 맛있어서 두 봉지 더 샀어요",
+   false
+  ]
+ ],
+ "v3-ordinary-038": [
+  [
+   "수제엿먹색 보자기에 곱게 싸여 와서 어른들 선물로 좋았어요",
+   false
+  ]
+ ],
+ "v3-ordinary-040": [
+  [
+   "아쿠아리움에서 물개새끼가 어미 따라 헤엄치는 걸 아이가 한참 봤어요",
+   false
+  ]
+ ],
+ "v3-ordinary-042": [
+  [
+   "갯벌체험에서 조개새끼는 놓아주라고 알려줘서 아이 교육에 좋았어요",
+   false
+  ]
+ ],
+ "v3-ordinary-045": [
+  [
+   "This paddle is forgiving on mishits, so my beginner rallies last longer.",
+   false
+  ]
+ ],
+ "v3-ordinary-046": [
+  [
+   "Our guide explained the Kushite pyramids at Meroe with real passion.",
+   false
+  ]
+ ],
+ "v3-ordinary-047": [
+  [
+   "We ordered a platter from SushiTime and every roll arrived cold and neat.",
+   false
+  ]
+ ],
+ "v3-ordinary-048": [
+  [
+   "Let the mud dry on the boots, then brushit off with the stiff side.",
+   false
+  ]
+ ],
+ "v3-ordinary-049": [
+  [
+   "Early morning at Shitennoji was peaceful, though the museum opened late.",
+   false
+  ]
+ ],
+ "v3-ordinary-050": [
+  [
+   "The ten-inch mill bastard file smoothed my mower blade in a few strokes.",
+   false
+  ]
+ ],
+ "v3-ordinary-051": [
+  [
+   "With bastard amber gels on the front lights, every actor's skin looked warm.",
+   false
+  ]
+ ],
+ "v3-ordinary-052": [
+  [
+   "The Bastarda practice sheets helped, but the calligraphy ink dries slowly.",
+   false
+  ]
+ ],
+ "v3-ordinary-053": [
+  [
+   "Two calm reef dives with ScubaStarDivers, and the rental gear was spotless.",
+   false
+  ]
+ ],
+ "v3-ordinary-054": [
+  [
+   "The ABBAStardust tribute night was the highlight of our cruise.",
+   false
+  ]
+ ],
+ "v3-ordinary-056": [
+  [
+   "Retarding the dough overnight in this basket gave me a crisp, blistered crust.",
+   false
+  ]
+ ],
+ "v3-ordinary-057": [
+  [
+   "The board said 'retard 20 min', yet our train still reached Lyon before lunch.",
+   false
+  ]
+ ],
+ "v3-ordinary-059": [
+  [
+   "Buses weretardy all week because of snow, but the hostel kept dinner warm.",
+   false
+  ]
+ ],
+ "v3-ordinary-060": [
+  [
+   "PureTarDerm shampoo smells strong, but my flaky scalp calmed in two weeks.",
+   false
+  ]
+ ],
+ "v3-insult-001": [
+  [
+   "뚜껑 열자마자 곰팡이가 보이는데 씨발 이걸 먹으라고 보냈냐",
+   true
+  ]
+ ],
+ "v3-insult-002": [
+  [
+   "예약한 방이 없다니 시발 장사를 이따위로 하나",
+   true
+  ]
+ ],
+ "v3-insult-003": [
+  [
+   "병신 같은 리모컨, 버튼 세 개 중에 하나만 눌린다",
+   true
+  ]
+ ],
+ "v3-insult-004": [
+  [
+   "염병 지랄하네, 정품이라더니 로고부터 삐뚤어졌다",
+   true
+  ]
+ ],
+ "v3-insult-005": [
+  [
+   "돈만 받고 연락 끊는 개새끼들한테 또 당했다",
+   true
+  ]
+ ],
+ "v3-insult-006": [
+  [
+   "가짜 후기로 장사하는 쇼핑몰은 엿이나 먹어라",
+   true
+  ]
+ ],
+ "v3-insult-007": [
+  [
+   "좆같은 매트리스 때문에 허리만 더 나빠졌다",
+   true
+  ]
+ ],
+ "v3-insult-008": [
+  [
+   "조식이라고 나온 게 시벌 식빵 한 쪽이 전부다",
+   true
+  ]
+ ],
+ "v3-insult-009": [
+  [
+   "반품을 세 번이나 거절하네엿먹어라 이 쇼핑몰",
+   true
+  ]
+ ],
+ "v3-insult-010": [
+  [
+   "텐트에 물이 샌다시발 이게 무슨 방수냐",
+   true
+  ]
+ ],
+ "v3-insult-011": [
+  [
+   "지퍼또고장씨발세번째교환이다",
+   true
+  ]
+ ],
+ "v3-insult-012": [
+  [
+   "산 지 이틀 만에 멈췄다시팔 이게 벽시계냐",
+   true
+  ]
+ ],
+ "v3-insult-013": [
+  [
+   "바퀴벌레나오는방을씨팔특가라고올려놨네",
+   true
+  ]
+ ],
+ "v3-insult-014": [
+  [
+   "설명서가병신같아서 조립하는 데 네 시간 걸렸다",
+   true
+  ]
+ ],
+ "v3-insult-015": [
+  [
+   "사기꾼개새끼들아 배송비라도 돌려줘라",
+   true
+  ]
+ ],
+ "v3-insult-016": [
+  [
+   "국물에서 쉰내가 나는데씨벌 배달비까지 받네",
+   true
+  ]
+ ],
+ "v3-insult-017": [
+  [
+   "시.발 운동화 밑창이 하루 만에 떨어졌다",
+   true
+  ]
+ ],
+ "v3-insult-018": [
+  [
+   "시1발 배터리가 한 시간을 못 버틴다",
+   true
+  ]
+ ],
+ "v3-insult-019": [
+  [
+   "환불은 절대 안 된다네 이런 씨8",
+   true
+  ]
+ ],
+ "v3-insult-020": [
+  [
+   "병 신 같은 청소기가 먼지를 도로 뿜어낸다",
+   true
+  ]
+ ],
+ "v3-insult-021": [
+  [
+   "씨이이발 배송만 한 달째 기다리는 중이다",
+   true
+  ]
+ ],
+ "v3-insult-022": [
+  [
+   "C발 세탁 한 번에 니트가 인형 옷이 됐다",
+   true
+  ]
+ ],
+ "v3-insult-023": [
+  [
+   "ㅅㅂ 하수구 냄새 때문에 한숨도 못 잔 호텔",
+   true
+  ]
+ ],
+ "v3-insult-024": [
+  [
+   "ㅂㅕㅇㅅㅣㄴ 같은 앱이 결제만 두 번 해갔다",
+   true
+  ]
+ ],
+ "v3-insult-025": [
+  [
+   "개*끼들이 설치비를 말도 없이 두 배로 불렀다",
+   true
+  ]
+ ],
+ "v3-insult-026": [
+  [
+   "tlqkf 중고를 새것처럼 포장해서 보냈네",
+   true
+  ]
+ ],
+ "v3-insult-027": [
+  [
+   "This blender is a piece of shit that died on day two.",
+   true
+  ]
+ ],
+ "v3-insult-028": [
+  [
+   "Greedy bastards charged my card twice and kept both payments.",
+   true
+  ]
+ ],
+ "v3-insult-029": [
+  [
+   "What a retarded app, it logs me out every five minutes.",
+   true
+  ]
+ ],
+ "v3-insult-030": [
+  [
+   "Fucking useless helpline, forty minutes on hold and then silence.",
+   true
+  ]
+ ],
+ "v3-insult-031": [
+  [
+   "Cheatingbastards never shipped the second suitcase I paid for.",
+   true
+  ]
+ ],
+ "v3-insult-032": [
+  [
+   "thisshitbroke after one gentle wash and now it goes in the bin",
+   true
+  ]
+ ],
+ "v3-insult-033": [
+  [
+   "Thievingassholes added a hidden cleaning fee at checkout.",
+   true
+  ]
+ ],
+ "v3-insult-034": [
+  [
+   "Sh1t hotel where the sheets were still damp from the last guest.",
+   true
+  ]
+ ],
+ "v3-insult-035": [
+  [
+   "Absolute sh*t battery, completely dead before lunch.",
+   true
+  ]
+ ],
+ "v3-insult-036": [
+  [
+   "s h i t packaging, and everything inside was smashed.",
+   true
+  ]
+ ],
+ "v3-insult-037": [
+  [
+   "Shiiiiit coffee that tastes like burnt cardboard.",
+   true
+  ]
+ ],
+ "v3-insult-038": [
+  [
+   "These b@stards swapped the genuine charger for a fake.",
+   true
+  ]
+ ],
+ "v3-insult-039": [
+  [
+   "f.u.c.k this mattress, my back has never been worse.",
+   true
+  ]
+ ],
+ "v3-insult-040": [
+  [
+   "A r3tarded return policy that makes you pay shipping three times.",
+   true
+  ]
+ ]
+}

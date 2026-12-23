@@ -10,7 +10,7 @@ Windows adaptation (same scenario, same assertions):
   (the UI's own `?stage=` preview parameter);
 - the compose `<details id="composeBox">` is closed by default, so click its summary;
 - env: Playwright NODE_PATH, a `python3` shim on PATH (mock_server.py), PYTHONUTF8=1
-  (server request log is read back as UTF-8 by the test), PYTHONHOME, PD_DEVICE=cuda.
+  (server request log is read back as UTF-8 by the test), PYTHONHOME, PD_DEVICE (--device).
 """
 from __future__ import annotations
 
@@ -71,6 +71,7 @@ def main() -> int:
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--no-record", action="store_true")
     parser.add_argument("--timeout", type=float, default=600.0)
+    parser.add_argument("--device", default="cuda")
     parser.add_argument("--node-path", default=os.environ.get("NODE_PATH", r"C:\Users\HP\Documents\GitHub\_pwtools\node_modules"))
     parser.add_argument("--python3-dir", default=os.path.join(tempfile.gettempdir(), "pwtools"))
     args = parser.parse_args()
@@ -95,9 +96,9 @@ def main() -> int:
             {
                 "NODE_PATH": args.node_path,
                 "PATH": args.python3_dir + os.pathsep + env.get("PATH", ""),
-                "PYTHONHOME": r"C:\Python314",
+                "PYTHONHOME": sys.base_prefix,
                 "PYTHONUTF8": "1",
-                "PD_DEVICE": "cuda",
+                "PD_DEVICE": args.device,
             }
         )
         proc = subprocess.run(
