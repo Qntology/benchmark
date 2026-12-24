@@ -138,7 +138,10 @@ class SearchUnavailable(RuntimeError):
 
 SEARCH_RETRY_AT = {"exa": 0.0, "parallel": 0.0}
 # Paid Exa keys, used in order: the next one takes over when credits run out.
+# Paid search is off since 2026-12-24: only the model keys may cost money. Without a key the free endpoints are used.
 EXA_KEYS = [os.environ[n] for n in ("EXA_API_KEY", "EXA_API_KEY2") if os.environ.get(n)]
+if os.environ.get("ALLOW_PAID_SEARCH") != "1":
+    EXA_KEYS = []
 SEARCH_MAX_WAIT_S = float(os.environ.get("MW2_SEARCH_MAX_WAIT_S", "0"))
 
 
