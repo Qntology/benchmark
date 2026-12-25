@@ -1,10 +1,11 @@
 """The loops that make every project better at what only it does, and the harness better at seeing it.
 
-Three loops, one inside the other:
+Four loops, one inside the other:
 
     harness      misses get a test, blind stages become visible, after every cycle something here is better
-      project    premium-discount, louis-vision and logis-center take turns, so none is forgotten
-        axis     one ability of the project goes through STEPS, always starting from its N:N scenario
+      ring       failures go down level by level and repairs come up, until nobody has to look again (ring.py)
+        turn     premium-discount, louis-vision, logis-center and the benchmarks above them take turns, so none is forgotten
+          axis   one ability of the project goes through STEPS, always starting from its N:N scenario
 
     scenario -> sharpen -> scenario ...      until a stage fails, or two sharper versions found nothing
     scenario -> plan -> change -> compare -> decide -> close -> the next project
@@ -24,7 +25,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from . import project_profile, relay, round_card
+from . import project_profile, relay, ring, round_card
 from .improvement_loop import read_loops
 from .manifest import REPO_ROOT
 from .product_code import Products
@@ -57,8 +58,10 @@ class World:
         self.base = base
         self.ledger = ledger or base / "ledger" / "improvement_loops.jsonl"
         self.profiles = project_profile.load(base / "projects")
-        self.axes = project_profile.axes(self.profiles)
+        self.children = project_profile.axes(self.profiles)
         self.benchmarks = load(base / "benchmarks")
+        # The benchmarks stand one level above the projects and walk the same steps.
+        self.axes = {**self.children, **relay.axes(self.benchmarks, self.children)}
 
     @cached_property
     def products(self) -> Products:
@@ -66,12 +69,18 @@ class World:
 
     def ways(self, key: str, commit: str | None = None) -> dict[str, list[str]]:
         """For every stage of the axis: how an app gets there, now or with the project as it was in a commit."""
+        if relay.is_parent(key):
+            return relay.ways_in(self, key)
         project = key.partition(".")[0]
         products = Products(self.profiles, {project: commit}) if commit else self.products
         return {stage["stage"]: products.way_in(project, stage["code"]) for stage in self.axes[key]["flow"]}
 
     def repo(self, key: str) -> Path:
-        return Path(self.profiles[key.partition(".")[0]]["repo"])
+        return self.base if relay.is_parent(key) else Path(self.profiles[key.partition(".")[0]]["repo"])
+
+    def above(self, key: str) -> list[str]:
+        """The axes that stand on this one, relays included."""
+        return [other for other, axis in self.axes.items() if key in (axis.get("relies_on") or [])]
 
     def card(self, track: Mapping[str, Any]) -> dict[str, Any]:
         file = self.base / track["round"]["card"]
@@ -131,6 +140,8 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
         results, problems = round_card.measured_stages(card.get("nn"), axis["flow"], world.base, "nn")
         out += problems
         log = world.base / str((card.get("nn") or {}).get("log") or "?")
+        if relay.is_parent(key):  # a score of the three together means nothing without knowing which three
+            out += relay.who_answered(world, key, log)[1]
         if log.is_file():
             text, at = log.read_text(encoding="utf-8", errors="replace"), datetime.fromtimestamp(log.stat().st_mtime, timezone.utc)
             out += [f"nn.log is older than the change below this axis ({row['because']}); run the scenario again"
@@ -139,6 +150,8 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
                     if not row.get("check") else f"the log has no {row['check']}" for row in track["inbox"] if not row.get("check") or row["check"] not in text]
         return out + (_check_sharper(card, results, track, world) if step == "sharpen" else [])
     if step in ("plan", "change", "compare"):
+        if step == "plan" and relay.is_parent(key) and not card.get("change") and (leg := relay.leg_of(world, key, (track.get("broken") or [""])[0])):
+            return [*out, f"{leg} breaks first, and a leg is repaired by the axis it belongs to: loop.py hand {leg} --why \"what kind of failure\"" ]
         layer = (card.get("change") or {}).get("layer")
         if layer and layer != turn["layer"]:
             out.append(f"the card changes the layer {layer}, but {turn['layer']} is next")
@@ -161,7 +174,8 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
     if step == "decide":
         return out
     if not any(row["loop_id"] in text for text in axis.get("learned") or []):
-        out.append(f"projects/{key.partition('.')[0]}.json: write what {row['loop_id']} taught into learned of {key.partition('.')[2]}")
+        where = f"benchmarks/{key.partition('.')[2]}.json" if relay.is_parent(key) else f"projects/{key.partition('.')[0]}.json"
+        out.append(f"{where}: write what {row['loop_id']} taught into learned of {key.partition('.')[2]}")
     if row["decision"] == "reject":
         differing = round_card._changed_files(world.repo(key), card["change"]["base_commit"])
         left = [file for file in card["change"]["files"] if differing is None or file in differing]
@@ -212,6 +226,9 @@ def _look(track: dict[str, Any], world: World, card: Mapping[str, Any], now: dat
     results, _ = round_card.measured_stages(card["nn"], axis["flow"], world.base, "nn")
     level = (track["seen"] or {}).get("level", 0) + (1 if track["step"] == "sharpen" or not track["seen"] else 0)
     track["seen"] = {"level": level, "stages": {stage: list(result) for stage, result in results.items()}, "log": card["nn"]["log"], "at": now.isoformat()}
+    if relay.is_parent(track["axis"]):
+        track["seen"]["versions"] = relay.who_answered(world, track["axis"], world.base / card["nn"]["log"])[0]
+    turn["for"] = [*(turn.get("for") or []), *({"from": item["from"], "trail": item.get("trail") or [item["from"]]} for item in track["inbox"])]
     track["recheck"], track["inbox"] = [], []
     if track["step"] == "sharpen":
         turn["sharpened"] += 1
@@ -272,11 +289,13 @@ def _close(track: dict[str, Any], world: World, card: Mapping[str, Any], now: da
     decided, layers = world.decision(track), project_profile.layers(world.axes[track["axis"]])
     row = {"decision": decided["decision"], "loop_id": decided["loop_id"], "layer": track["round"]["layer"], "stage": card["change"]["stage"],
            "new_answers": not str((card.get("dev") or {}).get("unaffected") or "").strip()}
+    if asked := sorted({name for item in track["round"].get("for") or [] for name in item["trail"]}):
+        row["asked_by"] = asked  # where the failure came from, up to the leg of the relay that showed it first
     if decided["decision"] in ("adopt", "fix"):
         differing = round_card._changed_files(world.repo(track["axis"]), "HEAD")
         left = [file for file in card["change"]["files"] if differing is None or file in differing]
         if left:
-            track["uncommitted"].append({"loop_id": decided["loop_id"], "files": left})
+            track["uncommitted"].append({"loop_id": decided["loop_id"], "files": left, "head": (ring._git(world.repo(track["axis"]), "rev-parse", "HEAD") or "").strip()})
         # The axis is now as good as the run after the change; the run before it is history.
         if after := card.get("nn_after"):
             results, _ = round_card.measured_stages(after, world.axes[track["axis"]]["flow"], world.base, "nn_after")
@@ -323,26 +342,61 @@ def spread(tracks: Mapping[str, dict[str, Any]], world: World, key: str, now: da
     for name in world.axes[key].get("benchmarks") or []:
         if last.get("new_answers") and world.benchmarks[name].get("official") and not world.benchmarks[name].get("resting"):
             world.benchmarks[name]["official_due"] = True
-    if last.get("new_answers"):
-        relay.moved(world.benchmarks, key, last.get("stage") or "", last["loop_id"])
-    touched = [name for name in project_profile.above(world.profiles, key) if name in tracks]
+    # A relay is run again when the answers changed or when it was the one that asked; an axis of a project also when a defect of the ground is gone.
+    above = world.above(key)
+    touched = [name for name in tracks if (relay.asked(name, last.get("asked_by") or []) if relay.is_parent(name) else name in above) or name in above and last.get("new_answers")]
     for name in touched:
         tracks[name]["recheck"].append({"because": f"{last['loop_id']} in {key}", "since": now.isoformat()})
         if (tracks[name].get("parked") or {}).get("waits_for") == "new-approach":
             tracks[name].pop("parked")  # the ground changed, so what failed may work now
+        ring.looked_again(tracks[name], last["loop_id"], now.date().isoformat())
     return touched
 
 
-def hand_over(tracks: Mapping[str, dict[str, Any]], world: World, source: str, target: str, what: str, now: datetime | None = None) -> None:
-    """Down: a failure whose cause lies in a lower axis becomes a scenario there. Up: an ability no app uses asks the axis above to use it."""
-    below, above = world.axes[source].get("relies_on") or [], project_profile.above(world.profiles, source)
+def hand_over(tracks: Mapping[str, dict[str, Any]], world: World, source: str, target: str, what: str, now: datetime | None = None, about: str = "") -> None:
+    """Down: a failure whose cause lies in a lower axis becomes a scenario there. Up: an ability no app uses asks the axis above to use it.
+
+    ``about`` names what this axis was itself handed, when that is the reason. A failure remembers where it has been and does not come back."""
+    below, above = world.axes[source].get("relies_on") or [], world.above(source)
     if target not in (*below, *above):
         raise Blocked(f"{source} is not connected with {target}; below it: {', '.join(below) or 'nothing'}, above it: {', '.join(above) or 'nothing'}")
     if not what.strip():
         raise Blocked("say what fails or what should be used, so that a check can be made of it")
-    tracks[target]["inbox"].append({"from": source, "what": what, "since": (now or datetime.now(timezone.utc)).isoformat(), "check": None})
+    try:
+        way = ring.trail(source, tracks[source], target, about)
+    except ValueError as error:
+        raise Blocked(str(error)) from None
+    tracks[target]["inbox"].append({"from": source, "what": what, "since": (now or datetime.now(timezone.utc)).isoformat(), "check": None, "trail": way})
     if (tracks[target].get("parked") or {}).get("waits_for") == "new-approach":
         tracks[target].pop("parked")
+
+
+def handed(track: dict[str, Any], world: World, leg: str, axis: str, now: datetime | None = None) -> None:
+    """The parent gave the leg that broke first to the axis it belongs to. Its own round is over; it goes on when something comes up from there."""
+    key = track["axis"]
+    if track["step"] == "plan" and relay.leg_of(world, key, (track.get("broken") or [""])[0]) == leg:
+        _end(track, {"decision": "handed down", "stage": track["broken"][0], "to": axis}, track["round"]["layer"], now or datetime.now(timezone.utc))
+
+
+def uncommitted(world: World, tracks: Mapping[str, dict[str, Any]]) -> list[tuple[str, str, list[str]]]:
+    """Axis, decision and files of what was adopted and is in no commit yet. What was merged in the meantime is taken off the tracks,
+    also when the same file was changed again since: a commit after the decision holds it."""
+    differ = {project: round_card._changed_files(Path(profile["repo"]), "HEAD") for project, profile in world.profiles.items()}
+    decided = {row["loop_id"]: str(row.get("created_at") or "") for row in read_loops(world.ledger)}
+
+    def taken_in(repo: Path, file: str, row: Mapping[str, Any]) -> bool:
+        since = [f"{row['head']}..HEAD"] if row.get("head") else [f"--since={decided[row['loop_id']]}", "HEAD"] if decided.get(row["loop_id"]) else []
+        return bool(since and (ring._git(repo, "log", "-1", "--format=%h", *since, "--", file) or "").strip())
+
+    out = []
+    for key, track in tracks.items():
+        changed, left = differ.get(key.partition(".")[0]), []
+        for row in track["uncommitted"]:
+            files = row["files"] if changed is None else [file for file in row["files"] if file in changed and not taken_in(world.repo(key), file, row)]
+            left += [{**row, "files": files}] if files else []
+        track["uncommitted"] = left
+        out += [(key, row["loop_id"], row["files"]) for row in left]
+    return out
 
 
 def look_again(track: dict[str, Any], world: World) -> str:
@@ -383,8 +437,11 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
     """
     now = now or datetime.now(timezone.utc)
     act = [{"kind": "harness", "axis": "-", "do": text} for text in harness]
-    wait, parked, turns = [], [], []
-    for project in world.profiles:
+    if older := ring.behind(world):  # nobody above can be judged while what is below has not come up
+        project, other, changed = older[0]
+        act.append({"kind": "ring", "axis": project, "do": f"it still names an older {other}; since then {', '.join(changed[:4])} changed: raise its pins, build, then run its scenarios again"})
+    known, wait, parked, turns = ring.crates(world), [], [], []
+    for project in (*world.profiles, relay.PARENT):
         mine = {key: track for key, track in tracks.items() if key.startswith(project + ".")}
         last = max((track["turn"] or "" for track in mine.values()), default="")
         # One round at a time in a project: the open one, then what was handed over or lost its ground, then what waited longest.
@@ -393,6 +450,9 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
         for key in ready:
             track, state = mine[key], job_state(mine[key].get("job"), now)
             row = {"axis": key, "round": track["round"]["id"], "step": track["step"]}
+            if relay.is_parent(key) and (children := relay.waits_for(tracks, key)):
+                wait.append({**row, "kind": "waits", "do": f"what it handed down is still with {', '.join(children)}"})
+                continue
             if state == "running":
                 wait.append({**row, "kind": "running", "do": f"{track['job']['what']} is running ({track['job']['log']}); do not start it again"})
                 continue
@@ -402,17 +462,15 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
                 why = "; ".join([f"again because of {r['because']}" for r in track["recheck"]] + [f"{r['from']} hands over: {r['what']}" for r in track["inbox"]])
                 stage, reason = (track.get("broken") or ["", ""])[:2]
                 do = ("the job is done, use its result; " if state == "done" else "") + DO[track["step"]] + (f" [{stage + ': ' if stage else ''}{reason}]" if reason else "") + (f" ({why})" if why else "")
-                turns.append((not _open(track), not why, last, len(turns), {**row, "kind": "step", "do": do}))
+                # What others changed is looked at from the bottom of the ring upwards; after that whoever waited longest.
+                level = ring.axis_level(world, known, key) if why else 0
+                turns.append((not _open(track), not why, level, last, len(turns), {**row, "kind": "step", "do": do}))
             break
         parked += [{"axis": key, "round": track["round"]["id"], "step": track["step"], "kind": "parked",
                     "do": f"waits for {track['parked']['waits_for']}: {track['parked']['why']}"} for key, track in mine.items() if track.get("parked")]
     act.sort(key=lambda row: row["kind"] != "restart")
     act += [{"kind": "official", "axis": bench["axis"], "do": f"{name}: {official_state(bench, now.date())}"} for name, bench in world.benchmarks.items() if bench.get("official_due")]
-    # A relay fills the inboxes and proves what came up. It waits for what is open and never decides whose turn it is.
-    turns = sorted(turns, key=lambda item: item[:4])
-    act += [row for fresh, *_, row in turns if not fresh]
-    act += [{"kind": "relay", "axis": name, "do": f"run it with the apps on development cases, count every leg, gather it in parents/ and loop.py relay {name} --card: {why}"} for name, why in relay.due(world.benchmarks)[:1]]
-    act += [row for fresh, *_, row in turns if fresh]
+    act += [row for *_, row in sorted(turns, key=lambda item: item[:5])]
     if not act and not wait:
         idle = [row["axis"] for row in parked if "waits for user" not in row["do"]]
         act.append({"kind": "choose", "axis": "-", "do": "every axis waits: " + ("find another approach for " + idle[0] if idle else "ask the user for what is listed below") + ", or add an axis"})

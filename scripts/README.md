@@ -7,6 +7,8 @@
 ```powershell
 python scripts\loop.py next                 # 지금 할 일. 하네스가 먼저, 그다음 차례인 프로젝트
 python scripts\loop.py show logis-center.pages
+python scripts\loop.py show benchmark.one-world   # 벤치마크도 갈래처럼 같은 명령으로 걷는다
+python scripts\loop.py ring                 # 세 프로젝트의 고리: 층, 이음매, 뒤처진 버전, 다시 볼 갈래
 python scripts\loop.py health               # 하네스가 보는 범위와 안 보이는 곳
 python scripts\loop.py test                 # 하네스 자신의 시험을 네 묶음으로 나란히
 python scripts\run_judge_world.py           # premium-discount의 판정하는 자를 참 이득을 아는 세계로 시험
@@ -15,6 +17,7 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 - `check_round.py` — 바퀴 카드 한 장을 단계별로 확인한다. `loop.py`가 안에서 쓴다.
 - `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부한다.
 - `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 숫자를 손으로 옮기지 않는다.
+- `test_small_dictionary.py` — `logis-center`의 라이브러리 시험을 GitHub의 디버그 빌드가 쓰는 작은 사전(한국어 · 영어)으로 한 번 더 돌린다. 다시 짓지 않는다. 결과를 `gather_run.py --tests`에 준다.
 
 앱의 기록을 세계의 정답으로 세는 프로그램. 모두 `STAGE 단계: 맞은 수 of 전체`를 낸다. 그 아래에 `FAILS 단계: 이름 | 이름`이 있으면 하네스는 전에 맞던 것이 틀렸는지 이름으로 견주고, `EACH 단계: 맞은 수/전체 …`가 있으면 세계마다 짝지어 견준다(스스로 걷는 앱은 검사 수가 달라진다):
 
@@ -32,7 +35,8 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 | `pd_server.mjs` | `premium-discount`의 서버(www, cron, D1)를 이 PC 안에서 돌린다. 벡터 저장소, 요청 제한, 욕설을 묻는 바깥 서비스만 흉내 낸다. 파이썬에서는 `benchloop/pd_server.py`로 쓴다 |
 | `run_passages.py` | Belebele를 `premium-discount` 앱이 직접 답한다: 12개 언어의 문단이 한 보관함에. 나눔은 `explore`, `confirm`, `held-out` |
 | `run_play_world.py` | `louis-vision`의 놀이꾼을 앱의 명령(`world_new`, `game_play`)으로 놀게 하고, 본 것과 오른 단을 센다 |
-| `one_world.py` | 세 프로젝트의 이어달리기: 두 가게의 화면을 읽어 저장한 기록에 말로 묻고, 정답 기록에 물은 것과의 차이(읽기의 몫)를 잰다 |
+| `one_world.py` | 세 프로젝트의 이어달리기: 두 가게의 화면을 읽어 저장한 기록에 말로 묻고, 화면이 이어 준 두 기록을 앱도 이었는지 세고(`links`), 정답 기록에 물은 것과의 차이(읽기의 몫)를 잰다(`share`) |
+| `weigh_ways.py` | 같은 문항을 여러 방법으로 푼 점수에서, 잃은 것이 방법을 고른 부모의 몫인지 방법 자체의 몫인지 가른다 |
 | `count_search.py` | `logis-center` 검색: 무엇을 묻는지 안 질문, 화면에 오른 답, 첫 답 |
 - `run_improvement_loop.py` — 판정용 과제로 한 번 판정하고 원장에 적는다. 카드와 `premium-discount`의 `judge`가 모두 있어야 한다.
 

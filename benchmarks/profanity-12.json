@@ -6,7 +6,6 @@
   "development": "C:/Users/lp/bench/safety dev set",
   "held_out": "judge12 and judge_real are used; a new sealed set is needed"
  },
- "answered_by": "premium-discount",
  "legs": [
   {
    "axis": "logis-center.pages",
@@ -46,5 +45,15 @@
    "state": "앱",
    "now": "데스크톱의 저장 길은 헤드에 묻지 않는다"
   }
- ]
+ ],
+ "name": "거친 글 거르기",
+ "scenario": {
+  "family": "열두 언어의 거친 글과 점잖은 글을 앱에 하나씩 넣는다. 막아야 할 것을 막았는지, 막은 글이 서버에 가지 않았는지 센다. 글은 이 PC를 떠나지 않는다",
+  "command": "scripts/run_offline.py --repo premium-discount --answers PROGRAM -- python scripts/run_filter_texts.py run PROGRAM ANSWERS --texts TEXTS; scripts/run_filter_texts.py count ANSWERS",
+  "harder": [
+   "숨은 글자와 닮은 글자로 꾸민 글(profanity-12.2)",
+   "리뷰 목록 화면에서 읽어 낸 글(profanity-12.1)",
+   "욕설이 없는 언쟁과 인용"
+  ]
+ }
 }

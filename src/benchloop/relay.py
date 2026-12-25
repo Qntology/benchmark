@@ -1,32 +1,43 @@
-"""Benchmarks as relays: the three projects solve one together, and every leg belongs to a stage of one of them.
+"""The parent level: every benchmark is a relay that the three projects run together, put together anew for every item.
 
-``HARNESS.md`` describes the structure, ``benchmarks/<name>.json`` holds the legs as data. A relay is run and counted leg
-by leg; the first leg that breaks is handed down to the axis that owns it. There it becomes a check of an N:N scenario
-and is repaired. Nothing is repaired here, and a relay never decides whose turn it is.
+A benchmark is an axis like any other, one level above the projects, and walks the same steps with the same checks
+(``World.axes`` holds it as ``benchmark.<name>``). What differs is what it may change:
 
-A leg is only as good as its state: ``앱`` (an app answers this way), ``시험`` (only a test program does), ``후보`` (the
-code is there but not in this relay), ``없음`` (to be made). Repairing an axis moves a benchmark only over legs of an app.
+* its own first stage, ``CHOOSE``, is the choice of the way: which libraries take this item, in which order. What a perfect
+  choice among the known ways would win is lost by the parent and repaired here, in ``ways/``.
+* every other stage is a *leg*, a stage of one of the projects. What even the best way loses is lost by a child. The first
+  leg that breaks is handed down as a kind of failure, becomes a check of an N:N scenario there and comes up repaired.
+
+``HARNESS.md`` describes the structure and ``benchmarks/<name>.json`` holds the legs as data; the two are kept in step here.
 """
 from __future__ import annotations
 
-import json
 import re
 import subprocess
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from . import round_card
-
 if TYPE_CHECKING:
     from .loop_state import World
 
-APP, STATES = "앱", ("앱", "시험", "후보", "없음")
+PARENT, CHOOSE = "benchmark", "조합 고르기"
+APP, CALLED = "앱", "조합"
+STATES = (APP, CALLED, "시험", "후보", "없음")  # an app answers so, the parent calls the library, only a test program does, not in this relay yet, to be made
+RUNNING = STATES[:3]
+PROFILE = {"is": "부모. 문항마다 세 라이브러리에서 알맞은 조합을 골라 벤치마크를 풀고, 어디서 처음 깨지는지 찾는다",
+           "never": ["세 프로젝트의 일을 대신하지 않는다. 고치는 것은 조합뿐이다", "보조 모델이 답하게 하지 않는다", "벤치마크의 이름이나 사이트를 보고 길을 고르지 않는다"]}
+LEVERS = {"rule": "문항에서 바로 보이는 상황으로 방법을 고른다", "sds": "여러 방법의 답을 서로 견주어 고른다",
+          "distill": "우리가 만든 세계에서 어느 방법이 나은지 배운 작은 헤드로 고른다", "local-model": None}
 PINNED = re.compile(r'Qntology/([\w-]+?)(?:\.git)?"\s*,\s*rev\s*=\s*"([0-9a-f]{40})"')
 VERSION = re.compile(r"(?m)^VERSION ([\w-]+) ([0-9a-f]{40})(?: with (\d+) changed files)?$")
 ROW = re.compile(r"(?m)^\| `([\w-]+\.\d+)` \| ([^|]+?) · ([^|]+?) \| ([^|]*?) \|(?: ([^|]*?) \|)?\s*$")
 CASE = re.compile(r"https?://|\b[0-9a-f]{12,}\b")  # an address or a number of a case: a kind of failure has neither
+
+
+def is_parent(key: str) -> bool:
+    return key.startswith(PARENT + ".")
 
 
 def legs(benchmarks: Mapping[str, Mapping[str, Any]], name: str) -> dict[str, dict[str, Any]]:
@@ -38,30 +49,58 @@ def every_leg(benchmarks: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str
     return {leg: row for name in benchmarks for leg, row in legs(benchmarks, name).items()}
 
 
-def flow(world: World, name: str) -> list[dict[str, Any]]:
-    """The legs in the form of the stages of an axis, so that the same evidence and the same checks serve both."""
-    out = []
-    for leg in legs(world.benchmarks, name).values():
-        stage = next(stage for stage in world.axes[leg["axis"]]["flow"] if stage["stage"] == leg["stage"])
-        out.append({"stage": leg.get("counted_as") or leg["stage"], "trace": stage.get("trace") or [], "substitute": stage.get("substitute") or []})
+def axes(benchmarks: Mapping[str, Mapping[str, Any]], children: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Every benchmark with legs as an axis of the parent. Legs that are not in the relay yet are ideas for another way, not stages."""
+    out = {}
+    for name, bench in benchmarks.items():
+        running = {leg: row for leg, row in legs(benchmarks, name).items() if row.get("state") in RUNNING}
+        if not running or bench.get("resting"):
+            continue
+        flow = [{"stage": CHOOSE, "does": "문항마다 어느 방법으로 풀지 고른다"}] if len(bench.get("ways") or {}) > 1 else []
+        for leg, row in running.items():
+            stage = next((stage for stage in (children.get(row["axis"]) or {}).get("flow") or [] if stage["stage"] == row["stage"]), {})
+            flow.append({"stage": row.get("counted_as") or row["stage"], "leg": leg, "axis": row["axis"], "does": stage.get("does", ""),
+                         "trace": stage.get("trace") or [] if row["state"] == APP else [], "substitute": stage.get("substitute") or []})
+        out[f"{PARENT}.{name}"] = {
+            "name": bench.get("name") or name, "ability": bench.get("ability") or "세 프로젝트가 이어달려 한 문항을 푼다", "only_here": "세 프로젝트를 문항마다 알맞게 맞추는 일은 부모만 한다",
+            "flow": flow, "paths": ["ways/"], "levers": bench.get("levers") or LEVERS, "learned": bench.get("learned") or [], "benchmarks": [name],
+            "relies_on": list(dict.fromkeys(row["axis"] for row in running.values())),
+            "answered_by": {name: word for row in running.values() for name, word in ((children.get(row["axis"]) or {}).get("answered_by") or {}).items()},
+            "scenario": bench.get("scenario") or {"family": "개발용 문항을 방법마다 풀고 마디마다 센다", "command": "scripts/weigh_ways.py", "harder": ["다른 프로젝트의 방법을 하나 더 이어 본다"]}}
+    return out
+
+
+def ways_in(world: World, key: str) -> dict[str, list[str]]:
+    """How each stage of a relay is reached: a leg of an app as the app gets there, a called one by the program the parent calls."""
+    bench, out = world.benchmarks[key.partition(".")[2]], {}
+    known = legs(world.benchmarks, key.partition(".")[2])
+    for stage in world.axes[key]["flow"]:
+        if stage["stage"] == CHOOSE:
+            out[CHOOSE] = [f"{PARENT}:{file}" for file in bench.get("chosen_by") or [] if (world.base / file).is_file()] or [f"{PARENT}: one way for every item"]
+            continue
+        leg = known[stage["leg"]]
+        out[stage["stage"]] = world.ways(leg["axis"])[leg["stage"]] if leg["state"] == APP else [f"{PARENT}: {leg['call']}"] if leg["state"] == CALLED else []
     return out
 
 
 def problems(world: World) -> list[str]:
-    """Where the legs, the profiles and the four documents do not say the same."""
+    """Where the legs, the profiles, the code and the four documents do not say the same."""
     out: list[str] = []
     known = every_leg(world.benchmarks)
     for name, leg in known.items():
-        stages = [stage["stage"] for stage in (world.axes.get(leg.get("axis") or "") or {}).get("flow") or []]
-        if leg.get("stage") not in stages:
+        stage = next((stage for stage in (world.children.get(leg.get("axis") or "") or {}).get("flow") or [] if stage["stage"] == leg.get("stage")), None)
+        if stage is None:
             out.append(f"{name}: {leg.get('axis')} · {leg.get('stage')} is not a stage of a profile")
         elif leg.get("state") == APP and not world.ways(leg["axis"])[leg["stage"]]:
             out.append(f"{name} is said to be answered by an app, but no app gets to {leg['axis']} · {leg['stage']}")
+        elif leg.get("state") == CALLED and (fault := _not_called(world, leg, stage)):
+            out.append(f"{name}: {fault}")
         out += [f"{name}: say how the truth of this leg is known"] if not str(leg.get("truth") or "").strip() else []
         out += [f"{name}: the state is one of {', '.join(STATES)}"] if leg.get("state") not in STATES else []
     for name, bench in world.benchmarks.items():
-        if bench.get("legs") and not bench.get("answered_by"):
-            out.append(f"benchmarks/{name}.json: answered_by: say which project's app answers, or that a test program does")
+        for way, row in (bench.get("ways") or {}).items():
+            unknown = [leg for leg in row.get("legs") or [] if leg not in known]
+            out += [f"benchmarks/{name}.json: the way {way} runs over {', '.join(unknown) or 'no leg'}"] if unknown or not row.get("legs") else []
     parent = world.base / "HARNESS.md"
     if not known or not parent.is_file():
         return out + ([] if not known else ["HARNESS.md is missing, and it is what says why there are legs"])
@@ -71,6 +110,15 @@ def problems(world: World) -> list[str]:
         if file.is_file():
             out += _differ(f"{project}/HARNESS.md", file.read_text(encoding="utf-8"), mine, with_state=False)
     return out
+
+
+def _not_called(world: World, leg: Mapping[str, Any], stage: Mapping[str, Any]) -> str:
+    """The parent may call a library directly, but only the function the stage is about, never a copy of it."""
+    file = Path(world.profiles[leg["axis"].partition(".")[0]]["repo"]) / str(leg.get("call") or "?")
+    name = stage["code"].partition("::")[2].split()[-1]
+    if not file.is_file():
+        return f"call: name the file of the program that the parent calls ({leg.get('call')} is none)"
+    return "" if re.search(rf"\b{re.escape(name)}\s*\(", file.read_text(encoding="utf-8", errors="replace")) else f"{leg['call']} does not call {name}, the code of this stage"
 
 
 def _differ(where: str, text: str, known: Mapping[str, Mapping[str, Any]], with_state: bool) -> list[str]:
@@ -102,35 +150,21 @@ def versions(repos: Mapping[str, Path], log: str) -> dict[str, str]:
     return out
 
 
-def judge(world: World, name: str, card: Mapping[str, Any]) -> tuple[dict[str, Any], list[str]]:
-    """What a relay card shows, and what is missing from it."""
-    mine, path = legs(world.benchmarks, name), flow(world, name)
-    results, out = round_card.measured_stages(card.get("run"), path, world.base, "run")
-    log = world.base / str((card.get("run") or {}).get("log") or "?")
-    combination: dict[str, str] = {}
-    if log.is_file():
-        try:
-            combination = versions({project: Path(profile["repo"]) for project, profile in world.profiles.items()}, log.read_text(encoding="utf-8", errors="replace"))
-            out += [f"the log does not say which {project} answered" for project in sorted({leg["axis"].partition(".")[0] for leg in mine.values()}) if project not in combination]
-        except ValueError as error:
-            out.append(str(error))
-    seen = {leg: list(results[stage["stage"]]) for leg, stage in zip(mine, path) if stage["stage"] in results}
-    broken = next((leg for leg, (passed, total) in seen.items() if passed < total), None)
-    blind = [leg for leg in mine if leg not in seen and (broken is None or list(mine).index(leg) < list(mine).index(broken))]
-    return {"versions": combination, "seen": seen, "first_broken": broken, "blind_before": blind}, out
+def who_answered(world: World, key: str, log: Path) -> tuple[dict[str, str], list[str]]:
+    """The combination behind a run of a relay, and why it cannot be told."""
+    if not log.is_file():
+        return {}, []
+    try:
+        found = versions({project: Path(profile["repo"]) for project, profile in world.profiles.items()}, log.read_text(encoding="utf-8", errors="replace"))
+    except ValueError as error:
+        return {}, [str(error)]
+    wanted = sorted({axis.partition(".")[0] for axis in world.axes[key]["relies_on"]})
+    return found, [f"the log does not say which {project} answered" for project in wanted if project not in found]
 
 
-def accept(world: World, name: str, file: Path, now: datetime | None = None) -> dict[str, Any]:
-    """Takes a relay card over. From then on the benchmark knows who answered, leg by leg, and where it broke first."""
-    card = json.loads(file.read_text(encoding="utf-8"))
-    found, out = judge(world, name, card)
-    if card.get("relay") != name:
-        out.append(f"the card is about {card.get('relay')}")
-    if out:
-        raise ValueError("\n".join(out))
-    row = {"card": file.resolve().relative_to(world.base.resolve()).as_posix(), "at": (now or datetime.now(timezone.utc)).isoformat(), **found}
-    world.benchmarks[name]["relay"] = row
-    return row
+def leg_of(world: World, key: str, stage: str) -> str:
+    """The name of the leg that a stage of a relay is, empty for the parent's own stage."""
+    return next((row.get("leg", "") for row in world.axes[key]["flow"] if row["stage"] == stage), "")
 
 
 def hand_down(tracks: Mapping[str, dict[str, Any]], world: World, leg: str, what: str, now: datetime | None = None) -> str:
@@ -143,38 +177,28 @@ def hand_down(tracks: Mapping[str, dict[str, Any]], world: World, leg: str, what
     if row["axis"] not in tracks:
         raise ValueError(f"loops/{row['axis']}.json is missing; loop.py start {row['axis']}")
     track = tracks[row["axis"]]
-    track["inbox"].append({"from": leg, "what": f"{row['stage']}: {what}", "since": (now or datetime.now(timezone.utc)).isoformat(), "check": None})
+    track["inbox"].append({"from": leg, "what": f"{row['stage']}: {what}", "since": (now or datetime.now(timezone.utc)).isoformat(), "check": None, "trail": [leg]})
     if (track.get("parked") or {}).get("waits_for") == "new-approach":
         track.pop("parked")
     return row["axis"]
 
 
-def moved(benchmarks: Mapping[str, dict[str, Any]], axis: str, stage: str, because: str) -> list[str]:
-    """A repair changed what this stage answers: every relay that runs over it through an app has to be run again."""
-    out = []
-    for name, bench in benchmarks.items():
-        if bench.get("relay") and any(leg["axis"] == axis and leg["stage"] == stage and leg["state"] == APP for leg in bench.get("legs") or []):
-            bench["relay"].setdefault("due", []).append(because)
-            out.append(name)
-    return out
+def asked(key: str, trail: Iterable[str]) -> bool:
+    """Whether a failure on its way through the ring began at a leg of this relay."""
+    return any(name.startswith(key.partition(".")[2] + ".") for name in trail)
 
 
-def due(benchmarks: Mapping[str, Mapping[str, Any]]) -> list[tuple[str, str]]:
-    """The relays to run now, and why. One that no app answers cannot be moved by a repair: its legs have to be connected first."""
-    out = []
-    for name, bench in benchmarks.items():
-        if bench.get("resting") or bench.get("waits_for") or bench.get("answered_by") in (None, "test program"):
-            continue
-        if not bench.get("relay"):
-            out.append((name, "it was never counted leg by leg"))
-        elif bench["relay"].get("due"):
-            out.append((name, "changed below it: " + ", ".join(bench["relay"]["due"])))
-    return sorted(out, key=lambda row: -sum(leg["state"] == APP for leg in benchmarks[row[0]].get("legs") or []))  # the one most of the projects work in first
+def waits_for(tracks: Mapping[str, Mapping[str, Any]], key: str) -> list[str]:
+    """The children that still work on what this relay handed down. Until they are done it would only measure the same again."""
+    return [child for child, track in tracks.items()
+            if any(asked(key, item.get("trail") or [item["from"]]) for item in [*(track.get("inbox") or []), *((track.get("round") or {}).get("for") or [])])]
 
 
-def numbers(benchmarks: Mapping[str, Mapping[str, Any]]) -> dict[str, int]:
+def numbers(benchmarks: Mapping[str, Mapping[str, Any]], tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, int]:
     known = every_leg(benchmarks).values()
-    return {"legs": len(known), "legs_in_app": sum(leg.get("state") == APP for leg in known), "relays_counted": sum(bool(bench.get("relay")) for bench in benchmarks.values())}
+    return {"legs": len(known), "legs_in_app": sum(leg.get("state") == APP for leg in known), "legs_called": sum(leg.get("state") == CALLED for leg in known),
+            "relays_counted": sum(is_parent(key) and bool(track.get("seen")) for key, track in tracks.items()),
+            "ways": sum(len(bench.get("ways") or {}) for bench in benchmarks.values())}
 
 
 def blind_spots(benchmarks: Mapping[str, Mapping[str, Any]]) -> list[str]:
@@ -182,20 +206,12 @@ def blind_spots(benchmarks: Mapping[str, Mapping[str, Any]]) -> list[str]:
     for name, bench in benchmarks.items():
         if not bench.get("legs") or bench.get("resting"):
             continue
-        waiting = [f"{leg} {row['stage']} ({row['state']})" for leg, row in legs(benchmarks, name).items() if row["state"] != APP]
-        if bench.get("answered_by") == "test program":
-            out.append(f"relay {name}: a test program answers, so no repair of a project moves it; connect {', '.join(waiting) or 'it to an app'}")
-        elif waiting:
-            out.append(f"relay {name}: not in an app: {', '.join(waiting)}")
+        rows = legs(benchmarks, name)
+        only_test = [f"{leg} {row['stage']}" for leg, row in rows.items() if row["state"] == "시험"]
+        ideas = [f"{leg} {row['stage']} ({row['state']})" for leg, row in rows.items() if row["state"] not in RUNNING]
+        parts = [f"only a test program answers {', '.join(only_test)}, so no repair of a project moves it"] if only_test else []
+        parts += ["one way is known, so nobody knows what another combination would give"] if len(bench.get("ways") or {}) < 2 else []
+        parts += [f"not in the relay: {', '.join(ideas)}"] if ideas else []
+        if parts:
+            out.append(f"{PARENT}.{name}: " + "; ".join(parts))
     return out
-
-
-def show(world: World, name: str) -> Sequence[str]:
-    bench = world.benchmarks[name]
-    seen = (bench.get("relay") or {}).get("seen") or {}
-    lines = [f"{name}: answered by {bench.get('answered_by')}" + (f"; last counted {bench['relay']['at'][:10]} in {bench['relay']['card']}" if seen else "; never counted leg by leg")]
-    for leg, row in legs(world.benchmarks, name).items():
-        lines.append(f"  {leg} [{row['state']}] {row['axis']} · {row['stage']}: " + ("%d of %d" % tuple(seen[leg]) if leg in seen else "not measured") + f"\n     truth: {row['truth']}")
-    if first := (bench.get("relay") or {}).get("first_broken"):
-        lines.append(f"  first broken: {first}; loop.py hand {first} --why \"what kind of failure\"")
-    return lines

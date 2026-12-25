@@ -1,0 +1,17 @@
+{
+ "axis": "benchmark.belebele",
+ "step": "scenario",
+ "turn": null,
+ "seen": null,
+ "history": [],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [],
+ "round": {
+  "id": "R001",
+  "card": "rounds/benchmark.belebele-R001.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

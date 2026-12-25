@@ -1,7 +1,7 @@
 {
  "axis": "logis-center.fields",
  "step": "scenario",
- "turn": "2026-12-25T05:14:20.573383+00:00",
+ "turn": "2026-12-25T14:45:03.273292+00:00",
  "seen": {
   "level": 1,
   "stages": {
@@ -26,12 +26,12 @@
     903
    ],
    "저장과 색인": [
-    2248,
-    2258
+    2549,
+    2567
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R003_fields_after.log",
-  "at": "2026-12-25T05:14:20.573383+00:00"
+  "log": "C:/Users/lp/bench/nn/R004_fields_after.log",
+  "at": "2026-12-25T14:45:03.273292+00:00"
  },
  "history": [
   {
@@ -57,26 +57,21 @@
    "layer": "rule",
    "stage": "필드에 배정",
    "new_answers": false
-  }
- ],
- "recheck": [
-  {
-   "because": "IL-054 in louis-vision.documents",
-   "since": "2026-12-25T02:00:06.709578+00:00"
   },
   {
-   "because": "IL-058 in logis-center.pages",
-   "since": "2026-12-25T05:14:29.387598+00:00"
+   "round": "R004",
+   "decision": "fix",
+   "loop_id": "IL-059",
+   "layer": "rule",
+   "stage": "저장과 색인",
+   "new_answers": true,
+   "asked_by": [
+    "one-world.4"
+   ]
   }
  ],
- "inbox": [
-  {
-   "from": "one-world.4",
-   "what": "저장과 색인: 목록의 한 열이 다른 기록으로 가는 링크이면(주문의 쿠폰) 앱은 그 열을 알아보고도 저장한 기록에 연결을 남기지 않는다. 값은 맞아서 세는 프로그램에 보이지 않고, 그 연결로 묻는 질문만 틀린다",
-   "since": "2026-12-25T12:43:00.214029+00:00",
-   "check": null
-  }
- ],
+ "recheck": [],
+ "inbox": [],
  "uncommitted": [
   {
    "loop_id": "IL-040",
@@ -115,8 +110,8 @@
   }
  ],
  "round": {
-  "id": "R004",
-  "card": "rounds/logis-center.fields-R004.json",
+  "id": "R005",
+  "card": "rounds/logis-center.fields-R005.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0

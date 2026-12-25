@@ -3,18 +3,20 @@
 세 프로젝트 [premium-discount](https://github.com/Qntology/premium-discount), [louis-vision](https://github.com/Qntology/louis-vision),
 [logis-center](https://github.com/Qntology/logis-center)를 재고 고치는 하네스다. 여러 자료가 서로 얽힌 가짜 세계(N:N 시나리오)에서
 앱을 로컬 모델로 돌려 어느 단계가 처음 깨지는지 찾고, 그 프로젝트의 코드를 고치고, 고친 것이 참인지 판정한다.
+세 프로젝트는 서로를 쓰는 고리이고, 벤치마크는 문항마다 셋에서 알맞은 조합을 고른다. 실패는 층을 따라 내려가고 고친 것은 올라온다.
 공개 벤치마크는 바깥의 증명이다. 평가받는 것은 세 프로젝트의 코드와 그 안의 로컬 모델뿐이다.
 
 ```powershell
 python scripts/loop.py next      # 할 일과 그 까닭, 급한 것부터
+python scripts/loop.py ring      # 누가 누구를 쓰나, 무엇이 뒤처졌나, 고리가 쉬는가
 python scripts/loop.py health    # 하네스가 재는 단계와 아직 안 보이는 곳
 python scripts/loop.py test      # 하네스 자신의 시험
 ```
 
 | 볼 곳 | 내용 |
 | :--- | :--- |
-| [CLAUDE.md](CLAUDE.md) | 목적, 세 겹의 루프, 하네스가 찾은 결함과 고친 결과, 가드레일, 지킬 것 |
-| [HARNESS.md](HARNESS.md) | 벤치마크(부모)를 세 프로젝트의 N:N(자식)이 이어달리기로 푸는 구조. 마디와 맡은 갈래 |
+| [CLAUDE.md](CLAUDE.md) | 목적, 네 겹의 루프, 하네스가 찾은 결함과 고친 결과, 가드레일, 지킬 것 |
+| [HARNESS.md](HARNESS.md) | 순환 재귀 개선의 구조. 부모(벤치마크)는 조합을 고르고 자식(세 프로젝트의 N:N)은 부품을 고친다. 층, 멈추는 규칙, 마디와 맡은 갈래 |
 | [scripts/README.md](scripts/README.md) | 시나리오를 돌리고 세는 프로그램 |
 | `projects/`, `loops/`, `rounds/` | 갈래의 정의와 배운 것, 지금 단계, 바퀴마다의 근거 |
 | `ledger/`, `harness/` | 판정과 실행 기록, 하네스가 놓친 일과 그것을 막는 시험 |

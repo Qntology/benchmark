@@ -185,6 +185,22 @@ def judge_page(page: Page, log: str, items: list[Mapping[str, Any]], scorer: Sco
     return out
 
 
+def kept(rows: Iterable[Mapping[str, Any]], end: Iterable[Mapping[str, Any]] = ()) -> tuple[dict[str, list], dict[str, list]]:
+    """By page: the records it changed, and all that is saved after it.
+
+    ``end`` is the store when the run was over. A record that another page had only named (the goods of an event) gets its
+    values later without a new date, so it is not among those that the page changed. It counts as it was kept in the end.
+    """
+    last, store = {item["id"]: item for item in end}, {}
+    changed: dict[str, list] = {}
+    after: dict[str, list] = {}
+    for row in rows:
+        changed[row["id"]] = row.get("items") or []
+        store.update({item["id"]: last.get(item["id"], item) for item in changed[row["id"]]})
+        after[row["id"]] = list(store.values())
+    return changed, after
+
+
 def same_day(value: Any, text: str) -> bool:
     """``04/06/2026`` is the fourth of June in one country and the sixth of April in another: either way it is the day that was printed."""
     iso = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(value))

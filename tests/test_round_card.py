@@ -137,7 +137,7 @@ class RoundCard(LoopWorld):
         self.assertStops(self.problems(change__layer="local-model"), "change.layer")
 
     def test_a_model_experiment_is_not_a_project(self):
-        self.assertStops(self.problems(project="benchmark"), "model experiment")
+        self.assertStops(self.problems(project="qwen4"), "model experiment")
         self.finished()
         self.assertStops(self.problems("change", answers__models=[{"name": "qwen4-35b", "path": str(self.base)}]), "does not answer")
         self.assertStops(self.problems("change", answers__models=[{"name": "embeddinggemma-2", "path": "gone"}]), "not on this machine")
@@ -226,12 +226,33 @@ class RoundCard(LoopWorld):
         made_up["stages"]["read"]["each"] = "90/100 50/60 70/80 40/40 0/0"
         self.assertStops(self.problems("compare", nn=before, nn_after=made_up, change__why_not_first_broken="split loses whole records"), "each must stand in the log and add up")
 
+    def test_a_model_that_came_between_the_two_runs_is_not_the_change(self):
+        """A download was finished between the run before and the run after: from then on the app used the larger model by itself."""
+        self.edit_profile("logis-center", lambda profile: profile.update(models=[{"name": "Large", "original": "a/large", "seen": "[LARGE] opened"}, {"name": "Small", "original": "a/small"}]))
+        self.finished()
+        self.assertEqual(self.problems("compare"), [])
+        with (self.base / "nn2.log").open("a", encoding="utf-8") as log:
+            log.write("[LARGE] opened in 65 ms\n")
+        self.assertStops(self.problems("compare"), "nn_after: Large answered in only one of the two runs")
+        with (self.base / "nn.log").open("a", encoding="utf-8") as log:
+            log.write("[LARGE] opened in 70 ms\n")
+        self.assertEqual(self.problems("compare"), [])
+
     def test_a_red_test_in_the_evidence_is_work_left_undone(self):
         self.finished("fix")
         self.assertEqual(self.problems("compare"), [])
         with (self.base / "nn2.log").open("a", encoding="utf-8") as log:
             log.write("\ntest utils::dictionary ... FAILED\n")
         self.assertStops(self.problems("compare"), "the test utils::dictionary is red")
+
+    def test_tests_have_to_pass_where_the_project_is_checked_too(self):
+        """Three tests took German for known. That is so in a release build, but GitHub builds for debugging, with two languages."""
+        self.edit_profile("logis-center", lambda profile: profile.update(tested_also={"with the small dictionary": "TESTED small: 0 failed"}))
+        self.finished("fix")
+        self.assertStops(self.problems("compare"), "the evidence does not say that the tests pass with the small dictionary")
+        with (self.base / "nn2.log").open("a", encoding="utf-8") as log:
+            log.write("\nTESTED small: 0 failed\n")
+        self.assertEqual(self.problems("compare"), [])
 
     def test_a_gain_has_to_show_on_cases_not_looked_at(self):
         self.finished()

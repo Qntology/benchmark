@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from benchloop import judge  # noqa: E402
+from benchloop import judge, ring  # noqa: E402
 from benchloop.improvement_loop import DEFAULT_LEDGER, agree, decide, needs_groups, read_loops, record_loop  # noqa: E402
 from benchloop.loop_state import World  # noqa: E402
 from benchloop.round_card import HOLDOUT_USED, frozen, mark_used, sha256, used_before  # noqa: E402
@@ -42,7 +42,8 @@ def load_scores(path: str) -> dict[str, float]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--probe", required=True)
-    parser.add_argument("--project", required=True, choices=["premium-discount", "louis-vision", "logis-center"])
+    parser.add_argument("--project", required=True, choices=["premium-discount", "louis-vision", "logis-center", "benchmark"],
+                        help="benchmark: the way the three are put together was changed")
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--dev", help="score file of the cases used while developing")
@@ -94,7 +95,8 @@ def main() -> int:
         question = {"ask": "gain", "before": load_scores(args.baseline), "after": load_scores(args.candidate), "min_gain": args.min_gain,
                     "slice": json.loads(args.slices.read_text(encoding="utf-8")) if args.slices else {},
                     "group": json.loads(args.groups.read_text(encoding="utf-8")) if args.groups else {}}
-        record = agree(record, judge.ask([question])[0], sha256(judge.program()))
+        for name, one in zip(("judge", "judge_before"), ring.both_judges(ROOT, judge.program())):
+            record = agree(record, judge.ask([question], one)[0], sha256(one), name)
     if card is not None:
         record["round"] = {"card": args.round.resolve().relative_to(ROOT).as_posix(), "stage": card["change"]["stage"], "files": card["change"]["files"], "program_sha256": card["answers"]["sha256"]}
         record = record_loop(record, change=args.change, ledger=args.ledger)

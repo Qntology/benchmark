@@ -65,8 +65,19 @@ class ScenarioRunTests(unittest.TestCase):
             self.assertEqual(scenario_run.changed_since(program, repo), ["src/lib.rs", "src/more.rs"])
             with self.assertRaisesRegex(ValueError, "older than src/lib.rs"):
                 scenario_run.run([sys.executable, "-c", "pass"], Path(folder) / "run.log", repo=self.aged(repo))
+            # A script that asks the program is no older than anything; it is the program that has to hold the change.
+            log, ask = Path(folder) / "asked.log", [sys.executable, "-c", "pass", str(program)]
+            os.utime(source, None)
+            with self.assertRaisesRegex(ValueError, "app.exe is older than src/"):
+                scenario_run.run(ask, log, repo=repo, answers=str(program))
+            with self.assertRaisesRegex(ValueError, "is not what this command asks"):
+                scenario_run.run(ask[:3], log, repo=repo, answers=str(program))
             os.utime(program, None)
             self.assertEqual(scenario_run.changed_since(program, repo), [])
+            self.assertEqual(scenario_run.run(ask, log, repo=repo, answers=str(program)), 0)
+            said = log.read_text(encoding="utf-8")
+            self.assertIn(scenario_run.sha256(program)[:12], said.splitlines()[0])
+            self.assertRegex(said, r"(?m)^VERSION repo [0-9a-f]{40} with 2 changed files$")
 
     def aged(self, repo):
         """The interpreter stands for the program here, so the change has to be younger than it."""

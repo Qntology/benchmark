@@ -13,31 +13,45 @@
   "crates/logis-llm/src/bin/",
   "SyntheticData/"
  ],
+ "tested_also": {
+  "GitHub가 쓰는 디버그 빌드의 작은 사전(한국어와 영어)으로도": "TESTED with the dictionary of a debug build: 0 failed"
+ },
  "models": [
   {
    "name": "EmbeddingGemma 2",
    "original": "google/embeddinggemma-2",
    "commit": "f9972ac",
    "runs_as": "CPU Q8_0, GPU 피라미드(빠른 인코더)",
-   "since": "2026-12-03"
+   "since": "2026-12-03",
+   "seen": "Loading google/embeddinggemma-2"
   },
   {
    "name": "Qwen3-0.6B",
    "original": "Qwen/Qwen3-0.6B",
    "commit": "c1899de",
-   "runs_as": "Q8_0 하나. 어휘는 문서 언어 + 영어"
+   "runs_as": "Q8_0 하나. 어휘는 문서 언어 + 영어",
+   "seen": "Qwen3 (0.6B GGUF) Native Model loaded"
   },
   {
    "name": "Qwen3.5-2B",
    "original": "Qwen/Qwen3.5-2B",
    "commit": "15852e8",
-   "runs_as": "글과 그림. Q8_0, 그래픽 메모리가 모자라면 Q4_K_M 피라미드"
+   "runs_as": "글과 그림. Q8_0, 그래픽 메모리가 모자라면 Q4_K_M 피라미드",
+   "seen": "[DECODE-RESIDENT] Qwen3.5(2B)"
   },
   {
    "name": "Qwen3.5-4B",
    "original": "Qwen/Qwen3.5-4B",
    "commit": "851bf6e",
-   "runs_as": "언어 엔진. Q4_K_M 피라미드 또는 Q8_0, 전체 언어판과 12개 언어판"
+   "runs_as": "언어 엔진. Q4_K_M 피라미드 또는 Q8_0, 전체 언어판과 12개 언어판",
+   "seen": "[DECODE-RESIDENT] Qwen3.5-4B"
+  },
+  {
+   "name": "Stanza",
+   "original": "Qntology/stanza-ko",
+   "commit": "c6526fe",
+   "runs_as": "질문을 낱말로 나눈다. ONNX, 12개 언어가 따로 있고 언어마다의 커밋은 bench/nn/stanza_plan.json에 있다",
+   "seen": "변환본을 열었습니다"
   }
  ],
  "axes": {
@@ -100,7 +114,8 @@
     "crates/logis-bias/"
    ],
    "relies_on": [
-    "premium-discount.relative"
+    "premium-discount.relative",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "합성 쇼핑몰의 화면 150장(목록 96, 상세 32, 섞인 22. 12개 언어, 여섯 가지 모양)을 두 벌로: 그린 그대로, 그리고 상자가 저를 밝히지 않는 벌(nav · footer · main 이 모두 div 이고 이름은 기계가 지은 것)",
@@ -177,7 +192,7 @@
     {
      "stage": "저장과 색인",
      "code": "apps/core/src/scheduler/indexing.rs::pub async fn save_item",
-     "does": "값을 정리해 저장하고 찾을 조각을 만든다"
+     "does": "값을 정리해 저장하고, 화면의 링크가 가리키는 기록과 잇고, 찾을 조각을 만든다"
     }
    ],
    "paths": [
@@ -190,12 +205,14 @@
     "apps/core/src/model",
     "apps/core/src/parsers",
     "apps/core/src/store.rs",
-    "crates/logis-schema/src/canonical.rs"
+    "crates/logis-schema/src/canonical.rs",
+    "crates/logis-schema/src/logic.rs"
    ],
    "relies_on": [
     "premium-discount.relative",
     "louis-vision.documents",
-    "logis-center.pages"
+    "logis-center.pages",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "합성 쇼핑몰의 상세 화면(17곳, 12개 언어, 여섯 가지 모양)과 louis-vision 세계의 업무 문서 200건",
@@ -223,7 +240,8 @@
     "모든 단계를 같은 정답 수로 센다(scripts/count_shop_pages.py). 단계마다 분모가 다르면 전후를 견줄 수 없다",
     "앱은 없는 언어 모델(Qwen3.5-4B)을 스스로 내려받는다. 시나리오는 scripts/run_offline.py로 네트워크 없이 돌린다",
     "IL-049: 라벨을 하나씩이 아니라 표 전체로 한 번에 배정하면(premium-discount의 place) 목록의 열 633개 중 251 → 624, 저장된 값 452개 중 322 → 442. 주인이 정해진 칸은 다른 필드가 빌리지 못하고, 라벨이 없는 필드는 비운다. 라벨이 정한 값은 작은 모델이 고치지 못한다. 남은 것은 받을 필드가 없는 열이다: 주문의 할인, 리뷰의 상품과 평점, 적립금",
-    "IL-057: 자리가 없는 값은 버려지지 않고 남의 필드로 간다. 새 필드를 만들면 뜻이 가까운 옛 필드의 값을 빼앗을 수 있으니, 합계가 아니라 이름으로 전후를 견주어야 한다(624 → 668로 오르는 동안 맞던 열 7개를 잃었다). 덧붙인 낱말의 무게 0.92는 글자까지 같은 라벨을 비슷한 남의 이름과 비기게 했다. 카드 아래의 항목이 둘뿐이면 두 항목이 라벨과 값 한 쌍으로 보인다"
+    "IL-057: 자리가 없는 값은 버려지지 않고 남의 필드로 간다. 새 필드를 만들면 뜻이 가까운 옛 필드의 값을 빼앗을 수 있으니, 합계가 아니라 이름으로 전후를 견주어야 한다(624 → 668로 오르는 동안 맞던 열 7개를 잃었다). 덧붙인 낱말의 무게 0.92는 글자까지 같은 라벨을 비슷한 남의 이름과 비기게 했다. 카드 아래의 항목이 둘뿐이면 두 항목이 라벨과 값 한 쌍으로 보인다",
+    "IL-059: 값만 세면 연결이 끊긴 것이 보이지 않는다. 화면의 링크는 두 기록을 잇는 가장 확실한 근거이고, 어느 유형으로 가는지는 주소가 말한다. 남은 8쌍: 제 화면이 쿠폰의 이름만 대는 이벤트 4, 주문 하나에 든 둘째 상품 4(목록은 대표 상품만 보여 준다). 이벤트와 쿠폰은 담는 칸이 같아서 주소로 갈라야 한다. 값이 0이라고 \"아직 모름\"은 아니다: 그것은 연결 · 상태 · 시각에만 맞는다. 잠재워 둔 버그 시험 하나(B29)가 바로 그 결함이었다"
    ]
   },
   "search": {
@@ -288,7 +306,7 @@
    "relies_on": [
     "premium-discount.relative",
     "logis-center.fields",
-    "premium-discount.meaning"
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다",

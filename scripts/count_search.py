@@ -20,6 +20,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import one_world  # noqa: E402  (the questions of the two shops that the world itself does not ask there)
+
 from benchloop import project_profile, scenario_run, search_world  # noqa: E402
 from benchloop.evidence import fails  # noqa: E402
 
@@ -41,14 +43,14 @@ def main() -> int:
     sys.path.insert(0, str(folder))
     scorer = importlib.import_module("score_relational")
     import yaml
-    questions = {question["id"]: question for question in yaml.safe_load((folder / "queries.yaml").read_text(encoding="utf-8"))}
+    questions = {question["id"]: question for question in [*yaml.safe_load((folder / "queries.yaml").read_text(encoding="utf-8")), *one_world.questions(folder)]}
     answers = [json.loads(line) for line in args.search.read_text(encoding="utf-8").splitlines()]
     rows: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory() as room, contextlib.redirect_stdout(io.StringIO()):
         for elsewhere in (False, True):
             part = [{**answer, "id": "R" + answer["id"][1:]} if elsewhere else answer for answer in answers if answer["id"].startswith("X") == elsewhere]
             (Path(room) / "part.jsonl").write_text("\n".join(json.dumps(answer) for answer in part), encoding="utf-8")
-            found = scorer.score_search(Path(room) / "part.jsonl", [args.store], fixed_relay=True, json_out=str(Path(room) / "rows.json")) if part else []
+            found = scorer.score_search(Path(room) / "part.jsonl", [args.store], fixed_relay=True, json_out=str(Path(room) / "rows.json"), queries=list(questions.values())) if part else []
             rows += [{**row, "id": "X" + row["id"][1:], "template": "X" + row["template"][1:], "asked_in": "commerce"} if elsewhere else row for row in found]
     questions |= {"X" + name[1:]: question for name, question in questions.items() if name.startswith("R")}
     relevant, logs = {name: question["relevant"] for name, question in questions.items()}, search_world.by_question(log)

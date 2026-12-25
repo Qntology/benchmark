@@ -199,7 +199,8 @@ class LoopState(LoopWorld):
         self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"].update(learned=["IL-036: x"]))
         self.assertEqual(self.advance(PAGES), "scenario")
         track, world = self.tracks[PAGES], self.world()
-        self.assertEqual(track["uncommitted"], [{"loop_id": "IL-036", "files": [FILE]}])
+        self.assertEqual([(row["loop_id"], row["files"]) for row in track["uncommitted"]], [("IL-036", [FILE])])
+        self.assertEqual(loop.uncommitted(world, self.tracks), [(PAGES, "IL-036", [FILE])])
         loop.spread(self.tracks, world, PAGES, NOW)
         self.assertTrue(world.benchmarks["wmb"]["official_due"])
         self.assertIn("official", [row["kind"] for row in loop.next_actions(world, self.tracks, [], now=NOW)])
@@ -208,6 +209,16 @@ class LoopState(LoopWorld):
         self.tracks[PAGES]["history"][-1]["new_answers"] = False
         loop.spread(self.tracks, world, PAGES, NOW)
         self.assertNotIn("official_due", world.benchmarks["wmb"])
+
+    def test_what_was_merged_is_no_longer_reported_as_waiting_for_a_commit(self):
+        self.decided("adopt")
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"].update(learned=["IL-036: x"]))
+        self.advance(PAGES)
+        git(self.repos["logis-center"], "add", ".")
+        git(self.repos["logis-center"], "commit", "-qm", "merged")
+        (self.repos["logis-center"] / FILE).write_text("pub fn read() {}\n\npub fn split() {\n    the_next_round();\n}\n", encoding="utf-8")
+        self.assertEqual(loop.uncommitted(self.world(), self.tracks), [], "the file was changed again, for another round")
+        self.assertEqual(self.tracks[PAGES]["uncommitted"], [])
 
     def test_a_rejected_change_has_to_be_taken_back_and_the_next_layer_follows(self):
         self.decided("reject")

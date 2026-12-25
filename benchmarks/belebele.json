@@ -9,7 +9,6 @@
  "note": "자료의 저자가 학습에 쓰지 말라고 했다. 평가에만 쓴다",
  "moves_together": "passage (the same one in twelve languages)",
  "how": "premium-discount's app stores the passages in twelve languages and answers (scripts/run_passages.py). all = share of the twelve right passages among the first twelve; first = the first is right",
- "answered_by": "premium-discount",
  "legs": [
   {
    "axis": "louis-vision.documents",
@@ -41,5 +40,15 @@
    "truth": "같은 문단을 logis-center의 저장소에 넣고 앱에 묻는다. 낱말의 순위를 더한 몫을 잰다",
    "state": "후보"
   }
- ]
+ ],
+ "name": "열두 언어에서 같은 문단 찾기",
+ "scenario": {
+  "family": "열두 언어의 문단을 앱의 보관함 하나에 넣고 열두 언어로 묻는다. 같은 질문의 벡터를 서버에서도 받아 빠짐없이 견주고, 벡터가 잃은 것과 찾기가 잃은 것을 가른다",
+  "command": "scripts/run_offline.py --repo premium-discount --answers PROGRAM -- python scripts/run_passages.py run PROGRAM ANSWERS --data BELEBELE --part explore; scripts/run_passages.py count ANSWERS",
+  "harder": [
+   "문단마다 묻는 질문을 하나에서 둘로 늘린다",
+   "같은 문단을 logis-center의 저장소에도 넣어 낱말의 순위를 더한 방법을 하나 더 잇는다(belebele.5)",
+   "우리 글을 업무 문서에 담아 넣는다(belebele.1)"
+  ]
+ }
 }

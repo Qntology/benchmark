@@ -28,7 +28,7 @@ ONLY_MENTIONS = re.compile(r"\s*(?://|/\*|\*\s|#|(?:pub(?:\([a-z]+\))? )?(?:use|
 FUNCTION = re.compile(r"^[ \t]*(?:pub(?:\([a-z: ]+\))? )?(?:const |async |unsafe |extern \"C\" )*fn (\w+)", re.MULTILINE)
 TYPE = re.compile(r"^\s*(?:pub(?:\([a-z: ]+\))? (?:struct|enum|trait|type)|impl(?:<[^>\n]*>)?(?: [\w:<>, ']+ for)?) (\w+)", re.MULTILINE)
 
-ORDER = ("premium-discount", "louis-vision", "logis-center")  # each may use the ones before it, never the ones after
+ORDER = ("premium-discount", "louis-vision", "logis-center")  # whose turn comes first; who uses whom is read from the crates (ring.py)
 
 Place = tuple[str, str, str]  # project, path, function
 
@@ -79,6 +79,10 @@ class Products:
             needs = {(value.get("package") if isinstance(value, dict) else None) or name for table in tables for name, value in table.items()}
             if data.get("package"):
                 self._crates[project, str(Path(path).parent.as_posix())] = (data["package"]["name"], needs)
+
+    def crates(self) -> dict[tuple[str, str], tuple[str, set[str]]]:
+        """Project and folder -> name of the crate and what it depends on, without tools, adapters and vendored code."""
+        return {place: crate for place, crate in self._crates.items() if place[1] == "." or not is_side_code(place[1])}
 
     def _crate(self, file: tuple[str, str]) -> tuple[str, set[str]]:
         folder = Path(file[1]).parent

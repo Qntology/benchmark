@@ -4,12 +4,29 @@
  "never": [
   "업무 자료를 저장하고 잇는 일은 logis-center가 한다",
   "통계와 판정 규칙을 새로 만들지 않는다. premium-discount의 것을 쓴다",
-  "정답을 엿보고 움직이지 않는다(truth_reads는 늘 0)",
+  "정답을 엿보고 움직이지 않는다",
   "네트워크로 그림이나 글을 보내지 않는다"
  ],
  "repo": "C:/Users/lp/bench/wt/louis-vision",
  "side_code": [
-  "apps/louis/src/eval_nn/audit_probe.rs", "apps/louis/src/eval_nn/audit_schema.rs", "apps/louis/src/eval_nn/corpus_plan_manifest.rs", "apps/louis/src/eval_nn/dom_d6_concert_twin.rs", "apps/louis/src/eval_nn/domains/", "apps/louis/src/eval_nn/holdout_zh.rs", "apps/louis/src/eval_nn/mcp_bus.rs", "apps/louis/src/eval_nn/mod.rs", "apps/louis/src/eval_nn/nl_domain_blueprints.rs", "apps/louis/src/eval_nn/nl_scenarios.rs", "apps/louis/src/eval_nn/nl_search_eval.rs", "apps/louis/src/eval_nn/nl_world.rs", "apps/louis/src/eval_nn/schema.rs", "apps/louis/src/eval_nn/synth_6axes/", "apps/louis/src/eval_nn/track_a_core7.rs", "apps/louis/src/eval_nn/track_b_logis.rs", "apps/louis/src/eval_nn/track_c_gov_fin_tax.rs", "apps/louis/src/eval_nn/track_d_sec_eng_mro_hr.rs",
+  "apps/louis/src/eval_nn/audit_probe.rs",
+  "apps/louis/src/eval_nn/audit_schema.rs",
+  "apps/louis/src/eval_nn/corpus_plan_manifest.rs",
+  "apps/louis/src/eval_nn/dom_d6_concert_twin.rs",
+  "apps/louis/src/eval_nn/domains/",
+  "apps/louis/src/eval_nn/holdout_zh.rs",
+  "apps/louis/src/eval_nn/mcp_bus.rs",
+  "apps/louis/src/eval_nn/mod.rs",
+  "apps/louis/src/eval_nn/nl_domain_blueprints.rs",
+  "apps/louis/src/eval_nn/nl_scenarios.rs",
+  "apps/louis/src/eval_nn/nl_search_eval.rs",
+  "apps/louis/src/eval_nn/nl_world.rs",
+  "apps/louis/src/eval_nn/schema.rs",
+  "apps/louis/src/eval_nn/synth_6axes/",
+  "apps/louis/src/eval_nn/track_a_core7.rs",
+  "apps/louis/src/eval_nn/track_b_logis.rs",
+  "apps/louis/src/eval_nn/track_c_gov_fin_tax.rs",
+  "apps/louis/src/eval_nn/track_d_sec_eng_mro_hr.rs",
   "apps/louis/src/bin/",
   "apps/louis/src/main.rs",
   "apps/vision/tools/",
@@ -38,6 +55,56 @@
   }
  ],
  "axes": {
+  "encode": {
+   "name": "글과 그림을 벡터로",
+   "ability": "같은 글은 어느 앱이, 어느 정밀도로, 몇 개를 묶어 물어도 같은 자리의 벡터가 된다",
+   "only_here": "세 앱이 함께 쓰는 인코더는 여기 하나뿐이다. 여기가 어긋나면 세 프로젝트의 뜻이 함께 어긋난다",
+   "flow": [
+    {
+     "stage": "모델 열기",
+     "code": "crates/lv-core/src/gemma_embed.rs::pub fn load_with_config_on",
+     "does": "함께 쓰는 폴더의 원본을 열고, 있으면 양자화해 둔 것을 읽는다"
+    },
+    {
+     "stage": "정밀도 바꾸기",
+     "code": "crates/lv-core/src/quant.rs::pub fn cache_key",
+     "does": "정밀도와 인코더마다 다른 이름으로 보관한다"
+    },
+    {
+     "stage": "글을 벡터로",
+     "code": "crates/lv-core/src/gemma_embed.rs::pub fn embed_batch_parts",
+     "does": "글을 하나씩 또는 묶어서 768차원 벡터로 바꾼다"
+    },
+    {
+     "stage": "그림을 벡터로",
+     "code": "crates/lv-core/src/gemma_embed.rs::pub fn embed_dense_grid",
+     "does": "그림을 조각마다의 벡터로 바꾼다"
+    }
+   ],
+   "paths": [
+    "crates/lv-core/"
+   ],
+   "relies_on": [],
+   "scenario": {
+    "family": "벡터의 세계: 열두 언어의 같은 글을 세 앱, 여러 정밀도, 하나씩과 묶어서로 벡터로 바꾸고, 서로와 원본(F32)에 견준다. 짧은 글과 긴 글을 섞어 묶는다",
+    "command": "아직 없음: 앱마다 벡터를 내보내는 길은 있다(premium-discount는 서버로 보내는 글에 벡터를 싣고, logis-center는 synthetic_eval::embed_dump, louis-vision은 bench_embed_text)",
+    "harder": [
+     "그림과 글을 섞은 물음",
+     "가장 낮은 정밀도",
+     "한 앱이 만든 보관본을 다른 앱이 여는 경우"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "묶어 계산해도 하나씩과 같게 하고, 만든 방법이 다르면 다른 이름으로 보관한다",
+    "sds": "층마다의 오차를 재어 정밀도를 나눈다",
+    "distill": null,
+    "local-model": null
+   },
+   "learned": [
+    "2026-12-24에 두 앱이 다르게 양자화한 모델에 같은 이름을 붙여, 한 앱이 남의 것을 조용히 읽을 수 있었다. 인코더의 이름을 열쇠에 넣어 막았다. 어느 갈래의 단계도 아니어서 아무도 재지 않던 곳이다"
+   ]
+  },
   "documents": {
    "name": "문서를 값으로",
    "ability": "한글, 워드, 엑셀, PDF, 웹 문서에서 라벨이 달라도 값을 제 필드에 넣고 근거를 댄다",
@@ -86,7 +153,8 @@
     "apps/louis/ui/"
    ],
    "relies_on": [
-    "premium-discount.relative"
+    "premium-discount.relative",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "회사 4곳의 업무 문서 200건(여덟 형식)을 라벨 다섯 벌로(제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌), 그 가운데 40건을 브라우저로 인쇄한 PDF, 질의 168건 × 12개 언어",
@@ -144,14 +212,15 @@
     }
    ],
    "paths": [
-    "crates/lv-core/",
+    "crates/lv-core/src/gemma_vision.rs",
     "crates/lv-spatial/",
     "crates/lv-screen/",
     "apps/vision/crates/sandbox-runtime/src/",
     "apps/vision/src-tauri/src/"
    ],
    "relies_on": [
-    "premium-discount.relative"
+    "premium-discount.relative",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "직접 그린 화면(단추, 입력란, 아이콘의 자리와 이름을 아는 세계) + vision_course_nn + screen_scenarios",
@@ -223,7 +292,8 @@
     "crates/lv-spatial/"
    ],
    "relies_on": [
-    "louis-vision.find"
+    "louis-vision.find",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "앱이 스스로 만드는 마인크래프트형 세계(열린 평지와 복합 지형, 64칸과 96칸, 씨앗마다 새로). 화면이 쓰는 명령 둘(world_new, game_play)만으로 10분 동안 13단 사다리를 오른다. 본 것은 앱이 적은 기록에서 센다",
@@ -250,6 +320,24 @@
     "IL-053: 제가 놓은 화로를 돌로 읽는 것은 눈의 문제가 아니라 기억의 문제였다. 놓은 자리를 아는 것만으로 언덕 세계 64곳 중 61곳에서 블록을 더 바르게 안다(90.5 → 93.6%). 몹은 여전히 셋 중 하나를 못 본다(대부분 보지 않은 쪽에 있다). 앱을 켠 뒤 첫 판만 켤 때마다 다르게 논다: 모델이 데워지는 몇 초가 시선마다의 생각한 시간에 섞인다",
     "IL-056: 앱을 켠 뒤 첫 판이 켤 때마다 달랐다(12번 중 5번). 모델을 처음 쓰는 몇 초가 시선마다의 생각한 시간에 평균으로 섞였기 때문이다. 놀기 전에 한 번 데우니 1번으로 줄었다. 생각한 시간이 곧 놀이의 시간이라, 기계가 바쁘면 지금도 달라질 수 있다. 견줄 때는 세계마다 짝지어야 한다"
    ]
+  }
+ },
+ "lends": {
+  "lv-kernels": {
+   "seen_in": "louis-vision.encode",
+   "why": "premium-discount-cpu-kernels를 그대로 넘겨 준다"
+  },
+  "lv-sds": {
+   "seen_in": "logis-center.fields",
+   "why": "premium-discount-sds를 그대로 넘겨 주고 기록 사슬만 더한다"
+  },
+  "lv-agent": {
+   "seen_in": "logis-center.search",
+   "why": "질의 조건을 막는 규칙과 모델을 차례로 부르는 틀이다. 틀리면 후보 모으기에서 드러난다"
+  },
+  "lv-router": {
+   "seen_in": "louis-vision.encode",
+   "why": "그래픽 카드를 앱끼리 번갈아 쓰게 한다. 틀리면 모델이 열리지 않는다"
   }
  }
 }

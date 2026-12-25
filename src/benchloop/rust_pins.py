@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from functools import lru_cache
@@ -12,7 +13,10 @@ from .manifest import REPO_ROOT
 
 
 def _measured() -> Path:
-    """The folder with the checkouts the harness measures, from the profiles; without them the one beside this repository."""
+    """The folder with the checkouts the harness measures, from the profiles; without them the one beside this repository.
+    BENCHLOOP_WORKSPACE names another one: the merged versions, while a run still needs the checkout of its branch."""
+    if named := os.environ.get("BENCHLOOP_WORKSPACE"):
+        return Path(named)
     repos = {Path(json.loads(file.read_text(encoding="utf-8"))["repo"]).parent for file in (REPO_ROOT / "projects").glob("*.json")}
     return next((folder for folder in repos if len(repos) == 1 and folder.is_dir()), REPO_ROOT.parent)
 

@@ -87,9 +87,9 @@ def main():
             found = adapter.search(f"{sample['confirmed_task']} Previous action: {previous}", documents) if documents else []
             key = f"{task['annotation_id']}_{sample['action_uid']}"
             # Numbers only (no page text), so ways of combining the rankings can be tried offline.
-            search = {node: (dense, sparse) for node, dense, sparse in found}
+            search = {node: (dense, sparse, place) for place, (node, dense, sparse) in enumerate(found)}
             features[key] = {"task": task["annotation_id"], "rows": [
-                [node in right, rank, float(ranking["scores"][key][node]), *search.get(node, (None, 0.0))] for rank, node in pool]}
+                [node in right, rank, float(ranking["scores"][key][node]), *search.get(node, (None, 0.0, None))] for rank, node in pool]}
             for name, order in (("official", official), ("logis_center", [node for node, _, _ in found])):
                 for k in (1, 5, 10):
                     hits[name][k][key] = float(bool(right & set(order[:k])))
@@ -99,6 +99,7 @@ def main():
                                     "tasks": args.tasks, "actions": len(hits["official"][1]), "recall": summary,
                                     "features": features, "per_action": {n: {str(k): v for k, v in t.items()} for n, t in hits.items()}}) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+    print(f"bench_search_scope answered {adapter.count} times")
 
 
 if __name__ == "__main__":

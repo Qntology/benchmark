@@ -54,23 +54,26 @@ def remembers(env: Mapping[str, str]) -> str | None:
     return next((f"{name}={value}" for name, value in env.items() if OWN_FOLDER.search(name) and Path(value).is_dir() and any(part.is_file() for part in Path(value).rglob("*"))), None)
 
 
-def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = None, cwd: Path | None = None, resume: bool = False, repo: Path | None = None) -> int:
+def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = None, cwd: Path | None = None, resume: bool = False, repo: Path | None = None, answers: str = "") -> int:
     """Run the command alone, keep everything it says in ``log`` and return its exit code.
 
     With ``repo`` the program has to contain what was changed there: after a build that failed, the old program is
     still lying around and would answer as if nothing had happened. The data folder of the app has to be empty unless
-    the run goes on.
+    the run goes on. ``answers``: the program of the project, when the command is a script that asks it.
     """
     if not resume and (old := remembers(env or {})):
         raise ValueError(f"{old} still holds what an earlier run left; take an empty folder")
     program = shutil.which(command[0])
     if program is None:
         raise ValueError(f"there is no program {command[0]}")
-    if repo and (newer := changed_since(Path(program), repo)):
-        raise ValueError(f"{command[0]} is older than {', '.join(newer[:4])}; build it again")
+    if answers and answers not in command:
+        raise ValueError(f"{answers} is not what this command asks")
+    asked = Path(answers or program)
+    if repo and (newer := changed_since(asked, repo)):
+        raise ValueError(f"{answers or command[0]} is older than {', '.join(newer[:4])}; build it again")
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("a" if resume else "w", encoding="utf-8", newline="\n") as out:
-        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(Path(program))[:12]} {' '.join(command)}\n" + (version(repo) + "\n" if repo else ""))
+        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(asked)[:12]} {' '.join(command)}\n" + (version(repo) + "\n" if repo else ""))
         out.flush()
         return subprocess.run([program, *command[1:]], cwd=cwd, env=alone({**os.environ, **(env or {})}), stdout=out, stderr=subprocess.STDOUT).returncode
 

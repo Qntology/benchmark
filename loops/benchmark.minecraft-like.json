@@ -1,0 +1,17 @@
+{
+ "axis": "benchmark.minecraft-like",
+ "step": "scenario",
+ "turn": null,
+ "seen": null,
+ "history": [],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [],
+ "round": {
+  "id": "R001",
+  "card": "rounds/benchmark.minecraft-like-R001.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

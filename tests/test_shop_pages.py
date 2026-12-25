@@ -74,6 +74,21 @@ class ShopPagesTests(unittest.TestCase):
         other = [{"type": "order", "data": {"no": "A1", "amount": 12}}]
         self.assertFalse(shop_pages.judge_page(page, log, other, scorer(), known)["저장과 색인"]["A1 amount"])
 
+    def test_a_record_another_page_had_only_named_counts_as_it_was_kept_in_the_end(self):
+        """The page of an event names its goods. When the list of goods fills them in, they get no new date and are not among what the list changed."""
+        spec = {"page_id": "goods", "page_type": "goods", "layout": "list", "items": [{"id,link": "G1", "stock": 5}, {"id,link": "G2", "stock": 7}]}
+        page = shop_pages.page_from(spec, "<main><td>G1</td><td>5</td><td>G2</td><td>7</td></main>", [], scorer())
+        log = '✅ Successfully Merged Extracted Item 1/2: {"id":"G1"}\n✅ Successfully Merged Extracted Item 2/2: {"id":"G2"}\n'
+        named, filled, own = ({"id": name, "type": "goods", "data": data} for name, data in (("0x1", {"no": "", "link": ""}), ("0x1", {"no": "g1", "stock": 5}), ("0x2", {"no": "g2", "stock": 7})))
+        rows = [{"id": "event", "items": [named]}, {"id": "goods", "items": [own]}]
+
+        def right(end):
+            changed, after = shop_pages.kept(rows, end)
+            return {name: ok for name, ok in shop_pages.judge_page(page, log, changed["goods"], scorer(), after["goods"])["저장과 색인"].items() if "twice" not in name}
+        self.assertEqual(right([]), {"G1 stock": False, "G2 stock": True})
+        self.assertEqual(right([filled, own]), {"G1 stock": True, "G2 stock": True})
+        self.assertEqual(right([{**filled, "data": {"no": "g1"}}, own]), {"G1 stock": False, "G2 stock": True}, "what the store does not hold in the end is lost")
+
     def test_a_day_is_the_same_in_either_order(self):
         self.assertTrue(shop_pages.same_day("2026-06-04", "04/06/2026 04:49") and shop_pages.same_day("2026-06-04", "06/04/2026") and shop_pages.same_day("2026-08-05", "5. 8. 2026"))
         self.assertFalse(shop_pages.same_day("2026-06-04", "04/07/2026") or shop_pages.same_day("2026-06-04", "104/06/2026") or shop_pages.same_day("48", "04/06/2026"))

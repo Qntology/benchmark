@@ -7,7 +7,6 @@
   "held_out": "maps with new seeds, harder than those near 100"
  },
  "moves_together": "map",
- "answered_by": "test program",
  "legs": [
   {
    "axis": "louis-vision.act",
@@ -39,5 +38,15 @@
    "truth": "모두 알려 주어도(told) 못 오른 단은 움직임의 몫이다",
    "state": "앱"
   }
- ]
+ ],
+ "name": "본 것만으로 놀기",
+ "scenario": {
+  "family": "앱이 만드는 언덕 세계에서 놀이꾼이 본 것만으로 사다리 13단을 오른다. 본 것을 정답과 견주고, 첫 세계는 한 번 더 논다",
+  "command": "scripts/run_offline.py --repo louis-vision --answers PROGRAM -- python scripts/run_play_world.py run PROGRAM GAMES --first 900001 --count 16; scripts/run_play_world.py count GAMES LOG",
+  "harder": [
+   "벤치마크의 맵 크기와 전술로 논다(지금은 앱의 것)",
+   "밤과 몹이 더 많은 세계",
+   "블록만, 몹만 알려 준 판과 견주어 몫을 가른다"
+  ]
+ }
 }

@@ -24,7 +24,7 @@ LISTED = 100  # a card holds the names of so many failed checks; a longer list s
 STAGE = re.compile(r"^STAGE (.+?): (\d+) of (\d+)\b.*$", re.MULTILINE)
 EACH = re.compile(r"\nEACH .+?: ((?:\d+/\d+ ?)+)$", re.MULTILINE)  # right behind its stage: what every world gave
 FAILS = re.compile(r"\nFAILS .+?: (.*)$", re.MULTILINE)  # and which checks failed, by name
-TEST = re.compile(r"^(test \S+ \.\.\. |test result: |running \d+ tests?)")
+TEST = re.compile(r"^(test \S+ \.\.\. |test result: |running \d+ tests?|TESTED )")
 
 
 def fails(stage: str, names: Iterable[str]) -> str:

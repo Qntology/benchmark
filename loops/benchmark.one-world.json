@@ -1,0 +1,65 @@
+{
+ "axis": "benchmark.one-world",
+ "step": "sharpen",
+ "turn": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "행 나누기": [
+    229,
+    229
+   ],
+   "필드에 배정": [
+    60,
+    60
+   ],
+   "저장과 색인": [
+    1797,
+    1798
+   ],
+   "후보 모으기": [
+    156,
+    156
+   ],
+   "건너가기": [
+    156,
+    156
+   ],
+   "순위 합치기": [
+    32,
+    40
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/one_P001.log",
+  "at": "2026-12-25T13:07:42.798332+00:00",
+  "versions": {
+   "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  }
+ },
+ "history": [],
+ "recheck": [
+  {
+   "because": "IL-059 in logis-center.fields",
+   "since": "2026-12-25T14:45:03.273292+00:00"
+  }
+ ],
+ "inbox": [],
+ "uncommitted": [],
+ "round": {
+  "id": "R001",
+  "card": "rounds/benchmark.one-world-R001.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "형식 풀기",
+  "nobody can see whether it works"
+ ],
+ "around": [
+  "IL-059"
+ ]
+}

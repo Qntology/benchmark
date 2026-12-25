@@ -39,8 +39,8 @@ class ProjectProfile(LoopWorld):
         self.assertIn("say on which day this was measured", self.problems("logis-center", learned("저장소 기록: MRR 0.961")))
         self.assertEqual(self.problems("logis-center", learned("저장소 기록(2026-11-12): MRR 0.961")), "")
 
-    def test_projects_only_stand_on_what_is_below_them(self):
-        self.assertIn("is not an axis below", self.problems("premium-discount", lambda profile: profile["axes"]["judge"].update(relies_on=["logis-center.pages"])))
+    def test_an_axis_stands_on_axes_that_exist(self):
+        self.assertIn("logis-center.gone is not an axis", self.problems("premium-discount", lambda profile: profile["axes"]["judge"].update(relies_on=["logis-center.gone"])))
 
     def test_every_axis_says_what_each_layer_can_do(self):
         self.assertIn("levers", self.problems("louis-vision", lambda profile: profile["axes"]["find"]["levers"].pop("sds")))

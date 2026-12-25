@@ -3,35 +3,35 @@
   "reviewed_at": "2026-12-25",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "03ea80d1cd506ee76387116b62344a29aac4986c",
-    "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
-    "louis-vision": "d4258bc76855909a825b3d3013560b8ffa6c6f08"
+    "premium-discount": "342cb8e4aaeeb29da5e3696d5f55e563edc9a0e6",
+    "logis-center": "aa0b96d93b8e51311dcd6242711e4a77626fc3f7",
+    "louis-vision": "dbb3ee4c2d9caaa645312629558218802a1c05af"
   },
   "effective_crate_pins": {
     "logis-center": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "premium-discount": 4,
-        "louis-vision": 2
+        "premium-discount": 6,
+        "louis-vision": 4
       }
     },
     "louis-vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 4
+        "premium-discount": 6
       }
     },
     "louis-vision/apps/vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 4
+        "premium-discount": 6
       }
     },
     "premium-discount/apps": {
       "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "louis-vision": 2
+        "louis-vision": 4
       }
     }
   },
