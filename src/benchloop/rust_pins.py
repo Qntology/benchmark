@@ -10,7 +10,14 @@ from typing import Any
 
 from .manifest import REPO_ROOT
 
-DEFAULT_WORKSPACE = REPO_ROOT.parent
+
+def _measured() -> Path:
+    """The folder with the checkouts the harness measures, from the profiles; without them the one beside this repository."""
+    repos = {Path(json.loads(file.read_text(encoding="utf-8"))["repo"]).parent for file in (REPO_ROOT / "projects").glob("*.json")}
+    return next((folder for folder in repos if len(repos) == 1 and folder.is_dir()), REPO_ROOT.parent)
+
+
+DEFAULT_WORKSPACE = _measured()
 CONTRACT = REPO_ROOT / "contracts" / "rust_pin_manifest_v1.json"
 
 
