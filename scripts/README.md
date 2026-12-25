@@ -32,6 +32,7 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 | `pd_server.mjs` | `premium-discount`의 서버(www, cron, D1)를 이 PC 안에서 돌린다. 벡터 저장소, 요청 제한, 욕설을 묻는 바깥 서비스만 흉내 낸다. 파이썬에서는 `benchloop/pd_server.py`로 쓴다 |
 | `run_passages.py` | Belebele를 `premium-discount` 앱이 직접 답한다: 12개 언어의 문단이 한 보관함에. 나눔은 `explore`, `confirm`, `held-out` |
 | `run_play_world.py` | `louis-vision`의 놀이꾼을 앱의 명령(`world_new`, `game_play`)으로 놀게 하고, 본 것과 오른 단을 센다 |
+| `one_world.py` | 세 프로젝트의 이어달리기: 두 가게의 화면을 읽어 저장한 기록에 말로 묻고, 정답 기록에 물은 것과의 차이(읽기의 몫)를 잰다 |
 | `count_search.py` | `logis-center` 검색: 무엇을 묻는지 안 질문, 화면에 오른 답, 첫 답 |
 - `run_improvement_loop.py` — 판정용 과제로 한 번 판정하고 원장에 적는다. 카드와 `premium-discount`의 `judge`가 모두 있어야 한다.
 

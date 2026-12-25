@@ -3,7 +3,7 @@
  "project": "logis-center",
  "axis": "search",
  "claim": "fix",
- "weakness": "질문이 뜻보다 제 언어의 글을 먼저 찾는다. 다른 언어로 적힌 이름이나 기록을 묻는 질문에서, 정답이 화면에는 뜨지만 맨 앞에 오지 못한다(136개 중 13개)",
+ "weakness": "다른 언어로 옮긴 상품 이름으로 서류를 물으면(R6, X6의 독일어 · 프랑스어 · 포르투갈어) 다른 서류가 맨 앞에 온다",
  "nn": {
   "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다",
   "command": "bash run_search.sh EXE NAME third; run_more_search.sh EXE NAME x (scripts/run_offline.py … synthetic_eval::run_plan); scripts/count_search.py",
@@ -23,29 +23,227 @@
    "어디서 찾기": {
     "passed": 103,
     "total": 108,
-    "quote": "STAGE 어디서 찾기: 103 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one"
+    "quote": "STAGE 어디서 찾기: 103 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one",
+    "fails": [
+     "X5-copper-ar",
+     "X7-kranich-es",
+     "X7-kranich-it",
+     "X7-kranich-nl",
+     "X7-kranich-cs"
+    ]
    },
    "질의 나누기": {
     "passed": 74,
     "total": 80,
-    "quote": "STAGE 질의 나누기: 74 of 80 questions to the shop were understood as being about a kind of record on their way"
+    "quote": "STAGE 질의 나누기: 74 of 80 questions to the shop were understood as being about a kind of record on their way",
+    "fails": [
+     "C10-komorebi-it",
+     "C10-komorebi-nl",
+     "C10-sorae-it",
+     "C10-sorae-nl",
+     "C7-kranich-cs",
+     "C7-copper-cs"
+    ]
    },
    "후보 모으기": {
     "passed": 413,
     "total": 436,
-    "quote": "STAGE 후보 모으기: 413 of 436 records that answer the questions stand on the screen"
+    "quote": "STAGE 후보 모으기: 413 of 436 records that answer the questions stand on the screen",
+    "fails": [
+     "C4-komorebi-nl",
+     "X5-copper-ar #1",
+     "X5-copper-ar #2",
+     "X7-kranich-es #1",
+     "X7-kranich-es #2",
+     "X7-kranich-es #3",
+     "X7-kranich-es #4",
+     "X7-kranich-es #5",
+     "X7-kranich-it #1",
+     "X7-kranich-it #2",
+     "X7-kranich-it #3",
+     "X7-kranich-it #4",
+     "X7-kranich-it #5",
+     "X7-kranich-nl #1",
+     "X7-kranich-nl #2",
+     "X7-kranich-nl #3",
+     "X7-kranich-nl #4",
+     "X7-kranich-nl #5",
+     "X7-kranich-cs #1",
+     "X7-kranich-cs #2",
+     "X7-kranich-cs #3",
+     "X7-kranich-cs #4",
+     "X7-kranich-cs #5"
+    ]
    },
    "순위 합치기": {
-    "passed": 123,
+    "passed": 122,
     "total": 136,
-    "quote": "STAGE 순위 합치기: 123 of 136 questions show a right record first"
+    "quote": "STAGE 순위 합치기: 122 of 136 questions show a right record first",
+    "fails": [
+     "C10-sorae-cs",
+     "C3-kranich-ja",
+     "C4-komorebi-nl",
+     "R6-komorebi-de",
+     "R6-komorebi-fr",
+     "R6-komorebi-pt",
+     "X5-copper-ar",
+     "X6-komorebi-de",
+     "X6-komorebi-fr",
+     "X6-komorebi-pt",
+     "X7-kranich-es",
+     "X7-kranich-it",
+     "X7-kranich-nl",
+     "X7-kranich-cs"
+    ]
    },
    "건너가기": {
     "passed": 413,
     "total": 436,
-    "quote": "STAGE 건너가기: 413 of 436 records that lie one or two links away from what the question names were reached"
+    "quote": "STAGE 건너가기: 413 of 436 records that lie one or two links away from what the question names were reached",
+    "fails": [
+     "C4-komorebi-nl",
+     "X5-copper-ar #1",
+     "X5-copper-ar #2",
+     "X7-kranich-es #1",
+     "X7-kranich-es #2",
+     "X7-kranich-es #3",
+     "X7-kranich-es #4",
+     "X7-kranich-es #5",
+     "X7-kranich-it #1",
+     "X7-kranich-it #2",
+     "X7-kranich-it #3",
+     "X7-kranich-it #4",
+     "X7-kranich-it #5",
+     "X7-kranich-nl #1",
+     "X7-kranich-nl #2",
+     "X7-kranich-nl #3",
+     "X7-kranich-nl #4",
+     "X7-kranich-nl #5",
+     "X7-kranich-cs #1",
+     "X7-kranich-cs #2",
+     "X7-kranich-cs #3",
+     "X7-kranich-cs #4",
+     "X7-kranich-cs #5"
+    ]
    }
   },
-  "log": "C:/Users/lp/bench/nn/search_R002_before.log"
+  "log": "C:/Users/lp/bench/nn/search_R002c_before.log",
+  "substitutes": {
+   "질의 나누기": "분석기(Stanza) 모델이 이 PC에 없다. 받는 일은 사용자를 기다린다. 전후 모두 같은 대체 방법이 답해 견줄 수는 있다"
+  }
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/search_R002c_after.log",
+  "stages": {
+   "어디서 찾기": {
+    "passed": 103,
+    "total": 108,
+    "quote": "STAGE 어디서 찾기: 103 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one",
+    "fails": [
+     "X5-copper-ar",
+     "X7-kranich-es",
+     "X7-kranich-it",
+     "X7-kranich-nl",
+     "X7-kranich-cs"
+    ]
+   },
+   "질의 나누기": {
+    "passed": 74,
+    "total": 80,
+    "quote": "STAGE 질의 나누기: 74 of 80 questions to the shop were understood as being about a kind of record on their way",
+    "fails": [
+     "C10-komorebi-it",
+     "C10-komorebi-nl",
+     "C10-sorae-it",
+     "C10-sorae-nl",
+     "C7-kranich-cs",
+     "C7-copper-cs"
+    ]
+   },
+   "후보 모으기": {
+    "passed": 413,
+    "total": 436,
+    "quote": "STAGE 후보 모으기: 413 of 436 records that answer the questions stand on the screen",
+    "fails": [
+     "C4-komorebi-nl",
+     "X5-copper-ar #1",
+     "X5-copper-ar #2",
+     "X7-kranich-es #1",
+     "X7-kranich-es #2",
+     "X7-kranich-es #3",
+     "X7-kranich-es #4",
+     "X7-kranich-es #5",
+     "X7-kranich-it #1",
+     "X7-kranich-it #2",
+     "X7-kranich-it #3",
+     "X7-kranich-it #4",
+     "X7-kranich-it #5",
+     "X7-kranich-nl #1",
+     "X7-kranich-nl #2",
+     "X7-kranich-nl #3",
+     "X7-kranich-nl #4",
+     "X7-kranich-nl #5",
+     "X7-kranich-cs #1",
+     "X7-kranich-cs #2",
+     "X7-kranich-cs #3",
+     "X7-kranich-cs #4",
+     "X7-kranich-cs #5"
+    ]
+   },
+   "순위 합치기": {
+    "passed": 122,
+    "total": 136,
+    "quote": "STAGE 순위 합치기: 122 of 136 questions show a right record first",
+    "fails": [
+     "C10-sorae-cs",
+     "C3-kranich-ja",
+     "C4-komorebi-nl",
+     "R6-komorebi-de",
+     "R6-komorebi-fr",
+     "R6-komorebi-pt",
+     "X5-copper-ar",
+     "X6-komorebi-de",
+     "X6-komorebi-fr",
+     "X6-komorebi-pt",
+     "X7-kranich-es",
+     "X7-kranich-it",
+     "X7-kranich-nl",
+     "X7-kranich-cs"
+    ]
+   },
+   "건너가기": {
+    "passed": 413,
+    "total": 436,
+    "quote": "STAGE 건너가기: 413 of 436 records that lie one or two links away from what the question names were reached",
+    "fails": [
+     "C4-komorebi-nl",
+     "X5-copper-ar #1",
+     "X5-copper-ar #2",
+     "X7-kranich-es #1",
+     "X7-kranich-es #2",
+     "X7-kranich-es #3",
+     "X7-kranich-es #4",
+     "X7-kranich-es #5",
+     "X7-kranich-it #1",
+     "X7-kranich-it #2",
+     "X7-kranich-it #3",
+     "X7-kranich-it #4",
+     "X7-kranich-it #5",
+     "X7-kranich-nl #1",
+     "X7-kranich-nl #2",
+     "X7-kranich-nl #3",
+     "X7-kranich-nl #4",
+     "X7-kranich-nl #5",
+     "X7-kranich-cs #1",
+     "X7-kranich-cs #2",
+     "X7-kranich-cs #3",
+     "X7-kranich-cs #4",
+     "X7-kranich-cs #5"
+    ]
+   }
+  },
+  "substitutes": {
+   "질의 나누기": "분석기(Stanza) 모델이 이 PC에 없다. 받는 일은 사용자를 기다린다. 전후 모두 같은 대체 방법이 답해 견줄 수는 있다"
+  }
  }
 }

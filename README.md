@@ -14,6 +14,7 @@ python scripts/loop.py test      # 하네스 자신의 시험
 | 볼 곳 | 내용 |
 | :--- | :--- |
 | [CLAUDE.md](CLAUDE.md) | 목적, 세 겹의 루프, 하네스가 찾은 결함과 고친 결과, 가드레일, 지킬 것 |
+| [HARNESS.md](HARNESS.md) | 벤치마크(부모)를 세 프로젝트의 N:N(자식)이 이어달리기로 푸는 구조. 마디와 맡은 갈래 |
 | [scripts/README.md](scripts/README.md) | 시나리오를 돌리고 세는 프로그램 |
 | `projects/`, `loops/`, `rounds/` | 갈래의 정의와 배운 것, 지금 단계, 바퀴마다의 근거 |
 | `ledger/`, `harness/` | 판정과 실행 기록, 하네스가 놓친 일과 그것을 막는 시험 |

@@ -9,7 +9,7 @@
  ],
  "repo": "C:/Users/lp/bench/wt/louis-vision",
  "side_code": [
-  "apps/louis/src/eval_nn/",
+  "apps/louis/src/eval_nn/audit_probe.rs", "apps/louis/src/eval_nn/audit_schema.rs", "apps/louis/src/eval_nn/corpus_plan_manifest.rs", "apps/louis/src/eval_nn/dom_d6_concert_twin.rs", "apps/louis/src/eval_nn/domains/", "apps/louis/src/eval_nn/holdout_zh.rs", "apps/louis/src/eval_nn/mcp_bus.rs", "apps/louis/src/eval_nn/mod.rs", "apps/louis/src/eval_nn/nl_domain_blueprints.rs", "apps/louis/src/eval_nn/nl_scenarios.rs", "apps/louis/src/eval_nn/nl_search_eval.rs", "apps/louis/src/eval_nn/nl_world.rs", "apps/louis/src/eval_nn/schema.rs", "apps/louis/src/eval_nn/synth_6axes/", "apps/louis/src/eval_nn/track_a_core7.rs", "apps/louis/src/eval_nn/track_b_logis.rs", "apps/louis/src/eval_nn/track_c_gov_fin_tax.rs", "apps/louis/src/eval_nn/track_d_sec_eng_mro_hr.rs",
   "apps/louis/src/bin/",
   "apps/louis/src/main.rs",
   "apps/vision/tools/",

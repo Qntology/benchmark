@@ -17,6 +17,7 @@ from typing import Any
 from .scenario_run import HEADER
 
 MODELS = ("Loading google/embeddinggemma", "Model loaded successfully", "loaded on", "embedder=", "[NN-EXTRACT]", '"ready": true', "[PLAY EYES]")
+VERSION = re.compile(r"^VERSION [\w-]+ [0-9a-f]{40}")  # the version that answered, from scripts/run_offline.py --repo
 REFUSED = "unknown command "  # an app that has no such ability says so; that line is evidence too
 LONGEST = 300
 LISTED = 100  # a card holds the names of so many failed checks; a longer list stays in the log and is compared there
@@ -56,14 +57,21 @@ def traces(flow: Iterable[Mapping[str, Any]]) -> list[str]:
     return [trace for stage in flow for trace in stage.get("trace") or []]
 
 
-def proof(run: Path, wanted: Sequence[str]) -> list[str]:
-    """The header of a run and the first line with every trace, in the order they were written."""
-    out, left = [], [*MODELS, REFUSED, *wanted]
+def substitutes(flow: Iterable[Mapping[str, Any]]) -> list[str]:
+    """What the app writes when a simpler way takes the place of the one a stage is about, from the profile."""
+    return [word for stage in flow for word in stage.get("substitute") or []]
+
+
+def proof(run: Path, wanted: Sequence[str], instead: Sequence[str] = ()) -> list[str]:
+    """The header of a run and the first line with every trace, in the order they were written. ``instead``: also when something took its place."""
+    out, left = [], [*MODELS, REFUSED, *wanted, *instead]
     with run.open(encoding="utf-8", errors="replace") as lines:
         for number, line in enumerate(lines):
             line = line.rstrip()
             if number == 0:
                 out.append(line[:LONGEST] if line.startswith(HEADER) else f"{run.name} was not started with scripts/run_offline.py")
+            if VERSION.match(line) and line not in out:
+                out.append(line)
             if found := [trace for trace in left if trace in line]:
                 left = [trace for trace in left if trace not in found]
                 out.append(line[:LONGEST])
@@ -97,11 +105,11 @@ def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Ma
     return [stage["stage"] for stage in flow if stage["stage"] not in part["stages"]]
 
 
-def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = ()) -> list[str]:
+def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = (), instead: Sequence[str] = ()) -> list[str]:
     """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept."""
     failed, text = [], []
     for run in runs:
-        text += [f"## {run.as_posix()}", *proof(run, wanted)]
+        text += [f"## {run.as_posix()}", *proof(run, wanted, instead)]
     for command in counts:
         parts = shlex.split(command)
         done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False)

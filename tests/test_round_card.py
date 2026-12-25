@@ -48,6 +48,17 @@ class RoundCard(LoopWorld):
     def assertStops(self, problems, about):
         self.assertTrue(any(about in p for p in problems), problems)
 
+    def test_a_simpler_way_that_stepped_in_is_not_the_stage(self):
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(substitute=["cut at blanks instead"]))
+        self.assertEqual(self.problems(), [])
+        with (self.base / "nn.log").open("a", encoding="utf-8") as log:
+            log.write("no line in run.log: cut at blanks instead\n")
+        self.assertEqual(self.problems(), [], "the evidence says that it did not happen")
+        with (self.base / "nn.log").open("a", encoding="utf-8") as log:
+            log.write("no model for this language, cut at blanks instead\n")
+        self.assertStops(self.problems(), "nn: read: something else took its place (cut at blanks instead)")
+        self.assertEqual(self.problems(nn__substitutes={"read": "the model waits for the user's word on a download"}), [])
+
     def test_an_understood_round_may_start_and_be_decided(self):
         self.assertEqual(self.problems(), [])
         self.finished()

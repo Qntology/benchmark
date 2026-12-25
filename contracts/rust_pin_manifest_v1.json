@@ -3,35 +3,35 @@
   "reviewed_at": "2026-12-25",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "08f81f78f0cce737aae0a6b8d440387f9395872b",
-    "logis-center": "83827258b0bed51952ea1f4d500862f9cf07091f",
-    "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+    "premium-discount": "03ea80d1cd506ee76387116b62344a29aac4986c",
+    "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
+    "louis-vision": "d4258bc76855909a825b3d3013560b8ffa6c6f08"
   },
   "effective_crate_pins": {
     "logis-center": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "premium-discount": 2,
-        "louis-vision": 0
+        "premium-discount": 4,
+        "louis-vision": 2
       }
     },
     "louis-vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 2
+        "premium-discount": 4
       }
     },
     "louis-vision/apps/vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 2
+        "premium-discount": 4
       }
     },
     "premium-discount/apps": {
       "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "louis-vision": 0
+        "louis-vision": 2
       }
     }
   },
@@ -71,5 +71,5 @@
     "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 38929b19."
   },
   "local_overlays": [],
-  "post_commit_note": "premium-discount HEAD is ahead of the crate pin because its apps were merged after louis-vision; those commits change apps/ and pin verification only. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "The heads are ahead of the crate pins: premium-discount by its apps and HARNESS.md, louis-vision by HARNESS.md. No crate changed after the pins. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }

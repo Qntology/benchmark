@@ -285,5 +285,12 @@
   "what": "답한 문항만 세어, 묻지 않았거나 답이 없는 문항은 보이지 않았다. 세계의 문항을 모두 놓고 세자 절반이 물은 적 없는 몫(check)임이 드러났다. 이제 물어야 할 몫을 정하고, 답이 없으면 틀린 것으로 센다",
   "found_by": "harness",
   "guard": "tests/test_document_fields.py::test_a_question_nobody_answered_is_a_wrong_one"
+ },
+ {
+  "id": "M-42",
+  "date": "2026-12-25",
+  "what": "검색 136문항을 모두 질의 분석기 없이 공백으로 나눈 대체 방법이 답했는데 하네스는 질의 나누기를 잰 것으로 적었다. 분석기(Stanza) 모델이 이 PC에 없다. 이제 대체품이 답하면 앱이 남기는 말을 프로필에 적고, 그 말이 기록에 있으면 까닭 없이는 받지 않는다",
+  "found_by": "self",
+  "guard": "tests/test_round_card.py::test_a_simpler_way_that_stepped_in_is_not_the_stage"
  }
 ]

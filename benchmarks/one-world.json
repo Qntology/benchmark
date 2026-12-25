@@ -1,0 +1,60 @@
+{
+ "axis": "logis-center.search",
+ "data": "one-world",
+ "probe": "one-world-relay",
+ "cases": {
+  "development": "the shops copper and kranich of SyntheticData/relational (diagnostic seed): 22 screens and their questions",
+  "held_out": "the shops komorebi and sorae, and worlds of new seeds"
+ },
+ "moves_together": "shop",
+ "note": "자체 벤치마크. 공식 순위가 없다. 화면과 서류에서 뽑은 기록으로 채우고 말로 묻는다. 정답 기록으로 채우고 물은 것과의 차이가 뽑기의 몫이다",
+ "answered_by": "logis-center",
+ "legs": [
+  {
+   "axis": "louis-vision.documents",
+   "stage": "형식 풀기",
+   "truth": "서류를 그린 프로그램이 라벨과 값을 안다",
+   "state": "앱",
+   "now": "무역 길은 같은 파일을 logis-center의 판독기로 한 번 더 읽는다"
+  },
+  {
+   "axis": "logis-center.pages",
+   "stage": "행 나누기",
+   "truth": "화면마다의 기록 수와 자리",
+   "state": "앱"
+  },
+  {
+   "axis": "premium-discount.relative",
+   "stage": "하나씩 배정",
+   "truth": "라벨마다 제 필드",
+   "state": "앱",
+   "now": "logis-center의 label_table.rs가 부른다",
+   "counted_as": "필드에 배정"
+  },
+  {
+   "axis": "logis-center.fields",
+   "stage": "저장과 색인",
+   "truth": "저장된 기록을 정답 기록과 견준다",
+   "state": "앱"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "후보 모으기",
+   "truth": "정답 기록을 넣은 검색과의 차이가 앞 마디들의 몫이다",
+   "state": "앱"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "건너가기",
+   "truth": "연결로만 닿는 정답 기록",
+   "state": "앱",
+   "now": "지금은 one-world.5와 같은 수로 세어 따로 보이지 않는다"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "순위 합치기",
+   "truth": "첫 줄이 정답인가",
+   "state": "앱"
+  }
+ ]
+}
