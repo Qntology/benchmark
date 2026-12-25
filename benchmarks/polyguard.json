@@ -1,0 +1,10 @@
+{
+ "axis": "premium-discount.meaning",
+ "data": "polyguard",
+ "probe": "polyguard-prompts",
+ "cases": {
+  "development": "none looked at yet",
+  "held_out": "split off before the first look"
+ },
+ "note": "처음 보기 전에 판정용을 떼어 둔다. 논문들의 최고 질의 F1은 약 0.88"
+}

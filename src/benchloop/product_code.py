@@ -1,0 +1,199 @@
+"""Does an app of the three projects ever reach this code, and by which way?
+
+Tests, examples and benchmark programs can be green for code that no app calls. ``way_in`` walks backwards
+from a function to whoever calls it until it arrives in a file where an app starts. It reads names, not
+types, so two things of the same name can be confused. A caller therefore has to belong to a crate that
+depends on the other one, and its file has to mention the other file's module, crate or one of its types.
+A file that passes a name on with ``pub use`` stands for the one that defines it.
+Code without any caller is never taken for used.
+"""
+from __future__ import annotations
+
+import bisect
+import io
+import re
+import subprocess
+import tarfile
+import tomllib
+from collections import deque
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+SIDE_CODE = ("test", "tests", "example", "examples", "bench", "benches", "bench-adapter", "benchmark", "target", "tools", "scripts", "vendor")
+STARTS = re.compile(r"(?:^|/)(?:apps/desktop/src/[\w/]+|src-tauri/src/[\w/]+|src/bin/[\w/]+|src/main|workers/\w+/src/lib)\.rs$")
+TEST_MODULE = re.compile(r"#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([a-z]+\))? )?mod \w+")
+# Comments and imports (also the inner lines of a longer import) mention a name without using it.
+ONLY_MENTIONS = re.compile(r"\s*(?://|/\*|\*\s|#|(?:pub(?:\([a-z]+\))? )?(?:use|mod) |[\w\s,:{}]+,?\s*$)")
+FUNCTION = re.compile(r"^[ \t]*(?:pub(?:\([a-z: ]+\))? )?(?:const |async |unsafe |extern \"C\" )*fn (\w+)", re.MULTILINE)
+TYPE = re.compile(r"^\s*(?:pub(?:\([a-z: ]+\))? (?:struct|enum|trait|type)|impl(?:<[^>\n]*>)?(?: [\w:<>, ']+ for)?) (\w+)", re.MULTILINE)
+
+ORDER = ("premium-discount", "louis-vision", "logis-center")  # each may use the ones before it, never the ones after
+
+Place = tuple[str, str, str]  # project, path, function
+
+
+def is_side_code(path: str) -> bool:
+    parts = [part.lower() for part in Path(path).parts]
+    return any(part in SIDE_CODE for part in parts) or parts[-1].startswith("test_")
+
+
+def _sources(repo: Path, commit: str | None) -> dict[str, str]:
+    """The Rust files and manifests of a checkout as they stand there now, or as they were in a commit."""
+    if commit:
+        run = subprocess.run(["git", "-C", str(repo), "archive", commit, "--", "*.rs", "*Cargo.toml"], capture_output=True, check=True)
+        with tarfile.open(fileobj=io.BytesIO(run.stdout)) as files:
+            return {file.name: files.extractfile(file).read().decode("utf-8", "replace") for file in files if file.isfile()}
+    run = subprocess.run(["git", "-C", str(repo), "ls-files", "--cached", "--others", "--exclude-standard", "--", "*.rs", "*Cargo.toml"],
+                         capture_output=True, encoding="utf-8", errors="replace")
+    return {path: (repo / path).read_text(encoding="utf-8", errors="replace") for path in run.stdout.splitlines() if (repo / path).is_file()}
+
+
+class Products:
+    """The code of the projects without tests, examples and measuring programs. ``commits`` names projects to read as they were in a commit."""
+
+    def __init__(self, profiles: Mapping[str, Mapping[str, Any]], commits: Mapping[str, str] | None = None):
+        self.text: dict[tuple[str, str], str] = {}
+        self._crates: dict[tuple[str, str], tuple[str, set[str]]] = {}  # folder of a crate: its name and what it depends on
+        for project, profile in profiles.items():
+            repo = Path(profile["repo"])
+            if not repo.is_dir():
+                continue
+            files, side = _sources(repo, (commits or {}).get(project)), tuple(profile.get("side_code") or ())
+            self._read_crates(project, files)
+            for path, source in files.items():
+                if not path.endswith(".rs") or is_side_code(path) or (side and path.startswith(side)):
+                    continue
+                tests = TEST_MODULE.search(source)
+                self.text[project, path] = source[:tests.start()] if tests else source
+        self._functions: dict[tuple[str, str], tuple[list[int], list[tuple[int, str]]]] = {}
+        self._names: dict[tuple[str, str], re.Pattern[str]] = {}
+        self._callers: dict[tuple[str, tuple[str, str]], set[Place]] = {}
+        self._ways: dict[Place, list[str]] = {}
+        self._crate_of = {file: self._crate(file) for file in self.text}
+
+    def _read_crates(self, project: str, files: Mapping[str, str]) -> None:
+        for path in (path for path in files if path.endswith("Cargo.toml")):
+            data = tomllib.loads(files[path])
+            tables = [data.get("dependencies") or {}, *(part.get("dependencies") or {} for part in (data.get("target") or {}).values())]
+            needs = {(value.get("package") if isinstance(value, dict) else None) or name for table in tables for name, value in table.items()}
+            if data.get("package"):
+                self._crates[project, str(Path(path).parent.as_posix())] = (data["package"]["name"], needs)
+
+    def _crate(self, file: tuple[str, str]) -> tuple[str, set[str]]:
+        folder = Path(file[1]).parent
+        while (file[0], folder.as_posix()) not in self._crates and folder.as_posix() != ".":
+            folder = folder.parent
+        return self._crates.get((file[0], folder.as_posix()), ("", set()))
+
+    def _in(self, file: tuple[str, str]) -> tuple[list[int], list[tuple[int, str]]]:
+        """Where the functions of a file begin, and for each where it ends and its name."""
+        if file not in self._functions:
+            text, starts, rest = self.text[file], [], []
+            for found in FUNCTION.finditer(text):
+                line = text[found.start():(text.find("\n", found.end()) + 1 or len(text) + 1) - 1]
+                indent = line[:len(line) - len(line.lstrip())]
+                close = found.start() + len(line) if line.rstrip().endswith(("}", ";")) else text.find(f"\n{indent}}}", found.end())
+                starts.append(found.start())
+                rest.append((close if close >= 0 else len(text), found.group(1)))
+            self._functions[file] = (starts, rest)
+        return self._functions[file]
+
+    def around(self, file: tuple[str, str], position: int) -> str:
+        """The innermost function in which this position lies."""
+        starts, rest = self._in(file)
+        for at in range(bisect.bisect_right(starts, position) - 1, -1, -1):
+            if rest[at][0] >= position:
+                return rest[at][1]
+        return ""
+
+    def _knows(self, caller: tuple[str, str], home: tuple[str, str], name: str) -> bool:
+        """Whether a file mentions the other one, by its crate, its module or a type it defines or extends, or the full path of the name."""
+        if home not in self._names:
+            path = Path(home[1])
+            words = {word for word in TYPE.findall(self.text[home]) if len(word) > 3}
+            words |= {path.parts[1].replace("-", "_")} if path.parts[0] == "crates" else set()
+            module = path.parent.name if path.stem == "mod" else path.stem
+            patterns = [rf"\b(?:{'|'.join(map(re.escape, sorted(words)))})\b"] if words else []
+            patterns += [rf"\b{re.escape(module)}::", rf"\buse [^;]*\b{re.escape(module)}\b"] if module not in ("lib", "main", "src") else []
+            self._names[home] = re.compile("|".join(patterns) or r"(?!)")
+        text = self.text[caller]
+        if self._names[home].search(text):
+            return True
+        return f"::{name}" in text and sum(f"fn {name}(" in other or f"fn {name}<" in other for other in self.text.values()) == 1
+
+    def _may_call(self, caller: tuple[str, str], home: tuple[str, str]) -> bool:
+        """The same crate, or one that depends on it."""
+        return self._crate_of[caller][0] == self._crate_of[home][0] or self._crate_of[home][0] in self._crate_of[caller][1]
+
+    def _shape(self, name: str, home: tuple[str, str]) -> tuple[bool, str]:
+        """Whether other files can use the name, and what a use looks like: ``x.name(`` for a method, ``name(`` or ``::name`` else."""
+        text, open_, method, free = self.text[home], False, False, False
+        for found in re.finditer(rf"^([ \t]*)([^\n]*)\bfn {re.escape(name)}\b[^(]*\(([^)]*)", text, re.MULTILINE):
+            indent, before, arguments = found.groups()
+            method |= bool(re.search(r"\bself\b", arguments))
+            free |= not re.search(r"\bself\b", arguments)
+            block = text.rfind("\nimpl", 0, found.start()) if indent else -1
+            trait = max(text.rfind("\npub trait ", 0, found.start()), text.rfind("\ntrait ", 0, found.start())) if indent else -1
+            open_ |= "pub" in before.split() or before.startswith("pub(") or trait > block or block >= 0 and " for " in text[block + 1:text.find("{", block)]
+        if not (method or free):  # a type
+            return True, rf"(?<!\w){re.escape(name)}(?!\w)"
+        word = re.escape(name)
+        looks = [rf"\.\s*{word}\s*(?:\(|::<)"] * method + [rf"(?<![\w.]){word}\s*(?:\(|::<)"] * free
+        return open_, "|".join([rf"::{word}(?!\w)", *looks])
+
+    def _doors(self, name: str, home: tuple[str, str]) -> list[tuple[str, str]]:
+        """The file that defines a name and every file that passes it on, also over several steps."""
+        passes = re.compile(rf"^[ \t]*pub use [^;]*\b{re.escape(name)}\b[^;]*;", re.MULTILINE)
+        found = [home]
+        for door in found:
+            found += [file for file, text in self.text.items() if file not in found and name in text and passes.search(text)
+                      and self._may_call(file, door) and self._knows(file, door, name)]
+        return found
+
+    def callers(self, name: str, home: tuple[str, str]) -> set[Place]:
+        """Who uses the name that ``home`` defines."""
+        if (name, home) in self._callers:
+            return self._callers[name, home]
+        open_, look = self._shape(name, home)
+        used, itself = re.compile(look), re.compile(rf"\b(?:fn|struct|enum|trait|type|const|static) {re.escape(name)}\b")
+        out, doors = set(), self._doors(name, home) if open_ else [home]
+        for file, text in self.text.items():
+            if name not in text or file != home and not (open_ and any(self._may_call(file, door) and self._knows(file, door, name) for door in doors)):
+                continue
+            for found in used.finditer(text):
+                start, end = text.rfind("\n", 0, found.start()) + 1, text.find("\n", found.end())
+                line = text[start:end if end >= 0 else None]
+                if not ONLY_MENTIONS.match(line) and not itself.search(line):
+                    out.add((*file, self.around(file, found.start())))
+        self._callers[name, home] = out
+        return out
+
+    def way_in(self, project: str, code: str) -> list[str]:
+        """From the app down to ``path::symbol``, or [] when no app of any project gets there."""
+        path, _, symbol = code.partition("::")
+        home = (project, path)
+        if home not in self.text:
+            return []
+        word = symbol.split()[-1] if symbol.split() else ""
+        if not re.fullmatch(r"\w+", word):  # a marked place inside a larger function
+            word = self.around(home, self.text[home].find(symbol))
+        first = (*home, word)
+        came_from: dict[Place, Place | None] = {first: None}
+        todo = deque([first])
+        while todo:
+            place = todo.popleft()
+            if STARTS.search(place[1]) or self._ways.get(place):
+                way, at = list(self._ways.get(place) or [f"{place[0]}:{place[1]}::{place[2]}"]), came_from[place]
+                self._ways[place] = list(way)
+                while at is not None:
+                    way.append(f"{at[0]}:{at[1]}::{at[2]}")
+                    self._ways[at] = list(way)
+                    at = came_from[at]
+                return way
+            for caller in sorted(self.callers(place[2], place[:2])) if place[2] and place not in self._ways else ():
+                if caller not in came_from:
+                    came_from[caller] = place
+                    todo.append(caller)
+        self._ways.update({place: [] for place in came_from})
+        return []

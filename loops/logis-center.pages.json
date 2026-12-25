@@ -1,0 +1,122 @@
+{
+ "axis": "logis-center.pages",
+ "step": "scenario",
+ "turn": "2026-12-25T05:14:29.387598+00:00",
+ "seen": {
+  "level": 3,
+  "stages": {
+   "줄로 바꾸기": [
+    14090,
+    14090
+   ],
+   "언어 알기": [
+    298,
+    300
+   ],
+   "유형 정하기": [
+    288,
+    288
+   ],
+   "목록과 상세": [
+    180,
+    180
+   ],
+   "행 나누기": [
+    2698,
+    2698
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/R039_pages_after.log",
+  "at": "2026-12-25T05:14:29.387598+00:00"
+ },
+ "history": [
+  {
+   "round": "R036",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "상자를 고르는 기준 9가지, 개발용 앞 절반의 416쪽: 가장 나은 것 +0.0075 +- 0.0095. 쪽마다 가장 나은 기준을 고르면 0.860",
+   "benchmark": "webmainbench"
+  },
+  {
+   "round": "R036",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "상자 안의 되풀이 묶음 빼기(4층의 신호): 가장 나은 것 +0.0030 +- 0.0021",
+   "benchmark": "webmainbench"
+  },
+  {
+   "round": "R036",
+   "decision": "fix",
+   "loop_id": "IL-036",
+   "layer": "rule",
+   "stage": "목록과 상세"
+  },
+  {
+   "round": "R037",
+   "decision": "fix",
+   "loop_id": "IL-045",
+   "layer": "rule",
+   "stage": "행 나누기",
+   "new_answers": false
+  },
+  {
+   "round": "R038",
+   "decision": "fix",
+   "loop_id": "IL-048",
+   "layer": "rule",
+   "stage": "언어 알기",
+   "new_answers": false
+  },
+  {
+   "round": "R039",
+   "decision": "fix",
+   "loop_id": "IL-058",
+   "layer": "rule",
+   "stage": "행 나누기",
+   "new_answers": false
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-036",
+   "files": [
+    "apps/core/src/scheduler/list_census.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-045",
+   "files": [
+    "apps/core/src/scheduler/list_census.rs",
+    "apps/core/src/scheduler.rs",
+    "crates/logis-pug/src/utils/role_tables.rs",
+    "crates/logis-pug/src/utils/parsing.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-048",
+   "files": [
+    "crates/logis-bias/src/lang_utils.rs",
+    "apps/core/src/scheduler/page_kind.rs",
+    "apps/core/src/scheduler.rs",
+    "crates/logis-pug/src/utils/link_kind.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-058",
+   "files": [
+    "apps/core/src/scheduler/list_census.rs",
+    "crates/logis-pug/src/utils/main_content.rs",
+    "apps/core/src/scheduler.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R040",
+  "card": "rounds/logis-center.pages-R040.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

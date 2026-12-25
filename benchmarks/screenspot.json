@@ -1,0 +1,11 @@
+{
+ "axis": "louis-vision.find",
+ "data": "screenspot",
+ "probe": "screenspot-find",
+ "cases": {
+  "development": "ScreenSpot (all scores seen)",
+  "held_out": "ScreenSpot-Pro: 600 questions decided IL-032 and IL-033; use others"
+ },
+ "note": "지금까지의 점수(33.3%, Pro 2.3%)는 따로 만든 시험 프로그램의 것이다. 앱의 코드로 다시 잰다",
+ "moves_together": "screenshot"
+}

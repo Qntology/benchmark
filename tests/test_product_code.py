@@ -1,0 +1,82 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from loop_world import LoopWorld  # noqa: E402
+
+from benchloop.product_code import Products  # noqa: E402
+
+
+class ProductCode(LoopWorld):
+    def way(self, project, code):
+        return Products(self.world().profiles).way_in(project, code)
+
+    def write(self, project, path, text):
+        (self.repos[project] / path).write_text(text, encoding="utf-8")
+
+    def test_the_way_in_is_found_backwards(self):
+        self.assertEqual(self.way("premium-discount", "crates/pd-judge/src/lib.rs::fn gain"),
+                         ["logis-center:apps/desktop/src/lib.rs::run", "louis-vision:crates/lv-see/src/lib.rs::find", "premium-discount:crates/pd-judge/src/lib.rs::gain"])
+        # Called, but only by a function that nobody calls.
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn inner"), [])
+
+    def test_the_code_can_be_read_as_it_was_in_a_commit(self):
+        body = "crates/lc-read/src/lonely.rs::fn body"
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::lonely::body();\n}\n")
+        self.assertTrue(self.way("logis-center", body))
+        before = Products(self.world().profiles, {"logis-center": "HEAD"})
+        self.assertEqual(before.way_in("logis-center", body), [])
+        self.assertEqual(before.way_in("logis-center", "crates/lc-read/src/lib.rs::fn split")[0], "logis-center:apps/desktop/src/lib.rs::run")
+
+    def test_measuring_programs_inside_the_product_do_not_count(self):
+        self.assertEqual(self.way("louis-vision", "crates/lv-see/src/lib.rs::fn rank"), [])
+        self.edit_profile("louis-vision", lambda profile: profile.pop("side_code"))
+        self.assertTrue(self.way("louis-vision", "crates/lv-see/src/lib.rs::fn rank"))
+
+    def test_tests_comments_and_imports_are_no_use(self):
+        self.assertEqual(self.way("premium-discount", "crates/pd-judge/src/lib.rs::fn slices"), [])
+        app = "apps/desktop/src/lib.rs"
+        for text in ("use lc_read::lonely::body;\npub fn run() {}\n", "pub fn run() {\n    // lc_read::lonely::body();\n}\n",
+                     "pub fn run() {}\n#[cfg(test)]\nmod tests {\n    fn t() {\n        lc_read::lonely::body();\n    }\n}\n"):
+            self.write("logis-center", app, text)
+            self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"), [], text)
+        self.write("logis-center", app, "pub fn run() {\n    lc_read::lonely::body();\n}\n")
+        self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
+
+    def test_the_same_name_elsewhere_is_not_a_use(self):
+        body = "crates/lc-read/src/lonely.rs::fn body"
+        for text in ("pub fn run() {\n    lc_read::read();\n    response.body();\n}\n",  # a method of something else
+                     "pub fn run() {\n    lc_read::read();\n    let body = 1;\n    show(body);\n}\n"):  # a variable
+            self.write("logis-center", "apps/desktop/src/lib.rs", text)
+            self.assertEqual(self.way("logis-center", body), [], text)
+        # A private function is only called from its own file, and a crate only from one that depends on it.
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::lonely::inner();\n}\n")
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn inner"), [])
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::lonely::body();\n}\n")
+        self.write("logis-center", "apps/desktop/Cargo.toml", '[package]\nname = "desktop"\n')
+        self.assertEqual(self.way("logis-center", body), [])
+
+    def test_a_call_after_an_inner_function_belongs_to_the_outer_one(self):
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    fn helper() {\n        1;\n    }\n    lc_read::split();\n}\n")
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lib.rs::fn split")[0], "logis-center:apps/desktop/src/lib.rs::run")
+
+    def test_a_name_that_is_passed_on_is_still_the_same_code(self):
+        gain = "crates/pd-judge/src/lib.rs::fn gain"
+        self.write("louis-vision", "crates/lv-see/src/lib.rs", "pub fn find() {}\npub fn rank() {}\n")
+        self.assertEqual(self.way("premium-discount", gain), [], "nobody calls it any more")
+        # lc-read gets it from pd-judge and passes it on; the app knows only lc-read.
+        self.write("logis-center", "crates/lc-read/Cargo.toml", '[package]\nname = "lc-read"\n[dependencies]\npd-judge = "1"\n')
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\npub use pd_judge::{gain, slices};\npub fn read() {}\npub fn split() {}\n")
+        self.write("logis-center", "apps/desktop/src/lib.rs", "use lc_read::{gain, read};\npub fn run() {\n    read();\n    gain();\n}\n")
+        self.assertEqual(self.way("premium-discount", gain), ["logis-center:apps/desktop/src/lib.rs::run", "premium-discount:crates/pd-judge/src/lib.rs::gain"])
+        self.assertEqual(self.way("premium-discount", "crates/pd-judge/src/lib.rs::fn slices"), [], "passing on is no use")
+
+    def test_a_marked_place_belongs_to_the_function_around_it(self):
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub fn read() {\n    // [NOISE FILTER]\n}\n\npub fn split() {}\n")
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lib.rs::[NOISE FILTER]")[-1], "logis-center:crates/lc-read/src/lib.rs::read")
+
+
+if __name__ == "__main__":
+    unittest.main()

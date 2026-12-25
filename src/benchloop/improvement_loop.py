@@ -135,6 +135,29 @@ def decide(
     return {**record, "decision": "reject", "next": "no reliable gain; look at the failing cases again"}
 
 
+def agree(record: dict[str, Any], verdict: Mapping[str, Any], program_sha256: str) -> dict[str, Any]:
+    """Two calculations, one decision: premium-discount's judge has to see the same, slice by slice, or nothing is adopted."""
+    judged = {**record, "judge": {**verdict, "program_sha256": program_sha256}}
+    if record["decision"] != "adopt" or verdict["verdict"] == "gain":
+        return judged
+    if verdict["verdict"] == "slice_worse":
+        worse = ", ".join(str(part["slice"]) for part in verdict["worse_slices"])
+        return {**judged, "decision": "reject", "next": f"better on average, but worse in: {worse}"}
+    return {**judged, "decision": "inconclusive", "next": f"premium-discount's judge says {verdict['verdict']}; find out why the two differ before anything is adopted"}
+
+
+def needs_groups(probe: str, given: bool, benchmarks: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """Counting cases that move together one by one turned one comparison in four without any gain into a gain (judge world, 2026-12-24)."""
+    moves = next((bench.get("moves_together") for bench in benchmarks.values() if bench.get("probe") == probe), None)
+    return [f"the cases of {probe} move together by {moves}; give --groups"] if moves and not given else []
+
+
+def fixed(*, project: str, axis: str, stage: str, before: tuple[int, int] | None, after: tuple[int, int], tests: list[str]) -> dict[str, Any]:
+    """A defect the N:N scenario showed is gone and a test keeps it away. This claims no gain on a benchmark."""
+    return {"schema": "improvement_loop_v1", "probe": f"nn:{project}.{axis}", "project": project, "official": False, "official_score": None,
+            "decision": "fix", "stage": stage, "before": list(before or ()), "after": list(after), "tests": tests, "next": "the axes that stand on this one look again"}
+
+
 def record_loop(record: dict[str, Any], *, change: str, ledger: Path | str = DEFAULT_LEDGER) -> dict[str, Any]:
     """Append a decision to the ledger with its id, time and what was changed."""
     if not change.strip():

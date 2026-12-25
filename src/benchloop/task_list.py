@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
@@ -29,7 +30,8 @@ from .tasks import load_catalog
 
 TASK_LIST_LEDGER = REPO_ROOT / "ledger" / "task_list_coverage.jsonl"
 TASK_ITEMS_LEDGER = REPO_ROOT / "ledger" / "task_list_items.jsonl"
-MIND2WEB2_REPO = Path(r"C:\Users\HP\bench\Mind2Web-2")
+# The public checkout is not on every machine; what needs it says so instead of failing.
+MIND2WEB2_REPO = Path(os.environ.get("BENCHLOOP_MIND2WEB2_ROOT") or r"C:\Users\HP\bench\Mind2Web-2")
 
 OFFICIAL_SUITE_ORDER = ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"]
 

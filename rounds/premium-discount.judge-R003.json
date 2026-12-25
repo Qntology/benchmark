@@ -1,0 +1,98 @@
+{
+ "round": "R003",
+ "project": "premium-discount",
+ "axis": "judge",
+ "claim": "fix",
+ "weakness": "이득이 없는 변경 열 가지를 같은 과제로 재고 가장 좋아 보이는 것을 내세우면 200번 중 41번(같은 사이트의 쪽이 함께 움직이면 43번)을 이득이라고 한다. 개발 중에 늘 하는 일이다",
+ "nn": {
+  "scenario": "참 이득을 아는 판정의 세계, 36가지 상황 × 200개 세계. 새로 다섯 가지: 여러 변경을 같은 과제로 재고 가장 좋아 보이는 것을 내세운다",
+  "command": "python scripts/run_judge_world.py --seed 20260501",
+  "models": [],
+  "log": "C:/Users/lp/bench/nn/R003_judge_before.log",
+  "stages": {
+   "자료 감사": {
+    "passed": 7,
+    "total": 7,
+    "quote": "STAGE 자료 감사: 7 of 7 conditions judged right"
+   },
+   "통계 감사": {
+    "passed": 6,
+    "total": 6,
+    "quote": "STAGE 통계 감사: 6 of 6 conditions judged right"
+   },
+   "이득의 구간": {
+    "passed": 10,
+    "total": 13,
+    "quote": "STAGE 이득의 구간: 10 of 13 conditions judged right"
+   },
+   "조각마다 견주기": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 조각마다 견주기: 4 of 4 conditions judged right"
+   },
+   "문턱 정하기": {
+    "passed": 2,
+    "total": 2,
+    "quote": "STAGE 문턱 정하기: 2 of 2 conditions judged right"
+   },
+   "처음 깨진 곳": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 처음 깨진 곳: 4 of 4 conditions judged right"
+   }
+  }
+ },
+ "nn_after": {
+  "scenario": "참 이득을 아는 판정의 세계, 36가지 상황 × 200개 세계. 새로 다섯 가지: 여러 변경을 같은 과제로 재고 가장 좋아 보이는 것을 내세운다",
+  "command": "python scripts/run_judge_world.py --seed 20260501",
+  "models": [],
+  "log": "C:/Users/lp/bench/nn/R003_judge_after.log",
+  "stages": {
+   "자료 감사": {
+    "passed": 7,
+    "total": 7,
+    "quote": "STAGE 자료 감사: 7 of 7 conditions judged right"
+   },
+   "통계 감사": {
+    "passed": 6,
+    "total": 6,
+    "quote": "STAGE 통계 감사: 6 of 6 conditions judged right"
+   },
+   "이득의 구간": {
+    "passed": 13,
+    "total": 13,
+    "quote": "STAGE 이득의 구간: 13 of 13 conditions judged right"
+   },
+   "조각마다 견주기": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 조각마다 견주기: 4 of 4 conditions judged right"
+   },
+   "문턱 정하기": {
+    "passed": 2,
+    "total": 2,
+    "quote": "STAGE 문턱 정하기: 2 of 2 conditions judged right"
+   },
+   "처음 깨진 곳": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 처음 깨진 곳: 4 of 4 conditions judged right"
+   }
+  }
+ },
+ "change": {
+  "stage": "이득의 구간",
+  "layer": "rule",
+  "base_commit": "5557c47d",
+  "files": [
+   "crates/premium-discount-eval/src/ranking.rs",
+   "crates/premium-discount-eval/src/lib.rs",
+   "crates/premium-discount-eval/src/bin/judge.rs"
+  ],
+  "what": "함께 재 본 다른 변경의 점수를 also_tried로 받는다. 모든 변경을 한꺼번에 다시 뽑아, 이득이 없는 변경들 가운데 가장 운 좋은 것보다 앞서야 이득이라고 한다(chosen_lower_bound, Westfall-Young). 한 규칙의 설정 열 가지는 운을 함께 나누므로 거의 하나로 센다",
+  "tests": [
+   "the_best_of_many_changes_needs_a_clearer_lead",
+   "ten_pages_of_a_site_are_one_witness"
+  ]
+ }
+}

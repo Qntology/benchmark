@@ -1,0 +1,99 @@
+{
+ "axis": "premium-discount.meaning",
+ "step": "scenario",
+ "turn": "2026-12-25T02:12:45.541650+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "검사와 거르기": [
+    743,
+    800
+   ],
+   "뜻 벡터": [
+    1447,
+    2016
+   ],
+   "저장하고 보내기": [
+    868,
+    868
+   ],
+   "내 글에서 찾기": [
+    156,
+    168
+   ],
+   "합쳐 보여 주기": [
+    638,
+    699
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/meaning_R003_after.log",
+  "at": "2026-12-25T02:12:45.541650+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-047",
+   "layer": "rule",
+   "stage": "저장하고 보내기",
+   "new_answers": false
+  },
+  {
+   "round": "R002",
+   "decision": "the layer is at its end",
+   "layer": "rule",
+   "stage": "내 글에서 찾기",
+   "why": "규칙 층에서 할 일은 끝났다. 저장하고 보내기가 868/868이고 질의와 글의 접두어도 지킨다. 남은 뜻 벡터의 손실(1,340/2,016)은 정답이 후보에 있는데 같은 언어의 글에 지는 것이라, 언어마다의 기울기를 재어 더는 견주기 층의 일이다"
+  },
+  {
+   "round": "R002",
+   "decision": "adopt",
+   "loop_id": "IL-051",
+   "layer": "sds",
+   "stage": "내 글에서 찾기",
+   "new_answers": true
+  },
+  {
+   "round": "R003",
+   "decision": "fix",
+   "loop_id": "IL-055",
+   "layer": "rule",
+   "stage": "저장하고 보내기",
+   "new_answers": false
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-047",
+   "files": [
+    "apps/core/src/api.rs",
+    "apps/core/src/commands.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-051",
+   "files": [
+    "crates/premium-discount-sds/src/language.rs",
+    "crates/premium-discount-sds/src/lib.rs",
+    "crates/premium-discount-sds/assets/gemma2_question_means.f32",
+    "apps/core/src/pipeline.rs",
+    "scripts/question_means.py"
+   ]
+  },
+  {
+   "loop_id": "IL-055",
+   "files": [
+    "apps/core/src/commands.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R004",
+  "card": "rounds/premium-discount.meaning-R004.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

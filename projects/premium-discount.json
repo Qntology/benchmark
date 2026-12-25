@@ -1,0 +1,323 @@
+{
+ "project": "premium-discount",
+ "is": "재는 자. 정말 나아졌는지, 뜻이 같은지, 배운 것을 올려도 되는지를 되풀이해도 같은 답으로 정한다",
+ "never": [
+  "화면이나 문서를 보는 일은 louis-vision이 한다",
+  "쪽을 구조로 바꾸고 업무 자료를 잇는 일은 logis-center가 한다",
+  "욕설이나 도메인 낱말을 소스에 적지 않는다",
+  "위 두 프로젝트를 부르지 않는다"
+ ],
+ "repo": "C:/Users/lp/bench/wt/premium-discount",
+ "side_code": [
+  "crates/premium-discount-vision-eval/",
+  "apps/core/src/bin/",
+  "crates/premium-discount-eval/src/bin/verify_host_obligations.rs",
+  "contracts/",
+  "test-support/"
+ ],
+ "models": [
+  {
+   "name": "EmbeddingGemma 2",
+   "original": "google/embeddinggemma-2",
+   "commit": "f9972ac",
+   "runs_as": "데스크톱 F32, 휴대폰 Q8_0, 선택하면 피라미드(정밀 인코더)",
+   "since": "2026-11-17"
+  },
+  {
+   "name": "Qwen3.5-0.8B",
+   "original": "Qwen/Qwen3.5-0.8B",
+   "commit": "2fc0636",
+   "runs_as": "초안 쓰기. F32 또는 Q8_0, 어휘는 실행할 때 잘라 낸다"
+  }
+ ],
+ "axes": {
+  "judge": {
+   "name": "판정하는 자",
+   "ability": "이득이 우연인지, 어느 언어나 조각에서 나빠졌는지, 자료가 답을 흘리는지를 모델 없이 정한다",
+   "only_here": "다른 두 프로젝트의 채택과 이 하네스의 판정이 모두 이 계산 위에 선다. 그래서 한 벌이어야 한다",
+   "flow": [
+    {
+     "stage": "자료 감사",
+     "code": "crates/premium-discount-eval/src/synth_audit.rs::pub fn audit_synthetic_corpus",
+     "does": "질의에 답이 들어 있거나 정답이 하나뿐이거나 틀 하나에 쏠린 자료를 거른다"
+    },
+    {
+     "stage": "통계 감사",
+     "code": "crates/premium-discount-eval/src/sds_audit.rs::pub fn verify_sds_trace_stream",
+     "does": "상대 비교 원장이 규칙을 지켰는지 본다(표본이 모자라면 기권, 동률은 배정하지 않음)"
+    },
+    {
+     "stage": "이득의 구간",
+     "code": "crates/premium-discount-eval/src/ranking.rs::pub fn paired_bootstrap_bca_ci",
+     "does": "짝지은 차이의 믿을 만한 구간을 구한다"
+    },
+    {
+     "stage": "조각마다 견주기",
+     "code": "crates/premium-discount-eval/src/ranking.rs::pub fn check_e3_slices",
+     "does": "언어나 유형 하나라도 나빠지면 전체를 탈락시킨다"
+    },
+    {
+     "stage": "문턱 정하기",
+     "code": "crates/premium-discount-eval/src/calib.rs::pub fn threshold_for_fpr",
+     "does": "허용한 오차단율에 맞는 문턱을 고른다"
+    },
+    {
+     "stage": "처음 깨진 곳",
+     "code": "crates/premium-discount-eval/src/trajectory.rs::pub fn score_trajectory",
+     "does": "여러 단계 과제에서 맨 처음 무너진 단계를 찾는다"
+    }
+   ],
+   "paths": [
+    "crates/premium-discount-eval/"
+   ],
+   "relies_on": [],
+   "scenario": {
+    "family": "판정의 세계(하네스의 judge_world) + course_overfit_isolation_v1 CL-OVF-01~08 + course_nn_guard_v1",
+    "command": "python scripts/run_judge_world.py --seed 20260501",
+    "harder": [
+     "이 저장소에서 실제로 사라진 이득 두 번(+0.0084, +0.0049)을 그대로 되돌려 준다",
+     "언어마다 과제 수가 크게 다르고 묶음의 크기도 제각각인 세계"
+    ],
+    "level": 1
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "판정 명령을 만들어 이 하네스와 두 프로젝트가 같은 계산을 쓰게 한다. 조각별 조건을 기본으로 둔다",
+    "sds": "흩어짐이 큰 조각과 작은 조각에 같은 문턱을 쓰지 않는다",
+    "distill": null,
+    "local-model": null
+   },
+   "learned": [
+    "IL-037: 판정 함수 여섯은 시험만 있고 아무도 부르지 않았다. judge 명령으로 열었고, 이 하네스는 채택하기 전에 그 명령에 물어 자기 계산과 대조한다",
+    "IL-038: 함께 움직이는 과제(같은 사이트의 쪽, 같은 지문의 12개 언어)를 따로 세면 이득이 없는 비교의 25%가 이득으로 보인다. 묶음째 다시 뽑으면 2.5%다. 그 전의 채택 가운데 묶음이 있는 것은 WebMainBench 세 건(IL-031, 034, 035)이고, 구간이 4~9배 넓어져야 뒤집히므로 그대로 둔다",
+    "아직 따로 재는 곳: logis-center의 파이썬 채점기",
+    "vision-eval의 문서·화면 스위트는 louis-vision의 실제 결과가 아니라 코드에 적힌 값으로 관문을 시험한다",
+    "IL-046: 이득이 없는 변경 열 가지 중 가장 좋아 보이는 것은 다섯 번에 한 번 이득으로 보인다. 함께 재 본 변경의 점수를 also_tried로 주면 3%로 준다. 비슷한 설정들은 운을 함께 나누므로 진짜 이득을 거의 잃지 않는다"
+   ]
+  },
+  "relative": {
+   "name": "상대 가치로 고르기",
+   "ability": "고정 문턱 대신 같은 무리 안에서 견주어 고르고, 가를 수 없으면 기권한다",
+   "only_here": "세 프로젝트의 두 번째 층(sds)이 모두 이 크레이트의 계산이다",
+   "flow": [
+    {
+     "stage": "기준선 쌓기",
+     "code": "crates/premium-discount-sds/src/ledger.rs::pub struct Ledger",
+     "does": "범위마다 평소 값과 혼동을 기록하고 좁은 범위가 모자라면 넓은 범위로 물러선다"
+    },
+    {
+     "stage": "이중 중심화",
+     "code": "crates/premium-discount-sds/src/matrix.rs::pub fn double_center",
+     "does": "행과 열이 원래 높은 만큼을 빼고 남는 것만 본다"
+    },
+    {
+     "stage": "허브 누르기",
+     "code": "crates/premium-discount-sds/src/csls.rs::pub fn csls_score",
+     "does": "아무 질문에나 가까운 후보를 누른다"
+    },
+    {
+     "stage": "하나씩 배정",
+     "code": "crates/premium-discount-sds/src/place.rs::pub fn place_by_scores",
+     "does": "표 전체를 보고, 합이 가장 크도록 값 하나에 자리 하나씩 준다"
+    },
+    {
+     "stage": "모르면 기권",
+     "code": "crates/premium-discount-sds/src/place.rs::pub fn open_rivals",
+     "does": "남은 자리 하나가 같은 값을 똑같이 원하면 정하지 않고 다음 단계에 맡긴다"
+    }
+   ],
+   "paths": [
+    "crates/premium-discount-sds/",
+    "crates/premium-discount-nms/"
+   ],
+   "relies_on": [],
+   "scenario": {
+    "family": "logis-center의 상세 화면 240장에 라벨 다섯 벌(제 라벨과, 모델이 지은 다른 라벨 네 벌)을 붙인 1,200장의 점수표. 12개 언어, 뜻이 겹치는 라벨과 필드가 없는 라벨이 섞인다. 어느 라벨이 어느 필드인지는 화면을 그린 프로그램이 안다",
+    "command": "scripts/count_labels.py count PLAN TABLES --program place_labels.exe --way decided (표는 logis-center의 synthetic_eval::label_tables가 쓴다)",
+    "harder": [
+     "주문자와 받는 사람의 칸이 같은 라벨(이름, 전화, 주소)을 쓰고 제목만 다른 화면",
+     "louis-vision의 업무 문서처럼 필드가 60개 넘는 표"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "배정 전에 불가능한 짝을 형식으로 지운다",
+    "sds": "csls와 lapjv를 배정과 검색의 실제 길에 잇는다",
+    "distill": null,
+    "local-model": null
+   },
+   "learned": [
+    "IL-042: 뜻이 가까운 것끼리는 칸마다 문을 세우지 말고 표 전체를 한 번에 배정한다. 이중 중심화 뒤 합이 가장 큰 짝(lapjv)이 강한 것부터 주는 방법보다 라벨 18,710개 중 2,218개를 더 맞힌다. 처음 보는 라벨일수록 차이가 크다(+337 … +588)",
+    "그 필드가 아니라는 낱말은 막지 말고 점수만 깎는다. 막으면 0.01 차이로 정답이 지워진다",
+    "다음 필드와의 차이가 점수보다 나은 확신의 자다. 드물게 나오는 자리는 점수를 1/3로 낮추고 시작한다",
+    "낮은 점수를 자르는 문턱은 어느 것이나 틀린 것보다 맞는 것을 더 많이 버렸다",
+    "csls(허브 누르기)는 이 표에서 이중 중심화보다 못하다(14,329 대 15,706). 어느 앱도 쓰지 않는다"
+   ]
+  },
+  "meaning": {
+   "name": "뜻 견주기",
+   "ability": "12개 언어의 글을 한 번 계산한 벡터로 욕설을 거르고 같은 뜻을 찾는다",
+   "only_here": "단어 목록이 아니라 내적으로 정하고, 한 번의 계산으로 저장할 벡터와 욕설 점수를 함께 낸다",
+   "flow": [
+    {
+     "stage": "검사와 거르기",
+     "code": "apps/core/src/pipeline.rs::pub fn check_and_filter_standalone",
+     "does": "길이와 지갑 문구를 보고, 헤드가 없을 때만 필터로 막는다",
+     "trace": [
+      "cmd_submit_evaluation"
+     ]
+    },
+    {
+     "stage": "뜻 벡터",
+     "code": "apps/core/src/pipeline.rs::pub fn embed_checked_standalone",
+     "does": "EmbeddingGemma 2로 저장할 벡터를 만든다",
+     "trace": [
+      "cmd_submit_evaluation"
+     ]
+    },
+    {
+     "stage": "욕설 점수",
+     "code": "crates/premium-discount-distill/src/safety.rs::pub struct SafetyHead",
+     "does": "같은 계산에서 조각마다 내적으로 욕설 점수를 낸다",
+     "trace": [
+      "cmd_submit_evaluation"
+     ]
+    },
+    {
+     "stage": "저장하고 보내기",
+     "code": "apps/core/src/api.rs::async fn send",
+     "does": "보관함에 먼저 적고 서버에 보낸다. 방금 서버에 닿지 못했으면 다시 기다리지 않고 대기열에 둔다",
+     "trace": [
+      "cmd_submit_evaluation"
+     ]
+    },
+    {
+     "stage": "내 글에서 찾기",
+     "code": "apps/core/src/pipeline.rs::pub async fn search_local",
+     "does": "보관함에서 가까운 글을 찾는다",
+     "trace": [
+      "cmd_search_local"
+     ]
+    },
+    {
+     "stage": "합쳐 보여 주기",
+     "code": "apps/core/src/pipeline.rs::pub async fn search_merged",
+     "does": "내 글과 서버의 글을 한 순위로 합친다",
+     "trace": [
+      "cmd_search_merged"
+     ]
+    }
+   ],
+   "paths": [
+    "apps/core/src/",
+    "crates/premium-discount-distill/",
+    "crates/premium-discount-filter/",
+    "crates/premium-discount-nms/",
+    "crates/premium-discount-sds/",
+    "scripts/question_means.py"
+   ],
+   "relies_on": [
+    "premium-discount.relative"
+   ],
+   "scenario": {
+    "family": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글. 짧은 질문과 다른 말로 한 문장으로 찾는다. 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
+    "command": "scripts/run_offline.py … -- python scripts/run_meaning_world.py run premium-discount-app.exe ANSWERS.jsonl; scripts/run_meaning_world.py count. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버(scripts/pd_server.mjs)가 돌아온다",
+    "harder": [
+     "이름이 번역된 질문",
+     "짧은 질문",
+     "아랍어와 중국어의 실제 문장",
+     "욕설이 이름이나 숫자 사이에 우연히 생기는 글"
+    ]
+   },
+   "benchmarks": [
+    "belebele",
+    "profanity-12",
+    "polyguard"
+   ],
+   "levers": {
+    "rule": "검색 질의와 저장 글에 서로 다른 접두어를 지킨다",
+    "sds": "허브 누르기와 문턱을 언어별 기준선으로 정한다(욕설: 정상 97.9 → 97.7%를 지키며 검출 61.6 → 65.9%)",
+    "distill": "직접 만든 합성 글만으로 욕설 헤드와 짧은 질문 헤드를 다시 배운다",
+    "local-model": null
+   },
+   "learned": [
+    "IL-028: 내적 헤드가 12개 언어에서 94.6%. 실제 문장은 중국어 오차단 14%, 아랍어 검출 34%가 약하다",
+    "IL-019: 같은 임베딩 모델로 앞 순위를 다시 매기면 나빠졌다",
+    "단어 목록 채택(IL-015, 022, 024, 027)은 철회했다. 목록은 늘려도 새 표현을 못 막는다",
+    "Belebele: 첫 결과 정답 89.0%, 언어 사이 85.2%. 짧은 질문 85.8%와 아랍어 84.6%가 약하다",
+    "지금 욕설 헤드의 가중치는 OpenRAIL++ 자료가 섞여 공개할 수 없다",
+    "IL-047: 앱을 통째로 돌려 보고서야 사용자가 기다리는 시간이 보였다. 서버에 닿지 못하면 글 하나마다 2.3초를 기다렸는데 계산은 0.2초였다. 로컬에 먼저 적는 앱은 답도 먼저 해야 한다. 시나리오가 느리면 모델을 탓하기 전에 앱이 무엇을 기다리는지 본다",
+    "직접 쓴 합성 글로만 배운 욕설 헤드는 실제 글에서 AUC 0.81에 머문다(공개할 수 없는 자료로 배운 것은 0.91). 보조 모델이 지은 댓글 5,404개를 더해도 0.80이다. 아랍어, 이탈리아어, 중국어, 일본어가 0.69~0.75로 약하다. 글을 더 짓는 것이 아니라 다른 길이 필요하다",
+    "IL-051: EmbeddingGemma 2의 벡터에는 글의 언어가 크게 들어 있어 질문이 뜻보다 제 언어의 글을 먼저 찾는다. 질문의 벡터에서 그 언어 질문들의 평균을 0.75만큼 덜면(QuestionMeans, 37KB 표) Belebele의 보지 않은 절반에서 열두 언어 중 앞에 온 비율 82.3 → 87.9%, 첫 결과 91.9 → 92.7%. 저장된 글과 서버는 그대로 둔다. 짧은 말과 모르는 언어는 공통분만 던다. 허브 누르기(csls)는 여기서 손해였다",
+    "IL-055: 화면 없는 앱은 글을 저장할 때마다 작은 파일을 남기고 아무도 합치지 않는다. 글 800개에 하나당 0.26 → 0.44초로 느려졌다. 저장하는 길이 스스로 합치게 하니 끝까지 고르다. 시간은 한 건씩이 아니라 연속 25건의 평균으로 재야 운이 전후를 가르지 않는다"
+   ]
+  },
+  "promotion": {
+   "name": "배운 것을 올리고 되돌리기",
+   "ability": "쓰임의 근거를 재어 배울 것을 고르고, 나아졌을 때만 올리고, 나빠지면 앞 세대로 돌아간다",
+   "only_here": "기기 안에서 스스로 배우면서도 한 사람의 습관이 전체로 번지지 않게 막는 고리다",
+   "flow": [
+    {
+     "stage": "근거의 무게",
+     "code": "crates/premium-discount-verdict/src/lib.rs::pub fn evidence_by_person",
+     "does": "표마다 믿음과 나이로 무게를 주고, 표를 준 사람의 버릇을 덜어 하나의 값으로 만든다",
+     "trace": [
+      "cmd_verdicts"
+     ]
+    },
+    {
+     "stage": "평결",
+     "code": "crates/premium-discount-verdict/src/lib.rs::pub fn judge_in",
+     "does": "기준선과 견주어 추천, 비추천, 보통, 미정을 정한다. 자기 값은 기준선에서 뺀다",
+     "trace": [
+      "cmd_verdicts"
+     ]
+    },
+    {
+     "stage": "배울 자료 고르기",
+     "code": "crates/premium-discount-distill/src/causal_distill.rs::pub fn check_safe_learn_gates",
+     "does": "개인 정보와 거짓 원인을 거른다"
+    },
+    {
+     "stage": "쉬는 동안 배우기",
+     "code": "apps/core/src/idle_distill.rs::pub fn run_idle_distill",
+     "does": "기기가 쉴 때 작은 헤드를 다시 배운다"
+    },
+    {
+     "stage": "승격과 되돌리기",
+     "code": "apps/core/src/idle_distill.rs::pub fn promote_if_canary",
+     "does": "미리 떼어 둔 질문에서 나아졌을 때만 올리고 앞 세대를 남긴다"
+    }
+   ],
+   "paths": [
+    "crates/premium-discount-verdict/",
+    "crates/premium-discount-distill/",
+    "apps/core/src/",
+    "apps/desktop/src/",
+    "workers/cron/src/"
+   ],
+   "relies_on": [
+    "premium-discount.meaning"
+   ],
+   "scenario": {
+    "family": "표의 세계: 석 달 동안 사람 40명이 분위기가 다른 장소 여섯 곳의 평가 120개에 표를 누른다. 뭐든 좋다는 사람, 뭐든 싫다는 사람, 아무렇게나 누르는 사람이 있고 한 사람이 남보다 훨씬 많이 누른다. 글쓴이의 표, 이름 없는 표, 두 번 누른 표가 섞이고 열에 하나는 도중에 값어치가 바뀐다. 프로젝트의 서버(www · cron · D1)를 이 PC에서 돌리고, 한 사람은 앱에서 메일로 로그인해 누르며, 모든 평결을 앱으로 읽는다",
+    "command": "bash run_votes.sh EXE NAME SEED… (scripts/run_offline.py … -- scripts/run_vote_world.py run PROGRAM …); scripts/run_vote_world.py count",
+    "harder": [
+     "서로 올려 주는 무리와, 새로 온 사람들이 한꺼번에 누르는 날",
+     "좋은 세대와 오염된 세대가 번갈아 오는 석 달: 배운 헤드를 올리고 되돌린다"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "앱이 쉬는 때를 알아 고리를 실제로 시작하게 잇는다",
+    "sds": "사람마다의 기준선: 한 사람이 남들보다 얼마나 더 칭찬하는지를 덜어 내고, 늘 같은 표만 누르는 사람의 몫을 줄인다",
+    "distill": "배운 헤드를 세대로 남기고 되돌리는 시험을 앱의 길에서 한다",
+    "local-model": null
+   },
+   "learned": [
+    "평결은 cron이 실제로 부르지만, 쉬는 동안 배우기와 승격은 시험만 있고 어느 앱도 시작하지 않는다",
+    "IL-052: 누가 표를 주었느냐가 평결을 바꾼다. 같은 평가에 표를 준 다른 사람들보다 얼마나 더 칭찬하는지를 그 사람의 버릇으로 보고 표에서 덜면(pd-verdict/4) 처음 보는 세계 12곳에서 뚜렷한 평결 369개 중 300 → 320개가 맞는다. 표 일곱 개는 적어서 정답률은 거의 운이다(이상적인 판정자도 60%). 규칙만으로(우연보다 큰 차이만 등급으로, 흩어짐에서 우연 빼기) 해 본 두 가지는 이득이 없었다"
+   ]
+  }
+ }
+}

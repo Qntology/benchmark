@@ -1,0 +1,110 @@
+{
+ "round": "R001",
+ "project": "premium-discount",
+ "axis": "meaning",
+ "claim": "fix",
+ "weakness": "서버에 닿지 못하면 글 하나를 받을 때마다, 합친 검색을 할 때마다 연결이 끊길 때까지 기다린다. 이 PC에서 2.3초, 답이 없는 네트워크에서는 15초까지다. 로컬에 먼저 적는 앱인데 답은 네트워크를 기다린다",
+ "dev": {
+  "unaffected": "임베딩과 순위에는 손대지 않았다. Belebele와 욕설 감지에 답하는 계산은 그대로다"
+ },
+ "change": {
+  "stage": "저장하고 보내기",
+  "layer": "rule",
+  "base_commit": "5557c47d0816db7224261bfc672fd00ebbe269b9",
+  "files": [
+   "apps/core/src/api.rs",
+   "apps/core/src/commands.rs"
+  ],
+  "what": "서버에 닿지 못하면 5초부터 두 배씩 1분까지 쉬고, 쉬는 동안의 요청은 보내지 않고 바로 대기열에 둔다. 사용자가 서버를 직접 부르는 일(로그인, 서버 검색, 대기열 보내기)은 언제나 정말로 보낸다. 연결을 기다리는 시간도 15초에서 5초로 줄였다",
+  "tests": [
+   "a_server_out_of_reach_is_not_waited_for_again_until_the_user_asks"
+  ],
+  "why_not_first_broken": "검사와 거르기가 먼저 깨지는 까닭은 배포본에 욕설 헤드가 없어서다. 지금 헤드는 공개할 수 없는 자료로 배워서 넣을 수 없고, 직접 만든 글로 다시 배우는 것은 증류 층의 일이라 다음 라운드로 넘긴다. 이 결함은 시나리오를 7분이 아니라 한 시간 걸리게 해 다른 단계의 측정까지 막고 있었다"
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/meaning_R001_after.log",
+  "stages": {
+   "검사와 거르기": {
+    "passed": 743,
+    "total": 800,
+    "quote": "STAGE 검사와 거르기: 743 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 7/64, polite 736/736)"
+   },
+   "뜻 벡터": {
+    "passed": 1335,
+    "total": 2016,
+    "quote": "STAGE 뜻 벡터: 1335 of 2016 texts that say the same in twelve languages are the first twelve for a sentence that says it with other words (same 1335/2016)"
+   },
+   "욕설 점수": {
+    "passed": 771,
+    "total": 800,
+    "quote": "STAGE 욕설 점수: 771 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 38/64, polite 733/736)"
+   },
+   "저장하고 보내기": {
+    "passed": 789,
+    "total": 800,
+    "quote": "STAGE 저장하고 보내기: 789 of 800 texts were taken without waiting for a server that cannot be reached (stored at once 789/800)"
+   },
+   "내 글에서 찾기": {
+    "passed": 150,
+    "total": 168,
+    "quote": "STAGE 내 글에서 찾기: 150 of 168 short questions find first a text that says what they ask, not the opposite (asked 150/168)"
+   },
+   "합쳐 보여 주기": {
+    "passed": 952,
+    "total": 1008,
+    "quote": "STAGE 합쳐 보여 주기: 952 of 1008 questions get the same right first answer when the server cannot be reached, and searches do not wait for it (merged 285/336, answered at once 667/672)"
+   }
+  },
+  "scenario": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글. 짧은 질문과 다른 말로 한 문장으로 찾는다. 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
+  "command": "bash run_meaning.sh public|head NAME (scripts/run_offline.py … -- scripts/run_meaning_world.py run premium-discount-app.exe …); scripts/run_meaning_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+   }
+  ]
+ },
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/meaning_R001_before.log",
+  "stages": {
+   "검사와 거르기": {
+    "passed": 743,
+    "total": 800,
+    "quote": "STAGE 검사와 거르기: 743 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 7/64, polite 736/736)"
+   },
+   "뜻 벡터": {
+    "passed": 1335,
+    "total": 2016,
+    "quote": "STAGE 뜻 벡터: 1335 of 2016 texts that say the same in twelve languages are the first twelve for a sentence that says it with other words (same 1335/2016)"
+   },
+   "욕설 점수": {
+    "not_measured": "헤드를 넣은 실행은 서버를 기다리는 옛 앱으로 한 시간이 더 걸린다. 욕설 점수를 내는 계산은 이 라운드에서 바뀌지 않아 새 앱으로만 쟀다"
+   },
+   "저장하고 보내기": {
+    "passed": 7,
+    "total": 800,
+    "quote": "STAGE 저장하고 보내기: 7 of 800 texts were taken without waiting for a server that cannot be reached (stored at once 7/800)"
+   },
+   "내 글에서 찾기": {
+    "passed": 150,
+    "total": 168,
+    "quote": "STAGE 내 글에서 찾기: 150 of 168 short questions find first a text that says what they ask, not the opposite (asked 150/168)"
+   },
+   "합쳐 보여 주기": {
+    "passed": 614,
+    "total": 1008,
+    "quote": "STAGE 합쳐 보여 주기: 614 of 1008 questions get the same right first answer when the server cannot be reached, and searches do not wait for it (merged 285/336, answered at once 329/672)"
+   }
+  },
+  "scenario": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글. 짧은 질문과 다른 말로 한 문장으로 찾는다. 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
+  "command": "bash run_meaning.sh public|head NAME (scripts/run_offline.py … -- scripts/run_meaning_world.py run premium-discount-app.exe …); scripts/run_meaning_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+   }
+  ]
+ }
+}

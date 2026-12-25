@@ -1,0 +1,137 @@
+{
+ "round": "R001",
+ "project": "logis-center",
+ "axis": "fields",
+ "weakness": "상세 화면의 값이 라벨과 짝지어지지 않은 채 필드 배정에 들어가 라벨 칸, 메뉴, 바닥글이 필드를 차지한다. 문서 파일은 네 형식을 못 읽는다",
+ "nn": {
+  "scenario": "상세 화면 32장(여덟 언어)의 전 구간(로컬 모델) + 12개 언어 상세 화면 240장의 쌍 + 업무 문서 200건 읽기",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (plan_d); scripts/count_shop_pages.py; scripts/count_documents.py; lc_pairs.py",
+  "log": "C:/Users/lp/bench/nn/R001_fields_before.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully"
+   }
+  ],
+  "stages": {
+   "파일 읽기": {
+    "passed": 1059,
+    "total": 1328,
+    "quote": "STAGE 파일 읽기: 1059 of 1328 texts of the documents were read"
+   },
+   "쌍 만들기": {
+    "passed": 162,
+    "total": 2805,
+    "quote": "STAGE pairs: 162 of 2805 values shown on 240 detail pages reach the fields with their label (1212 pairs in all)"
+   },
+   "원문과 대조": {
+    "not_measured": "요약 문장만 대조하는 단계다. 이 세계에는 요약의 정답이 없다"
+   },
+   "틀 벗기기": {
+    "passed": 435,
+    "total": 871,
+    "quote": "STAGE 틀 벗기기: 435 of 871 values stay and texts of the site's frame are gone"
+   },
+   "필드에 배정": {
+    "passed": 88,
+    "total": 447,
+    "quote": "STAGE 필드에 배정: 88 of 447 values stand at their own field"
+   },
+   "모델로 채우기": {
+    "passed": 352,
+    "total": 764,
+    "quote": "STAGE 모델로 채우기: 352 of 764 values are read out right and fields the page does not show stay empty"
+   },
+   "저장과 색인": {
+    "passed": 100,
+    "total": 447,
+    "quote": "STAGE 저장과 색인: 100 of 447 values are right in the saved record"
+   }
+  }
+ },
+ "claim": "fix",
+ "dev": {
+  "unaffected": "WebMainBench에 답하는 main_html은 이 코드를 부르지 않는다"
+ },
+ "change": {
+  "stage": "쌍 만들기",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "crates/logis-pug/src/utils/ai_utils.rs",
+   "crates/logis-pug/src/utils/parsing.rs",
+   "crates/logis-pug/src/utils/main_content.rs",
+   "apps/core/src/scheduler.rs",
+   "apps/core/src/parsers/mod.rs"
+  ],
+  "what": "머리글 없이 쓴 기록도 라벨과 값으로 짝짓는다(되풀이되는 두 칸 행). 상세 화면에서는 나란한 칸을 한 줄로 합치지 않는다. 짝의 라벨 줄은 값이 될 수 없다. 사이트의 틀(메뉴, 바닥글, 곁단)은 벗기고 읽는다 업무 문서는 louis-vision의 문서 읽기로 읽어 같은 길에 태운다",
+  "tests": [
+   "records_without_header_cells_give_their_pairs",
+   "two_records_side_by_side_in_a_row_are_two_pairs",
+   "other_repetitions_are_no_pairs",
+   "the_frame_goes_and_the_record_stays",
+   "lines_with_a_label_keep_it_apart",
+   "a_sheet_falls_apart_into_its_title_its_record_and_its_items",
+   "hidden_characters_do_not_get_through"
+  ],
+  "why_not_first_broken": "처음 깨진 곳은 파일 읽기지만 쇼핑몰 쪽은 파일을 거치지 않아 서로 영향이 없다. 파일 읽기도 같은 변경에서 louis-vision의 문서 읽기를 이어 함께 고쳤다"
+ },
+ "nn_after": {
+  "scenario": "상세 화면 32장(여덟 언어)의 전 구간(로컬 모델) + 12개 언어 상세 화면 240장의 쌍 + 업무 문서 200건 읽기",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (plan_d); scripts/count_shop_pages.py; scripts/count_documents.py; lc_pairs.py",
+  "log": "C:/Users/lp/bench/nn/R001_fields_after.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully"
+   }
+  ],
+  "stages": {
+   "파일 읽기": {
+    "passed": 1328,
+    "total": 1328,
+    "quote": "STAGE 파일 읽기: 1328 of 1328 texts of the documents were read"
+   },
+   "쌍 만들기": {
+    "passed": 2723,
+    "total": 2805,
+    "quote": "STAGE pairs: 2723 of 2805 values shown on 240 detail pages reach the fields with their label (4414 pairs in all)"
+   },
+   "원문과 대조": {
+    "not_measured": "요약 문장만 대조하는 단계다. 이 세계에는 요약의 정답이 없다"
+   },
+   "틀 벗기기": {
+    "passed": 871,
+    "total": 871,
+    "quote": "STAGE 틀 벗기기: 871 of 871 values stay and texts of the site's frame are gone"
+   },
+   "필드에 배정": {
+    "passed": 332,
+    "total": 447,
+    "quote": "STAGE 필드에 배정: 332 of 447 values stand at their own field"
+   },
+   "모델로 채우기": {
+    "passed": 584,
+    "total": 764,
+    "quote": "STAGE 모델로 채우기: 584 of 764 values are read out right and fields the page does not show stay empty"
+   },
+   "저장과 색인": {
+    "passed": 298,
+    "total": 447,
+    "quote": "STAGE 저장과 색인: 298 of 447 values are right in the saved record"
+   }
+  }
+ }
+}

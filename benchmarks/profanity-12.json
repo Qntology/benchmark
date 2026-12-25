@@ -1,0 +1,9 @@
+{
+ "axis": "premium-discount.meaning",
+ "data": "profanity-12",
+ "probe": "pd-profanity-multilingual-12",
+ "cases": {
+  "development": "C:/Users/lp/bench/safety dev set",
+  "held_out": "judge12 and judge_real are used; a new sealed set is needed"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "axis": "louis-vision.act",
+ "data": "minecraft-like",
+ "probe": "minecraft-like-live-hills",
+ "cases": {
+  "development": "maps used so far are in the memory note of the project",
+  "held_out": "maps with new seeds, harder than those near 100"
+ },
+ "moves_together": "map"
+}

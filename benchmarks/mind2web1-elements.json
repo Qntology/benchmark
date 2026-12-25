@@ -1,0 +1,11 @@
+{
+ "axis": "logis-center.search",
+ "data": "mind2web1",
+ "probe": "mind2web1-element-rank",
+ "cases": {
+  "development": "tasks used in IL-006, IL-007, IL-012, IL-013",
+  "held_out": "100 tasks decided IL-030; use others"
+ },
+ "note": "정답 요소가 몇 번째에 오는가만 프로젝트 점수다. 행동을 모델이 고르는 점수는 모델 실험이다",
+ "moves_together": "site of the task"
+}

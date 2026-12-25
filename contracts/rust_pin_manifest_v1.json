@@ -1,37 +1,37 @@
 {
   "schema": "benchmark_rust_pin_manifest_v1",
-  "reviewed_at": "2026-12-23",
+  "reviewed_at": "2026-12-25",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "e98c91a01f357995805bf4829b8eaaeb49346241",
-    "logis-center": "8dcf628787a2993f62c3c26a589db6804d99d68d",
-    "louis-vision": "799b398bbbc550632060eefd95c405141ad81cf0"
+    "premium-discount": "08f81f78f0cce737aae0a6b8d440387f9395872b",
+    "logis-center": "83827258b0bed51952ea1f4d500862f9cf07091f",
+    "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
   },
   "effective_crate_pins": {
     "logis-center": {
-      "premium-discount": "71250282c853d83be5e2652fe231bb2fbbe95c46",
-      "louis-vision": "40c43e2fb2b7296435ce818cf4f1d637795241f4",
+      "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
+      "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "premium-discount": 1,
-        "louis-vision": 1
+        "premium-discount": 2,
+        "louis-vision": 0
       }
     },
     "louis-vision": {
-      "premium-discount": "71250282c853d83be5e2652fe231bb2fbbe95c46",
+      "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 1
+        "premium-discount": 2
       }
     },
     "louis-vision/apps/vision": {
-      "premium-discount": "71250282c853d83be5e2652fe231bb2fbbe95c46",
+      "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 1
+        "premium-discount": 2
       }
     },
     "premium-discount/apps": {
-      "louis-vision": "40c43e2fb2b7296435ce818cf4f1d637795241f4",
+      "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "louis-vision": 1
+        "louis-vision": 0
       }
     }
   },
@@ -66,20 +66,10 @@
     ]
   },
   "pin_resolution_notes": {
-    "logis-center": "Direct git revs are synchronized to premium-discount 71250282 and louis-vision 40c43e2. The fetched louis-vision 40c43e2 manifest still records premium-discount 05b61481 transitively, so logis-center/Cargo.toml carries an explicit [patch.\"https://github.com/Qntology/premium-discount\"] overlay to sibling ../premium-discount/crates/*. This is a local three-repo checkout build overlay; remote git rev pins remain authoritative and verify-pins.py allows only this block.",
-    "louis-vision": "Root and apps/vision Cargo.toml pins synchronized to premium-discount 71250282; the committed upstream HEAD still records the prior transitive pin, so a clean remote-only build must publish the updated Cargo.toml before consuming it from another repo.",
-    "premium-discount/apps": "Existing path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 40c43e2."
+    "logis-center": "Direct git revs are premium-discount d8b84a52 and louis-vision 38929b19, which itself pins d8b84a52. No local patch is needed; the overlay block in Cargo.toml is commented out.",
+    "louis-vision": "Root, apps/louis and apps/vision pin premium-discount d8b84a52.",
+    "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 38929b19."
   },
-  "local_overlays": [
-    {
-      "workspace": "logis-center",
-      "file": "logis-center/Cargo.toml",
-      "kind": "cargo-patch",
-      "source": "https://github.com/Qntology/premium-discount",
-      "target": "../premium-discount/crates/premium-discount-*",
-      "reason": "Unify the premium-discount rev recorded transitively by fetched louis-vision 40c43e2 with the workspace direct pin; avoids dual-version linking in the benchmark adapter.",
-      "scope": "local sibling checkout only; verify-pins.py explicitly permits only this patch block"
-    }
-  ],
-  "post_commit_note": "Adapter and pin-contract commits advanced the three Rust repo HEADs by one commit each. The Cargo.toml rev pins remain the prior reviewed heads (71250282 / 40c43e2), so each effective pin has expected drift_commits=1; verify_project_pins.py checks this manifest against actual HEADs and drift. New premium-discount commits change only pin verification and workspace metadata, and new louis-vision/logis-center commits are adapter-side changes."
+  "local_overlays": [],
+  "post_commit_note": "premium-discount HEAD is ahead of the crate pin because its apps were merged after louis-vision; those commits change apps/ and pin verification only. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }

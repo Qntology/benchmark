@@ -1,0 +1,112 @@
+{
+ "round": "R001",
+ "project": "logis-center",
+ "axis": "search",
+ "claim": "fix",
+ "weakness": "가게 화면에서 물은 질문 80개 가운데 39개를 무역 서류 검색으로 넘겨 답을 하나도 내지 못한다. \"Felix Wagner가 주문한 상품\" 같은 말이 어느 가게 낱말보다 발주서(Purchase Order)와 조금 더 닮았다는 까닭 하나로 넘긴다. 임베딩 모델을 바꾼 2026-12-03부터다",
+ "dev": {
+  "unaffected": "Mind2Web 1에 답하는 요소 순위는 이 길을 지나지 않는다. 질문을 어디서 찾을지만 바꾸었다"
+ },
+ "change": {
+  "stage": "어디서 찾기",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "apps/core/src/query.rs",
+   "crates/logis-pug/src/utils/ai_utils.rs"
+  ],
+  "what": "가게에서 물은 질문은 그 안에 무역 서식의 이름이나 문서 번호가 적혀 있을 때만 서류로 넘긴다. 서식의 이름은 12개 언어의 닫힌 사전이 알고, 문장 안에서 활용한 꼴(konosamenty, polizze di carico)도 알아본다. 가게의 주문이기도 한 말(Bestellung, objednávka)은 그것만으로 서식이 아니다. 뜻이 닮은 것만으로는 넘기지 않는다",
+  "tests": [
+   "a_question_leaves_the_shop_only_for_a_document_it_names",
+   "an_inflected_name_is_still_the_document"
+  ]
+ },
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/search_R001_before.log",
+  "stages": {
+   "어디서 찾기": {
+    "passed": 63,
+    "total": 108,
+    "quote": "STAGE 어디서 찾기: 63 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one"
+   },
+   "질의 나누기": {
+    "passed": 36,
+    "total": 80,
+    "quote": "STAGE 질의 나누기: 36 of 80 questions to the shop were understood as being about a kind of record on their way"
+   },
+   "후보 모으기": {
+    "passed": 248,
+    "total": 436,
+    "quote": "STAGE 후보 모으기: 248 of 436 records that answer the questions stand on the screen"
+   },
+   "순위 합치기": {
+    "passed": 84,
+    "total": 136,
+    "quote": "STAGE 순위 합치기: 84 of 136 questions show a right record first"
+   },
+   "건너가기": {
+    "passed": 248,
+    "total": 436,
+    "quote": "STAGE 건너가기: 248 of 436 records that lie one or two links away from what the question names were reached"
+   }
+  },
+  "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다",
+  "command": "bash run_search.sh EXE NAME third; run_more_search.sh EXE NAME x (scripts/run_offline.py … synthetic_eval::run_plan); scripts/count_search.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ]
+ },
+ "nn_after": {
+  "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다",
+  "command": "bash run_search.sh EXE NAME third; run_more_search.sh EXE NAME x (scripts/run_offline.py … synthetic_eval::run_plan); scripts/count_search.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/search_R001_after.log",
+  "stages": {
+   "어디서 찾기": {
+    "passed": 103,
+    "total": 108,
+    "quote": "STAGE 어디서 찾기: 103 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one"
+   },
+   "질의 나누기": {
+    "passed": 74,
+    "total": 80,
+    "quote": "STAGE 질의 나누기: 74 of 80 questions to the shop were understood as being about a kind of record on their way"
+   },
+   "후보 모으기": {
+    "passed": 413,
+    "total": 436,
+    "quote": "STAGE 후보 모으기: 413 of 436 records that answer the questions stand on the screen"
+   },
+   "순위 합치기": {
+    "passed": 123,
+    "total": 136,
+    "quote": "STAGE 순위 합치기: 123 of 136 questions show a right record first"
+   },
+   "건너가기": {
+    "passed": 413,
+    "total": 436,
+    "quote": "STAGE 건너가기: 413 of 436 records that lie one or two links away from what the question names were reached"
+   }
+  }
+ }
+}

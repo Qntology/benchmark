@@ -1,0 +1,65 @@
+{
+ "axis": "premium-discount.promotion",
+ "step": "plan",
+ "turn": "2026-12-25T00:47:26.422395+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "근거의 무게": [
+    2365,
+    2371
+   ],
+   "평결": [
+    260,
+    277
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/promotion_R003_before.log",
+  "at": "2026-12-25T02:32:30.900754+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "규칙만으로: 표 몇 개의 우연보다 큰 차이만 등급으로 삼기. 뚜렷한 평결과 같은 비율이 보지 않은 40세계에서 0.882 → 0.884로 그대로다"
+  },
+  {
+   "round": "R001",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "규칙만으로: 장소의 흩어짐에서 우연의 몫을 빼고 등급을 매기기. 0.876 → 0.635로 크게 나빠진다"
+  },
+  {
+   "round": "R002",
+   "decision": "adopt",
+   "loop_id": "IL-052",
+   "layer": "sds",
+   "stage": "근거의 무게",
+   "new_answers": true
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-052",
+   "files": [
+    "crates/premium-discount-verdict/src/lib.rs",
+    "workers/cron/src/verdicts.rs",
+    "workers/cron/src/verdict.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R003",
+  "card": "rounds/premium-discount.promotion-R003.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ },
+ "broken": [
+  "근거의 무게",
+  "6 of 2371 checks fail"
+ ]
+}

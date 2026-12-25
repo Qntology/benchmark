@@ -1,0 +1,12 @@
+{
+ "axis": "premium-discount.meaning",
+ "data": "belebele",
+ "probe": "belebele",
+ "cases": {
+  "development": "passages by quarter (src/benchloop/passage_world.py): 121 explore, 122 confirm",
+  "held_out": "245 passages, one decision"
+ },
+ "note": "자료의 저자가 학습에 쓰지 말라고 했다. 평가에만 쓴다",
+ "moves_together": "passage (the same one in twelve languages)",
+ "how": "premium-discount's app stores the passages in twelve languages and answers (scripts/run_passages.py). all = share of the twelve right passages among the first twelve; first = the first is right"
+}

@@ -86,6 +86,20 @@ def sample_card(**overrides):
     }
     card.update(overrides)
     return card
+from benchloop.task_list import MIND2WEB2_REPO  # noqa: E402
+from benchloop.tier0_guard import check_adapter_binaries  # noqa: E402
+
+# What some tests need besides this repository. Without it they are skipped with the reason, so that a red test always means a fault.
+needs_adapters = unittest.skipUnless(check_adapter_binaries()["ok"], "the bench adapters of logis-center and louis-vision are not built in the checkouts next to this one")
+needs_mind2web2 = unittest.skipUnless(MIND2WEB2_REPO.is_dir(), f"the public Mind2Web-2 checkout is not at {MIND2WEB2_REPO} (BENCHLOOP_MIND2WEB2_ROOT)")
+
+
+def not_on_this_machine(row):
+    """Files outside this repository that the failed checks of a suite looked for. Any other failure stays a failure."""
+    failed = [check["evidence"] for check in row["checks"] if not check["passed"]]
+    paths = [Path(str(evidence.get("script") or evidence.get("dir") or ROOT)) for evidence in failed]
+    return sorted(map(str, paths)) if paths and all(not path.exists() and ROOT not in path.parents for path in paths) else []
+
 
 
 class TestManifests(unittest.TestCase):
@@ -361,6 +375,7 @@ class TestProcedure(unittest.TestCase):
             ["mind2web2", "online-mind2web", "osworld-v2.1", "osworld-local", "minecraft"],
         )
 
+    @needs_adapters
     def test_blocked_and_design_only(self):
         osw = run_suite("osworld-v2.1")
         self.assertEqual(osw["outcome"], "local_scenarios_executed")
@@ -389,6 +404,7 @@ class TestProcedure(unittest.TestCase):
         self.assertTrue(last["all_local_tracks_passed"])
         self.assertTrue(all(s["local_track_passed"] for s in last["suites"]))
 
+    @needs_adapters
     def test_online_mind2web_scorer_registered(self):
         suite = run_suite("online-mind2web")
         preflight = [s for s in suite["steps"] if s["name"] == "official_scorer_preflight"][0]
@@ -400,6 +416,7 @@ class TestProcedure(unittest.TestCase):
         self.assertEqual(local_step["detail"]["passed"], 158)
         self.assertFalse(local_step["detail"]["official"])
 
+    @needs_adapters
     def test_mind2web2_local_subset_track(self):
         suite = run_suite("mind2web2")
         self.assertEqual(suite["outcome"], "local_subset_target_met")
@@ -455,15 +472,18 @@ class TestLocalQualification(unittest.TestCase):
             ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"],
         )
         for row in rows:
-            self.assertEqual(row["local_qualification_score"], 100.0, row["suite"])
-            self.assertEqual(row["scoring_tier"], "L0_PRECOND", row["suite"])
-            self.assertTrue(row["precondition_complete"], row["suite"])
-            self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
-            self.assertNotIn("qualified", row)
-            self.assertEqual(row["checks_passed"], row["checks_total"])
-            self.assertFalse(row["official_leaderboard"])
-            self.assertIsNone(row["official_score"])
-            self.assertTrue(row["official_blockers"])
+            with self.subTest(row["suite"]):
+                if gone := not_on_this_machine(row):
+                    self.skipTest("needs public checkouts that are not here: " + ", ".join(gone))
+                self.assertEqual(row["local_qualification_score"], 100.0, row["suite"])
+                self.assertEqual(row["scoring_tier"], "L0_PRECOND", row["suite"])
+                self.assertTrue(row["precondition_complete"], row["suite"])
+                self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
+                self.assertNotIn("qualified", row)
+                self.assertEqual(row["checks_passed"], row["checks_total"])
+                self.assertFalse(row["official_leaderboard"])
+                self.assertIsNone(row["official_score"])
+                self.assertTrue(row["official_blockers"])
 
     def test_targets_are_not_compared(self):
         rows = {row["suite"]: row for row in local_qualification_report()}
@@ -484,6 +504,7 @@ class TestLocalQualification(unittest.TestCase):
 
 
 class TestTaskListCoverage(unittest.TestCase):
+    @needs_mind2web2
     def test_totals(self):
         record = task_list_coverage()
         totals = record["totals"]
@@ -493,6 +514,7 @@ class TestTaskListCoverage(unittest.TestCase):
         self.assertEqual(totals["locally_runnable"], 0)
         self.assertEqual(totals["rubric_nodes_total"], 134)
 
+    @needs_mind2web2
     def test_per_suite_counts(self):
         by_suite = {row["suite"]: row for row in task_list_coverage()["suites"]}
         self.assertEqual(by_suite["mind2web2"]["task_count"], 10)
@@ -504,6 +526,7 @@ class TestTaskListCoverage(unittest.TestCase):
         self.assertEqual(by_suite["minecraft"]["task_count"], 12)
         self.assertEqual(by_suite["minecraft"]["rubric_available"], 0)
 
+    @needs_mind2web2
     def test_items_cover_all_tasks(self):
         items = task_list_items()
         self.assertEqual(len(items), 430)
@@ -527,13 +550,16 @@ class TestLocalDeterministicScoring(unittest.TestCase):
             ["mind2web2", "online-mind2web", "osworld-v2.1", "minecraft"],
         )
         for row in rows:
-            self.assertEqual(row["local_deterministic_score"], 100.0, row["suite"])
-            self.assertEqual(row["scoring_tier"], "L1_SCHEMA_DET", row["suite"])
-            self.assertTrue(row["schema_complete"], row["suite"])
-            self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
-            self.assertNotIn("qualified", row)
-            self.assertFalse(row["official_leaderboard"])
-            self.assertIsNone(row["official_score"])
+            with self.subTest(row["suite"]):
+                if row["suite"] == "mind2web2" and not MIND2WEB2_REPO.is_dir():
+                    self.skipTest(f"no Mind2Web-2 checkout at {MIND2WEB2_REPO}")
+                self.assertEqual(row["local_deterministic_score"], 100.0, row["suite"])
+                self.assertEqual(row["scoring_tier"], "L1_SCHEMA_DET", row["suite"])
+                self.assertTrue(row["schema_complete"], row["suite"])
+                self.assertFalse(row["leaderboard_comparison_allowed"], row["suite"])
+                self.assertNotIn("qualified", row)
+                self.assertFalse(row["official_leaderboard"])
+                self.assertIsNone(row["official_score"])
 
     def test_checkpoint_totals(self):
         rows = {row["suite"]: row for row in deterministic_report()}

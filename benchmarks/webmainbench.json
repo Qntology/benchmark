@@ -1,0 +1,28 @@
+{
+ "axis": "logis-center.pages",
+ "data": "webmainbench",
+ "probe": "webmainbench-rouge5-official",
+ "official": {
+  "name": "WebMainBench ROUGE-N F1",
+  "score": 0.9098,
+  "who": "Dripper + DeepSeek-V3.2",
+  "cases": 7809,
+  "checked": "2026-12-24",
+  "url": "https://github.com/opendatalab/WebMainBench",
+  "submit": "GitHub PR, ask the user first"
+ },
+ "cases": {
+  "development": "1,664 pages: explore 1-832, confirm 833-1664",
+  "held_out": "pages 2001-3000, 3001-4500, 4501-6145 of the held-out part, one slice a decision; 1-2000 decided IL-031. The means of model answers on 2001-6145 were seen (IL-034, IL-035), nothing of the project was chosen on them"
+ },
+ "baseline": {
+  "scores": "C:/Users/lp/bench/data/lc/v0_dev_scores.json",
+  "program": "C:/Users/lp/bench/data/lc/v0.exe",
+  "sha256": "f507cb92ad160f73e7f54354981a0be029a9e43aaa6b3f530df71a29a2693915",
+  "models": [],
+  "ran_without_helper_keys": true,
+  "mean": 0.7654
+ },
+ "note": "순위표의 작은 모델 최고는 Dripper 0.6B 0.8925, CPU 방식은 htmlsift mini 0.8463. 정답 표시(cc-select, mark-selected)를 먼저 지운다",
+ "moves_together": "site of the page"
+}

@@ -1,0 +1,95 @@
+{
+ "axis": "premium-discount.judge",
+ "step": "scenario",
+ "turn": "2026-12-24T21:50:37.149236+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "자료 감사": [
+    7,
+    7
+   ],
+   "통계 감사": [
+    6,
+    6
+   ],
+   "이득의 구간": [
+    13,
+    13
+   ],
+   "조각마다 견주기": [
+    4,
+    4
+   ],
+   "문턱 정하기": [
+    2,
+    2
+   ],
+   "처음 깨진 곳": [
+    4,
+    4
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/R003_judge_after.log",
+  "at": "2026-12-24T21:50:37.149236+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-037",
+   "layer": "rule",
+   "stage": "자료 감사",
+   "new_answers": true
+  },
+  {
+   "round": "R002",
+   "decision": "fix",
+   "loop_id": "IL-038",
+   "layer": "rule",
+   "stage": "이득의 구간",
+   "new_answers": true
+  },
+  {
+   "round": "R003",
+   "decision": "fix",
+   "loop_id": "IL-046",
+   "layer": "rule",
+   "stage": "이득의 구간",
+   "new_answers": true
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-037",
+   "files": [
+    "crates/premium-discount-eval/src/bin/judge.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-038",
+   "files": [
+    "crates/premium-discount-eval/src/ranking.rs",
+    "crates/premium-discount-eval/src/lib.rs",
+    "crates/premium-discount-eval/src/bin/judge.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-046",
+   "files": [
+    "crates/premium-discount-eval/src/ranking.rs",
+    "crates/premium-discount-eval/src/lib.rs",
+    "crates/premium-discount-eval/src/bin/judge.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R004",
+  "card": "rounds/premium-discount.judge-R004.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

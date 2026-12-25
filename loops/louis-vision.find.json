@@ -1,0 +1,27 @@
+{
+ "axis": "louis-vision.find",
+ "step": "scenario",
+ "turn": null,
+ "seen": null,
+ "history": [],
+ "recheck": [
+  {
+   "because": "IL-042 in premium-discount.relative",
+   "since": "2026-12-24T15:53:47.924397+00:00"
+  }
+ ],
+ "inbox": [],
+ "uncommitted": [],
+ "round": {
+  "id": "R001",
+  "card": "rounds/louis-vision.find-R001.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ },
+ "parked": {
+  "waits_for": "user",
+  "why": "앱의 자리 찾기(Gemma2Locator)가 쓰는 조밀 패치 헤드가 이 PC에 없다: gemma_dense_patch_head.safetensors, Hugging Face Qntology/embeddinggemma-2-distill-heads (revision 0549c8a), 23.7MB, Apache-2.0. 내려받기 허락이 필요하다",
+  "since": "2026-12-25"
+ }
+}

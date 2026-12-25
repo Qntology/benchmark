@@ -1,0 +1,619 @@
+{
+ "round": "R003",
+ "project": "logis-center",
+ "axis": "fields",
+ "claim": "fix",
+ "weakness": "화면이 보여 주는 값인데 앱에 담을 자리가 없다: 주문의 쿠폰 할인, 리뷰가 말하는 상품과 별점, 배송 완료일. 자리가 없는 열은 버려지거나 남의 필드로 간다(리뷰의 상품이 제목으로)",
+ "nn": {
+  "scenario": "합성 쇼핑몰 18곳: 목록 96장(12개 언어, 여섯 가지 모양, 여섯 가지 자료)을 열의 필드까지 + 상세 32장과 목록 · 상세가 섞인 22장을 저장까지 + 업무 문서 200건과 PDF로 찍은 40건의 글: 화면이 보여 주는 값이 제 필드에 저장되고, 보여 주지 않는 필드는 비어 있는가. 주문의 할인, 리뷰의 상품과 평점, 배송 완료일도 정답에 넣었다",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R003_fields_before.log",
+  "stages": {
+   "파일 읽기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read"
+   },
+   "틀 벗기기": {
+    "parts": [
+     {
+      "passed": 884,
+      "total": 884,
+      "quote": "STAGE 틀 벗기기: 884 of 884 values stay and texts of the site's frame are gone",
+      "fails": []
+     },
+     {
+      "passed": 151,
+      "total": 151,
+      "quote": "STAGE 틀 벗기기: 151 of 151 values stay and texts of the site's frame are gone",
+      "fails": []
+     }
+    ]
+   },
+   "쌍 만들기": {
+    "parts": [
+     {
+      "passed": 452,
+      "total": 460,
+      "quote": "STAGE 쌍 만들기: 452 of 460 values arrive with a label",
+      "fails": [
+       "alameda-event-detail-EV303 title",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 title",
+       "alameda-goods-detail-ES10074 status",
+       "alameda-order-detail-20260629-100053 status",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 status",
+       "faro-event-detail-EV303 status"
+      ]
+     },
+     {
+      "passed": 60,
+      "total": 60,
+      "quote": "STAGE 쌍 만들기: 60 of 60 values arrive with a label",
+      "fails": []
+     }
+    ]
+   },
+   "필드에 배정": {
+    "parts": [
+     {
+      "passed": 624,
+      "total": 678,
+      "quote": "STAGE 필드에 배정: 624 of 678 columns of the lists got their own field",
+      "fails": [
+       "haneul-order-list-1 쿠폰할인",
+       "harbor-review-list-1 Product",
+       "harbor-review-list-1 Rating",
+       "lindenhof-order-list-1 Rabatt",
+       "faro-review-list-1 Prodotto",
+       "faro-review-list-1 Voto",
+       "ulipy-order-list-1 Sleva",
+       "yunshan-review-list-1 评价内容",
+       "yunshan-review-list-1 商品名称",
+       "yunshan-review-list-1 评分",
+       "moa-order-list-1 쿠폰할인",
+       "ttukbaegi-review-list-1 내용",
+       "ttukbaegi-review-list-1 상품",
+       "ttukbaegi-review-list-1 평점",
+       "alameda-order-list-1 Descuento",
+       "ribeira-review-list-1 Produto",
+       "ribeira-review-list-1 Classificação",
+       "alwaha-order-list-1 الخصم",
+       "soop-order-list-1 쿠폰할인",
+       "lantern-review-list-1 Product",
+       "lantern-review-list-1 Rating",
+       "tilleuls-order-list-1 Remise",
+       "dekade-review-list-1 Beoordeling",
+       "dekade-review-list-1 Product",
+       "dekade-review-list-1 Score",
+       "sakura-order-list-1 割引",
+       "haneul-review-list-1 번호",
+       "haneul-review-list-1 내용",
+       "haneul-review-list-1 상품",
+       "haneul-review-list-1 작성자",
+       "haneul-review-list-1 평점",
+       "harbor-order-list-1 Discount",
+       "lindenhof-review-list-1 Bewertung",
+       "lindenhof-review-list-1 Produkt",
+       "lindenhof-review-list-1 Sterne",
+       "faro-order-list-1 Sconto",
+       "ulipy-review-list-1 Produkt",
+       "ulipy-review-list-1 Hodnocení",
+       "yunshan-order-list-1 优惠",
+       "moa-review-list-1 내용",
+       "moa-review-list-1 상품",
+       "moa-review-list-1 평점",
+       "ttukbaegi-order-list-1 쿠폰할인",
+       "alameda-review-list-1 Valoración",
+       "ribeira-order-list-1 Desconto",
+       "alwaha-review-list-1 التقييم",
+       "soop-review-list-1 평점",
+       "lantern-order-list-1 Discount",
+       "tilleuls-review-list-1 Produit",
+       "tilleuls-review-list-1 Note",
+       "dekade-order-list-1 Korting",
+       "sakura-review-list-1 レビュー",
+       "sakura-review-list-1 商品名",
+       "sakura-review-list-1 評価"
+      ]
+     },
+     {
+      "passed": 437,
+      "total": 460,
+      "quote": "STAGE 필드에 배정: 437 of 460 values stand at their own field",
+      "fails": [
+       "ulipy-order-detail-20260825-100159 discount",
+       "lindenhof-order-detail-20260726-100053 discount",
+       "harbor-order-detail-20260711-100053 discount",
+       "alameda-event-detail-EV303 title",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 title",
+       "alameda-goods-detail-ES10074 status",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 status",
+       "alameda-order-detail-20260629-100053 discount",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 status",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "tilleuls-order-detail-20260604-100106 discount",
+       "faro-event-detail-EV303 title",
+       "faro-event-detail-EV303 status",
+       "faro-order-detail-20260829-100212 discount",
+       "dekade-event-detail-EV303 title",
+       "dekade-order-detail-20260502-100053 discount",
+       "dekade-tracking-detail-674240535101 registration_date",
+       "ribeira-order-detail-20260909-100212 discount",
+       "ribeira-order-detail-20260909-100212 sender_address"
+      ]
+     },
+     {
+      "passed": 56,
+      "total": 60,
+      "quote": "STAGE 필드에 배정: 56 of 60 values stand at their own field",
+      "fails": [
+       "copper-order-detail-20260617-300284 discount",
+       "copper-order-detail-20260623-300213 discount",
+       "kranich-order-detail-20260505-300497 discount",
+       "kranich-order-detail-20260716-300639 discount"
+      ]
+     }
+    ]
+   },
+   "모델로 채우기": {
+    "parts": [
+     {
+      "passed": 755,
+      "total": 785,
+      "quote": "STAGE 모델로 채우기: 755 of 785 values are read out right and fields the page does not show stay empty",
+      "fails": [
+       "ulipy-goods-detail-CZ10074 empty: gtin",
+       "ulipy-order-detail-20260825-100159 discount",
+       "ulipy-order-detail-20260825-100159 empty: order_date",
+       "lindenhof-goods-detail-DE10074 empty: gtin",
+       "lindenhof-order-detail-20260726-100053 discount",
+       "harbor-goods-detail-HP10074 empty: gtin",
+       "harbor-order-detail-20260711-100053 discount",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 empty: gtin",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 payment_method",
+       "alameda-order-detail-20260629-100053 discount",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "tilleuls-event-detail-EV303 empty: region_restrictions",
+       "tilleuls-goods-detail-FR10074 empty: gtin",
+       "tilleuls-order-detail-20260604-100106 discount",
+       "tilleuls-order-detail-20260604-100106 empty: order_date",
+       "faro-event-detail-EV303 title",
+       "faro-event-detail-EV303 empty: address",
+       "faro-goods-detail-IT10074 empty: gtin",
+       "faro-order-detail-20260829-100212 discount",
+       "dekade-event-detail-EV303 title",
+       "dekade-order-detail-20260502-100053 discount",
+       "dekade-tracking-detail-674240535101 registration_date",
+       "ribeira-goods-detail-PT10074 empty: gtin",
+       "ribeira-order-detail-20260909-100212 discount",
+       "ribeira-order-detail-20260909-100212 sender_address",
+       "ribeira-order-detail-20260909-100212 empty: bank"
+      ]
+     },
+     {
+      "passed": 114,
+      "total": 118,
+      "quote": "STAGE 모델로 채우기: 114 of 118 values are read out right and fields the page does not show stay empty",
+      "fails": [
+       "copper-order-detail-20260617-300284 discount",
+       "copper-order-detail-20260623-300213 discount",
+       "kranich-order-detail-20260505-300497 discount",
+       "kranich-order-detail-20260716-300639 discount"
+      ]
+     }
+    ]
+   },
+   "원문과 대조": {
+    "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+   },
+   "저장과 색인": {
+    "parts": [
+     {
+      "passed": 442,
+      "total": 460,
+      "quote": "STAGE 저장과 색인: 442 of 460 values are right in the saved record",
+      "fails": [
+       "ulipy-order-detail-20260825-100159 discount",
+       "lindenhof-order-detail-20260726-100053 discount",
+       "harbor-order-detail-20260711-100053 discount",
+       "alameda-event-detail-EV303 type",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 payment_method",
+       "alameda-order-detail-20260629-100053 discount",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "tilleuls-order-detail-20260604-100106 discount",
+       "faro-event-detail-EV303 title",
+       "faro-order-detail-20260829-100212 discount",
+       "dekade-event-detail-EV303 title",
+       "dekade-order-detail-20260502-100053 discount",
+       "dekade-tracking-detail-674240535101 registration_date",
+       "ribeira-order-detail-20260909-100212 discount",
+       "ribeira-order-detail-20260909-100212 sender_address"
+      ]
+     },
+     {
+      "passed": 1606,
+      "total": 1738,
+      "quote": "STAGE 저장과 색인: 1606 of 1738 values of the lists are right in the saved records and rows with no value at a second field",
+      "fails": [
+       "copper-order-list-1 20260929-301562 discount",
+       "copper-order-list-1 20260918-300994 discount",
+       "copper-order-list-1 20260909-300923 discount",
+       "copper-order-list-1 20260902-301278 discount",
+       "copper-order-list-1 20260821-301207 discount",
+       "copper-order-list-1 20260820-300639 discount",
+       "copper-order-list-1 20260817-301491 discount",
+       "copper-order-list-1 20260816-300710 discount",
+       "copper-order-list-1 20260813-301420 discount",
+       "copper-order-list-1 20260804-301917 discount",
+       "copper-order-list-1 20260803-302059 discount",
+       "copper-order-list-1 20260718-301704 discount",
+       "copper-order-list-1 20260715-300071 discount",
+       "copper-order-list-1 20260628-300355 discount",
+       "copper-order-list-1 20260626-301065 discount",
+       "copper-order-list-1 20260623-300213 discount",
+       "copper-order-list-2 20260619-301775 discount",
+       "copper-order-list-2 20260618-301988 discount",
+       "copper-order-list-2 20260617-300284 discount",
+       "copper-order-list-2 20260611-301136 discount",
+       "copper-order-list-2 20260603-301349 discount",
+       "copper-order-list-2 20260601-300142 discount",
+       "copper-order-list-2 20260529-301633 discount",
+       "copper-order-list-2 20260525-300852 discount",
+       "copper-order-list-2 20260520-300781 discount",
+       "copper-order-list-2 20260517-301846 discount",
+       "copper-order-list-2 20260513-302130 discount",
+       "copper-order-list-2 20260504-300568 discount",
+       "copper-order-list-2 20260501-300497 discount",
+       "copper-order-list-2 20260414-302201 discount",
+       "copper-order-list-2 20260413-302272 discount",
+       "copper-order-list-2 20260402-300426 discount",
+       "copper-tracking-list-1 288827969776 delivered_at",
+       "copper-tracking-list-1 180347964021 delivered_at",
+       "copper-tracking-list-1 406275153226 delivered_at",
+       "copper-tracking-list-1 558752065596 delivered_at",
+       "copper-tracking-list-1 728542500826 delivered_at",
+       "copper-tracking-list-1 141450883602 delivered_at",
+       "copper-tracking-list-1 834193774951 delivered_at",
+       "copper-tracking-list-1 401273632939 delivered_at",
+       "copper-tracking-list-1 780435405056 delivered_at",
+       "copper-tracking-list-1 107511662394 delivered_at",
+       "copper-tracking-list-1 858283630144 delivered_at",
+       "copper-tracking-list-1 539027061263 delivered_at",
+       "copper-tracking-list-1 325494280337 delivered_at",
+       "copper-tracking-list-1 514498820946 delivered_at",
+       "copper-tracking-list-1 469490076221 delivered_at",
+       "copper-tracking-list-1 402651896898 delivered_at",
+       "copper-tracking-list-1 108009013231 delivered_at",
+       "copper-tracking-list-2 686636227667 delivered_at",
+       "copper-tracking-list-2 395340899714 delivered_at",
+       "copper-tracking-list-2 758506797873 delivered_at",
+       "copper-tracking-list-2 891893069713 delivered_at",
+       "copper-tracking-list-2 483050492816 delivered_at",
+       "copper-tracking-list-2 154285041432 delivered_at",
+       "copper-tracking-list-2 589434022142 delivered_at",
+       "copper-tracking-list-2 283790803806 delivered_at",
+       "copper-tracking-list-2 305196311798 delivered_at",
+       "copper-tracking-list-2 366765045131 delivered_at",
+       "copper-tracking-list-2 787840932298 delivered_at",
+       "copper-tracking-list-2 575670635323 delivered_at",
+       "copper-tracking-list-2 442518133417 delivered_at",
+       "copper-tracking-list-2 348534771627 delivered_at",
+       "copper-tracking-list-2 928959638358 delivered_at",
+       "copper-tracking-list-2 286830169143 delivered_at",
+       "copper-tracking-list-2 436626658419 delivered_at",
+       "copper-tracking-list-2 993186552339 delivered_at",
+       "copper-tracking-list-2 338271627007 delivered_at",
+       "kranich-event-list-1 EV718 title",
+       "kranich-order-list-1 20260924-302201 discount",
+       "kranich-order-list-1 20260920-300426 discount",
+       "kranich-order-list-1 20260919-301775 discount",
+       "kranich-order-list-1 20260908-301349 discount",
+       "kranich-order-list-1 20260831-300284 discount",
+       "kranich-order-list-1 20260831-300071 discount",
+       "kranich-order-list-1 20260824-300213 discount",
+       "kranich-order-list-1 20260823-301846 discount",
+       "kranich-order-list-1 20260817-301065 discount",
+       "kranich-order-list-1 20260807-301988 discount",
+       "kranich-order-list-1 20260731-300781 discount",
+       "kranich-order-list-1 20260729-301136 discount",
+       "kranich-order-list-1 20260723-301562 discount",
+       "kranich-order-list-1 20260721-300568 discount",
+       "kranich-order-list-1 20260720-300994 discount",
+       "kranich-order-list-1 20260716-300639 discount",
+       "kranich-order-list-2 20260708-301420 discount",
+       "kranich-order-list-2 20260705-300355 discount",
+       "kranich-order-list-2 20260705-301491 discount",
+       "kranich-order-list-2 20260705-302130 discount",
+       "kranich-order-list-2 20260703-300710 discount",
+       "kranich-order-list-2 20260701-301917 discount",
+       "kranich-order-list-2 20260620-302059 discount",
+       "kranich-order-list-2 20260614-300923 discount",
+       "kranich-order-list-2 20260606-301278 discount",
+       "kranich-order-list-2 20260606-301704 discount",
+       "kranich-order-list-2 20260605-301207 discount",
+       "kranich-order-list-2 20260529-301633 discount",
+       "kranich-order-list-2 20260520-302272 discount",
+       "kranich-order-list-2 20260505-300497 discount",
+       "kranich-order-list-2 20260504-300142 discount",
+       "kranich-order-list-2 20260501-300852 discount",
+       "kranich-tracking-list-1 306689037496 delivered_at",
+       "kranich-tracking-list-1 183704573456 delivered_at",
+       "kranich-tracking-list-1 199257775839 delivered_at",
+       "kranich-tracking-list-1 950621210532 delivered_at",
+       "kranich-tracking-list-1 626675058939 delivered_at",
+       "kranich-tracking-list-1 635677280212 delivered_at",
+       "kranich-tracking-list-1 364784124712 delivered_at",
+       "kranich-tracking-list-1 746032456059 delivered_at",
+       "kranich-tracking-list-1 105026355876 delivered_at",
+       "kranich-tracking-list-1 622541545374 delivered_at",
+       "kranich-tracking-list-1 203558536218 delivered_at",
+       "kranich-tracking-list-1 989554366896 delivered_at",
+       "kranich-tracking-list-1 613745374932 delivered_at",
+       "kranich-tracking-list-1 238325447762 delivered_at",
+       "kranich-tracking-list-1 822493770810 delivered_at",
+       "kranich-tracking-list-1 790538082982 delivered_at",
+       "kranich-tracking-list-2 154665774109 delivered_at",
+       "kranich-tracking-list-2 562244173367 delivered_at",
+       "kranich-tracking-list-2 517564587471 delivered_at",
+       "kranich-tracking-list-2 892595461976 delivered_at",
+       "kranich-tracking-list-2 725379839017 delivered_at",
+       "kranich-tracking-list-2 437328128257 delivered_at",
+       "kranich-tracking-list-2 772563756671 delivered_at",
+       "kranich-tracking-list-2 563338095060 delivered_at",
+       "kranich-tracking-list-2 390213389205 delivered_at",
+       "kranich-tracking-list-2 633210389628 delivered_at",
+       "kranich-tracking-list-2 813911883497 delivered_at",
+       "kranich-tracking-list-2 902772346501 delivered_at",
+       "kranich-tracking-list-2 238470016017 delivered_at",
+       "kranich-tracking-list-2 553009309008 delivered_at",
+       "kranich-tracking-list-2 927326044614 delivered_at"
+      ]
+     },
+     {
+      "passed": 56,
+      "total": 60,
+      "quote": "STAGE 저장과 색인: 56 of 60 values are right in the saved record",
+      "fails": [
+       "copper-order-detail-20260617-300284 discount",
+       "copper-order-detail-20260623-300213 discount",
+       "kranich-order-detail-20260505-300497 discount",
+       "kranich-order-detail-20260716-300639 discount"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "dev": {
+  "unaffected": "이 갈래에는 공개 벤치마크가 없다. WebMainBench에 답하는 프로그램은 필드 배정을 부르지 않는다"
+ },
+ "change": {
+  "stage": "필드에 배정",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "crates/logis-bias/src/bias_schema.rs",
+   "crates/logis-bias/src/bias.json",
+   "crates/logis-bias/src/full_bias.json",
+   "crates/logis-schema/src/canonical.rs",
+   "crates/logis-pug/src/utils/value_fit.rs",
+   "crates/logis-pug/src/utils/ai_utils.rs",
+   "apps/core/src/scheduler.rs",
+   "apps/core/src/store.rs",
+   "apps/core/src/scheduler/label_table.rs"
+  ],
+  "what": "화면이 보여 주는데 담을 자리가 없던 값에 필드를 만들었다: 주문의 할인(discount), 리뷰의 상품(goods)과 별점(rating), 배송 완료일(delivered_at, 배송 상세에만). 12개 언어의 사전에 이름을 넣었고, 별점은 ★★★★☆, 4.5 / 5, 4점을 같은 수로 읽는다. 별만 있는 열도 값이 있는 열로 센다. 리뷰 제목의 이름에서 상품을 뜻하는 말을 빼어 상품 열이 제목으로 가지 않는다. 사전에 글자 그대로 있는 낱말은 덧붙인 낱말이라도 비슷할 뿐인 남의 이름에 지지 않는다(\"Shipped on\"은 발송일). 카드 아래의 항목 둘을 라벨과 값 한 쌍으로 묶지 않는다. 주문 금액의 사전에 \"합계\"를 뜻하는 가장 흔한 말을 12개 언어로 넣었다. 배송 등록일의 사전에는 발송일의 낱말만 있어, 12개 언어의 \"등록함, 만듦\"과 택배사가 쓰는 말(aangemeld op, erfasst am)을 넣었다",
+  "tests": [
+   "stars_and_numbers_say_the_same_rating",
+   "a_value_goes_with_the_fields_of_its_kind",
+   "a_value_does_not_go_with_other_kinds",
+   "schema_field_counts_per_page_type",
+   "a_column_of_stars_is_a_rating",
+   "a_word_of_the_field_beats_one_that_only_sounds_like_it",
+   "two_pairs_side_by_side_are_not_one"
+  ],
+  "why_not_first_broken": "쌍 만들기에서 남은 8건은 라벨이 화면에 아예 없는 값이다. 짝지을 라벨이 없으므로 배정에서 자리로 찾는다"
+ },
+ "nn_after": {
+  "scenario": "합성 쇼핑몰 18곳: 목록 96장(12개 언어, 여섯 가지 모양, 여섯 가지 자료)을 열의 필드까지 + 상세 32장과 목록 · 상세가 섞인 22장을 저장까지 + 업무 문서 200건과 PDF로 찍은 40건의 글: 화면이 보여 주는 값이 제 필드에 저장되고, 보여 주지 않는 필드는 비어 있는가. 주문의 할인, 리뷰의 상품과 평점, 배송 완료일도 정답에 넣었다",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R003_fields_after.log",
+  "stages": {
+   "파일 읽기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read"
+   },
+   "틀 벗기기": {
+    "parts": [
+     {
+      "passed": 884,
+      "total": 884,
+      "quote": "STAGE 틀 벗기기: 884 of 884 values stay and texts of the site's frame are gone",
+      "fails": []
+     },
+     {
+      "passed": 151,
+      "total": 151,
+      "quote": "STAGE 틀 벗기기: 151 of 151 values stay and texts of the site's frame are gone",
+      "fails": []
+     }
+    ]
+   },
+   "쌍 만들기": {
+    "parts": [
+     {
+      "passed": 452,
+      "total": 460,
+      "quote": "STAGE 쌍 만들기: 452 of 460 values arrive with a label",
+      "fails": [
+       "alameda-event-detail-EV303 title",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 title",
+       "alameda-goods-detail-ES10074 status",
+       "alameda-order-detail-20260629-100053 status",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 status",
+       "faro-event-detail-EV303 status"
+      ]
+     },
+     {
+      "passed": 60,
+      "total": 60,
+      "quote": "STAGE 쌍 만들기: 60 of 60 values arrive with a label",
+      "fails": []
+     }
+    ]
+   },
+   "필드에 배정": {
+    "parts": [
+     {
+      "passed": 678,
+      "total": 678,
+      "quote": "STAGE 필드에 배정: 678 of 678 columns of the lists got their own field",
+      "fails": []
+     },
+     {
+      "passed": 446,
+      "total": 460,
+      "quote": "STAGE 필드에 배정: 446 of 460 values stand at their own field",
+      "fails": [
+       "alameda-event-detail-EV303 title",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 title",
+       "alameda-goods-detail-ES10074 status",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 status",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 status",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "faro-event-detail-EV303 title",
+       "faro-event-detail-EV303 status",
+       "dekade-event-detail-EV303 title",
+       "ribeira-order-detail-20260909-100212 sender_address"
+      ]
+     },
+     {
+      "passed": 60,
+      "total": 60,
+      "quote": "STAGE 필드에 배정: 60 of 60 values stand at their own field",
+      "fails": []
+     }
+    ]
+   },
+   "모델로 채우기": {
+    "parts": [
+     {
+      "passed": 764,
+      "total": 785,
+      "quote": "STAGE 모델로 채우기: 764 of 785 values are read out right and fields the page does not show stay empty",
+      "fails": [
+       "ulipy-goods-detail-CZ10074 empty: gtin",
+       "ulipy-order-detail-20260825-100159 empty: order_date",
+       "lindenhof-goods-detail-DE10074 empty: gtin",
+       "harbor-goods-detail-HP10074 empty: gtin",
+       "alameda-event-detail-EV303 type",
+       "alameda-goods-detail-ES10074 empty: gtin",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 payment_method",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "tilleuls-event-detail-EV303 empty: region_restrictions",
+       "tilleuls-goods-detail-FR10074 empty: gtin",
+       "tilleuls-order-detail-20260604-100106 empty: order_date",
+       "faro-event-detail-EV303 title",
+       "faro-event-detail-EV303 empty: address",
+       "faro-goods-detail-IT10074 empty: gtin",
+       "dekade-event-detail-EV303 title",
+       "ribeira-goods-detail-PT10074 empty: gtin",
+       "ribeira-order-detail-20260909-100212 sender_address",
+       "ribeira-order-detail-20260909-100212 empty: bank"
+      ]
+     },
+     {
+      "passed": 118,
+      "total": 118,
+      "quote": "STAGE 모델로 채우기: 118 of 118 values are read out right and fields the page does not show stay empty",
+      "fails": []
+     }
+    ]
+   },
+   "원문과 대조": {
+    "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+   },
+   "저장과 색인": {
+    "parts": [
+     {
+      "passed": 451,
+      "total": 460,
+      "quote": "STAGE 저장과 색인: 451 of 460 values are right in the saved record",
+      "fails": [
+       "alameda-event-detail-EV303 type",
+       "alameda-order-detail-20260629-100053 registration_date",
+       "alameda-order-detail-20260629-100053 payment_method",
+       "alameda-tracking-detail-894459860597 carrier",
+       "alameda-tracking-detail-894459860597 shipping_fee",
+       "tilleuls-event-detail-EV303 title",
+       "faro-event-detail-EV303 title",
+       "dekade-event-detail-EV303 title",
+       "ribeira-order-detail-20260909-100212 sender_address"
+      ]
+     },
+     {
+      "passed": 1737,
+      "total": 1738,
+      "quote": "STAGE 저장과 색인: 1737 of 1738 values of the lists are right in the saved records and rows with no value at a second field",
+      "fails": [
+       "kranich-event-list-1 EV718 title"
+      ]
+     },
+     {
+      "passed": 60,
+      "total": 60,
+      "quote": "STAGE 저장과 색인: 60 of 60 values are right in the saved record",
+      "fails": []
+     }
+    ]
+   }
+  }
+ }
+}

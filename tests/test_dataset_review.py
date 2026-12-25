@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop.dataset_review import (  # noqa: E402
+from benchloop.dataset_review import (
+    MIND2WEB2_REPO,  # noqa: E402
     dataset_review_report,
     read_dataset_reviews,
     review_mind2web2,
@@ -18,6 +19,7 @@ from benchloop.dataset_review import (  # noqa: E402
 
 
 class TestMind2Web2Review(unittest.TestCase):
+    @unittest.skipUnless(MIND2WEB2_REPO.is_dir(), f"the public Mind2Web-2 checkout is not at {MIND2WEB2_REPO} (BENCHLOOP_MIND2WEB2_ROOT)")
     def test_subset_review(self):
         row = review_mind2web2()
         self.assertEqual(row["selected_task_ids"], ["ad_patent", "animation_movies", "llava_commit", "nyc_sport_event"])

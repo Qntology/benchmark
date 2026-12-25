@@ -1,0 +1,636 @@
+{
+ "round": "R002",
+ "project": "louis-vision",
+ "axis": "act",
+ "claim": "fix",
+ "weakness": "앱을 켠 뒤 첫 판만 켤 때마다 다르게 논다. 모델을 처음 쓰는 몇 초가 시선마다의 생각한 시간에 섞여, 첫 판의 놀이꾼은 적 앞에서 더 오래 서 있는다",
+ "nn": {
+  "scenario": "앱을 열두 번 새로 켜서, 켤 때마다 언덕 세계 하나(씨앗 900001~900012)를 놀고 같은 세계를 한 번 더 논다. 그래픽카드에는 다른 일이 둘셋 함께 돈다. 13단 사다리를 정답을 엿보지 않고 오르고, 첫 판도 둘째 판과 똑같이 노는가",
+  "command": "bash run_play.sh first_own_K 9000KK 1 learned lines_own.exe (KK=01~12); scripts/run_play_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "[PLAY EYES] C:/Users/lp/bench/models/gemma2-column-reader/column_reader.safetensors on rocm:0"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/act_R002_before.log",
+  "stages": {
+   "칸 알아보기": {
+    "parts": [
+     {
+      "passed": 321,
+      "total": 325,
+      "quote": "STAGE 칸 알아보기: 321 of 325 blocks within 5 m were read as what they are, none was invented",
+      "each": "321/325"
+     },
+     {
+      "passed": 442,
+      "total": 458,
+      "quote": "STAGE 칸 알아보기: 442 of 458 blocks within 5 m were read as what they are, none was invented",
+      "each": "442/458"
+     },
+     {
+      "passed": 270,
+      "total": 278,
+      "quote": "STAGE 칸 알아보기: 270 of 278 blocks within 5 m were read as what they are, none was invented",
+      "each": "270/278"
+     },
+     {
+      "passed": 336,
+      "total": 347,
+      "quote": "STAGE 칸 알아보기: 336 of 347 blocks within 5 m were read as what they are, none was invented",
+      "each": "336/347"
+     },
+     {
+      "passed": 544,
+      "total": 558,
+      "quote": "STAGE 칸 알아보기: 544 of 558 blocks within 5 m were read as what they are, none was invented",
+      "each": "544/558"
+     },
+     {
+      "passed": 523,
+      "total": 547,
+      "quote": "STAGE 칸 알아보기: 523 of 547 blocks within 5 m were read as what they are, none was invented",
+      "each": "523/547"
+     },
+     {
+      "passed": 358,
+      "total": 361,
+      "quote": "STAGE 칸 알아보기: 358 of 361 blocks within 5 m were read as what they are, none was invented",
+      "each": "358/361"
+     },
+     {
+      "passed": 536,
+      "total": 559,
+      "quote": "STAGE 칸 알아보기: 536 of 559 blocks within 5 m were read as what they are, none was invented",
+      "each": "536/559"
+     },
+     {
+      "passed": 277,
+      "total": 284,
+      "quote": "STAGE 칸 알아보기: 277 of 284 blocks within 5 m were read as what they are, none was invented",
+      "each": "277/284"
+     },
+     {
+      "passed": 362,
+      "total": 379,
+      "quote": "STAGE 칸 알아보기: 362 of 379 blocks within 5 m were read as what they are, none was invented",
+      "each": "362/379"
+     },
+     {
+      "passed": 290,
+      "total": 300,
+      "quote": "STAGE 칸 알아보기: 290 of 300 blocks within 5 m were read as what they are, none was invented",
+      "each": "290/300"
+     },
+     {
+      "passed": 455,
+      "total": 477,
+      "quote": "STAGE 칸 알아보기: 455 of 477 blocks within 5 m were read as what they are, none was invented",
+      "each": "455/477"
+     }
+    ]
+   },
+   "몹 보기": {
+    "parts": [
+     {
+      "passed": 57,
+      "total": 72,
+      "quote": "STAGE 몹 보기: 57 of 72 mobs within 7 m were seen in their place, none was invented",
+      "each": "57/72"
+     },
+     {
+      "passed": 54,
+      "total": 93,
+      "quote": "STAGE 몹 보기: 54 of 93 mobs within 7 m were seen in their place, none was invented",
+      "each": "54/93"
+     },
+     {
+      "passed": 14,
+      "total": 17,
+      "quote": "STAGE 몹 보기: 14 of 17 mobs within 7 m were seen in their place, none was invented",
+      "each": "14/17"
+     },
+     {
+      "passed": 62,
+      "total": 100,
+      "quote": "STAGE 몹 보기: 62 of 100 mobs within 7 m were seen in their place, none was invented",
+      "each": "62/100"
+     },
+     {
+      "passed": 147,
+      "total": 187,
+      "quote": "STAGE 몹 보기: 147 of 187 mobs within 7 m were seen in their place, none was invented",
+      "each": "147/187"
+     },
+     {
+      "passed": 64,
+      "total": 102,
+      "quote": "STAGE 몹 보기: 64 of 102 mobs within 7 m were seen in their place, none was invented",
+      "each": "64/102"
+     },
+     {
+      "passed": 39,
+      "total": 53,
+      "quote": "STAGE 몹 보기: 39 of 53 mobs within 7 m were seen in their place, none was invented",
+      "each": "39/53"
+     },
+     {
+      "passed": 64,
+      "total": 80,
+      "quote": "STAGE 몹 보기: 64 of 80 mobs within 7 m were seen in their place, none was invented",
+      "each": "64/80"
+     },
+     {
+      "passed": 25,
+      "total": 40,
+      "quote": "STAGE 몹 보기: 25 of 40 mobs within 7 m were seen in their place, none was invented",
+      "each": "25/40"
+     },
+     {
+      "passed": 38,
+      "total": 69,
+      "quote": "STAGE 몹 보기: 38 of 69 mobs within 7 m were seen in their place, none was invented",
+      "each": "38/69"
+     },
+     {
+      "passed": 20,
+      "total": 32,
+      "quote": "STAGE 몹 보기: 20 of 32 mobs within 7 m were seen in their place, none was invented",
+      "each": "20/32"
+     },
+     {
+      "passed": 28,
+      "total": 43,
+      "quote": "STAGE 몹 보기: 28 of 43 mobs within 7 m were seen in their place, none was invented",
+      "each": "28/43"
+     }
+    ]
+   },
+   "땅 높이 읽기": {
+    "parts": [
+     {
+      "passed": 4899,
+      "total": 4910,
+      "quote": "STAGE 땅 높이 읽기: 4899 of 4910 columns within 5 m have the right level",
+      "each": "4899/4910"
+     },
+     {
+      "passed": 4729,
+      "total": 4742,
+      "quote": "STAGE 땅 높이 읽기: 4729 of 4742 columns within 5 m have the right level",
+      "each": "4729/4742"
+     },
+     {
+      "passed": 4348,
+      "total": 4349,
+      "quote": "STAGE 땅 높이 읽기: 4348 of 4349 columns within 5 m have the right level",
+      "each": "4348/4349"
+     },
+     {
+      "passed": 4452,
+      "total": 4463,
+      "quote": "STAGE 땅 높이 읽기: 4452 of 4463 columns within 5 m have the right level",
+      "each": "4452/4463"
+     },
+     {
+      "passed": 5630,
+      "total": 5638,
+      "quote": "STAGE 땅 높이 읽기: 5630 of 5638 columns within 5 m have the right level",
+      "each": "5630/5638"
+     },
+     {
+      "passed": 5115,
+      "total": 5155,
+      "quote": "STAGE 땅 높이 읽기: 5115 of 5155 columns within 5 m have the right level",
+      "each": "5115/5155"
+     },
+     {
+      "passed": 4763,
+      "total": 4772,
+      "quote": "STAGE 땅 높이 읽기: 4763 of 4772 columns within 5 m have the right level",
+      "each": "4763/4772"
+     },
+     {
+      "passed": 5857,
+      "total": 5875,
+      "quote": "STAGE 땅 높이 읽기: 5857 of 5875 columns within 5 m have the right level",
+      "each": "5857/5875"
+     },
+     {
+      "passed": 4130,
+      "total": 4136,
+      "quote": "STAGE 땅 높이 읽기: 4130 of 4136 columns within 5 m have the right level",
+      "each": "4130/4136"
+     },
+     {
+      "passed": 4526,
+      "total": 4551,
+      "quote": "STAGE 땅 높이 읽기: 4526 of 4551 columns within 5 m have the right level",
+      "each": "4526/4551"
+     },
+     {
+      "passed": 4468,
+      "total": 4490,
+      "quote": "STAGE 땅 높이 읽기: 4468 of 4490 columns within 5 m have the right level",
+      "each": "4468/4490"
+     },
+     {
+      "passed": 5324,
+      "total": 5349,
+      "quote": "STAGE 땅 높이 읽기: 5324 of 5349 columns within 5 m have the right level",
+      "each": "5324/5349"
+     }
+    ]
+   },
+   "계획하고 움직이기": {
+    "parts": [
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     }
+    ]
+   }
+  }
+ },
+ "nn_after": {
+  "scenario": "앱을 열두 번 새로 켜서, 켤 때마다 언덕 세계 하나(씨앗 900001~900012)를 놀고 같은 세계를 한 번 더 논다. 그래픽카드에는 다른 일이 둘셋 함께 돈다. 13단 사다리를 정답을 엿보지 않고 오르고, 첫 판도 둘째 판과 똑같이 노는가",
+  "command": "bash run_play.sh first_warm_K 9000KK 1 learned lines_warm.exe (KK=01~12); scripts/run_play_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "[PLAY EYES] C:/Users/lp/bench/models/gemma2-column-reader/column_reader.safetensors on rocm:0"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/act_R002_after.log",
+  "stages": {
+   "칸 알아보기": {
+    "parts": [
+     {
+      "passed": 373,
+      "total": 381,
+      "quote": "STAGE 칸 알아보기: 373 of 381 blocks within 5 m were read as what they are, none was invented",
+      "each": "373/381"
+     },
+     {
+      "passed": 510,
+      "total": 517,
+      "quote": "STAGE 칸 알아보기: 510 of 517 blocks within 5 m were read as what they are, none was invented",
+      "each": "510/517"
+     },
+     {
+      "passed": 270,
+      "total": 278,
+      "quote": "STAGE 칸 알아보기: 270 of 278 blocks within 5 m were read as what they are, none was invented",
+      "each": "270/278"
+     },
+     {
+      "passed": 336,
+      "total": 347,
+      "quote": "STAGE 칸 알아보기: 336 of 347 blocks within 5 m were read as what they are, none was invented",
+      "each": "336/347"
+     },
+     {
+      "passed": 544,
+      "total": 558,
+      "quote": "STAGE 칸 알아보기: 544 of 558 blocks within 5 m were read as what they are, none was invented",
+      "each": "544/558"
+     },
+     {
+      "passed": 523,
+      "total": 547,
+      "quote": "STAGE 칸 알아보기: 523 of 547 blocks within 5 m were read as what they are, none was invented",
+      "each": "523/547"
+     },
+     {
+      "passed": 427,
+      "total": 460,
+      "quote": "STAGE 칸 알아보기: 427 of 460 blocks within 5 m were read as what they are, none was invented",
+      "each": "427/460"
+     },
+     {
+      "passed": 536,
+      "total": 559,
+      "quote": "STAGE 칸 알아보기: 536 of 559 blocks within 5 m were read as what they are, none was invented",
+      "each": "536/559"
+     },
+     {
+      "passed": 280,
+      "total": 283,
+      "quote": "STAGE 칸 알아보기: 280 of 283 blocks within 5 m were read as what they are, none was invented",
+      "each": "280/283"
+     },
+     {
+      "passed": 362,
+      "total": 379,
+      "quote": "STAGE 칸 알아보기: 362 of 379 blocks within 5 m were read as what they are, none was invented",
+      "each": "362/379"
+     },
+     {
+      "passed": 290,
+      "total": 300,
+      "quote": "STAGE 칸 알아보기: 290 of 300 blocks within 5 m were read as what they are, none was invented",
+      "each": "290/300"
+     },
+     {
+      "passed": 455,
+      "total": 477,
+      "quote": "STAGE 칸 알아보기: 455 of 477 blocks within 5 m were read as what they are, none was invented",
+      "each": "455/477"
+     }
+    ]
+   },
+   "몹 보기": {
+    "parts": [
+     {
+      "passed": 38,
+      "total": 42,
+      "quote": "STAGE 몹 보기: 38 of 42 mobs within 7 m were seen in their place, none was invented",
+      "each": "38/42"
+     },
+     {
+      "passed": 62,
+      "total": 98,
+      "quote": "STAGE 몹 보기: 62 of 98 mobs within 7 m were seen in their place, none was invented",
+      "each": "62/98"
+     },
+     {
+      "passed": 14,
+      "total": 17,
+      "quote": "STAGE 몹 보기: 14 of 17 mobs within 7 m were seen in their place, none was invented",
+      "each": "14/17"
+     },
+     {
+      "passed": 62,
+      "total": 100,
+      "quote": "STAGE 몹 보기: 62 of 100 mobs within 7 m were seen in their place, none was invented",
+      "each": "62/100"
+     },
+     {
+      "passed": 147,
+      "total": 187,
+      "quote": "STAGE 몹 보기: 147 of 187 mobs within 7 m were seen in their place, none was invented",
+      "each": "147/187"
+     },
+     {
+      "passed": 64,
+      "total": 102,
+      "quote": "STAGE 몹 보기: 64 of 102 mobs within 7 m were seen in their place, none was invented",
+      "each": "64/102"
+     },
+     {
+      "passed": 43,
+      "total": 62,
+      "quote": "STAGE 몹 보기: 43 of 62 mobs within 7 m were seen in their place, none was invented",
+      "each": "43/62"
+     },
+     {
+      "passed": 64,
+      "total": 80,
+      "quote": "STAGE 몹 보기: 64 of 80 mobs within 7 m were seen in their place, none was invented",
+      "each": "64/80"
+     },
+     {
+      "passed": 40,
+      "total": 58,
+      "quote": "STAGE 몹 보기: 40 of 58 mobs within 7 m were seen in their place, none was invented",
+      "each": "40/58"
+     },
+     {
+      "passed": 38,
+      "total": 69,
+      "quote": "STAGE 몹 보기: 38 of 69 mobs within 7 m were seen in their place, none was invented",
+      "each": "38/69"
+     },
+     {
+      "passed": 20,
+      "total": 32,
+      "quote": "STAGE 몹 보기: 20 of 32 mobs within 7 m were seen in their place, none was invented",
+      "each": "20/32"
+     },
+     {
+      "passed": 28,
+      "total": 43,
+      "quote": "STAGE 몹 보기: 28 of 43 mobs within 7 m were seen in their place, none was invented",
+      "each": "28/43"
+     }
+    ]
+   },
+   "땅 높이 읽기": {
+    "parts": [
+     {
+      "passed": 4189,
+      "total": 4191,
+      "quote": "STAGE 땅 높이 읽기: 4189 of 4191 columns within 5 m have the right level",
+      "each": "4189/4191"
+     },
+     {
+      "passed": 5908,
+      "total": 5919,
+      "quote": "STAGE 땅 높이 읽기: 5908 of 5919 columns within 5 m have the right level",
+      "each": "5908/5919"
+     },
+     {
+      "passed": 4348,
+      "total": 4349,
+      "quote": "STAGE 땅 높이 읽기: 4348 of 4349 columns within 5 m have the right level",
+      "each": "4348/4349"
+     },
+     {
+      "passed": 4452,
+      "total": 4463,
+      "quote": "STAGE 땅 높이 읽기: 4452 of 4463 columns within 5 m have the right level",
+      "each": "4452/4463"
+     },
+     {
+      "passed": 5630,
+      "total": 5638,
+      "quote": "STAGE 땅 높이 읽기: 5630 of 5638 columns within 5 m have the right level",
+      "each": "5630/5638"
+     },
+     {
+      "passed": 5115,
+      "total": 5155,
+      "quote": "STAGE 땅 높이 읽기: 5115 of 5155 columns within 5 m have the right level",
+      "each": "5115/5155"
+     },
+     {
+      "passed": 4982,
+      "total": 5019,
+      "quote": "STAGE 땅 높이 읽기: 4982 of 5019 columns within 5 m have the right level",
+      "each": "4982/5019"
+     },
+     {
+      "passed": 5857,
+      "total": 5875,
+      "quote": "STAGE 땅 높이 읽기: 5857 of 5875 columns within 5 m have the right level",
+      "each": "5857/5875"
+     },
+     {
+      "passed": 4409,
+      "total": 4412,
+      "quote": "STAGE 땅 높이 읽기: 4409 of 4412 columns within 5 m have the right level",
+      "each": "4409/4412"
+     },
+     {
+      "passed": 4526,
+      "total": 4551,
+      "quote": "STAGE 땅 높이 읽기: 4526 of 4551 columns within 5 m have the right level",
+      "each": "4526/4551"
+     },
+     {
+      "passed": 4468,
+      "total": 4490,
+      "quote": "STAGE 땅 높이 읽기: 4468 of 4490 columns within 5 m have the right level",
+      "each": "4468/4490"
+     },
+     {
+      "passed": 5324,
+      "total": 5349,
+      "quote": "STAGE 땅 높이 읽기: 5324 of 5349 columns within 5 m have the right level",
+      "each": "5324/5349"
+     }
+    ]
+   },
+   "계획하고 움직이기": {
+    "parts": [
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 13,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 13 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     },
+     {
+      "passed": 14,
+      "total": 14,
+      "quote": "STAGE 계획하고 움직이기: 14 of 14 rungs of the ladder were reached without asking the world, and the first world is walked the same way again"
+     }
+    ]
+   }
+  }
+ },
+ "change": {
+  "stage": "계획하고 움직이기",
+  "layer": "rule",
+  "base_commit": "e20ac801431a3084c5ceb55e6bd223318a699337",
+  "files": [
+   "apps/vision/crates/sandbox-game/src/learned_view.rs",
+   "apps/vision/crates/sandbox-runtime/src/play.rs"
+  ],
+  "what": "눈을 처음 열 때 빈 그림으로 한 번 데우고, 그 시간은 세지 않는다. 처음 몇 장의 느린 시간이 첫 판의 생각한 시간이 되지 않는다",
+  "tests": [
+   "eyes_are_warm_before_the_first_game"
+  ],
+  "why_not_first_broken": "칸 알아보기와 몹 보기에서 남은 것은 눈의 한계와 보지 않은 쪽이다. 이 변경은 시간 셈의 잘못이라 따로 선다"
+ },
+ "dev": {
+  "unaffected": "언덕 벤치마크에 답하는 프로그램은 눈을 따로 연다. 판독기와 전술에는 손대지 않았다"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "round": "R002",
+ "project": "premium-discount",
+ "axis": "judge",
+ "weakness": "같은 사이트의 쪽처럼 함께 움직이는 과제를 따로 세어, 이득이 없는 비교의 25%를 이득이라고 한다. 흔들림이 큰 조각을 나빠졌다고 한다",
+ "claim": "fix",
+ "nn": {
+  "scenario": "참 이득을 아는 판정의 세계, 31가지 상황 × 200개 세계",
+  "command": "python scripts/run_judge_world.py --seed 20260501",
+  "log": "C:/Users/lp/bench/nn/pd_judge_R002.log",
+  "models": [],
+  "stages": {
+   "자료 감사": {
+    "passed": 7,
+    "total": 7,
+    "quote": "STAGE 자료 감사: 7 of 7 conditions judged right"
+   },
+   "통계 감사": {
+    "passed": 6,
+    "total": 6,
+    "quote": "STAGE 통계 감사: 6 of 6 conditions judged right"
+   },
+   "이득의 구간": {
+    "passed": 7,
+    "total": 8,
+    "quote": "STAGE 이득의 구간: 7 of 8 conditions judged right"
+   },
+   "조각마다 견주기": {
+    "passed": 3,
+    "total": 4,
+    "quote": "STAGE 조각마다 견주기: 3 of 4 conditions judged right"
+   },
+   "문턱 정하기": {
+    "passed": 2,
+    "total": 2,
+    "quote": "STAGE 문턱 정하기: 2 of 2 conditions judged right"
+   },
+   "처음 깨진 곳": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 처음 깨진 곳: 4 of 4 conditions judged right"
+   }
+  }
+ },
+ "nn_after": {
+  "scenario": "참 이득을 아는 판정의 세계, 31가지 상황 × 200개 세계",
+  "command": "python scripts/run_judge_world.py --seed 20260501",
+  "log": "C:/Users/lp/bench/nn/pd_judge_R002_after.log",
+  "models": [],
+  "stages": {
+   "자료 감사": {
+    "passed": 7,
+    "total": 7,
+    "quote": "STAGE 자료 감사: 7 of 7 conditions judged right"
+   },
+   "통계 감사": {
+    "passed": 6,
+    "total": 6,
+    "quote": "STAGE 통계 감사: 6 of 6 conditions judged right"
+   },
+   "이득의 구간": {
+    "passed": 8,
+    "total": 8,
+    "quote": "STAGE 이득의 구간: 8 of 8 conditions judged right"
+   },
+   "조각마다 견주기": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 조각마다 견주기: 4 of 4 conditions judged right"
+   },
+   "문턱 정하기": {
+    "passed": 2,
+    "total": 2,
+    "quote": "STAGE 문턱 정하기: 2 of 2 conditions judged right"
+   },
+   "처음 깨진 곳": {
+    "passed": 4,
+    "total": 4,
+    "quote": "STAGE 처음 깨진 곳: 4 of 4 conditions judged right"
+   }
+  }
+ },
+ "change": {
+  "stage": "이득의 구간",
+  "layer": "rule",
+  "base_commit": "5557c47d",
+  "files": [
+   "crates/premium-discount-eval/src/ranking.rs",
+   "crates/premium-discount-eval/src/lib.rs",
+   "crates/premium-discount-eval/src/bin/judge.rs"
+  ],
+  "what": "묶음(group)을 주면 묶음째 다시 뽑는다(paired_group_bootstrap_ci). 조각은 우연이 아니라는 증거가 있을 때만 나빠졌다고 한다(slices_shown_worse, Holm). 안전하다고 보이지 못한 조각은 따로 알린다",
+  "tests": [
+   "ten_pages_of_a_site_are_one_witness",
+   "a_noisy_slice_is_not_accused_and_a_worse_one_is",
+   "pages_of_one_site_do_not_make_a_gain"
+  ]
+ }
+}

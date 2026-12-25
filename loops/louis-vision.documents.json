@@ -1,0 +1,143 @@
+{
+ "axis": "louis-vision.documents",
+ "step": "scenario",
+ "turn": "2026-12-25T02:00:06.709578+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "형식 풀기": [
+    1576,
+    1576
+   ],
+   "정리와 가림": [
+    1,
+    1
+   ],
+   "서식 알기": [
+    1000,
+    1000
+   ],
+   "라벨을 필드로": [
+    2770,
+    2800
+   ],
+   "질의로 찾기": [
+    167,
+    168
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/R005_documents_after.log",
+  "at": "2026-12-25T02:00:06.709578+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-039",
+   "layer": "rule",
+   "stage": "서식 알기",
+   "new_answers": true
+  },
+  {
+   "round": "R002",
+   "decision": "fix",
+   "loop_id": "IL-041",
+   "layer": "rule",
+   "stage": "형식 풀기",
+   "new_answers": true
+  },
+  {
+   "round": "R003",
+   "decision": "fix",
+   "loop_id": "IL-043",
+   "layer": "rule",
+   "stage": "라벨을 필드로",
+   "new_answers": true
+  },
+  {
+   "round": "R004",
+   "decision": "the layer is at its end",
+   "layer": "rule",
+   "stage": "라벨을 필드로",
+   "why": "값의 생김새만으로는 처음 보는 라벨 세 벌에서 필수 필드 360개 중 47, 35, 35개가 끝이다. 나머지는 생김새가 같은 필드가 둘 이상이다"
+  },
+  {
+   "round": "R004",
+   "decision": "fix",
+   "loop_id": "IL-044",
+   "layer": "sds",
+   "stage": "라벨을 필드로",
+   "new_answers": true
+  },
+  {
+   "round": "R005",
+   "decision": "fix",
+   "loop_id": "IL-054",
+   "layer": "rule",
+   "stage": "질의로 찾기",
+   "new_answers": false
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-039",
+   "files": [
+    "apps/louis/src-tauri/src/lib.rs",
+    "apps/louis/src/watcher.rs",
+    "apps/louis/ui/studio.html",
+    "apps/louis/ui/js/studio.js"
+   ]
+  },
+  {
+   "loop_id": "IL-041",
+   "files": [
+    "crates/lv-doc/src/docs/pdf_text.rs",
+    "crates/lv-doc/src/docs/sheet_pdf.rs",
+    "crates/lv-doc/src/docs/mod.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-043",
+   "files": [
+    "crates/lv-domain/src/meaning.rs",
+    "crates/lv-domain/src/fields.rs",
+    "crates/lv-domain/src/formats.rs",
+    "apps/louis/src/labels.rs",
+    "apps/louis/src/watcher.rs",
+    "apps/louis/src-tauri/src/lib.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-044",
+   "files": [
+    "crates/lv-domain/src/meaning.rs",
+    "crates/lv-domain/src/formats.rs",
+    "apps/louis/src/labels.rs",
+    "apps/louis/src/watcher.rs",
+    "apps/louis/src-tauri/src/lib.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-054",
+   "files": [
+    "apps/louis/src/search.rs",
+    "apps/louis/src/lib.rs",
+    "apps/louis/src/labels.rs",
+    "apps/louis/src/watcher.rs",
+    "apps/louis/src-tauri/src/lib.rs",
+    "apps/louis/ui/studio.html",
+    "apps/louis/ui/js/studio.js",
+    "apps/louis/src/eval_nn/nl_search_engine.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R006",
+  "card": "rounds/louis-vision.documents-R006.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}
