@@ -1,0 +1,79 @@
+{
+ "axis": "logis-center.search",
+ "step": "plan",
+ "turn": "2026-12-24T23:35:50.233403+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "어디서 찾기": [
+    103,
+    108
+   ],
+   "질의 나누기": [
+    74,
+    80
+   ],
+   "후보 모으기": [
+    413,
+    436
+   ],
+   "순위 합치기": [
+    123,
+    136
+   ],
+   "건너가기": [
+    413,
+    436
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/search_R002_before.log",
+  "at": "2026-12-25T00:54:57.555694+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-050",
+   "layer": "rule",
+   "stage": "어디서 찾기",
+   "new_answers": false
+  },
+  {
+   "round": "R002",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "질문 벡터에서 언어의 몫을 덜고 순위 합치기에 썼으나 136문항에서 맨 앞 정답이 123 → 122였다(다른 언어로 물은 127문항은 114 → 113). 이 세계의 질문은 거의 모두 이름, 번호, 유형을 말해 낱말과 연결이 순위를 정한다. 코드는 되돌렸다"
+  }
+ ],
+ "recheck": [
+  {
+   "because": "IL-055 in premium-discount.meaning",
+   "since": "2026-12-25T02:12:45.541650+00:00"
+  },
+  {
+   "because": "IL-057 in logis-center.fields",
+   "since": "2026-12-25T05:14:20.573383+00:00"
+  }
+ ],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-050",
+   "files": [
+    "apps/core/src/query.rs",
+    "crates/logis-pug/src/utils/ai_utils.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R002",
+  "card": "rounds/logis-center.search-R002.json",
+  "layer": "rule",
+  "tries": 1,
+  "sharpened": 0
+ },
+ "broken": [
+  "어디서 찾기",
+  "5 of 108 checks fail"
+ ]
+}

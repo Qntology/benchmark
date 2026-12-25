@@ -2,6 +2,39 @@
 
 모든 실행은 Windows host에서 한다.
 
+## 재귀 개선 루프 (먼저 볼 것: `CLAUDE.md`)
+
+```powershell
+python scripts\loop.py next                 # 지금 할 일. 하네스가 먼저, 그다음 차례인 프로젝트
+python scripts\loop.py show logis-center.pages
+python scripts\loop.py health               # 하네스가 보는 범위와 안 보이는 곳
+python scripts\loop.py test                 # 하네스 자신의 시험을 네 묶음으로 나란히
+python scripts\run_judge_world.py           # premium-discount의 판정하는 자를 참 이득을 아는 세계로 시험
+```
+
+- `check_round.py` — 바퀴 카드 한 장을 단계별로 확인한다. `loop.py`가 안에서 쓴다.
+- `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부한다.
+- `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 숫자를 손으로 옮기지 않는다.
+
+앱의 기록을 세계의 정답으로 세는 프로그램. 모두 `STAGE 단계: 맞은 수 of 전체`를 낸다. 그 아래에 `FAILS 단계: 이름 | 이름`이 있으면 하네스는 전에 맞던 것이 틀렸는지 이름으로 견주고, `EACH 단계: 맞은 수/전체 …`가 있으면 세계마다 짝지어 견준다(스스로 걷는 앱은 검사 수가 달라진다):
+
+| 프로그램 | 세는 것 |
+|---|---|
+| `count_shop_pages.py` | `logis-center` 상세 화면과 섞인 화면: 언어, 유형, 행, 틀, 쌍, 필드, 저장된 값. `--lost 단계`로 잃은 것을 본다 |
+| `count_lists.py` | `logis-center` 목록 96장: 행마다 기록 하나, 열마다 제 필드 |
+| `unsaid_pages.py` | 같은 합성 화면을 상자가 저를 밝히지 않게 다시 쓴다: nav · footer · main 이 모두 div 이고 이름은 기계가 지은 것. 정답은 원래 화면에서 온다 |
+| `count_lines.py` | 화면에 그려진 글이 한 줄에 온전히 남는가 |
+| `count_labels.py` | 라벨을 필드에 배정하는 방법들(`premium-discount`의 `place_labels`) |
+| `count_documents.py` | 업무 문서 200건에서 읽은 글과 라벨 |
+| `count_fields.py` | `louis-vision`이 라벨을 바꾼 문서에서 채운 필드 |
+| `run_meaning_world.py` | `premium-discount` 앱의 12개 언어 보관함: 거르기, 뜻 벡터, 저장하고 보내기, 찾기. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버가 돌아오며, 다른 사람도 그 서버에서 찾는다 |
+| `run_vote_world.py` | 석 달 동안의 표를 `premium-discount`의 서버에 누르고 앱으로 평결을 읽는다. 모든 사람을 아는 판정자가 뚜렷하다고 보는 것만 견준다 |
+| `pd_server.mjs` | `premium-discount`의 서버(www, cron, D1)를 이 PC 안에서 돌린다. 벡터 저장소, 요청 제한, 욕설을 묻는 바깥 서비스만 흉내 낸다. 파이썬에서는 `benchloop/pd_server.py`로 쓴다 |
+| `run_passages.py` | Belebele를 `premium-discount` 앱이 직접 답한다: 12개 언어의 문단이 한 보관함에. 나눔은 `explore`, `confirm`, `held-out` |
+| `run_play_world.py` | `louis-vision`의 놀이꾼을 앱의 명령(`world_new`, `game_play`)으로 놀게 하고, 본 것과 오른 단을 센다 |
+| `count_search.py` | `logis-center` 검색: 무엇을 묻는지 안 질문, 화면에 오른 답, 첫 답 |
+- `run_improvement_loop.py` — 판정용 과제로 한 번 판정하고 원장에 적는다. 카드와 `premium-discount`의 `judge`가 모두 있어야 한다.
+
 ## Mind2Web 2 dev 환경
 
 ```powershell

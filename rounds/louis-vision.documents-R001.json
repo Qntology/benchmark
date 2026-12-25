@@ -1,0 +1,107 @@
+{
+ "round": "R001",
+ "project": "louis-vision",
+ "axis": "documents",
+ "weakness": "라벨이 사전에 있는 말이면 다 맞고, 새 말이면 거의 다 틀린다. 그리고 앱은 문서 읽기를 시작하지 않는다",
+ "nn": {
+  "scenario": "회사 4곳의 업무 문서 200건과 질의 168건, 라벨을 새 말로 바꾼 같은 세계",
+  "command": "nn_docs_eval extract/search; python C:/Users/lp/bench/nn/lv_docs.py make, count",
+  "log": "C:/Users/lp/bench/nn/lv_docs_both.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/bench/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "형식 풀기": {
+    "passed": 200,
+    "total": 200,
+    "quote": "STAGE parse: 200 of 200 documents read"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   },
+   "서식 알기": {
+    "passed": 200,
+    "total": 200,
+    "quote": "STAGE kind: 200 of 200 documents got the right pack"
+   },
+   "라벨을 필드로": {
+    "passed": 28,
+    "total": 360,
+    "quote": "STAGE required with new labels: 28 of 360 required fields right"
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE search: 167 of 168 questions found their document first"
+   }
+  }
+ },
+ "claim": "fix",
+ "change": {
+  "stage": "서식 알기",
+  "layer": "rule",
+  "base_commit": "e20ac801431a3084c5ceb55e6bd223318a699337",
+  "files": [
+   "apps/louis/src-tauri/src/lib.rs",
+   "apps/louis/src/watcher.rs",
+   "apps/louis/ui/studio.html",
+   "apps/louis/ui/js/studio.js"
+  ],
+  "what": "앱에 문서 열기를 만들었다. 고른 파일을 새 명령 docs_open이 StagedLouisPipeline::ingest_document에 넘기고(읽기, 숨은 글 거르기, 서식 알기, 라벨을 필드로), 화면이 서식과 필드와 이어진 문서를 보여 준다. 주민등록번호 같은 번호는 화면으로 내보내기 전에 가린다",
+  "tests": [
+   "a_document_opened_in_the_app_comes_back_with_its_fields",
+   "a_government_id_does_not_reach_the_screen"
+  ]
+ },
+ "nn_after": {
+  "scenario": "회사 4곳의 업무 문서 200건과 질의 168건, 라벨을 새 말로 바꾼 같은 세계",
+  "command": "bash C:/Users/lp/bench/nn/run_lv_docs.sh (scripts/run_offline.py, 네트워크 없음)",
+  "log": "C:/Users/lp/bench/nn/R001_documents_after.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/bench/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "형식 풀기": {
+    "passed": 200,
+    "total": 200,
+    "quote": "STAGE parse: 200 of 200 documents read"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   },
+   "서식 알기": {
+    "passed": 200,
+    "total": 200,
+    "quote": "STAGE kind: 200 of 200 documents got the right pack"
+   },
+   "라벨을 필드로": {
+    "passed": 28,
+    "total": 360,
+    "quote": "STAGE required with new labels: 28 of 360 required fields right"
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE search: 167 of 168 questions found their document first"
+   }
+  }
+ }
+}

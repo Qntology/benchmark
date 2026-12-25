@@ -1,0 +1,117 @@
+{
+ "axis": "logis-center.fields",
+ "step": "scenario",
+ "turn": "2026-12-25T05:14:20.573383+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "파일 읽기": [
+    1576,
+    1576
+   ],
+   "틀 벗기기": [
+    1035,
+    1035
+   ],
+   "쌍 만들기": [
+    512,
+    520
+   ],
+   "필드에 배정": [
+    1184,
+    1198
+   ],
+   "모델로 채우기": [
+    882,
+    903
+   ],
+   "저장과 색인": [
+    2248,
+    2258
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/R003_fields_after.log",
+  "at": "2026-12-25T05:14:20.573383+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-040",
+   "layer": "rule",
+   "stage": "쌍 만들기",
+   "new_answers": false
+  },
+  {
+   "round": "R002",
+   "decision": "fix",
+   "loop_id": "IL-049",
+   "layer": "rule",
+   "stage": "필드에 배정",
+   "new_answers": false
+  },
+  {
+   "round": "R003",
+   "decision": "fix",
+   "loop_id": "IL-057",
+   "layer": "rule",
+   "stage": "필드에 배정",
+   "new_answers": false
+  }
+ ],
+ "recheck": [
+  {
+   "because": "IL-054 in louis-vision.documents",
+   "since": "2026-12-25T02:00:06.709578+00:00"
+  },
+  {
+   "because": "IL-058 in logis-center.pages",
+   "since": "2026-12-25T05:14:29.387598+00:00"
+  }
+ ],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-040",
+   "files": [
+    "crates/logis-pug/src/utils/ai_utils.rs",
+    "crates/logis-pug/src/utils/parsing.rs",
+    "crates/logis-pug/src/utils/main_content.rs",
+    "apps/core/src/scheduler.rs",
+    "apps/core/src/parsers/mod.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-049",
+   "files": [
+    "apps/core/src/scheduler/label_table.rs",
+    "apps/core/src/scheduler.rs",
+    "crates/logis-pug/src/utils/link_kind.rs",
+    "crates/logis-pug/src/utils/value_fit.rs",
+    "crates/logis-pug/src/utils/ai_utils.rs",
+    "crates/logis-schema/src/canonical.rs"
+   ]
+  },
+  {
+   "loop_id": "IL-057",
+   "files": [
+    "crates/logis-bias/src/bias_schema.rs",
+    "crates/logis-bias/src/bias.json",
+    "crates/logis-bias/src/full_bias.json",
+    "crates/logis-schema/src/canonical.rs",
+    "crates/logis-pug/src/utils/value_fit.rs",
+    "crates/logis-pug/src/utils/ai_utils.rs",
+    "apps/core/src/scheduler.rs",
+    "apps/core/src/store.rs",
+    "apps/core/src/scheduler/label_table.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R004",
+  "card": "rounds/logis-center.fields-R004.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

@@ -1,0 +1,95 @@
+"""The log a card points to: what the app wrote while it ran, and what the counters made of it.
+
+A run of an app writes megabytes. The card needs the lines that prove who answered (the header of the run, the models,
+the app's own words at every stage) and the counts. Both are taken here, by one program, from the runs themselves, so
+nothing is copied by hand.
+"""
+from __future__ import annotations
+
+import re
+import shlex
+import subprocess
+import sys
+from collections.abc import Iterable, Mapping, Sequence
+from pathlib import Path
+from typing import Any
+
+from .scenario_run import HEADER
+
+MODELS = ("Loading google/embeddinggemma", "Model loaded successfully", "loaded on", "embedder=", "[NN-EXTRACT]", '"ready": true', "[PLAY EYES]")
+REFUSED = "unknown command "  # an app that has no such ability says so; that line is evidence too
+LONGEST = 300
+STAGE = re.compile(r"^STAGE (.+?): (\d+) of (\d+)\b.*$", re.MULTILINE)
+EACH = re.compile(r"\nEACH .+?: ((?:\d+/\d+ ?)+)$", re.MULTILINE)  # right behind its stage: what every world gave
+FAILS = re.compile(r"\nFAILS .+?: (.*)$", re.MULTILINE)  # and which checks failed, by name
+TEST = re.compile(r"^(test \S+ \.\.\. |test result: |running \d+ tests?)")
+
+
+def fails(stage: str, names: Iterable[str]) -> str:
+    """The line for the counters to print behind a stage: every check that failed, by its name. A sum can rise while checks that
+    were right are lost; names cannot hide that."""
+    return f"FAILS {stage}: " + (" | ".join(" ".join(name.replace("|", "/").split()) for name in names) or "none")
+
+
+def traces(flow: Iterable[Mapping[str, Any]]) -> list[str]:
+    """What the app itself writes when it decides a stage, from the profile."""
+    return [trace for stage in flow for trace in stage.get("trace") or []]
+
+
+def proof(run: Path, wanted: Sequence[str]) -> list[str]:
+    """The header of a run and the first line with every trace, in the order they were written."""
+    out, left = [], [*MODELS, REFUSED, *wanted]
+    with run.open(encoding="utf-8", errors="replace") as lines:
+        for number, line in enumerate(lines):
+            line = line.rstrip()
+            if number == 0:
+                out.append(line[:LONGEST] if line.startswith(HEADER) else f"{run.name} was not started with scripts/run_offline.py")
+            if found := [trace for trace in left if trace in line]:
+                left = [trace for trace in left if trace not in found]
+                out.append(line[:LONGEST])
+    return out + [f"no line in {run.name}: {trace}" for trace in left if trace in wanted]
+
+
+def results(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """What the counters say about every stage, in the form of a card: the numbers together with the line they stand in."""
+    names = {stage["stage"] for stage in flow}
+    parts: dict[str, list[dict[str, Any]]] = {}
+    for found in STAGE.finditer(text):
+        if found.group(1) in names and int(found.group(3)):
+            each = EACH.match(text, found.end())
+            failed = FAILS.match(text, (each or found).end())
+            parts.setdefault(found.group(1), []).append({"passed": int(found.group(2)), "total": int(found.group(3)), "quote": found.group(0),
+                                                         **({"each": each.group(1).strip()} if each else {}),
+                                                         **({"fails": [] if failed.group(1) == "none" else failed.group(1).split(" | ")} if failed else {})})
+    return {name: rows[0] if len(rows) == 1 else {"parts": rows} for name, rows in parts.items()}
+
+
+def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Mapping[str, Any]]) -> list[str]:
+    """Writes the results into ``nn`` or ``nn_after`` of a card and names the stages that still need a word why they were not measured."""
+    part = card.setdefault(run, {})
+    said = {name: result for name, result in (part.get("stages") or {}).items() if result.get("not_measured")}
+    part["log"], part["stages"] = log, {}
+    for stage in flow:
+        name = stage["stage"]
+        found = results(text, [stage]).get(name) or said.get(name) or (card.get("nn", {}).get("stages") or {}).get(name)
+        if found and (run == "nn" or "not_measured" in found or name in results(text, [stage])):
+            part["stages"][name] = found
+    return [stage["stage"] for stage in flow if stage["stage"] not in part["stages"]]
+
+
+def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = ()) -> list[str]:
+    """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept."""
+    failed, text = [], []
+    for run in runs:
+        text += [f"## {run.as_posix()}", *proof(run, wanted)]
+    for command in counts:
+        parts = shlex.split(command)
+        done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False)
+        text += [f"$ {command}", done.stdout.rstrip()]
+        if done.returncode:
+            failed.append(command)
+            text.append(done.stderr.rstrip()[-2000:])
+    for log in tests:
+        text += [f"## {log.as_posix()}", *(line for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if TEST.match(line))]
+    out.write_text("\n".join(text) + "\n", encoding="utf-8")
+    return failed

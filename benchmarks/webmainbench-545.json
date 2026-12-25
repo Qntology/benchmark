@@ -1,0 +1,20 @@
+{
+ "axis": "logis-center.pages",
+ "data": "webmainbench-545",
+ "probe": "webmainbench-545-detail",
+ "official": {
+  "name": "WebMainBench detail score",
+  "score": 0.8256,
+  "who": "mineru-html",
+  "cases": 545,
+  "checked": "2026-12-24",
+  "url": "https://github.com/opendatalab/WebMainBench",
+  "submit": "GitHub PR, ask the user first"
+ },
+ "cases": {
+  "development": "the same sites as in webmainbench development",
+  "held_out": "the same sites as in webmainbench held-out"
+ },
+ "resting": "본문 고르기가 오른 뒤에 표, 코드, 수식 변환을 더해 시작한다",
+ "moves_together": "site of the page"
+}

@@ -1,0 +1,113 @@
+{
+ "round": "R001",
+ "project": "premium-discount",
+ "axis": "judge",
+ "weakness": "판정 함수의 시험은 모두 통과하지만 어느 프로그램도 부르지 않는다. 이 하네스는 자기 계산을 따로 쓴다",
+ "nn": {
+  "scenario": "판정 함수마다의 반례 시험",
+  "command": "cargo test -p premium-discount-eval",
+  "log": "C:/Users/lp/bench/nn/pd_judge_R001.log",
+  "models": [],
+  "stages": {
+   "자료 감사": {
+    "tests": [
+     "a_corpus_that_quotes_its_answers_is_unverifiable_and_a_relational_one_is_usable",
+     "degenerate_answers_duplicates_and_shared_seeds_are_reasons",
+     "cnn44_team_audit_v2_rejects_whisper_clique_and_fold_leaks",
+     "cnn44_small_quarantined_clique_does_not_hide_behind_global_ess",
+     "team_corpus_audit_rejects_monopoly_duplication_and_mode_mixing",
+     "visual_fold_atomic_catches_augmented_scene_option_variant_and_contaminated_baseline"
+    ]
+   },
+   "통계 감사": {
+    "tests": [
+     "a_clean_stream_of_all_four_dialects_passes",
+     "each_invariant_catches_its_counterexample",
+     "a_fast_control_track_shrinks_within_its_own_floor"
+    ]
+   },
+   "이득의 구간": {
+    "tests": [
+     "bca_bootstrap_and_sign_flip_permutation_gate_e1",
+     "bootstrap_is_bit_deterministic_and_expansion_checks_polarity"
+    ]
+   },
+   "조각마다 견주기": {
+    "tests": [
+     "polarity_split_e3_catches_a_worse_cer_and_a_hidden_minority_slice"
+    ]
+   },
+   "문턱 정하기": {
+    "tests": [
+     "thresholds_and_ece_behave"
+    ]
+   },
+   "처음 깨진 곳": {
+    "tests": [
+     "trajectories_count_in_order_progress_detours_and_faults"
+    ]
+   }
+  }
+ },
+ "claim": "fix",
+ "change": {
+  "stage": "자료 감사",
+  "layer": "rule",
+  "files": [
+   "crates/premium-discount-eval/src/bin/judge.rs"
+  ],
+  "base_commit": "5557c47d",
+  "what": "판정 함수 여섯을 한 명령(judge)으로 연다. 한 줄에 JSON 질문 하나, 한 줄에 답 하나. 이 하네스의 판정 스크립트가 같은 명령에 물어 자기 계산과 대조한다",
+  "tests": [
+   "a_gain_needs_every_slice",
+   "questions_that_cannot_be_answered_say_so",
+   "every_question_reaches_its_function"
+  ]
+ },
+ "nn_after": {
+  "scenario": "판정 함수마다의 반례 시험",
+  "command": "cargo test -p premium-discount-eval",
+  "log": "C:/Users/lp/bench/nn/pd_judge_R001_after.log",
+  "models": [],
+  "stages": {
+   "자료 감사": {
+    "tests": [
+     "a_corpus_that_quotes_its_answers_is_unverifiable_and_a_relational_one_is_usable",
+     "degenerate_answers_duplicates_and_shared_seeds_are_reasons",
+     "cnn44_team_audit_v2_rejects_whisper_clique_and_fold_leaks",
+     "cnn44_small_quarantined_clique_does_not_hide_behind_global_ess",
+     "team_corpus_audit_rejects_monopoly_duplication_and_mode_mixing",
+     "visual_fold_atomic_catches_augmented_scene_option_variant_and_contaminated_baseline"
+    ]
+   },
+   "통계 감사": {
+    "tests": [
+     "a_clean_stream_of_all_four_dialects_passes",
+     "each_invariant_catches_its_counterexample",
+     "a_fast_control_track_shrinks_within_its_own_floor"
+    ]
+   },
+   "이득의 구간": {
+    "tests": [
+     "bca_bootstrap_and_sign_flip_permutation_gate_e1",
+     "bootstrap_is_bit_deterministic_and_expansion_checks_polarity"
+    ]
+   },
+   "조각마다 견주기": {
+    "tests": [
+     "polarity_split_e3_catches_a_worse_cer_and_a_hidden_minority_slice"
+    ]
+   },
+   "문턱 정하기": {
+    "tests": [
+     "thresholds_and_ece_behave"
+    ]
+   },
+   "처음 깨진 곳": {
+    "tests": [
+     "trajectories_count_in_order_progress_detours_and_faults"
+    ]
+   }
+  }
+ }
+}

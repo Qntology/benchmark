@@ -1,13 +1,30 @@
-# Qntology/benchmark (private)
+# Qntology/benchmark
 
-비공개 벤치마크 루프 엔지니어링 저장소.
-실행 순서: **1) Mind2Web 2 → 2) Online-Mind2Web v2 → 3) OSWorld v2.1 → 4) Minecraft**.
+세 프로젝트 [premium-discount](https://github.com/Qntology/premium-discount), [louis-vision](https://github.com/Qntology/louis-vision),
+[logis-center](https://github.com/Qntology/logis-center)를 재고 고치는 하네스다. 여러 자료가 서로 얽힌 가짜 세계(N:N 시나리오)에서
+앱을 로컬 모델로 돌려 어느 단계가 처음 깨지는지 찾고, 그 프로젝트의 코드를 고치고, 고친 것이 참인지 판정한다.
+공개 벤치마크는 바깥의 증명이다. 평가받는 것은 세 프로젝트의 코드와 그 안의 로컬 모델뿐이다.
+
+```powershell
+python scripts/loop.py next      # 할 일과 그 까닭, 급한 것부터
+python scripts/loop.py health    # 하네스가 재는 단계와 아직 안 보이는 곳
+python scripts/loop.py test      # 하네스 자신의 시험
+```
+
+| 볼 곳 | 내용 |
+| :--- | :--- |
+| [CLAUDE.md](CLAUDE.md) | 목적, 세 겹의 루프, 하네스가 찾은 결함과 고친 결과, 가드레일, 지킬 것 |
+| [scripts/README.md](scripts/README.md) | 시나리오를 돌리고 세는 프로그램 |
+| `projects/`, `loops/`, `rounds/` | 갈래의 정의와 배운 것, 지금 단계, 바퀴마다의 근거 |
+| `ledger/`, `harness/` | 판정과 실행 기록, 하네스가 놓친 일과 그것을 막는 시험 |
+| `benchmarks/` | 공개 벤치마크의 1위와 우리 점수 |
+
+아래는 2026-12-21부터 22일까지의 첫 방향(Mind2Web 2 → Online-Mind2Web v2 → OSWorld v2.1 → Minecraft)과 그 기록이다.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Qntology/benchmark/blob/main/notebooks/05_candle_gpu_backend.ipynb)
 
 Colab 링크를 열면 노트북이 `benchmark`와 `candle-rocm-vulkan`을 자동으로
-clone하고 CUDA/ROCm/Vulkan 백엔드를 빌드·검증한다. 비공개 저장소는 Colab에서
-GitHub 접근 권한이 필요하다.
+clone하고 CUDA/ROCm/Vulkan 백엔드를 빌드·검증한다.
 
 ## 목표 모드 (2026-12-21 사용자 결정)
 

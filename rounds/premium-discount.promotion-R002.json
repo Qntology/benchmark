@@ -1,0 +1,99 @@
+{
+ "round": "R002",
+ "project": "premium-discount",
+ "axis": "promotion",
+ "claim": "gain",
+ "benchmark": "nn:premium-discount.promotion",
+ "data": "vote-world",
+ "why_this_benchmark": "이 갈래에는 공개 벤치마크가 없다. 참값을 세계가 아는 표의 세계에서, 고를 때도 확인할 때도 보지 않은 씨앗으로 판정한다",
+ "weakness": "표를 준 사람의 버릇을 보지 않는다. 뭐든 좋다는 사람의 추천과 뭐든 싫다는 사람의 추천을 똑같이 세어, 누가 표를 주었느냐가 평결을 바꾼다. 모든 사람을 아는 판정자가 뚜렷하다고 보는 평결 가운데 13%를 다르게 말한다",
+ "nn": {
+  "scenario": "석 달 동안 사람 40명이 분위기가 다른 장소 여섯 곳의 평가 120개에 표를 누르는 세계 여섯(씨앗 20260501~20260506, 표 5,423개). 버릇이 저마다 다르고 한 사람이 남보다 훨씬 많이 누른다. 프로젝트의 서버가 cron으로 평결하고, 한 사람은 앱에서 로그인해 누르며, 모든 평결을 앱으로 읽는다. 모든 사람과 장소를 아는 판정자가 뚜렷하다고 보는 것만 견준다",
+  "command": "bash run_votes.sh EXE NAME 20260501 … 20260506 (scripts/run_offline.py … -- scripts/run_vote_world.py run PROGRAM …, 서버는 scripts/pd_server.mjs); scripts/run_vote_world.py count",
+  "models": [],
+  "stages": {
+   "근거의 무게": {
+    "passed": 2351,
+    "total": 2371,
+    "quote": "STAGE 근거의 무게: 2351 of 2371 tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value (votes 720/720, better 1631/1651)"
+   },
+   "평결": {
+    "passed": 254,
+    "total": 277,
+    "quote": "STAGE 평결: 254 of 277 evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, and none got the opposite (tier 153/176, opposite 101/101)"
+   },
+   "배울 자료 고르기": {
+    "not_measured": "어느 앱도 이 함수를 부르지 않는다. 이어야 잴 수 있다"
+   },
+   "쉬는 동안 배우기": {
+    "not_measured": "어느 앱도 시작하지 않는다. 이어야 잴 수 있다"
+   },
+   "승격과 되돌리기": {
+    "not_measured": "쉬는 동안 배우기가 시작되지 않아 올릴 것이 없다"
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/promotion_R001_before.log"
+ },
+ "nn_after": {
+  "scenario": "석 달 동안 사람 40명이 분위기가 다른 장소 여섯 곳의 평가 120개에 표를 누르는 세계 여섯(씨앗 20260501~20260506, 표 5,423개). 버릇이 저마다 다르고 한 사람이 남보다 훨씬 많이 누른다. 프로젝트의 서버가 cron으로 평결하고, 한 사람은 앱에서 로그인해 누르며, 모든 평결을 앱으로 읽는다. 모든 사람과 장소를 아는 판정자가 뚜렷하다고 보는 것만 견준다",
+  "command": "bash run_votes.sh EXE NAME 20260501 … 20260506 (scripts/run_offline.py … -- scripts/run_vote_world.py run PROGRAM …, 서버는 scripts/pd_server.mjs); scripts/run_vote_world.py count",
+  "models": [],
+  "stages": {
+   "근거의 무게": {
+    "passed": 2365,
+    "total": 2371,
+    "quote": "STAGE 근거의 무게: 2365 of 2371 tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value (votes 720/720, better 1645/1651)"
+   },
+   "평결": {
+    "passed": 260,
+    "total": 277,
+    "quote": "STAGE 평결: 260 of 277 evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, and none got the opposite (tier 159/176, opposite 101/101)"
+   },
+   "배울 자료 고르기": {
+    "not_measured": "어느 앱도 이 함수를 부르지 않는다. 이어야 잴 수 있다"
+   },
+   "쉬는 동안 배우기": {
+    "not_measured": "어느 앱도 시작하지 않는다. 이어야 잴 수 있다"
+   },
+   "승격과 되돌리기": {
+    "not_measured": "쉬는 동안 배우기가 시작되지 않아 올릴 것이 없다"
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/promotion_R001_after.log"
+ },
+ "change": {
+  "stage": "근거의 무게",
+  "layer": "sds",
+  "base_commit": "5557c47d0816db7224261bfc672fd00ebbe269b9",
+  "files": [
+   "crates/premium-discount-verdict/src/lib.rs",
+   "workers/cron/src/verdicts.rs",
+   "workers/cron/src/verdict.rs"
+  ],
+  "what": "사람마다의 기준선을 둔다(pd-verdict/4). 같은 평가에 표를 준 다른 사람들보다 얼마나 더 칭찬하는지를 그 사람의 버릇으로 보고, 표에서 덜어 낸다. 늘 같은 표만 누르는 사람의 표는 덜 무겁게 센다. 몇 번 안 본 사람은 단정하지 않는다. 순위와 등급의 규칙은 그대로다",
+  "tests": [
+   "what_a_person_always_does_says_little_about_a_text",
+   "v1_params_and_every_case_match_the_contract",
+   "params_are_v4"
+  ]
+ },
+ "dev": {
+  "explore": [
+   "C:/Users/lp/bench/nn/score_votes_explore_before.json",
+   "C:/Users/lp/bench/nn/score_votes_explore_after.json"
+  ],
+  "confirm": [
+   "C:/Users/lp/bench/nn/score_votes_confirm_before.json",
+   "C:/Users/lp/bench/nn/score_votes_confirm_after.json"
+  ],
+  "groups": "C:/Users/lp/bench/nn/groups_votes_confirm.json",
+  "tried": 26
+ },
+ "answers": {
+  "program": "C:/Users/lp/bench/keep/pdworkers/workers/cron/build/index_bg.wasm",
+  "sha256": "df0134bf6ef1307a8468316bd44326865433f0ede1a68ff9d42de435bd946442",
+  "ran_without_helper_keys": true,
+  "models": []
+ },
+ "held_out": "처음 보는 씨앗 884401~884412의 세계 열둘. 세계마다 표를 준 사람이 같으므로 한 세계가 한 묶음이다"
+}

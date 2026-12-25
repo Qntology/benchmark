@@ -1,0 +1,208 @@
+{
+ "round": "R003",
+ "project": "louis-vision",
+ "axis": "documents",
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/R003_documents_before.log",
+  "stages": {
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 546,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 546 of 560 needed fields are right and documents have no field they do not show (360 of 360, 186 of 200)"
+     },
+     {
+      "passed": 214,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 214 of 560 needed fields are right and documents have no field they do not show (28 of 360, 186 of 200)"
+     },
+     {
+      "passed": 225,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 225 of 560 needed fields are right and documents have no field they do not show (39 of 360, 186 of 200)"
+     },
+     {
+      "passed": 216,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 216 of 560 needed fields are right and documents have no field they do not show (30 of 360, 186 of 200)"
+     },
+     {
+      "passed": 214,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 214 of 560 needed fields are right and documents have no field they do not show (28 of 360, 186 of 200)"
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "형식 풀기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 서류의 쌍: 1576 of 1576 texts arrive with their own label"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE search: 167 of 168 questions found their document first"
+   }
+  },
+  "scenario": "회사 4곳의 업무 문서 200건을 다섯 벌로: 제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌(필드 67개, 한 영 일 독). 필수 필드 360개가 맞고, 문서에 없는 필드에 아무 값도 넣지 않는가 + 글 1,576개 읽기 + 질의 168건",
+  "command": "scripts/run_offline.py … nn_docs_eval extract | search; scripts/count_fields.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ]
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/R003_documents_after.log",
+  "stages": {
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)"
+     },
+     {
+      "passed": 337,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 337 of 560 needed fields are right and documents have no field they do not show (137 of 360, 200 of 200)"
+     },
+     {
+      "passed": 247,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 247 of 560 needed fields are right and documents have no field they do not show (47 of 360, 200 of 200)"
+     },
+     {
+      "passed": 235,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 235 of 560 needed fields are right and documents have no field they do not show (35 of 360, 200 of 200)"
+     },
+     {
+      "passed": 235,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 235 of 560 needed fields are right and documents have no field they do not show (35 of 360, 200 of 200)"
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "형식 풀기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 서류의 쌍: 1576 of 1576 texts arrive with their own label"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE search: 167 of 168 questions found their document first"
+   }
+  },
+  "scenario": "회사 4곳의 업무 문서 200건을 다섯 벌로: 제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌(필드 67개, 한 영 일 독). 필수 필드 360개가 맞고, 문서에 없는 필드에 아무 값도 넣지 않는가 + 글 1,576개 읽기 + 질의 168건",
+  "command": "scripts/run_offline.py … nn_docs_eval extract | search; scripts/count_fields.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ]
+ },
+ "claim": "fix",
+ "weakness": "사전에 없는 라벨은 모두 버린다. 라벨을 새 말로 바꾸면 필수 필드 360개 중 28~39개만 남는다. XML 선언의 version, encoding, lang을 문서의 필드로 내보낸다(200건 중 14건)",
+ "change": {
+  "stage": "라벨을 필드로",
+  "layer": "rule",
+  "base_commit": "e20ac801431a3084c5ceb55e6bd223318a699337",
+  "files": [
+   "crates/lv-domain/src/meaning.rs",
+   "crates/lv-domain/src/fields.rs",
+   "crates/lv-domain/src/formats.rs",
+   "apps/louis/src/labels.rs",
+   "apps/louis/src/watcher.rs",
+   "apps/louis/src-tauri/src/lib.rs"
+  ],
+  "what": "값의 생김새(금액, 수, 날짜, 기간, 달, 번호, 이름)로 필드를 가리고, 빈 필드 하나와 남은 라벨 하나가 서로에게만 맞으면 라벨을 몰라도 넣는다. 처음 보는 말로 된 머리글 줄도 표로 읽는다. 형식의 말(XML 선언과 태그의 속성)은 값이 아니다. 모델 없이 늘 쓴다",
+  "tests": [
+   "what_can_only_be_one_field_needs_no_meaning",
+   "a_value_goes_only_where_it_can",
+   "the_words_of_the_format_are_no_facts",
+   "nothing_is_open_when_the_lexicon_knows_all_and_wrong_vectors_do_nothing",
+   "without_a_model_the_lexicon_answers_alone"
+  ]
+ }
+}

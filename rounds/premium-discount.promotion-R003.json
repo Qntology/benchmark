@@ -1,0 +1,34 @@
+{
+ "round": "R003",
+ "project": "premium-discount",
+ "axis": "promotion",
+ "claim": "fix",
+ "weakness": "배운 것을 올리고 되돌리는 고리를 어느 앱도 시작하지 않는다. 배울 자료를 고르는 문, 쉬는 때를 아는 일정, 승격과 되돌리기가 모두 시험에만 있다",
+ "nn": {
+  "scenario": "석 달 동안 사람 40명이 분위기가 다른 장소 여섯 곳의 평가 120개에 표를 누르는 세계 여섯(씨앗 20260501~20260506, 표 5,423개). 버릇이 저마다 다르고 한 사람이 남보다 훨씬 많이 누른다. 프로젝트의 서버가 cron으로 평결하고, 한 사람은 앱에서 로그인해 누르며, 모든 평결을 앱으로 읽는다. 모든 사람과 장소를 아는 판정자가 뚜렷하다고 보는 것만 견준다",
+  "command": "bash run_votes.sh EXE NAME 20260501 … 20260506 (scripts/run_offline.py … -- scripts/run_vote_world.py run PROGRAM …, 서버는 scripts/pd_server.mjs); scripts/run_vote_world.py count",
+  "models": [],
+  "stages": {
+   "근거의 무게": {
+    "passed": 2365,
+    "total": 2371,
+    "quote": "STAGE 근거의 무게: 2365 of 2371 tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value (votes 720/720, better 1645/1651)"
+   },
+   "평결": {
+    "passed": 260,
+    "total": 277,
+    "quote": "STAGE 평결: 260 of 277 evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, and none got the opposite (tier 159/176, opposite 101/101)"
+   },
+   "배울 자료 고르기": {
+    "not_measured": "어느 앱도 이 함수를 부르지 않는다. 이어야 잴 수 있다"
+   },
+   "쉬는 동안 배우기": {
+    "not_measured": "어느 앱도 시작하지 않는다. 이어야 잴 수 있다"
+   },
+   "승격과 되돌리기": {
+    "not_measured": "쉬는 동안 배우기가 시작되지 않아 올릴 것이 없다"
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/promotion_R003_before.log"
+ }
+}

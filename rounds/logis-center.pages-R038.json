@@ -1,0 +1,226 @@
+{
+ "round": "R038",
+ "project": "logis-center",
+ "axis": "pages",
+ "claim": "fix",
+ "weakness": "쪽의 언어를 잘못 안다(150장 중 24장). 다른 문자가 두 글자만 있어도 그 나라 말로 보기 때문이고, 그러면 유형과 라벨을 견주는 사전이 통째로 틀린다. 유형은 글의 분위기로 골라 이벤트 화면의 절반을 상품, 쿠폰, 주문, 배송으로 본다",
+ "nn": {
+  "scenario": "합성 쇼핑몰 16곳의 목록 96장(12개 언어, 여섯 가지 화면 모양, 여섯 가지 자료)을 열까지 + 상세 32장과 섞인 22장을 저장까지: 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 저장된 기록이 다 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "언어 알기": {
+    "parts": [
+     {
+      "passed": 86,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 86 of 96 lists were read in their own language"
+     },
+     {
+      "passed": 21,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 21 of 32 pages were read in their own language"
+     },
+     {
+      "passed": 19,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 19 of 22 pages were read in their own language"
+     }
+    ]
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 34,
+      "total": 36,
+      "quote": "STAGE 유형 정하기: 34 of 36 lists were judged to be of the right kind"
+     },
+     {
+      "passed": 27,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 27 of 32 pages got the right kind"
+     },
+     {
+      "passed": 20,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 20 of 22 pages got the right kind"
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail"
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1113,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1113 of 1120 records stand in a row of their own and lists have no other rows"
+     },
+     {
+      "passed": 222,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 222 of 229 records of the lists were read as rows of their own and lists have no other rows"
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R038_pages_before.log"
+ },
+ "nn_after": {
+  "scenario": "합성 쇼핑몰 16곳의 목록 96장(12개 언어, 여섯 가지 화면 모양, 여섯 가지 자료)을 열까지 + 상세 32장과 섞인 22장을 저장까지: 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 저장된 기록이 다 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "언어 알기": {
+    "parts": [
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language"
+     }
+    ]
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 89,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 89 of 90 lists were judged to be of the right kind"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind"
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail"
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows"
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows"
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R038_pages_after.log"
+ },
+ "change": {
+  "stage": "언어 알기",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "crates/logis-bias/src/lang_utils.rs",
+   "apps/core/src/scheduler/page_kind.rs",
+   "apps/core/src/scheduler.rs",
+   "crates/logis-pug/src/utils/link_kind.rs"
+  ],
+  "what": "언어는 글자 수가 아니라 문자의 비율로 정하고(라틴 글자의 5%, 가나는 10%), 태그 이름은 빼고 글만 본다. 감지기가 자신 없으면 라벨 사전의 낱말이 가장 많이 적힌 언어를 따른다. 합성 가게 406장에서 339 → 406, 실제 쪽 112장에서 102 → 109. 유형은 화면에 적힌 라벨이 부정하면 바로잡는다: 유형마다 라벨 하나에 필드 하나씩 짝지어 잘 설명하는 유형만 남기고 그 안에서 글의 점수로 고른다. 필드가 똑같은 쿠폰과 이벤트는 주소에 적힌 이름이 가린다. 한 기록이 두 줄인 표에서는 두 줄의 라벨을 모두 묻는다. 행마다 제 기록으로 가는 목록은 무역 서식인지 묻지 않는다",
+  "tests": [
+   "a_few_foreign_names_do_not_change_the_language",
+   "only_the_words_of_a_page_speak",
+   "the_labels_decide_and_the_text_only_between_what_they_leave",
+   "the_address_tells_two_kinds_with_the_same_fields_apart",
+   "a_table_inside_the_page_does_not_name_the_page",
+   "a_list_of_records_links_every_row_and_a_trade_document_does_not",
+   "labels_and_values_of_any_page_come_as_columns",
+   "an_address_says_what_kind_of_record_it_shows",
+   "the_labels_tell_the_language_of_a_page_without_sentences",
+   "a_record_of_two_lines_gives_the_labels_of_both"
+  ]
+ },
+ "dev": {
+  "unaffected": "벤치마크에 답하는 프로그램(main_html)은 유형 판정을 부르지 않는다"
+ }
+}

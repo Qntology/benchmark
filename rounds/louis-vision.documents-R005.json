@@ -1,0 +1,208 @@
+{
+ "round": "R005",
+ "project": "louis-vision",
+ "axis": "documents",
+ "claim": "fix",
+ "weakness": "연 문서를 말로 찾는 능력이 시험 프로그램에만 있다. 앱에는 찾는 칸도 명령도 없어, 사용자는 연 문서를 번호로도 말로도 찾을 수 없다",
+ "nn": {
+  "scenario": "회사 4곳의 업무 문서 200건을 다섯 벌로: 제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌(필드 67개, 한 영 일 독). 필수 필드 360개가 맞고, 문서에 없는 필드에 아무 값도 넣지 않는가 + 글 1,576개 읽기 + 앱에서 문서 200건을 열고 12개 언어로 168번 물었을 때 맞는 문서가 맨 앞에 오는가",
+  "command": "scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan (앱의 open_document와 find_documents); scripts/count_fields.py; scripts/count_documents.py; 문서 세계의 채점기",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R004_documents_after.log",
+  "stages": {
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)"
+     },
+     {
+      "passed": 556,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)"
+     },
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)"
+     },
+     {
+      "passed": 550,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)"
+     },
+     {
+      "passed": 544,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)"
+     }
+    ]
+   },
+   "형식 풀기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 서류의 쌍: 1576 of 1576 texts arrive with their own label"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "not_measured": "어느 앱도 이 단계를 부르지 않았다. 앱의 명령이 없어 물을 수 없다. 시험 프로그램이 같은 계산으로 낸 답은 168문항 중 167이었다"
+   }
+  }
+ },
+ "change": {
+  "stage": "질의로 찾기",
+  "layer": "rule",
+  "base_commit": "e20ac801431a3084c5ceb55e6bd223318a699337",
+  "files": [
+   "apps/louis/src/search.rs",
+   "apps/louis/src/lib.rs",
+   "apps/louis/src/labels.rs",
+   "apps/louis/src/watcher.rs",
+   "apps/louis/src-tauri/src/lib.rs",
+   "apps/louis/ui/studio.html",
+   "apps/louis/ui/js/studio.js",
+   "apps/louis/src/eval_nn/nl_search_engine.rs"
+  ],
+  "what": "찾는 코드를 시험 프로그램에서 라이브러리(search.rs)로 옮기고 앱과 시험이 함께 쓴다. 앱에 명령 docs_search와 찾는 칸을 넣었다. 질문이 이름을 댄 문서가 있으면 그것과 번호로 이어진 것만 보여 준다. 라벨을 읽는 모델 하나를 검색도 함께 써서 그래픽 메모리에 두 벌을 올리지 않는다",
+  "tests": [
+   "a_question_in_words_finds_the_opened_documents"
+  ],
+  "why_not_first_broken": "라벨을 필드로에 남은 30건은 뜻으로도 안 갈리는 짝(독일어의 Versicherungssumme과 Auszahlungsbetrag)이라 이 층에서 더 할 것이 없다. 질의로 찾기는 앱이 아예 부르지 못했다"
+ },
+ "dev": {
+  "unaffected": "이 갈래에는 공개 벤치마크가 없다"
+ },
+ "nn_after": {
+  "scenario": "회사 4곳의 업무 문서 200건을 다섯 벌로: 제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌(필드 67개, 한 영 일 독). 필수 필드 360개가 맞고, 문서에 없는 필드에 아무 값도 넣지 않는가 + 글 1,576개 읽기 + 앱에서 문서 200건을 열고 12개 언어로 168번 물었을 때 맞는 문서가 맨 앞에 오는가",
+  "command": "scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan (앱의 open_document와 find_documents); scripts/count_fields.py; scripts/count_documents.py; 문서 세계의 채점기",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind"
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)"
+     },
+     {
+      "passed": 556,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)"
+     },
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)"
+     },
+     {
+      "passed": 550,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)"
+     },
+     {
+      "passed": 544,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)"
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE search: 167 of 168 questions found their document first"
+   },
+   "형식 풀기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 서류의 쌍: 1576 of 1576 texts arrive with their own label"
+   },
+   "정리와 가림": {
+    "tests": [
+     "nn_04_security_d10_reverse_cdr_and_covert"
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R005_documents_after.log"
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "project": "logis-center",
+ "is": "잇는 손. 어수선한 쪽과 서류를 구조로 바꾸고, 번호로 이어서, 사람의 말로 찾게 한다",
+ "never": [
+  "그림을 보는 모델과 문서 형식 푸는 코드를 따로 만들지 않는다. louis-vision의 것을 쓴다",
+  "통계, 배정, 판정 규칙을 따로 만들지 않는다. premium-discount의 것을 쓴다",
+  "HTML을 한 번에 분류하지 않는다. 일곱 층을 차례로 지난다",
+  "지갑 문구 보호 같은 보안 장치를 점수 때문에 약하게 하지 않는다"
+ ],
+ "repo": "C:/Users/lp/bench/wt/logis-center",
+ "side_code": [
+  "apps/bench-adapter/",
+  "crates/logis-llm/src/bin/",
+  "SyntheticData/"
+ ],
+ "models": [
+  {
+   "name": "EmbeddingGemma 2",
+   "original": "google/embeddinggemma-2",
+   "commit": "f9972ac",
+   "runs_as": "CPU Q8_0, GPU 피라미드(빠른 인코더)",
+   "since": "2026-12-03"
+  },
+  {
+   "name": "Qwen3-0.6B",
+   "original": "Qwen/Qwen3-0.6B",
+   "commit": "c1899de",
+   "runs_as": "Q8_0 하나. 어휘는 문서 언어 + 영어"
+  },
+  {
+   "name": "Qwen3.5-2B",
+   "original": "Qwen/Qwen3.5-2B",
+   "commit": "15852e8",
+   "runs_as": "글과 그림. Q8_0, 그래픽 메모리가 모자라면 Q4_K_M 피라미드"
+  },
+  {
+   "name": "Qwen3.5-4B",
+   "original": "Qwen/Qwen3.5-4B",
+   "commit": "851bf6e",
+   "runs_as": "언어 엔진. Q4_K_M 피라미드 또는 Q8_0, 전체 언어판과 12개 언어판"
+  }
+ ],
+ "axes": {
+  "pages": {
+   "name": "쪽을 구조로",
+   "ability": "메뉴와 광고가 섞인 쪽에서 본체를 찾아 유형, 목록과 상세, 행을 정한다",
+   "only_here": "웹의 관리자 화면을 사람이 정한 규칙 없이 구조로 바꾸는 앞단이다",
+   "flow": [
+    {
+     "stage": "줄로 바꾸기",
+     "code": "crates/logis-pug/src/utils/parsing.rs::pub fn convert_to_clean_pug",
+     "does": "HTML을 정리해 PUG 줄로 바꾼다"
+    },
+    {
+     "stage": "언어 알기",
+     "code": "crates/logis-bias/src/lang_utils.rs::pub fn detect_document_language",
+     "does": "글의 문자 비율과 낱말로 쪽의 언어를 정한다. 틀리면 유형과 라벨을 견주는 사전이 통째로 틀린다",
+     "trace": [
+      "[DOC LANG]"
+     ]
+    },
+    {
+     "stage": "본문 고르기",
+     "code": "crates/logis-pug/src/utils/main_content.rs::pub fn main_html",
+     "does": "메뉴와 곁글을 빼고 본체가 든 상자를 고른다"
+    },
+    {
+     "stage": "잡음 빼기",
+     "code": "apps/core/src/scheduler.rs::[GLOBAL DROP]",
+     "does": "되풀이되는 단추 글자를 뺀다. 링크나 데이터로 보이는 반복은 지킨다"
+    },
+    {
+     "stage": "유형 정하기",
+     "code": "apps/core/src/scheduler.rs::[PAGE-TYPE CLASSIFICATION]",
+     "does": "주문, 상품, 배송, 리뷰, 쿠폰, 이벤트 가운데 하나로 정한다",
+     "trace": [
+      "Classified Page Type"
+     ]
+    },
+    {
+     "stage": "목록과 상세",
+     "code": "apps/core/src/scheduler/list_census.rs::pub fn layout_evidence",
+     "does": "되풀이되는 행과 라벨-값 쌍을 세어 정한다. 뚜렷하지 않을 때만 임베딩",
+     "trace": [
+      "[STRUCT LAYOUT]"
+     ]
+    },
+    {
+     "stage": "행 나누기",
+     "code": "apps/core/src/scheduler/list_census.rs::pub fn decisive_list",
+     "does": "목록에서 한 건에 해당하는 묶음을 고른다",
+     "trace": [
+      "Target Selector configured as"
+     ]
+    }
+   ],
+   "paths": [
+    "crates/logis-pug/src/utils/",
+    "apps/core/src/scheduler",
+    "crates/logis-bias/"
+   ],
+   "relies_on": [
+    "premium-discount.relative"
+   ],
+   "scenario": {
+    "family": "합성 쇼핑몰의 화면 150장(목록 96, 상세 32, 섞인 22. 12개 언어, 여섯 가지 모양)을 두 벌로: 그린 그대로, 그리고 상자가 저를 밝히지 않는 벌(nav · footer · main 이 모두 div 이고 이름은 기계가 지은 것)",
+    "command": "python scripts/unsaid_pages.py PLAN.jsonl OUT.jsonl --folder PAGES; bash C:/Users/lp/bench/nn/build_and_run6.sh NAME; scripts/count_lists.py; scripts/count_shop_pages.py",
+    "harder": [
+     "메뉴, 관련 글, 광고, 댓글로 둘러싸인 기사 · 게시판 · 상품 쪽을 만들고 본문의 자리를 세계에서 안다 (C:/Users/lp/bench/data/made_pages)",
+     "표 안에 표가 있는 화면",
+     "건마다 소계 줄이나 펼침 줄이 끼는 표"
+    ]
+   },
+   "benchmarks": [
+    "webmainbench",
+    "webmainbench-545"
+   ],
+   "levers": {
+    "rule": "본문 고르기를 앱의 흐름에 잇는다. 목록 판정이 아는 것(되풀이 묶음, 메뉴 영역)을 함께 쓴다",
+    "sds": "같은 쪽 안의 상자들끼리 견준다. 쪽마다 가장 나은 기준을 고르면 0.860이다",
+    "distill": "본문의 자리를 아는 쪽을 직접 만들어 EmbeddingGemma 2 위의 작은 헤드를 배운다",
+    "local-model": "헷갈리는 상자만 Qwen3.5-2B에 묻는다"
+   },
+   "learned": [
+    "IL-036: 상세 화면 안의 상품 표 5행을 본체로 착각해 이벤트 상세 4장을 목록으로 봤다. 되풀이 묶음이 본체의 60%를 넘지 않으면 상세로 본다. 409장 모두 맞음",
+    "WebMainBench 개발용 1,664쪽 0.7654(모델 없음). 손실: 너무 많이 32%, 엉뚱한 자리 26%, 너무 적게 12%, 형식 12%, 둘 다 12%, 빈 답 4%",
+    "상자 하나를 완벽히 고르면 0.885, 안의 틀린 상자까지 빼면 0.916. 한 기준으로는 약 0.79에 머문다",
+    "규칙으로 해 본 것: 기준값 14가지 +0.007 ± 0.006, 상자 기준 9가지 +0.0075 ± 0.0095, 되풀이 묶음 빼기 +0.003 ± 0.002. 모두 이득이라고 할 수 없다",
+    "본문 고르기(main_html, IL-031)는 어느 앱도 부르지 않는다. 0.7654는 이 함수만의 점수다",
+    "모델 실험(프로젝트 점수 아님): 공개 전처리 + qwen4 0.9053. 다시 묻기와 다수결의 이득은 새 쪽에서 사라졌다. 댓글은 정답도 일관되지 않다",
+    "IL-045: 행은 화면의 되풀이 구조가 먼저 정한다. 모델이 적은 제목과 다른 가게에서 기억한 셀렉터는 칸이나 상태 탭을 행으로 골랐고, 표의 머리글은 기록으로 저장되었다. 함수만 불러 재면 170/176이었지만 앱은 585/1,120이었다(지금 1,113). 앱이 스스로 적은 줄로 재야 한다",
+    "IL-048: 라벨을 못 알아보면 뜻을 의심하기 전에 언어와 유형부터 본다. 한글 두 글자만 있어도 한국어로 읽어 사전이 통째로 틀렸다. 언어는 문자의 비율로, 감지기가 자신 없으면 라벨 사전이 정하고(150장 중 126 → 149), 유형은 화면에 적힌 라벨이 바로잡는다(144장 중 143). 남은 하나는 라벨이 거의 없는 카드 목록이다",
+    "본문 고르기의 다음 층(진단, 2026-12-25): 글 덩어리마다 구조 79가지만 보는 작은 순환망을 개발용 앞 절반으로 배워 보면, 뒤 절반의 같은 192쪽에서 규칙 0.721보다 나은 0.769다. 덩어리를 완벽히 고르면 0.952. 뜻 벡터를 더하면 덩어리 F1이 0.842에서 0.853으로 조금 오른다. 보조 모델이 쓴 쪽으로만 배우면 0.655이고, 214장을 369장으로 늘리고 메뉴와 상자를 섞어도 0.650에 머문다. 양이 아니라 닮음의 문제다(놓치는 본문이 많다). 벤치마크 쪽으로 배운 헤드는 진단에만 쓰고 배포하지 않는다",
+    "IL-058: 이름에 기대면 이름이 바뀔 때 조용히 절반을 잃는다. 알려진 낱말(odd, bg1)만 빼던 줄무늬 판단이 기계가 지은 이름에서 기록의 절반을 버렸고, 그 어긋남을 앱이 이미 '관측만' 하고 있었다. 두 줄짜리 기록은 줄이 아니라 기록으로 세야 정확하다. 시험 화면이 실제보다 단순하면 고침이 앱에서 안 듣는 것을 놓친다: 시험은 통과했는데 72건을 계속 잃었다. 모두 div면 머리 · 본체 · 바닥 상자가 라벨과 값의 줄처럼 보인다"
+   ]
+  },
+  "fields": {
+   "name": "값을 필드에",
+   "ability": "쪽과 서류의 값을 형식과 뜻으로 견주어 정해진 필드에 하나씩 넣고, 원문에 없는 값은 버린다",
+   "only_here": "무역 서류 59종과 쇼핑몰 자료를 같은 필드 체계로 모은다",
+   "flow": [
+    {
+     "stage": "파일 읽기",
+     "code": "crates/logis-parsers/src/documents.rs::pub fn extract_document_text",
+     "does": "엑셀, 워드, 한글, PDF의 글을 꺼낸다"
+    },
+    {
+     "stage": "틀 벗기기",
+     "code": "crates/logis-pug/src/utils/main_content.rs::pub fn without_frame",
+     "does": "메뉴, 바닥글, 곁단의 글자가 필드 후보가 되지 않게 뺀다"
+    },
+    {
+     "stage": "쌍 만들기",
+     "code": "crates/logis-pug/src/utils/ai_utils.rs::pub fn collect_record_pairs",
+     "does": "기록을 쓴 모양이 표든 목록이든 라벨과 값을 짝짓는다"
+    },
+    {
+     "stage": "필드에 배정",
+     "code": "apps/core/src/scheduler.rs::[EXCLUSIVE ASSIGN]",
+     "does": "형식 검사와 이중 중심화 뒤 값 하나에 필드 하나를 준다",
+     "trace": [
+      "[LABEL TABLE]",
+      "[HEADER COSINE MAP]",
+      "[EXCLUSIVE ASSIGN]"
+     ]
+    },
+    {
+     "stage": "모델로 채우기",
+     "code": "apps/core/src/scheduler.rs::[FORMAT REJECT]",
+     "does": "남은 칸만 안의 언어 모델에 묻고 형식이 틀린 답을 버린다"
+    },
+    {
+     "stage": "원문과 대조",
+     "code": "crates/logis-pug/src/utils/ai_utils.rs::pub fn synthesis_fact_gate",
+     "does": "원문에 없는 문장을 뺀다"
+    },
+    {
+     "stage": "저장과 색인",
+     "code": "apps/core/src/scheduler/indexing.rs::pub async fn save_item",
+     "does": "값을 정리해 저장하고 찾을 조각을 만든다"
+    }
+   ],
+   "paths": [
+    "crates/logis-parsers/",
+    "crates/logis-pug/src/utils/",
+    "crates/logis-bias/",
+    "crates/logis-llm/",
+    "crates/logis-vision-doc/",
+    "apps/core/src/scheduler",
+    "apps/core/src/model",
+    "apps/core/src/parsers",
+    "apps/core/src/store.rs",
+    "crates/logis-schema/src/canonical.rs"
+   ],
+   "relies_on": [
+    "premium-discount.relative",
+    "louis-vision.documents",
+    "logis-center.pages"
+   ],
+   "scenario": {
+    "family": "합성 쇼핑몰의 상세 화면(17곳, 12개 언어, 여섯 가지 모양)과 louis-vision 세계의 업무 문서 200건",
+    "command": "scripts/run_offline.py … synthetic_eval::run_plan; scripts/count_shop_pages.py; scripts/count_documents.py",
+    "harder": [
+     "숨은 시트, 덧방, 못 읽는 도장이 섞인 서류(SD-NN)",
+     "처음 보는 쇼핑몰의 라벨",
+     "같은 번호의 기록이 있는 두 가게를 번갈아 본다",
+     "목록을 보고 나서 상세를 본다: 한 기록으로 합쳐지고 값이 줄지 않아야 한다"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "표의 머리글과 행으로 후보를 줄인다",
+    "sds": "louis-vision 문서와 같은 배정을 쓴다",
+    "distill": "라벨의 비슷한 말 헤드를 louis-vision과 함께 쓴다",
+    "local-model": "동률인 칸만 Qwen3.5-2B에 묻는다"
+   },
+   "learned": [
+    "저장소 기록(2026-11-09, 옛 임베딩 모델 granite)의 추출 점수: 한국어 0.958, 독일어 0.850, 일본어 0.843, 영어 0.813. 보험증권 4건은 모두 못 찾았다",
+    "모델까지 쓰는 전 구간은 2026-12-24에 처음 로컬 모델로 돌렸다",
+    "IL-040: 라벨과 값의 쌍이 이 갈래의 토대다. 상세 화면의 값 2,805개 중 162개만 짝지어지던 것을 2,723개로 고치자, 저장된 값이 맞는 비율이 22%에서 67%로 올랐다(여덟 언어 32장)",
+    "남은 손실의 절반은 필드에 배정에서 난다(439 → 332). 47개는 편견 관문이 0.01 차이로 정답 필드를 지운 것, 7개는 barcode와 gtin의 동점, 5개는 기록 자신의 번호가 제목이나 코드 자리를 차지한 것이다",
+    "가게가 달라도 주소의 뒷부분이 같으면 두 기록이 하나로 합쳐졌다(이벤트 EV303). 상세 화면 32장 중 6장이 그래서 기록을 남기지 못했다",
+    "모든 단계를 같은 정답 수로 센다(scripts/count_shop_pages.py). 단계마다 분모가 다르면 전후를 견줄 수 없다",
+    "앱은 없는 언어 모델(Qwen3.5-4B)을 스스로 내려받는다. 시나리오는 scripts/run_offline.py로 네트워크 없이 돌린다",
+    "IL-049: 라벨을 하나씩이 아니라 표 전체로 한 번에 배정하면(premium-discount의 place) 목록의 열 633개 중 251 → 624, 저장된 값 452개 중 322 → 442. 주인이 정해진 칸은 다른 필드가 빌리지 못하고, 라벨이 없는 필드는 비운다. 라벨이 정한 값은 작은 모델이 고치지 못한다. 남은 것은 받을 필드가 없는 열이다: 주문의 할인, 리뷰의 상품과 평점, 적립금",
+    "IL-057: 자리가 없는 값은 버려지지 않고 남의 필드로 간다. 새 필드를 만들면 뜻이 가까운 옛 필드의 값을 빼앗을 수 있으니, 합계가 아니라 이름으로 전후를 견주어야 한다(624 → 668로 오르는 동안 맞던 열 7개를 잃었다). 덧붙인 낱말의 무게 0.92는 글자까지 같은 라벨을 비슷한 남의 이름과 비기게 했다. 카드 아래의 항목이 둘뿐이면 두 항목이 라벨과 값 한 쌍으로 보인다"
+   ]
+  },
+  "search": {
+   "name": "잇고 말로 찾기",
+   "ability": "번호, 이름, 상태로 이어진 자료를 12개 언어의 말로 찾고, 한두 번 건너가 답한다",
+   "only_here": "주문, 운송장, 리뷰, 무역 서류가 서로를 가리키는 그물은 이 앱에만 있다",
+   "flow": [
+    {
+     "stage": "어디서 찾기",
+     "code": "apps/core/src/query.rs::pub async fn probe_trade_query",
+     "does": "가게 화면에서 물은 말이 무역 서류를 부르는지 보고, 가게의 기록과 서류 가운데 어디서 찾을지 정한다",
+     "trace": [
+      "[TRADE QUERY PROBE]"
+     ]
+    },
+    {
+     "stage": "질의 나누기",
+     "code": "apps/core/src/stanza.rs::pub fn analyze_query",
+     "does": "질의를 유형, 조건, 기간으로 나눈다",
+     "trace": [
+      "[WHOLE QUERY FUSION/"
+     ]
+    },
+    {
+     "stage": "후보 모으기",
+     "code": "crates/logis-search/src/fusion.rs::pub fn literal_ranking_top_k",
+     "does": "글자 일치, 벡터, 전문 검색으로 후보를 모은다",
+     "trace": [
+      "[WHOLE QUERY FUSION/"
+     ]
+    },
+    {
+     "stage": "순위 합치기",
+     "code": "crates/logis-search/src/fusion.rs::pub fn fuse_query_tracks",
+     "does": "여러 순위를 순위로만 합친다",
+     "trace": [
+      "[WHOLE QUERY FUSION/"
+     ]
+    },
+    {
+     "stage": "건너가기",
+     "code": "apps/core/src/search_relation.rs::pub async fn relation_join",
+     "does": "번호와 이름에서 묻는 유형으로 한두 번 건너간다",
+     "trace": [
+      "[WHOLE QUERY FUSION/"
+     ]
+    }
+   ],
+   "paths": [
+    "crates/logis-search/",
+    "crates/logis-bias/",
+    "apps/core/src/query.rs",
+    "apps/core/src/search_relation.rs",
+    "apps/core/src/search_fusion.rs",
+    "apps/core/src/stanza.rs",
+    "apps/core/src/model/",
+    "crates/logis-pug/src/utils/ai_utils.rs"
+   ],
+   "relies_on": [
+    "premium-discount.relative",
+    "logis-center.fields",
+    "premium-discount.meaning"
+   ],
+   "scenario": {
+    "family": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다",
+    "command": "scripts/run_offline.py … synthetic_eval::run_plan (기록을 채우고 같은 자료 폴더에서 묻는다); scripts/count_search.py",
+    "harder": [
+     "이름이 번역된 질문",
+     "두 번 건너가야 하는 질문",
+     "처음 보는 가게"
+    ]
+   },
+   "benchmarks": [
+    "mind2web1-elements"
+   ],
+   "levers": {
+    "rule": "질의 조각이 어긋나도 질의 전체의 순위가 받친다",
+    "sds": "아무 질의에나 가까운 제목을 csls로 누르고 받을 문턱을 언어별로 정한다",
+    "distill": "상품 이름의 12개 언어 번역 쌍을 직접 만들어 이름 맞추기 헤드를 배운다. Belebele의 짧은 질문과 같은 문제다",
+    "local-model": "건너갈 곳의 후보가 둘 이상일 때만 묻는다"
+   },
+   "learned": [
+    "저장소 기록(2026-11-12, 옛 임베딩 모델 granite): MRR 0.961, 언어 사이 0.930~1.000. 약한 곳은 번역된 이름이며 틀리게 고른 것이 아니라 못 찾은 것이다",
+    "C3과 C9의 재현율은 자료에 연결이 없어서 낮다. 순위를 고쳐도 오르지 않는다",
+    "IL-006, IL-030: Mind2Web 1에서 순위 섞기와 새 쪽 형식은 탈락했다. 행동을 모델이 고르는 점수는 모델 실험이다",
+    "IL-050: 임베딩 모델을 바꾼 뒤 옛 문턱이 남아 가게 질문의 절반을 서류로 보냈다. 뜻이 닮은 정도로 길을 정하지 말고, 이름이 적힌 서류만 서류다(닫힌 사전, 활용형 포함). 맞는 곳 63 → 103 / 108, 화면에 뜬 정답 248 → 413 / 436, 역순위 평균 0.636 → 0.924. 남은 것은 서식 이름을 대지 않고 선적만 말하는 질문(X7)과 여섯 질문의 유형이다",
+    "언어 몫(QuestionMeans)은 검색에서 이득이 없었다(136문항 123 → 122): 가게와 서류의 질문은 이름, 번호, 유형을 말하므로 낱말과 연결이 순위를 정한다. 같은 방법이 premium-discount의 글 찾기(이름 없는 주장)에서는 이득이었다"
+   ]
+  }
+ }
+}

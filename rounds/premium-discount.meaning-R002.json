@@ -1,0 +1,141 @@
+{
+ "round": "R002",
+ "project": "premium-discount",
+ "axis": "meaning",
+ "claim": "gain",
+ "benchmark": "belebele",
+ "data": "belebele",
+ "why_this_benchmark": "Belebele는 같은 문단을 열두 언어로 옮긴 사람의 글이다. 한 언어로 물어 열두 언어의 같은 문단을 찾게 하면, 뜻보다 언어를 먼저 보는 결함이 그대로 드러난다. 앱이 문단을 저장하고 질문에 답한다",
+ "weakness": "질문이 뜻보다 제 언어의 글을 먼저 찾는다. 같은 말을 열두 언어로 적어 두면 다른 말로 물었을 때 앞의 열둘 가운데 66%만 그 말이고, 나머지는 같은 언어의 반대말이나 다른 주제다. EmbeddingGemma 2의 벡터에 글의 언어가 크게 들어 있기 때문이다",
+ "dev": {
+  "explore": [
+   "C:/Users/lp/bench/nn/score_bele_explore_old_all.json",
+   "C:/Users/lp/bench/nn/score_bele_explore_new_all.json"
+  ],
+  "confirm": [
+   "C:/Users/lp/bench/nn/score_bele_confirm_old_all.json",
+   "C:/Users/lp/bench/nn/score_bele_confirm_new_all.json"
+  ],
+  "groups": "C:/Users/lp/bench/nn/bele_groups_confirm.json",
+  "tried": 53
+ },
+ "change": {
+  "stage": "내 글에서 찾기",
+  "layer": "sds",
+  "base_commit": "5557c47d0816db7224261bfc672fd00ebbe269b9",
+  "files": [
+   "crates/premium-discount-sds/src/language.rs",
+   "crates/premium-discount-sds/src/lib.rs",
+   "crates/premium-discount-sds/assets/gemma2_question_means.f32",
+   "apps/core/src/pipeline.rs",
+   "scripts/question_means.py"
+  ],
+  "what": "질문의 벡터에서 언어의 몫을 던다. 같은 언어의 질문들은 한쪽으로 함께 기울고, 그 기울기는 그 언어 질문들의 평균이다. 열두 언어의 평균을 직접 만든 일상 질문 960개로 내어 표(37KB)로 넣고, 질문이 어느 언어로 기울었는지는 벡터 자신에게 묻는다. 뚜렷하면 그 평균의 4분의 3을, 낱말 한둘이거나 모르는 언어면 모든 언어의 공통분만 뺀다. 저장된 글과 서버는 그대로 두며, 점수는 보던 눈금으로 돌려놓는다",
+  "tests": [
+   "the_meaning_wins_over_the_language",
+   "short_questions_and_unknown_languages_only_lose_what_all_share",
+   "a_similarity_stays_what_it_was_within_the_language",
+   "a_vector_of_another_model_is_left_alone"
+  ],
+  "why_not_first_broken": "검사와 거르기가 먼저 깨지는 까닭은 공개할 수 있는 욕설 헤드가 없어서다. 직접 쓴 합성 글로만 다시 배워 보았으나 실제 글에서 AUC 0.80에 머물러(공개할 수 없는 자료로 배운 것은 0.91) 넣을 만하지 않다. 이 변경은 그것과 따로 선다"
+ },
+ "answers": {
+  "program": "C:/Users/lp/bench/keep/bin/pd_app_question.exe",
+  "sha256": "f108dc008b083a3a68f24057e68f81f8e3cea926f96ee85785106a28c57a8902",
+  "ran_without_helper_keys": true,
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2"
+   }
+  ]
+ },
+ "nn": {
+  "scenario": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글 128개. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버가 돌아와 기다리던 글을 받으며, 아무것도 쓰지 않은 다른 사람도 그 서버에서 찾는다. 짧은 질문과 다른 말로 한 문장으로 찾고, 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
+  "command": "bash run_meaning.sh public|head NAME off (scripts/run_offline.py … -- scripts/run_meaning_world.py run premium-discount-app.exe …, 서버는 scripts/pd_server.mjs); scripts/run_meaning_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+   }
+  ],
+  "stages": {
+   "검사와 거르기": {
+    "passed": 743,
+    "total": 800,
+    "quote": "STAGE 검사와 거르기: 743 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 7/64, polite 736/736)"
+   },
+   "뜻 벡터": {
+    "passed": 1340,
+    "total": 2016,
+    "quote": "STAGE 뜻 벡터: 1340 of 2016 texts that say the same in twelve languages are the first twelve for a sentence that says it with other words (same 1340/2016)"
+   },
+   "욕설 점수": {
+    "passed": 771,
+    "total": 800,
+    "quote": "STAGE 욕설 점수: 771 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 38/64, polite 733/736)"
+   },
+   "저장하고 보내기": {
+    "passed": 868,
+    "total": 868,
+    "quote": "STAGE 저장하고 보내기: 868 of 868 texts were taken without waiting for a server that cannot be reached and as fast in a full archive as in an empty one, and the server has each once when it is back, but no rude one; what was blocked never leaves (stored at once 32/32, still fast later 29/29, stored once 736/736, no rude one is stored 64/64, blocked stay here 7/7)"
+   },
+   "내 글에서 찾기": {
+    "passed": 150,
+    "total": 168,
+    "quote": "STAGE 내 글에서 찾기: 150 of 168 short questions find first a text that says what they ask, not the opposite (asked 150/168)"
+   },
+   "합쳐 보여 주기": {
+    "passed": 612,
+    "total": 699,
+    "quote": "STAGE 합쳐 보여 주기: 612 of 699 questions get a right first answer without a server, with it and for another person, nothing is shown twice, and searches do not wait (merged 285/336, answered at once 27/27, with the server 150/168, found by another 150/168)"
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/meaning_R002_before.log"
+ },
+ "nn_after": {
+  "scenario": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글 128개. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버가 돌아와 기다리던 글을 받으며, 아무것도 쓰지 않은 다른 사람도 그 서버에서 찾는다. 짧은 질문과 다른 말로 한 문장으로 찾고, 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
+  "command": "bash run_meaning.sh public|head NAME off (scripts/run_offline.py … -- scripts/run_meaning_world.py run premium-discount-app.exe …, 서버는 scripts/pd_server.mjs); scripts/run_meaning_world.py count",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+   }
+  ],
+  "stages": {
+   "검사와 거르기": {
+    "passed": 743,
+    "total": 800,
+    "quote": "STAGE 검사와 거르기: 743 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 7/64, polite 736/736)"
+   },
+   "뜻 벡터": {
+    "passed": 1447,
+    "total": 2016,
+    "quote": "STAGE 뜻 벡터: 1447 of 2016 texts that say the same in twelve languages are the first twelve for a sentence that says it with other words (same 1447/2016)"
+   },
+   "욕설 점수": {
+    "passed": 771,
+    "total": 800,
+    "quote": "STAGE 욕설 점수: 771 of 800 lines were judged rightly: the rude ones stay out and the others come in (rude 38/64, polite 733/736)"
+   },
+   "저장하고 보내기": {
+    "passed": 868,
+    "total": 868,
+    "quote": "STAGE 저장하고 보내기: 868 of 868 texts were taken without waiting for a server that cannot be reached and as fast in a full archive as in an empty one, and the server has each once when it is back, but no rude one; what was blocked never leaves (stored at once 32/32, still fast later 29/29, stored once 736/736, no rude one is stored 64/64, blocked stay here 7/7)"
+   },
+   "내 글에서 찾기": {
+    "passed": 156,
+    "total": 168,
+    "quote": "STAGE 내 글에서 찾기: 156 of 168 short questions find first a text that says what they ask, not the opposite (asked 156/168)"
+   },
+   "합쳐 보여 주기": {
+    "passed": 638,
+    "total": 699,
+    "quote": "STAGE 합쳐 보여 주기: 638 of 699 questions get a right first answer without a server, with it and for another person, nothing is shown twice, and searches do not wait (merged 299/336, answered at once 27/27, with the server 156/168, found by another 156/168)"
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/meaning_R002_after.log"
+ }
+}

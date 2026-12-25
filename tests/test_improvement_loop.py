@@ -1,12 +1,14 @@
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop.improvement_loop import HoldoutReused, decide, read_loops, record_loop  # noqa: E402
+from benchloop import judge  # noqa: E402
+from benchloop.improvement_loop import HoldoutReused, agree, decide, needs_groups, read_loops, record_loop  # noqa: E402
 
 
 def scores(values, prefix="h"):
@@ -82,6 +84,35 @@ class ImprovementLoop(unittest.TestCase):
                 run(history=read_loops(ledger))
             fresh = run(baseline=scores([0.5] * 20, "n"), candidate=scores([0.9] * 20, "n"), history=read_loops(ledger))
             self.assertEqual(fresh["decision"], "adopt")
+
+    def test_nothing_is_adopted_unless_both_calculations_agree(self):
+        self.assertEqual(agree(run(), {"verdict": "gain"}, "sha")["decision"], "adopt")
+        self.assertEqual(agree(run(), {"verdict": "no_gain"}, "sha")["decision"], "inconclusive")
+        worse = agree(run(), {"verdict": "slice_worse", "worse_slices": [{"slice": "ar"}]}, "sha")
+        self.assertEqual((worse["decision"], worse["judge"]["program_sha256"]), ("reject", "sha"))
+        self.assertIn("ar", worse["next"])
+        # The judge never turns a rejection into an adoption.
+        self.assertEqual(agree(run(candidate=LOW), {"verdict": "gain"}, "sha")["decision"], "reject")
+
+    def test_without_the_judge_there_is_no_decision(self):
+        with unittest.mock.patch.dict("os.environ", {"PD_JUDGE": "gone.exe"}), self.assertRaises(judge.JudgeMissing):
+            judge.program()
+
+    def test_cases_that_move_together_are_not_counted_one_by_one(self):
+        benchmarks = {"pages": {"probe": "p", "moves_together": "site"}, "texts": {"probe": "q"}}
+        self.assertIn("site", needs_groups("p", False, benchmarks)[0])
+        self.assertEqual([needs_groups("p", True, benchmarks), needs_groups("q", False, benchmarks)], [[], []])
+
+    def test_the_real_judge_gives_the_same_answer(self):
+        try:
+            judge.program()
+        except judge.JudgeMissing as error:
+            self.skipTest(str(error))
+        questions = [{"ask": "gain", "before": LOW, "after": after} for after in (HIGH, LOW, scores([0.6, 0.5] * 10))]
+        verdicts = [answer["verdict"] for answer in judge.ask(questions)]
+        self.assertEqual(verdicts, ["gain", "no_gain", "no_gain"])
+        with self.assertRaises(judge.JudgeMissing):
+            judge.ask([{"ask": "gain", "before": LOW, "after": {}}])
 
 
 if __name__ == "__main__":

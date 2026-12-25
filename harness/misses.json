@@ -1,0 +1,275 @@
+[
+ {
+  "id": "M-01",
+  "date": "2026-12-24",
+  "what": "보조 모델(qwen4)이 낸 점수를 logis-center의 점수와 개선으로 적었다",
+  "found_by": "user",
+  "guard": "tests/test_round_card.py::test_a_model_experiment_is_not_a_project"
+ },
+ {
+  "id": "M-02",
+  "date": "2026-12-24",
+  "what": "어느 앱도 부르지 않는 함수(main_html)를 고치면서 제품 개선이라고 했다",
+  "found_by": "user",
+  "guard": "tests/test_round_card.py::test_code_no_app_reaches_is_not_an_improvement"
+ },
+ {
+  "id": "M-03",
+  "date": "2026-12-24",
+  "what": "고를 때 본 과제의 이득을 믿었다. 새 쪽에서 두 번 사라졌다(+0.0084 → -0.0057, +0.0049 → -0.0008)",
+  "found_by": "self",
+  "guard": "tests/test_round_card.py::test_a_gain_has_to_show_on_cases_not_looked_at"
+ },
+ {
+  "id": "M-04",
+  "date": "2026-12-24",
+  "what": "프로젝트는 원본을 받아 직접 변환하는데 완성된 GGUF를 내려받자고 했다",
+  "found_by": "user",
+  "guard": "tests/test_project_profile.py::test_ready_made_gguf_is_not_an_original"
+ },
+ {
+  "id": "M-05",
+  "date": "2026-12-24",
+  "what": "루프의 단위가 벤치마크라 한 프로젝트만 계속 앞섰고 다른 두 프로젝트는 차례가 오지 않았다",
+  "found_by": "user",
+  "guard": "tests/test_loop_state.py::test_every_project_gets_its_turn"
+ },
+ {
+  "id": "M-06",
+  "date": "2026-12-24",
+  "what": "N:N이 모두 통과하면 할 일이 없는 것으로 봤다. 더 어려운 시나리오를 만들지 않았다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_a_scenario_that_finds_nothing_is_sharpened"
+ },
+ {
+  "id": "M-07",
+  "date": "2026-12-24",
+  "what": "제품 폴더 안에 있는 평가용 코드(eval_nn, src/bin)를 제품으로 봤다. louis-vision의 문서 검색 점수가 그랬다",
+  "found_by": "harness",
+  "guard": "tests/test_product_code.py::test_measuring_programs_inside_the_product_do_not_count"
+ },
+ {
+  "id": "M-08",
+  "date": "2026-12-24",
+  "what": "모델 가중치가 없어 대체품이 답했는데 모델의 점수로 적었다(문서 검색 0.944)",
+  "found_by": "self",
+  "guard": "tests/test_round_card.py::test_a_model_has_to_leave_a_line_in_the_log"
+ },
+ {
+  "id": "M-09",
+  "date": "2026-12-24",
+  "what": "카드에 적은 단계의 함수가 실제로는 쓰이지 않는 함수였다(R036의 행 나누기)",
+  "found_by": "harness",
+  "guard": "tests/test_product_code.py::test_the_way_in_is_found_backwards"
+ },
+ {
+  "id": "M-10",
+  "date": "2026-12-24",
+  "what": "아래 프로젝트를 고친 뒤 위 프로젝트의 N:N을 다시 재게 하는 장치가 없었다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_a_change_below_makes_the_axes_above_look_again"
+ },
+ {
+  "id": "M-11",
+  "date": "2026-12-24",
+  "what": "이 저장소의 시험 11개가 계속 실패하는데 아무도 보지 않았다. 다른 PC의 경로가 코드에 박혀 있었고 고정 버전 기록이 낡았다",
+  "found_by": "self",
+  "guard": "tests/test_harness.py::test_red_tests_of_the_harness_come_first"
+ },
+ {
+  "id": "M-12",
+  "date": "2026-12-24",
+  "what": "함께 움직이는 과제(같은 사이트의 쪽, 같은 지문의 12개 언어)를 따로 세어, 이득이 없는 비교의 25%를 이득이라고 했다. 판정의 세계가 찾았다",
+  "found_by": "harness",
+  "guard": "tests/test_improvement_loop.py::test_cases_that_move_together_are_not_counted_one_by_one"
+ },
+ {
+  "id": "M-13",
+  "date": "2026-12-24",
+  "what": "시나리오를 돌리는 동안 앱이 없는 모델(Qwen3.5-4B)을 스스로 6.2GB 내려받았다. 사용자에게 묻지 않은 내려받기였고, 중간에 다 받아졌다면 답하는 모델이 바뀌어 전후 비교가 틀어졌을 것이다",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_model_that_was_fetched_meanwhile_spoils_the_run"
+ },
+ {
+  "id": "M-14",
+  "date": "2026-12-24",
+  "what": "단계마다 분모가 달랐다. 앞 단계를 고치면 뒤 단계에 들어오는 값이 늘어 틀린 수도 늘어 보여서 전후를 견줄 수 없었다. 상태 값은 비어 있지만 않으면 맞은 것으로 세었다",
+  "found_by": "self",
+  "guard": "tests/test_shop_pages.py::test_every_stage_is_counted_against_the_same_truths"
+ },
+ {
+  "id": "M-15",
+  "date": "2026-12-24",
+  "what": "바퀴가 수리로 끝난 뒤에도 그 갈래의 마지막 결과가 고치기 전 숫자로 남았다. 틀린 검사 수가 3,586으로 보여 어디가 약한지 잘못 말할 뻔했다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_a_fix_has_to_fix_something"
+ },
+ {
+  "id": "M-16",
+  "date": "2026-12-24",
+  "what": "빌드가 실패했는데 예전 프로그램이 이어서 시나리오를 돌려, 고친 결과인 것처럼 표를 남겼다",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_program_without_the_latest_change_does_not_answer"
+ },
+ {
+  "id": "M-17",
+  "date": "2026-12-24",
+  "what": "행 나누기를 함수(decisive_fallback)만 불러 재고 170/176이라고 했다. 앱은 이 함수를 마지막에만 쓰고, 평소에는 2B 모델이 적은 제목으로 행을 골라 목록 96장의 기록 1,024건 중 564건만 온전히 잘랐다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_the_app_itself_has_to_speak_about_a_stage"
+ },
+ {
+  "id": "M-18",
+  "date": "2026-12-24",
+  "what": "찾은 기록만 세고 기록이 아닌 줄은 세지 않았다. 목록 16장 중 11장에서 표의 머리글이 기록으로 저장된 것을 못 봤다",
+  "found_by": "harness",
+  "guard": "tests/test_list_rows.py::test_every_record_needs_one_row_of_its_own"
+ },
+ {
+  "id": "M-19",
+  "date": "2026-12-25",
+  "what": "멈춘 실행의 자료 폴더를 그대로 두고 새 프로그램을 돌렸다. 앱이 앞 실행에서 기억한 유형과 셀렉터로 답해 33장 중 32장의 유형을 새로 정하지 않았다",
+  "found_by": "harness",
+  "guard": "tests/test_scenario_run.py::test_an_app_does_not_answer_from_an_earlier_run"
+ },
+ {
+  "id": "M-20",
+  "date": "2026-12-25",
+  "what": "기권을 '답하지 않은 수'로 쟀다. 아무것도 답하지 않는 방법이 만점이고, 390개를 더 맞히는 방법은 못한 것으로 보였다",
+  "found_by": "harness",
+  "guard": "tests/test_label_world.py::test_a_way_that_never_answers_gets_nothing"
+ },
+ {
+  "id": "M-21",
+  "date": "2026-12-25",
+  "what": "여러 세계에서 잰 단계를 합쳐서만 견주었다. 목록 96장에서 528건을 얻는 동안 섞인 22장에서 두 건이 줄어도 나빠지지 않았다고 했다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_what_one_world_gained_does_not_hide_what_another_lost"
+ },
+ {
+  "id": "M-22",
+  "date": "2026-12-25",
+  "what": "근거로 넣은 시험 기록에 빨간 시험이 하나 있었는데, 카드는 이름을 댄 시험만 보고 지나갔다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_a_red_test_in_the_evidence_is_work_left_undone"
+ },
+ {
+  "id": "M-23",
+  "date": "2026-12-25",
+  "what": "목록의 줄이 이미 알던 상세 기록에 합쳐지면 바뀐 기록이 아니라서 잃은 것으로 세었다. 반대로 이벤트의 번호로 저장된 쿠폰 줄은 글 속에 제 번호가 있다는 까닭으로 맞다고 세었다",
+  "found_by": "harness",
+  "guard": "tests/test_shop_pages.py::test_a_row_whose_record_was_known_from_its_own_page_is_not_lost"
+ },
+ {
+  "id": "M-24",
+  "date": "2026-12-25",
+  "what": "목록에서 화면에 없는 필드를 지어내는 것을 세지 않았다. 열이 없는 필드를 줄의 다른 값으로 채우는 길이 맞힌 값은 4개, 지어낸 값은 줄 213개 가운데 134개에 있었는데 '값 1,287개가 맞다'만 보였다",
+  "found_by": "harness",
+  "guard": "tests/test_shop_pages.py::test_a_value_of_the_row_may_not_stand_at_a_second_field"
+ },
+ {
+  "id": "M-25",
+  "date": "2026-12-25",
+  "what": "앱이 쪽을 어느 언어로 읽는지 재지 않았다. 한국 제조사 이름 하나 때문에 체코어, 독일어, 스페인어 화면 150장 중 24장을 한국어 사전으로 읽고 있었는데, 라벨을 못 알아보는 것이 뜻 견주기의 한계인 줄 알았다",
+  "found_by": "harness",
+  "guard": "tests/test_shop_pages.py::test_the_language_is_what_the_app_said_last"
+ },
+ {
+  "id": "M-26",
+  "date": "2026-12-25",
+  "what": "여러 변경을 같은 확인용 과제로 재고 가장 좋은 것을 내세우는 것을 막지 않았다. 이득이 없는 열 가지 중 최고는 다섯 번에 한 번 이득으로 보이고, 판정하는 자도 몇 가지를 보았는지 묻지 않았다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_the_best_of_many_changes_needs_a_clearer_lead"
+ },
+ {
+  "id": "M-27",
+  "date": "2026-12-25",
+  "what": "사용자가 기다리는 시간을 세지 않았다. premium-discount의 앱은 서버에 닿지 못하면 글 하나, 검색 하나마다 2.3초(실제 네트워크에서는 최대 15초)를 기다렸는데, 시나리오는 답이 맞는지만 보고 있었고 실행이 한 시간 걸리는 까닭을 모델 탓으로 여길 뻔했다",
+  "found_by": "harness",
+  "guard": "tests/test_meaning_world.py::test_a_command_that_waits_for_the_server_is_counted"
+ },
+ {
+  "id": "M-28",
+  "date": "2026-12-25",
+  "what": "저장소에 적힌 검색 점수 0.961을 지금 앱의 수준으로 적어 두었다. 그 점수는 2026-11-12에 옛 임베딩 모델로 잰 것이고, 모델을 2026-12-03에 바꾼 뒤 아무도 다시 재지 않았다. 지금 앱은 가게 질문의 절반을 무역 서류로 보내 답을 하나도 내지 못한다",
+  "found_by": "harness",
+  "guard": "tests/test_harness.py::test_a_level_from_before_the_model_changed_says_nothing"
+ },
+ {
+  "id": "M-29",
+  "date": "2026-12-25",
+  "what": "앱이 받지 않은 글 452개를 조용히 빼고 1,000개짜리 보관함의 점수를 냈다(Belebele 문단 1,452개). 앱은 보내지 못한 글이 1,000개가 되면 새 글을 거절한다",
+  "found_by": "harness",
+  "guard": "tests/test_passage_world.py::test_an_app_that_takes_no_more_texts_ends_the_run"
+ },
+ {
+  "id": "M-30",
+  "date": "2026-12-25",
+  "what": "저장하고 보내기 단계가 기다림만 재고 보내기는 한 번도 재지 않았다. 서버가 돌아오면 글이 한 번씩만 가는지, 막은 글이 나가지 않는지, 다른 사람이 그 글을 찾는지를 아무도 보지 않았다",
+  "found_by": "harness",
+  "guard": "tests/test_meaning_world.py::test_the_server_comes_back_and_another_person_asks_it"
+ },
+ {
+  "id": "M-31",
+  "date": "2026-12-25",
+  "what": "서버를 다시 불러 보는 요청이 1분에 한 번 섞이는데 한 건씩 세어, 같은 프로그램도 돌릴 때마다 한두 개씩 다르게 나왔다. 전후의 차이가 운으로 정해질 수 있었다",
+  "found_by": "harness",
+  "guard": "tests/test_meaning_world.py::test_a_command_that_waits_for_the_server_is_counted"
+ },
+ {
+  "id": "M-32",
+  "date": "2026-12-25",
+  "what": "검색의 순위 단계를 화면에 답이 뜬 질문 가운데서만 세어, 고치기 전(91)과 뒤(131)의 분모가 달랐다",
+  "found_by": "harness",
+  "guard": "tests/test_search_world.py::test_every_stage_is_counted_for_what_it_can_lose"
+ },
+ {
+  "id": "M-33",
+  "date": "2026-12-25",
+  "what": "얼린 카드를 라운드 번호로만 기억해, 다른 갈래의 R002가 이미 얼었다는 까닭으로 얼리기가 거부됐다. 거꾸로 얼리지 않은 카드가 얼린 것으로 보일 수도 있었다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_another_axis_with_the_same_number_is_another_card"
+ },
+ {
+  "id": "M-34",
+  "date": "2026-12-25",
+  "what": "앱에 없는 능력을 재면 앱이 '모르는 명령'이라고 답한 사실이 기록에 남지 않아, 고치기 전 상태를 적을 수 없었다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_an_app_that_refuses_speaks_too_but_gets_nothing_for_it"
+ },
+ {
+  "id": "M-35",
+  "date": "2026-12-25",
+  "what": "카드에 적은 벤치마크 이름이 정의 파일과 다른 것을, 카드를 얼리고 판정용 과제를 다 답한 뒤에야 알았다. 얼린 카드는 고칠 수 없다",
+  "found_by": "harness",
+  "guard": "tests/test_loop_state.py::test_the_name_of_the_benchmark_is_checked_before_a_card_is_frozen"
+ },
+ {
+  "id": "M-36",
+  "date": "2026-12-25",
+  "what": "네트워크 없이 돌린다고 했지만, 시험용 서버의 도구(Miniflare)가 기본값으로 Cloudflare에 이 PC의 접속지를 물어 파일에 적었다. 프록시로 막는 방법은 그것을 따르지 않는 프로그램을 막지 못한다",
+  "found_by": "harness",
+  "guard": "tests/test_pd_server.py::test_a_closed_server_cannot_be_reached_and_keeps_what_it_has"
+ },
+ {
+  "id": "M-37",
+  "date": "2026-12-25",
+  "what": "스스로 걷는 놀이꾼은 행동이 바뀌면 보는 곳도 바뀌어 검사 수가 달라진다. 하네스는 검사 수가 다르다고 나빠졌다고 했다. 세계마다 짝지어 보니 몹과 땅은 16곳 중 15곳에서 완전히 같았다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_an_app_that_walks_by_itself_is_compared_world_by_world"
+ },
+ {
+  "id": "M-38",
+  "date": "2026-12-25",
+  "what": "앱에 잇는 일을 먼저 해 두고 카드를 쓰면, 하네스는 원래부터 앱이 닿던 단계로 알고 '고친 것이 없다'고 했다. 이제 기준 커밋의 코드에서 앱이 닿았는지 확인한다",
+  "found_by": "harness",
+  "guard": "tests/test_loop_state.py::test_a_stage_no_app_got_to_is_repaired_by_a_way_to_it"
+ },
+ {
+  "id": "M-39",
+  "date": "2026-12-25",
+  "what": "필드 배정이 624 → 668로 오르는 동안, 맞던 발송일 열 여섯과 합계 열 하나가 틀리게 되었다. 합계만 보면 좋아진 것이라 하네스는 통과시켰다. 이제 틀린 검사의 이름을 남기고, 전에 맞던 것이 틀리면 고치거나 까닭을 적어야 한다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_a_sum_that_rises_does_not_hide_what_was_lost"
+ }
+]

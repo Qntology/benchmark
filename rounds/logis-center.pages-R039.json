@@ -1,0 +1,490 @@
+{
+ "round": "R039",
+ "project": "logis-center",
+ "axis": "pages",
+ "claim": "fix",
+ "weakness": "이름에 기댄다. 줄마다 번갈아 붙는 이름(홀수 줄, 짝수 줄)이 기계가 지은 이름이면 두 줄짜리 표에서 기록의 절반(192건 중 96건)만 읽는다. 메뉴가 nav라고 밝히지 않으면 작은 목록이 메뉴에 묻혀 상세 화면이 된다(22장 중 2장)",
+ "nn": {
+  "scenario": "합성 쇼핑몰의 화면 150장(목록 96, 상세 32, 섞인 22. 12개 언어, 여섯 가지 모양)을 두 벌로: 그린 그대로, 그리고 상자가 저를 밝히지 않는 벌(nav · footer · main 이 모두 div 이고, 이름은 기계가 지은 것). 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 언어와 유형과 목록 · 상세가 맞고, 저장된 기록이 다 있는가",
+  "command": "scripts/unsaid_pages.py PLAN OUT --folder PAGES; scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "언어 알기": {
+    "parts": [
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     }
+    ]
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 20,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 20 of 22 pages were told apart as list or detail",
+      "fails": [
+       "copper-event-list-1 layout",
+       "kranich-event-list-1 layout"
+      ]
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 1024,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1024 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": [
+       "haneul-order-list-1 20260502-100106",
+       "haneul-order-list-1 20260923-100212",
+       "haneul-order-list-1 20260928-100318",
+       "haneul-order-list-1 20260611-100424",
+       "haneul-order-list-1 20260627-100530",
+       "haneul-order-list-1 20260522-100636",
+       "tilleuls-coupon-list-1 CP4014",
+       "tilleuls-coupon-list-1 CP4028",
+       "tilleuls-coupon-list-1 CP4042",
+       "tilleuls-coupon-list-1 CP4056",
+       "tilleuls-coupon-list-1 CP4070",
+       "sakura-coupon-list-1 CP4014",
+       "sakura-coupon-list-1 CP4028",
+       "sakura-coupon-list-1 CP4042",
+       "sakura-coupon-list-1 CP4056",
+       "sakura-coupon-list-1 CP4070",
+       "haneul-goods-list-1 HN10074",
+       "haneul-goods-list-1 HN10148",
+       "haneul-goods-list-1 HN10222",
+       "haneul-goods-list-1 HN10296",
+       "haneul-goods-list-1 HN10370",
+       "haneul-goods-list-1 HN10444",
+       "tilleuls-event-list-1 EV306",
+       "tilleuls-event-list-1 EV312",
+       "tilleuls-event-list-1 EV318",
+       "sakura-event-list-1 EV306",
+       "sakura-event-list-1 EV312",
+       "sakura-event-list-1 EV318",
+       "haneul-tracking-list-1 871729019834",
+       "haneul-tracking-list-1 144638439415",
+       "haneul-tracking-list-1 949201983244",
+       "haneul-tracking-list-1 365556517003",
+       "haneul-tracking-list-1 625857926103",
+       "haneul-tracking-list-1 521111791809",
+       "tilleuls-order-list-1 20260604-100106",
+       "tilleuls-order-list-1 20260428-100212",
+       "tilleuls-order-list-1 20260909-100318",
+       "tilleuls-order-list-1 20260430-100424",
+       "tilleuls-order-list-1 20260706-100530",
+       "tilleuls-order-list-1 20260511-100636",
+       "sakura-order-list-1 20260513-100106",
+       "sakura-order-list-1 20261007-100212",
+       "sakura-order-list-1 20260414-100318",
+       "sakura-order-list-1 20260922-100424",
+       "sakura-order-list-1 20260420-100530",
+       "sakura-order-list-1 20260516-100636",
+       "haneul-review-list-1 RV7022",
+       "haneul-review-list-1 RV7044",
+       "haneul-review-list-1 RV7066",
+       "haneul-review-list-1 RV7088",
+       "haneul-review-list-1 RV7110",
+       "haneul-review-list-1 RV7132",
+       "tilleuls-goods-list-1 FR10074",
+       "tilleuls-goods-list-1 FR10148",
+       "tilleuls-goods-list-1 FR10222",
+       "tilleuls-goods-list-1 FR10296",
+       "tilleuls-goods-list-1 FR10370",
+       "tilleuls-goods-list-1 FR10444",
+       "sakura-goods-list-1 JP10074",
+       "sakura-goods-list-1 JP10148",
+       "sakura-goods-list-1 JP10222",
+       "sakura-goods-list-1 JP10296",
+       "sakura-goods-list-1 JP10370",
+       "sakura-goods-list-1 JP10444",
+       "haneul-coupon-list-1 CP4014",
+       "haneul-coupon-list-1 CP4028",
+       "haneul-coupon-list-1 CP4042",
+       "haneul-coupon-list-1 CP4056",
+       "haneul-coupon-list-1 CP4070",
+       "tilleuls-tracking-list-1 597573966324",
+       "tilleuls-tracking-list-1 561575292501",
+       "tilleuls-tracking-list-1 747722967027",
+       "tilleuls-tracking-list-1 870933789728",
+       "tilleuls-tracking-list-1 827021041677",
+       "tilleuls-tracking-list-1 441038064284",
+       "sakura-tracking-list-1 416875405476",
+       "sakura-tracking-list-1 251625343135",
+       "sakura-tracking-list-1 763848459408",
+       "sakura-tracking-list-1 521514086167",
+       "sakura-tracking-list-1 870526923875",
+       "sakura-tracking-list-1 999432351314",
+       "haneul-event-list-1 EV306",
+       "haneul-event-list-1 EV312",
+       "haneul-event-list-1 EV318",
+       "tilleuls-review-list-1 RV7022",
+       "tilleuls-review-list-1 RV7044",
+       "tilleuls-review-list-1 RV7066",
+       "tilleuls-review-list-1 RV7088",
+       "tilleuls-review-list-1 RV7110",
+       "tilleuls-review-list-1 RV7132",
+       "sakura-review-list-1 RV7022",
+       "sakura-review-list-1 RV7044",
+       "sakura-review-list-1 RV7066",
+       "sakura-review-list-1 RV7088",
+       "sakura-review-list-1 RV7110",
+       "sakura-review-list-1 RV7132"
+      ]
+     },
+     {
+      "passed": 221,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 221 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": [
+       "copper-event-list-1 EV709",
+       "copper-event-list-1 EV718",
+       "copper-event-list-1 EV727",
+       "copper-event-list-1 no other rows",
+       "kranich-event-list-1 EV709",
+       "kranich-event-list-1 EV718",
+       "kranich-event-list-1 EV727",
+       "kranich-event-list-1 no other rows"
+      ]
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R039_pages_before.log"
+ },
+ "nn_after": {
+  "scenario": "합성 쇼핑몰의 화면 150장(목록 96, 상세 32, 섞인 22. 12개 언어, 여섯 가지 모양)을 두 벌로: 그린 그대로, 그리고 상자가 저를 밝히지 않는 벌(nav · footer · main 이 모두 div 이고, 이름은 기계가 지은 것). 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 언어와 유형과 목록 · 상세가 맞고, 저장된 기록이 다 있는가",
+  "command": "scripts/unsaid_pages.py PLAN OUT --folder PAGES; scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "언어 알기": {
+    "parts": [
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     }
+    ]
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail",
+      "fails": []
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": []
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R039_pages_after.log"
+ },
+ "dev": {
+  "unaffected": "WebMainBench에 답하는 프로그램(main_html)은 목록 판단을 부르지 않는다. main_content.rs에는 함수 하나(link_boxes)를 더했을 뿐이다"
+ },
+ "change": {
+  "stage": "행 나누기",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "apps/core/src/scheduler/list_census.rs",
+   "crates/logis-pug/src/utils/main_content.rs",
+   "apps/core/src/scheduler.rs"
+  ],
+  "what": "줄무늬를 이름이 아니라 모양으로 안다: 같은 부모 아래에서 번갈아 나오고 수가 비슷하며 짜임이 같은 두 이름은 견줄 때 보지 않는다. 소계 줄은 칸의 수가 달라 줄무늬가 아니다. 모델이 적은 제목이나 기억이 고른 행이 되풀이 구조의 일부(셋 중 하나 넘게 빠짐)뿐이면 구조 전체를 행으로 쓴다. 본문의 글자를 셀 때는 스스로 밝히지 않은 메뉴(글의 절반 넘게가 링크인 상자)도 뺀다. 머리 · 본체 · 바닥 상자가 모두 div라 서로 닮아도 라벨과 값의 줄로 세지 않는다. 거꾸로, 값 하나가 상품 표인 라벨-값 표는 그 줄들을 센다",
+  "tests": [
+   "striped_rows_are_one_list_whatever_the_stripes_are_called",
+   "layout_evidence_does_not_drown_a_small_list_in_menus",
+   "layout_evidence_keeps_a_detail_with_a_table_inside_a_value"
+  ],
+  "why_not_first_broken": "언어 알기의 남은 하나는 라벨이 거의 없는 카드 목록이다. 행을 절반 잃는 쪽이 훨씬 크다"
+ }
+}

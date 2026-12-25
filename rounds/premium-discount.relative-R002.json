@@ -1,0 +1,344 @@
+{
+ "round": "R002",
+ "project": "premium-discount",
+ "axis": "relative",
+ "claim": "fix",
+ "weakness": "뜻이 가까운 라벨과 필드가 섞이면, 칸마다 문을 세우고 강한 것부터 하나씩 주는 방법은 0.01 차이로 정답 필드를 비워 둔다. 표 전체를 보고 배정하는 lapjv는 시험만 있고 어느 앱도 부르지 않는다",
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/R001_relative_before.log",
+  "stages": {
+   "기준선 쌓기": {
+    "parts": [
+     {
+      "passed": 3138,
+      "total": 3837,
+      "quote": "STAGE 기준선 쌓기: 3138 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3249,
+      "total": 3818,
+      "quote": "STAGE 기준선 쌓기: 3249 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 2822,
+      "total": 3820,
+      "quote": "STAGE 기준선 쌓기: 2822 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2679,
+      "total": 3808,
+      "quote": "STAGE 기준선 쌓기: 2679 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2506,
+      "total": 3806,
+      "quote": "STAGE 기준선 쌓기: 2506 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "이중 중심화": {
+    "parts": [
+     {
+      "passed": 3376,
+      "total": 3837,
+      "quote": "STAGE 이중 중심화: 3376 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3430,
+      "total": 3818,
+      "quote": "STAGE 이중 중심화: 3430 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 3148,
+      "total": 3820,
+      "quote": "STAGE 이중 중심화: 3148 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2943,
+      "total": 3808,
+      "quote": "STAGE 이중 중심화: 2943 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2809,
+      "total": 3806,
+      "quote": "STAGE 이중 중심화: 2809 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "허브 누르기": {
+    "parts": [
+     {
+      "passed": 3058,
+      "total": 3837,
+      "quote": "STAGE 허브 누르기: 3058 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3145,
+      "total": 3818,
+      "quote": "STAGE 허브 누르기: 3145 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 2925,
+      "total": 3820,
+      "quote": "STAGE 허브 누르기: 2925 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2639,
+      "total": 3808,
+      "quote": "STAGE 허브 누르기: 2639 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2562,
+      "total": 3806,
+      "quote": "STAGE 허브 누르기: 2562 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "하나씩 배정": {
+    "parts": [
+     {
+      "passed": 3161,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3161 of 3742 fields got their own label"
+     },
+     {
+      "passed": 3216,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3216 of 3742 fields got their own label"
+     },
+     {
+      "passed": 2899,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 2899 of 3742 fields got their own label"
+     },
+     {
+      "passed": 2791,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 2791 of 3742 fields got their own label"
+     },
+     {
+      "passed": 2567,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 2567 of 3742 fields got their own label"
+     }
+    ]
+   },
+   "모르면 기권": {
+    "parts": [
+     {
+      "passed": 2949,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2949 of 2994 surest answers are right (3275 answers were given)"
+     },
+     {
+      "passed": 2936,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2936 of 2994 surest answers are right (3308 answers were given)"
+     },
+     {
+      "passed": 2803,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2803 of 2994 surest answers are right (3106 answers were given)"
+     },
+     {
+      "passed": 2787,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2787 of 2994 surest answers are right (2998 answers were given)"
+     },
+     {
+      "passed": 2567,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2567 of 2994 surest answers are right (2870 answers were given)"
+     }
+    ]
+   }
+  },
+  "scenario": "logis-center의 상세 화면 240장에 라벨 다섯 벌(제 라벨과, 모델이 지은 다른 라벨 네 벌)을 붙인 1,200장의 점수표. 12개 언어, 뜻이 겹치는 라벨과 필드가 없는 라벨이 섞인다. 어느 라벨이 어느 필드인지는 화면을 그린 프로그램이 안다",
+  "command": "scripts/count_labels.py count … --program place_labels.exe --way adaptive",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ]
+ },
+ "change": {
+  "stage": "하나씩 배정",
+  "layer": "sds",
+  "base_commit": "5557c47d",
+  "files": [
+   "crates/premium-discount-sds/src/place.rs",
+   "crates/premium-discount-sds/src/lib.rs"
+  ],
+  "what": "표를 이중 중심화하고, 그 필드가 아니라는 낱말은 막지 않고 점수만 깎고, 합이 가장 큰 짝을 고른다(lapjv). 평소보다 나을 것이 없으면 비워 둔다. 남은 필드가 같은 라벨을 똑같이 원하면 누가 다투는지 알려 준다. logis-center의 상세 화면과 목록이 이 배정을 쓴다",
+  "tests": [
+   "a_label_leaves_the_field_to_the_one_that_has_no_other",
+   "words_against_a_field_lower_it_but_do_not_forbid_it",
+   "what_is_no_better_than_average_stays_free",
+   "forbidden_and_missing_cells_are_never_taken",
+   "a_free_field_that_wants_the_label_as_much_is_named",
+   "a_row_that_was_lowered_has_to_be_clearer"
+  ],
+  "why_not_first_broken": "기준선, 이중 중심화, 허브 누르기는 라벨마다 따로 본 첫째 후보의 수다. 같은 점수표를 읽는 다른 방법들이라 차례로 이어지지 않는다. 가장 나은 이중 중심화 위에 배정을 세웠다"
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/R001_relative_after.log",
+  "stages": {
+   "기준선 쌓기": {
+    "parts": [
+     {
+      "passed": 3138,
+      "total": 3837,
+      "quote": "STAGE 기준선 쌓기: 3138 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3249,
+      "total": 3818,
+      "quote": "STAGE 기준선 쌓기: 3249 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 2822,
+      "total": 3820,
+      "quote": "STAGE 기준선 쌓기: 2822 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2679,
+      "total": 3808,
+      "quote": "STAGE 기준선 쌓기: 2679 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2506,
+      "total": 3806,
+      "quote": "STAGE 기준선 쌓기: 2506 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "이중 중심화": {
+    "parts": [
+     {
+      "passed": 3376,
+      "total": 3837,
+      "quote": "STAGE 이중 중심화: 3376 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3430,
+      "total": 3818,
+      "quote": "STAGE 이중 중심화: 3430 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 3148,
+      "total": 3820,
+      "quote": "STAGE 이중 중심화: 3148 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2943,
+      "total": 3808,
+      "quote": "STAGE 이중 중심화: 2943 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2809,
+      "total": 3806,
+      "quote": "STAGE 이중 중심화: 2809 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "허브 누르기": {
+    "parts": [
+     {
+      "passed": 3058,
+      "total": 3837,
+      "quote": "STAGE 허브 누르기: 3058 of 3837 labels have their own field on top"
+     },
+     {
+      "passed": 3145,
+      "total": 3818,
+      "quote": "STAGE 허브 누르기: 3145 of 3818 labels have their own field on top"
+     },
+     {
+      "passed": 2925,
+      "total": 3820,
+      "quote": "STAGE 허브 누르기: 2925 of 3820 labels have their own field on top"
+     },
+     {
+      "passed": 2639,
+      "total": 3808,
+      "quote": "STAGE 허브 누르기: 2639 of 3808 labels have their own field on top"
+     },
+     {
+      "passed": 2562,
+      "total": 3806,
+      "quote": "STAGE 허브 누르기: 2562 of 3806 labels have their own field on top"
+     }
+    ]
+   },
+   "하나씩 배정": {
+    "parts": [
+     {
+      "passed": 3498,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3498 of 3742 fields got their own label"
+     },
+     {
+      "passed": 3516,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3516 of 3742 fields got their own label"
+     },
+     {
+      "passed": 3417,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3417 of 3742 fields got their own label"
+     },
+     {
+      "passed": 3266,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3266 of 3742 fields got their own label"
+     },
+     {
+      "passed": 3155,
+      "total": 3742,
+      "quote": "STAGE 하나씩 배정: 3155 of 3742 fields got their own label"
+     }
+    ]
+   },
+   "모르면 기권": {
+    "parts": [
+     {
+      "passed": 2965,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2965 of 2994 surest answers are right (3621 answers were given)"
+     },
+     {
+      "passed": 2945,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2945 of 2994 surest answers are right (3610 answers were given)"
+     },
+     {
+      "passed": 2923,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2923 of 2994 surest answers are right (3588 answers were given)"
+     },
+     {
+      "passed": 2843,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2843 of 2994 surest answers are right (3582 answers were given)"
+     },
+     {
+      "passed": 2768,
+      "total": 2994,
+      "quote": "STAGE 모르면 기권: 2768 of 2994 surest answers are right (3549 answers were given)"
+     }
+    ]
+   }
+  },
+  "scenario": "logis-center의 상세 화면 240장에 라벨 다섯 벌(제 라벨과, 모델이 지은 다른 라벨 네 벌)을 붙인 1,200장의 점수표. 12개 언어, 뜻이 겹치는 라벨과 필드가 없는 라벨이 섞인다. 어느 라벨이 어느 필드인지는 화면을 그린 프로그램이 안다",
+  "command": "scripts/count_labels.py count … --program place_labels.exe --way decided",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ]
+ }
+}

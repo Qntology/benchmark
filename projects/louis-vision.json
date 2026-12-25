@@ -1,0 +1,255 @@
+{
+ "project": "louis-vision",
+ "is": "보는 눈. 화면, 문서, 공간을 보고 어디에 무엇이 있는지를 근거와 함께 답하며, 읽을 수 없으면 읽지 않는다",
+ "never": [
+  "업무 자료를 저장하고 잇는 일은 logis-center가 한다",
+  "통계와 판정 규칙을 새로 만들지 않는다. premium-discount의 것을 쓴다",
+  "정답을 엿보고 움직이지 않는다(truth_reads는 늘 0)",
+  "네트워크로 그림이나 글을 보내지 않는다"
+ ],
+ "repo": "C:/Users/lp/bench/wt/louis-vision",
+ "side_code": [
+  "apps/louis/src/eval_nn/",
+  "apps/louis/src/bin/",
+  "apps/louis/src/main.rs",
+  "apps/vision/tools/",
+  "apps/vision/crates/sandbox-runtime/src/bin/",
+  "contracts/"
+ ],
+ "models": [
+  {
+   "name": "EmbeddingGemma 2",
+   "original": "google/embeddinggemma-2",
+   "commit": "f9972ac",
+   "runs_as": "로봇 앱은 F32, 나머지는 부르는 쪽이 정한다",
+   "since": "2026-11-27"
+  },
+  {
+   "name": "TIPSv2",
+   "original": "google/tipsv2-b14",
+   "commit": "",
+   "runs_as": "원본 그대로"
+  },
+  {
+   "name": "Qwen3.5 0.8B, 2B, 4B",
+   "original": "Qwen/Qwen3.5-2B",
+   "commit": "15852e8",
+   "runs_as": "크기를 고르는 규칙만 있다. 파일을 읽는 코드는 찾지 못했다"
+  }
+ ],
+ "axes": {
+  "documents": {
+   "name": "문서를 값으로",
+   "ability": "한글, 워드, 엑셀, PDF, 웹 문서에서 라벨이 달라도 값을 제 필드에 넣고 근거를 댄다",
+   "only_here": "형식을 푸는 일부터 값의 근거까지 한 곳에 있고, logis-center의 문서 읽기도 이 코드를 쓴다",
+   "flow": [
+    {
+     "stage": "형식 풀기",
+     "code": "crates/lv-doc/src/docs/mod.rs::pub fn parse_docs_bytes",
+     "does": "hwp, hwpx, docx, xlsx, pdf, html을 하나의 구조로 푼다"
+    },
+    {
+     "stage": "정리와 가림",
+     "code": "crates/lv-doc/src/docs/sanitize.rs::pub fn sanitize_doc_ir",
+     "does": "숨은 글과 주민번호 같은 것을 가린다"
+    },
+    {
+     "stage": "서식 알기",
+     "code": "crates/lv-domain/src/formats.rs::pub fn classify_domain_2depth",
+     "does": "어떤 업무의 어떤 서식인지 정한다"
+    },
+    {
+     "stage": "라벨을 필드로",
+     "code": "crates/lv-domain/src/formats.rs::pub fn extract_domain_facts",
+     "does": "문서의 라벨을 정해진 필드에 맞추고 값을 고른다"
+    },
+    {
+     "stage": "값의 근거",
+     "code": "crates/lv-doc/src/vision/grounding.rs::pub fn verify_claims_v2",
+     "does": "값이 문서의 어느 자리에서 왔는지 확인하고 근거 없는 값을 버린다"
+    },
+    {
+     "stage": "질의로 찾기",
+     "code": "apps/louis/src/nl_query.rs::pub fn relation_rank",
+     "does": "말로 물은 문서를 번호와 관계로 찾는다",
+     "trace": [
+      "documents can be searched, embedder="
+     ]
+    }
+   ],
+   "paths": [
+    "crates/lv-doc/",
+    "crates/lv-domain/",
+    "crates/lv-planar/",
+    "apps/louis/src/",
+    "apps/louis/src-tauri/src/",
+    "apps/louis/ui/"
+   ],
+   "relies_on": [
+    "premium-discount.relative"
+   ],
+   "scenario": {
+    "family": "회사 4곳의 업무 문서 200건(여덟 형식)을 라벨 다섯 벌로(제 라벨, 프로젝트가 남겨 둔 새 라벨, 모델이 지은 처음 보는 라벨 세 벌), 그 가운데 40건을 브라우저로 인쇄한 PDF, 질의 168건 × 12개 언어",
+    "command": "scripts/count_fields.py draw|count; scripts/count_documents.py PROGRAM --printed FOLDER; nn_docs_eval search",
+    "harder": [
+     "글로 된 쪽과 스캔한 쪽이 섞인 PDF",
+     "회사마다 라벨과 표의 방향이 다른 세계",
+     "한 회사에서 본 문서가 다음 문서의 라벨을 가르치는 세계(같은 양식이 되풀이된다)",
+     "주문자와 받는 사람의 칸이 같은 라벨을 쓰고 제목만 다른 문서"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "값의 생김새(날짜, 금액, 번호)와 자리로 후보를 먼저 만든다. 앱이 문서 읽기를 시작하게 잇는다",
+    "sds": "라벨과 필드의 뜻 벡터를 이중 중심화한 뒤 하나씩 배정한다. 사전에 없는 라벨은 남은 자리로 맞춘다",
+    "distill": "라벨의 비슷한 말을 12개 언어로 직접 만들어 라벨 → 필드 헤드를 배운다",
+    "local-model": "배정이 동률인 칸만 Qwen3.5에 묻는다"
+   },
+   "learned": [
+    "진단 세트의 필드는 1,328개가 모두 맞지만 라벨을 바꾸면 0.081로 무너졌다. 라벨을 외웠지 뜻을 읽지 못한다",
+    "검색은 가중치 없는 대체품으로 재어져 있었다. EmbeddingGemma 2로 재면 MRR 0.944 → 0.995, 번역된 제품명 질의는 0.220 → 0.923",
+    "문서 읽기는 시험 프로그램만 불렀다. logis-center는 같은 형식을 따로 풀었고 같은 문서 200건에서 값 1,276개 중 972개만 읽었다(xml, mhtml, html, 속이 html인 xls는 못 읽음). logis-center의 document_html이 이 갈래의 parse_docs_bytes와 sanitize_doc_ir을 쓰게 이었다",
+    "IL-039: louis 앱에 문서 열기(docs_open)를 만들어 형식 풀기부터 라벨을 필드로까지 앱이 부른다. 필드에 주민등록번호가 들어올 수 있어 화면으로 내보내기 전에 가린다. 질의로 찾기는 아직 어느 앱도 부르지 않는다",
+    "IL-041: PDF는 글자마다의 자리와 표의 선으로 다시 짜 맞춘다(pdf_text.rs). pdf-extract 0.12는 \"처음 끝 폭\" 꼴의 글자 폭을 읽지 못해 브라우저가 인쇄한 숫자가 모두 벌어졌다. 세는 도구가 빈칸을 무시해서 이 결함이 가려져 있었다",
+    "여러 쪽 PDF에서 한 쪽만 스캔이면 그 쪽이 조용히 빠진다. 쪽마다 판단하는 코드가 있지만 글을 쪽으로 나눠 주지 않아 늘 한 쪽으로 본다(sheet_pdf.rs의 raw_pages)",
+    "IL-043: 값의 생김새가 한 필드에만 맞고 그 필드도 그 값에만 맞으면 라벨을 몰라도 된다. 틀린 것이 하나도 없지만 처음 보는 라벨에서는 필수 필드 360개 중 35~47개까지만 간다. 도구가 맞은 것만 세서, XML 선언의 version과 lang을 필드로 내보내던 것을 못 보고 있었다",
+    "IL-044: 사전에 없는 라벨은 필드의 낱말과 뜻으로 견주고 문서 전체를 한 번에 배정한다(premium-discount의 place). 처음 보는 라벨 세 벌에서 필수 필드 1,080개 중 117 → 1,056. 200건에 1분, 그래픽카드 없이 된다. 남은 것은 독일어의 뜻이 아주 가까운 두 금액(Versicherungssumme과 Auszahlungsbetrag)처럼 뜻으로도 안 갈리는 짝이다",
+    "IL-054: 문서 검색은 시험 프로그램에만 있어 앱에는 찾는 칸이 없었다. 코드를 라이브러리(search.rs)로 옮겨 앱과 시험이 함께 쓰고, 앱의 명령만으로 200건을 열고 물어 168문항 중 167문항의 답이 맨 앞에 온다(그 하나는 시험 프로그램도 틀리던 것). 한 질문에 0.1초, 첫 질문만 모델을 열고 문서를 색인에 넣느라 기다린다. 라벨 읽기와 검색이 모델 하나를 함께 쓴다"
+   ]
+  },
+  "find": {
+   "name": "이름으로 자리 찾기",
+   "ability": "그림이나 화면에서 말로 부른 것의 자리를 찾고, 없으면 없다고 한다",
+   "only_here": "글과 그림을 한 공간에 놓는 모델로 필요한 조각만 열어 보며 찾는다",
+   "flow": [
+    {
+     "stage": "이름의 뜻",
+     "code": "apps/vision/crates/sandbox-runtime/src/vision_compat/locate.rs::pub fn warm_labels",
+     "does": "찾을 이름을 벡터로 바꿔 둔다"
+    },
+    {
+     "stage": "그림의 조각",
+     "code": "crates/lv-core/src/gemma_vision.rs::pub fn preprocess_dense_sim",
+     "does": "그림을 조각으로 나누어 모델에 넣을 모양으로 만든다"
+    },
+    {
+     "stage": "견주기",
+     "code": "crates/lv-spatial/src/locate.rs::pub fn label_heats_bank_neutral",
+     "does": "조각마다 이름과의 가까움을 다른 이름들과 견준다"
+    },
+    {
+     "stage": "자리 정하기",
+     "code": "apps/vision/crates/sandbox-runtime/src/vision_compat/locate.rs::pub fn points_with_presence",
+     "does": "가장 뜨거운 곳의 중심을 자리로 낸다"
+    }
+   ],
+   "paths": [
+    "crates/lv-core/",
+    "crates/lv-spatial/",
+    "crates/lv-screen/",
+    "apps/vision/crates/sandbox-runtime/src/",
+    "apps/vision/src-tauri/src/"
+   ],
+   "relies_on": [
+    "premium-discount.relative"
+   ],
+   "scenario": {
+    "family": "직접 그린 화면(단추, 입력란, 아이콘의 자리와 이름을 아는 세계) + vision_course_nn + screen_scenarios",
+    "command": "아직 없음: 앱의 Gemma2Locator로 직접 그린 화면에서 찾는 시험을 만들어야 한다",
+    "harder": [
+     "같은 글자가 여러 곳에 있는 화면",
+     "12개 언어의 이름",
+     "아이콘만 있고 글자가 없는 단추",
+     "찾는 것이 없는 화면"
+    ]
+   },
+   "benchmarks": [
+    "screenspot"
+   ],
+   "levers": {
+    "rule": "조각이 아니라 테두리와 여백으로 만든 단추 후보를 고른다",
+    "sds": "아무 이름에나 가까운 조각을 csls로 누른다",
+    "distill": "자리와 이름을 우리가 정한 화면으로 조각 헤드를 배운다. 아이콘(약 13%)부터",
+    "local-model": "상위 몇 개만 잘라 보여 주고 고르게 한다"
+   },
+   "learned": [
+    "ScreenSpot 33.3%, ScreenSpot-Pro 2.3%는 앱의 코드가 아니라 따로 만든 시험 프로그램의 점수다. 앱의 Gemma2Locator로 다시 재야 한다",
+    "IL-032: 평소 지시문의 평균을 빼도 나아지지 않았다. IL-033: 네 부분 확대도 같은 비용에서 이득이 없었다. 코드는 C:/Users/lp/bench/keep",
+    "ScreenSpot-Pro의 상위권(약 79~93%)은 큰 시각 모델의 영역이다"
+   ]
+  },
+  "act": {
+   "name": "본 것만으로 움직이기",
+   "ability": "정답을 엿보지 않고 눈에 보이는 것만으로 거리를 재고, 계획하고, 살아남는다",
+   "only_here": "보고 움직이고 결과를 다시 보는 고리가 이 저장소의 모의 세계에만 있다",
+   "flow": [
+    {
+     "stage": "칸 알아보기",
+     "code": "apps/vision/crates/sandbox-game/src/learned_view.rs::pub fn columns",
+     "does": "EmbeddingGemma 2의 앞 8개 층으로 칸마다 무엇이 서 있는지, 땅이 얼마나 높은지, 몹이 있는지를 그림 네 장에서 한꺼번에 읽는다",
+     "trace": [
+      "[PLAY LOOK]"
+     ]
+    },
+    {
+     "stage": "몹 보기",
+     "code": "apps/vision/crates/sandbox-game/src/observer.rs::fn follow",
+     "does": "본 몹을 시야 밖에서도 기억하고, 움직였을 자리를 짚는다",
+     "trace": [
+      "[PLAY LOOK]"
+     ]
+    },
+    {
+     "stage": "땅 높이 읽기",
+     "code": "apps/vision/crates/sandbox-game/src/observer.rs::fn read_any",
+     "does": "읽은 높이를 제 발의 높이에 더해 오르내릴 길을 안다",
+     "trace": [
+      "[PLAY LOOK]"
+     ]
+    },
+    {
+     "stage": "계획하고 움직이기",
+     "code": "apps/vision/crates/sandbox-game/src/observer.rs::pub fn run_ladder_live_reader",
+     "does": "본 것으로 계획하고 싸우고 물러난다",
+     "trace": [
+      "[PLAY]"
+     ]
+    }
+   ],
+   "paths": [
+    "apps/vision/crates/sandbox-game/",
+    "apps/vision/crates/sandbox-runtime/src/",
+    "apps/vision/src-tauri/src/",
+    "crates/lv-spatial/"
+   ],
+   "relies_on": [
+    "louis-vision.find"
+   ],
+   "scenario": {
+    "family": "앱이 스스로 만드는 마인크래프트형 세계(열린 평지와 복합 지형, 64칸과 96칸, 씨앗마다 새로). 화면이 쓰는 명령 둘(world_new, game_play)만으로 10분 동안 13단 사다리를 오른다. 본 것은 앱이 적은 기록에서 센다",
+    "command": "scripts/run_offline.py … -- python scripts/run_play_world.py run lines.exe GAMES.jsonl; scripts/run_play_world.py count GAMES.jsonl RUN.log",
+    "harder": [
+     "앱의 게임 세계에는 언덕이 없다. 지형의 높이를 게임에 쓰게 한 뒤 다시 잰다",
+     "물, 여러 무리의 몹, 잃은 길 되찾기"
+    ]
+   },
+   "benchmarks": [
+    "minecraft-like"
+   ],
+   "levers": {
+    "rule": "Tactics의 규칙. 하나를 고치면 다른 맵이 막힐 수 있으니 모든 맵으로 본다",
+    "sds": "오래된 본 것을 덜 믿고, 닮은 장소에서는 정하지 않는다",
+    "distill": "틀린 조건만 골라 다시 배운다(낮은 땅의 몹 58.8 → 97.2%)",
+    "local-model": null
+   },
+   "learned": [
+    "IL-026, IL-029: 배운 눈(8개 층)과 침착한 싸움으로 언덕 맵 95.7",
+    "TIPSv2 증류 헤드는 이득이 없어 뺐다(IL-023)",
+    "IL-010, 011, 016, 017, 020: 싸움 규칙을 하나씩 더한 다섯 번은 모두 탈락했다. 맵마다 흔들림이 커서 씨앗이 적으면 이득과 운을 가르지 못한다",
+    "두 눈의 차이로 거리를 재는 길(read_stereo)과 spot_mobs는 채택된 놀이꾼이 쓰지 않는다. 배운 눈이 칸과 높이와 몹을 그림에서 함께 읽는다",
+    "IL-053: 제가 놓은 화로를 돌로 읽는 것은 눈의 문제가 아니라 기억의 문제였다. 놓은 자리를 아는 것만으로 언덕 세계 64곳 중 61곳에서 블록을 더 바르게 안다(90.5 → 93.6%). 몹은 여전히 셋 중 하나를 못 본다(대부분 보지 않은 쪽에 있다). 앱을 켠 뒤 첫 판만 켤 때마다 다르게 논다: 모델이 데워지는 몇 초가 시선마다의 생각한 시간에 섞인다",
+    "IL-056: 앱을 켠 뒤 첫 판이 켤 때마다 달랐다(12번 중 5번). 모델을 처음 쓰는 몇 초가 시선마다의 생각한 시간에 평균으로 섞였기 때문이다. 놀기 전에 한 번 데우니 1번으로 줄었다. 생각한 시간이 곧 놀이의 시간이라, 기계가 바쁘면 지금도 달라질 수 있다. 견줄 때는 세계마다 짝지어야 한다"
+   ]
+  }
+ }
+}

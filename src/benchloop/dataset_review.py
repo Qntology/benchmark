@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -42,7 +43,8 @@ ONLINE_AUDIT_PATH = REPO_ROOT / "suites" / "online-mind2web" / "label_audit_v1.j
 MIND2WEB2_CATALOG_PATH = REPO_ROOT / "suites" / "mind2web2" / "task_catalog.json"
 ONLINE_MATCHES_PATH = REPO_ROOT / "suites" / "online-mind2web" / "reference_length_matches_v1.json"
 DATASET_REVIEW_LEDGER = REPO_ROOT / "ledger" / "dataset_reviews.jsonl"
-MIND2WEB2_REPO = Path(r"C:\Users\HP\bench\Mind2Web-2")
+# The public checkout is not on every machine; what needs it says so instead of failing.
+MIND2WEB2_REPO = Path(os.environ.get("BENCHLOOP_MIND2WEB2_ROOT") or r"C:\Users\HP\bench\Mind2Web-2")
 
 
 def _check(check_id: str, passed: bool | None, detail: str = "") -> dict[str, Any]:

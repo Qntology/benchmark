@@ -1,0 +1,249 @@
+{
+ "round": "R002",
+ "project": "logis-center",
+ "axis": "fields",
+ "claim": "fix",
+ "weakness": "라벨을 하나씩 따로 견주어 목록의 열 633개 가운데 251개만 제 필드를 찾는다. 제 라벨이 없는 필드는 남의 값을 빌려 채우고(목록 213줄 가운데 112줄, 상세 32장의 빈 필드 56개), 라벨이 정한 상태 말도 작은 모델이 다른 말로 바꾼다",
+ "nn": {
+  "scenario": "합성 쇼핑몰 18곳: 목록 96장(12개 언어, 여섯 가지 모양, 여섯 가지 자료)을 열의 필드까지 + 상세 32장과 목록 · 상세가 섞인 22장을 저장까지 + 업무 문서 200건과 PDF로 찍은 40건의 글: 화면이 보여 주는 값이 제 필드에 저장되고, 보여 주지 않는 필드는 비어 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "stages": {
+   "파일 읽기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read"
+   },
+   "틀 벗기기": {
+    "parts": [
+     {
+      "passed": 876,
+      "total": 876,
+      "quote": "STAGE 틀 벗기기: 876 of 876 values stay and texts of the site's frame are gone"
+     },
+     {
+      "passed": 147,
+      "total": 147,
+      "quote": "STAGE 틀 벗기기: 147 of 147 values stay and texts of the site's frame are gone"
+     }
+    ]
+   },
+   "쌍 만들기": {
+    "parts": [
+     {
+      "passed": 444,
+      "total": 452,
+      "quote": "STAGE 쌍 만들기: 444 of 452 values arrive with a label"
+     },
+     {
+      "passed": 56,
+      "total": 56,
+      "quote": "STAGE 쌍 만들기: 56 of 56 values arrive with a label"
+     }
+    ]
+   },
+   "필드에 배정": {
+    "parts": [
+     {
+      "passed": 251,
+      "total": 633,
+      "quote": "STAGE 필드에 배정: 251 of 633 columns of the lists got their own field"
+     },
+     {
+      "passed": 354,
+      "total": 452,
+      "quote": "STAGE 필드에 배정: 354 of 452 values stand at their own field"
+     },
+     {
+      "passed": 45,
+      "total": 56,
+      "quote": "STAGE 필드에 배정: 45 of 56 values stand at their own field"
+     }
+    ]
+   },
+   "모델로 채우기": {
+    "parts": [
+     {
+      "passed": 597,
+      "total": 769,
+      "quote": "STAGE 모델로 채우기: 597 of 769 values are read out right and fields the page does not show stay empty"
+     },
+     {
+      "passed": 86,
+      "total": 114,
+      "quote": "STAGE 모델로 채우기: 86 of 114 values are read out right and fields the page does not show stay empty"
+     }
+    ]
+   },
+   "원문과 대조": {
+    "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+   },
+   "저장과 색인": {
+    "parts": [
+     {
+      "passed": 322,
+      "total": 452,
+      "quote": "STAGE 저장과 색인: 322 of 452 values are right in the saved record"
+     },
+     {
+      "passed": 1140,
+      "total": 1579,
+      "quote": "STAGE 저장과 색인: 1140 of 1579 values of the lists are right in the saved records and rows with no value at a second field"
+     },
+     {
+      "passed": 40,
+      "total": 56,
+      "quote": "STAGE 저장과 색인: 40 of 56 values are right in the saved record"
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R002_fields_before.log"
+ },
+ "nn_after": {
+  "scenario": "합성 쇼핑몰 18곳: 목록 96장(12개 언어, 여섯 가지 모양, 여섯 가지 자료)을 열의 필드까지 + 상세 32장과 목록 · 상세가 섞인 22장을 저장까지 + 업무 문서 200건과 PDF로 찍은 40건의 글: 화면이 보여 주는 값이 제 필드에 저장되고, 보여 주지 않는 필드는 비어 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/count_documents.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "stages": {
+   "파일 읽기": {
+    "passed": 1576,
+    "total": 1576,
+    "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read"
+   },
+   "틀 벗기기": {
+    "parts": [
+     {
+      "passed": 876,
+      "total": 876,
+      "quote": "STAGE 틀 벗기기: 876 of 876 values stay and texts of the site's frame are gone"
+     },
+     {
+      "passed": 147,
+      "total": 147,
+      "quote": "STAGE 틀 벗기기: 147 of 147 values stay and texts of the site's frame are gone"
+     }
+    ]
+   },
+   "쌍 만들기": {
+    "parts": [
+     {
+      "passed": 444,
+      "total": 452,
+      "quote": "STAGE 쌍 만들기: 444 of 452 values arrive with a label"
+     },
+     {
+      "passed": 56,
+      "total": 56,
+      "quote": "STAGE 쌍 만들기: 56 of 56 values arrive with a label"
+     }
+    ]
+   },
+   "필드에 배정": {
+    "parts": [
+     {
+      "passed": 624,
+      "total": 633,
+      "quote": "STAGE 필드에 배정: 624 of 633 columns of the lists got their own field"
+     },
+     {
+      "passed": 437,
+      "total": 452,
+      "quote": "STAGE 필드에 배정: 437 of 452 values stand at their own field"
+     },
+     {
+      "passed": 56,
+      "total": 56,
+      "quote": "STAGE 필드에 배정: 56 of 56 values stand at their own field"
+     }
+    ]
+   },
+   "모델로 채우기": {
+    "parts": [
+     {
+      "passed": 747,
+      "total": 769,
+      "quote": "STAGE 모델로 채우기: 747 of 769 values are read out right and fields the page does not show stay empty"
+     },
+     {
+      "passed": 114,
+      "total": 114,
+      "quote": "STAGE 모델로 채우기: 114 of 114 values are read out right and fields the page does not show stay empty"
+     }
+    ]
+   },
+   "원문과 대조": {
+    "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+   },
+   "저장과 색인": {
+    "parts": [
+     {
+      "passed": 442,
+      "total": 452,
+      "quote": "STAGE 저장과 색인: 442 of 452 values are right in the saved record"
+     },
+     {
+      "passed": 1578,
+      "total": 1579,
+      "quote": "STAGE 저장과 색인: 1578 of 1579 values of the lists are right in the saved records and rows with no value at a second field"
+     },
+     {
+      "passed": 56,
+      "total": 56,
+      "quote": "STAGE 저장과 색인: 56 of 56 values are right in the saved record"
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R002_fields_after.log"
+ },
+ "dev": {
+  "unaffected": "이 갈래에는 공개 벤치마크가 없다. WebMainBench에 답하는 프로그램은 필드 배정을 부르지 않는다"
+ },
+ "change": {
+  "stage": "필드에 배정",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "apps/core/src/scheduler/label_table.rs",
+   "apps/core/src/scheduler.rs",
+   "crates/logis-pug/src/utils/link_kind.rs",
+   "crates/logis-pug/src/utils/value_fit.rs",
+   "crates/logis-pug/src/utils/ai_utils.rs",
+   "crates/logis-schema/src/canonical.rs"
+  ],
+  "what": "화면의 라벨을 하나씩이 아니라 표 전체로 한 번에 배정한다(premium-discount의 place, IL-042). 열의 주인이 정해지면 다른 필드는 그 칸을 빌리지 못하고, 라벨이 넉넉한 상세 화면에서 제 라벨이 없는 필드는 비운다. 다른 기록으로 가는 링크의 열은 필드가 아니라 연결이다. 상태는 칸의 글을 그대로 두고 저장 직전에 사전과 뜻으로 고른다. 예·아니오 필드는 예·아니오만, 몫(%)은 할인만 받는다. 어느 가격인지 말하지 않는 라벨은 판매가이고, 정가라고 적힌 것은 하나뿐이어도 정가다",
+  "tests": [
+   "a_list_becomes_columns_with_the_values_of_all_rows",
+   "a_column_that_leads_to_another_record_is_no_field_of_this_one",
+   "what_is_left_over_belongs_together",
+   "the_only_price_is_the_price",
+   "an_address_says_what_kind_of_record_it_shows",
+   "a_value_goes_with_the_fields_of_its_kind",
+   "a_state_word_means_what_its_list_says_for_this_kind_of_record",
+   "the_number_in_the_id_cell_is_the_number_of_the_row"
+  ],
+  "why_not_first_broken": "쌍 만들기에서 남은 8건은 라벨이 화면에 아예 없는 값이다(스페인어 가게의 머리 부분에 놓인 이름, 상태, 택배사). 짝지을 라벨이 없으므로 배정에서 자리로 찾는다"
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "round": "R037",
+ "project": "logis-center",
+ "axis": "pages",
+ "claim": "fix",
+ "weakness": "앱이 목록의 행을 2B 모델이 적은 제목으로 찾아, 표 태그가 없는 화면(역할만 적은 격자, 카드, 정의 목록)에서는 행 대신 칸이나 상태 탭을 고른다. 표에서는 머리글 줄을 기록으로 저장한다. 다른 가게에서 기억한 셀렉터도 같은 잘못을 옮긴다",
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/R037_pages_before4.log",
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 32,
+      "total": 34,
+      "quote": "STAGE 유형 정하기: 32 of 34 lists were judged to be of the right kind"
+     },
+     {
+      "passed": 27,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 27 of 32 pages got the right kind"
+     },
+     {
+      "passed": 20,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 20 of 22 pages got the right kind"
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 34,
+      "total": 34,
+      "quote": "STAGE 목록과 상세: 34 of 34 lists were judged to be lists"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail"
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 585,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 585 of 1120 records stand in a row of their own and lists have no other rows"
+     },
+     {
+      "passed": 208,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 208 of 229 records of the lists were read as rows of their own and lists have no other rows"
+     }
+    ]
+   }
+  },
+  "scenario": "합성 쇼핑몰 16곳의 목록 96장(12개 언어, 여섯 가지 화면 모양, 여섯 가지 자료)을 열까지 + 상세 32장과 섞인 22장을 저장까지: 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 저장된 기록이 다 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ]
+ },
+ "change": {
+  "stage": "행 나누기",
+  "layer": "rule",
+  "base_commit": "6f59401c8e3fa0dfcada9f8f2f42f1f408f6d5cd",
+  "files": [
+   "apps/core/src/scheduler/list_census.rs",
+   "apps/core/src/scheduler.rs",
+   "crates/logis-pug/src/utils/role_tables.rs",
+   "crates/logis-pug/src/utils/parsing.rs"
+  ],
+  "what": "되풀이 구조 하나가 뚜렷하면 행은 구조가 가장 먼저 정한다(표의 행이 아니어도). 기억한 셀렉터와 모델이 적은 제목은 그다음이다. 역할(role)로만 그린 격자는 맨 처음에 진짜 표로 바꾼다. 머리글 줄은 기록이 아니다",
+  "tests": [
+   "cards_and_definition_lists_are_lists_too",
+   "census_finds_order_rows",
+   "rows_drawn_with_roles_become_a_table",
+   "what_is_a_table_already_or_no_table_stays",
+   "the_header_row_is_no_record"
+  ],
+  "why_not_first_broken": "유형은 34장 중 2장(이벤트)만 틀리는데, 행이 틀리면 기록이 통째로 사라진다. 유형은 열이 제 필드를 찾은 뒤에 열로 정할 수 있어 다음 바퀴에서 고친다"
+ },
+ "nn_after": {
+  "scenario": "합성 쇼핑몰 16곳의 목록 96장(12개 언어, 여섯 가지 화면 모양, 여섯 가지 자료)을 열까지 + 상세 32장과 섞인 22장을 저장까지: 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 저장된 기록이 다 있는가",
+  "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   }
+  ],
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+   },
+   "본문 고르기": {
+    "not_measured": "어느 앱도 부르지 않는다. WebMainBench로 따로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 34,
+      "total": 36,
+      "quote": "STAGE 유형 정하기: 34 of 36 lists were judged to be of the right kind"
+     },
+     {
+      "passed": 27,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 27 of 32 pages got the right kind"
+     },
+     {
+      "passed": 20,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 20 of 22 pages got the right kind"
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists"
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail"
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail"
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1113,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1113 of 1120 records stand in a row of their own and lists have no other rows"
+     },
+     {
+      "passed": 222,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 222 of 229 records of the lists were read as rows of their own and lists have no other rows"
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/R037_pages_after.log"
+ },
+ "dev": {
+  "unaffected": "벤치마크에 답하는 프로그램(main_html)은 목록 판정을 부르지 않는다"
+ },
+ "sharpened": {
+  "why": "안 보이던 첫 단계를 보이게 했다: 목록 144장과 상세 240장에 그려진 글 14,090개가 저마다 제 쪽의 한 줄에 온전히 남는가. 남은 두 단계 가운데 본문 고르기는 어느 앱도 부르지 않고, 잡음 빼기는 정답이 따로 없어 저장된 값에서 드러난다",
+  "files": [
+   "scripts/count_lines.py",
+   "src/benchloop/label_world.py"
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "axis": "premium-discount.relative",
+ "step": "scenario",
+ "turn": "2026-12-24T15:53:47.924397+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "기준선 쌓기": [
+    14394,
+    19089
+   ],
+   "이중 중심화": [
+    15706,
+    19089
+   ],
+   "허브 누르기": [
+    14329,
+    19089
+   ],
+   "하나씩 배정": [
+    16852,
+    18710
+   ],
+   "모르면 기권": [
+    14444,
+    14970
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/R001_relative_after.log",
+  "at": "2026-12-24T15:53:47.924397+00:00"
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "규칙: 값이 될 수 없는 필드가 뜻으로 0.02 넘게 앞서면 비운다. 라벨 세 벌 720장에서 맞는 것 152개를 잃고 틀린 것 28개만 없앴다"
+  },
+  {
+   "round": "R001",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "규칙: 그 화면의 보통 점수의 15%에 못 미치는 짝은 비운다. 맞는 것 67개를 잃고 틀린 것 29개만 없앴다"
+  },
+  {
+   "round": "R002",
+   "decision": "fix",
+   "loop_id": "IL-042",
+   "layer": "sds",
+   "stage": "하나씩 배정",
+   "new_answers": true
+  }
+ ],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [
+  {
+   "loop_id": "IL-042",
+   "files": [
+    "crates/premium-discount-sds/src/place.rs",
+    "crates/premium-discount-sds/src/lib.rs"
+   ]
+  }
+ ],
+ "round": {
+  "id": "R003",
+  "card": "rounds/premium-discount.relative-R003.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

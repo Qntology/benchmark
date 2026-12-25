@@ -1,0 +1,122 @@
+{
+ "delivery_time": {
+  "a": "the parcel came weeks later than promised",
+  "b": "the parcel came the very next day"
+ },
+ "packing": {
+  "a": "the box was crushed and the item was scratched because of poor packing",
+  "b": "it was packed with great care and nothing was damaged"
+ },
+ "size_fit": {
+  "a": "the clothes run small, order one size up",
+  "b": "the clothes run large, order one size down"
+ },
+ "battery": {
+  "a": "the battery is empty after two hours",
+  "b": "the battery lasts for several days"
+ },
+ "noise": {
+  "a": "the machine is so loud that you cannot talk next to it",
+  "b": "the machine is so quiet that you forget it is running"
+ },
+ "refund": {
+  "a": "the refund was refused without a reason",
+  "b": "the refund was on the account within a day"
+ },
+ "support": {
+  "a": "customer service never answered the messages",
+  "b": "customer service answered at once and solved the problem"
+ },
+ "price": {
+  "a": "far too expensive for what you get",
+  "b": "remarkably cheap for this quality"
+ },
+ "taste": {
+  "a": "far too salty to eat",
+  "b": "hardly any salt, it tastes bland"
+ },
+ "smell": {
+  "a": "a strong chemical smell that does not go away",
+  "b": "it has no smell at all, even when new"
+ },
+ "manual": {
+  "a": "the instructions are impossible to understand",
+  "b": "the instructions are clear, it was set up in minutes"
+ },
+ "app_login": {
+  "a": "the app logs me out every day",
+  "b": "the app keeps me signed in for months"
+ },
+ "privacy": {
+  "a": "the shop passed my address on to others",
+  "b": "the shop deleted my data as soon as I asked"
+ },
+ "colour": {
+  "a": "the colour is much darker than in the photo",
+  "b": "the colour is exactly as in the photo"
+ },
+ "durability": {
+  "a": "it broke after one week",
+  "b": "still works like new after five years"
+ },
+ "hotel_bed": {
+  "a": "the bed was so hard that I could not sleep",
+  "b": "the bed was soft and I slept wonderfully"
+ },
+ "hotel_clean": {
+  "a": "the bathroom was dirty when we arrived",
+  "b": "the room was spotless when we arrived"
+ },
+ "restaurant_wait": {
+  "a": "we waited more than an hour for the food",
+  "b": "the food was on the table within ten minutes"
+ },
+ "screen_sun": {
+  "a": "you cannot read the screen in sunlight",
+  "b": "the screen is easy to read in bright sunlight"
+ },
+ "heat": {
+  "a": "the device gets too hot to touch",
+  "b": "the device stays cool even after hours"
+ },
+ "wash": {
+  "a": "it shrank in the first wash",
+  "b": "it kept its shape after many washes"
+ },
+ "child_safety": {
+  "a": "small parts came off, dangerous for toddlers",
+  "b": "no small parts, safe for toddlers"
+ },
+ "parking": {
+  "a": "there is nowhere to park nearby",
+  "b": "there is plenty of free parking at the door"
+ },
+ "subscription": {
+  "a": "cancelling the subscription is made almost impossible",
+  "b": "the subscription can be cancelled with one click"
+ },
+ "update": {
+  "a": "since the update the program keeps crashing",
+  "b": "since the update the program runs without crashing"
+ },
+ "water": {
+  "a": "water gets in when it rains",
+  "b": "it stays dry inside even in heavy rain"
+ },
+ "fake": {
+  "a": "it is a counterfeit, not the original",
+  "b": "it is the genuine original with a certificate"
+ },
+ "staff": {
+  "a": "the staff were unfriendly and ignored us",
+  "b": "the staff were warm and helped with everything"
+ },
+ "gift": {
+  "a": "she did not like the present at all",
+  "b": "she loved the present"
+ },
+ "weight": {
+  "a": "too heavy to carry around",
+  "b": "so light that you hardly notice it"
+ }
+}

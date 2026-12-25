@@ -1,0 +1,422 @@
+"""The round card: what has to be understood before a project is changed, checked against the repository.
+
+A round starts from the project's own way of working, not from a benchmark score:
+
+1. run the N:N scenario of the axis with the project's local models (``nn``) and see which stage breaks first;
+   a stage that no app ever reaches is broken, whatever its tests say,
+2. change that stage inside the code of the axis (``change``), so that an app reaches it,
+3. show that the scenario did not get worse (``nn_after``),
+4. claim either a ``fix`` (a defect the scenario showed, now covered by a test) or a ``gain`` (the changed
+   program itself, without helper models, does better on cases nobody looked at).
+
+Statements in the card are not taken on trust where the repository or a log can be asked. The phases build on
+each other: ``plan`` before any code is changed, ``change`` when it is changed and built, ``compare`` when the
+scenario and the development cases speak for it, ``decide`` when held-out cases may be looked at, once.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import subprocess
+from collections.abc import Iterable, Mapping
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .manifest import REPO_ROOT
+from .project_profile import PROJECTS, layers
+
+PHASES = ("plan", "change", "compare", "decide")
+CLAIMS = ("fix", "gain")
+HELPERS = re.compile(r"qwen-?4|deepseek|gpt|claude|gemini|coralbricks|ergo", re.IGNORECASE)
+FREEZES = REPO_ROOT / "ledger" / "round_freezes.jsonl"
+HOLDOUT_USED = REPO_ROOT / "ledger" / "holdout_used.jsonl"
+
+
+def measure(result: Mapping[str, Any], log: str) -> tuple[int, int]:
+    """Read (passed, total) of one stage out of the log of the run; numbers without a source are refused.
+
+    A stage that is seen in several worlds (lists and detail pages) gives one result for each in ``parts``.
+    """
+    if result.get("parts"):
+        found = [measure(part, log) for part in result["parts"]]
+        return sum(passed for passed, _ in found), sum(total for _, total in found)
+    if result.get("tests"):
+        passed = 0
+        for test in result["tests"]:
+            found = re.findall(rf"^test (?:\S*::)?{re.escape(test)} \.\.\. (\w+)", log, re.MULTILINE)
+            if not found:
+                raise ValueError(f"the log has no result for the test {test}")
+            passed += set(found) == {"ok"}
+        return passed, len(result["tests"])
+    quote, passed, total = str(result.get("quote") or "").strip(), result.get("passed"), result.get("total")
+    if not quote or quote not in log:
+        raise ValueError("give the tests, or passed and total with the line of the log they come from in quote")
+    if not (isinstance(passed, int) and isinstance(total, int) and 0 <= passed <= total and total):
+        raise ValueError("0 <= passed <= total is needed")
+    if not {str(passed), str(total)} <= set(re.findall(r"\d+", quote)):
+        raise ValueError("passed and total do not occur in quote")
+    if result.get("each"):
+        worlds = by_world(result)
+        if str(result["each"]) not in log or (sum(right for right, _ in worlds), sum(all_ for _, all_ in worlds)) != (passed, total):
+            raise ValueError("each must stand in the log and add up to passed and total")
+    if "fails" in result and (len(result["fails"]) != total - passed or " | ".join(result["fails"]) not in log):
+        raise ValueError("fails must stand in the log and name as many checks as failed")
+    return passed, total
+
+
+def by_world(result: Mapping[str, Any]) -> list[tuple[int, int]]:
+    """Right and all of every world, for stages where the app itself decides what it looks at. Empty when a part does not say so."""
+    parts = result.get("parts") or [result]
+    if not all(part.get("each") for part in parts):
+        return []
+    return [(int(right), int(all_)) for part in parts for right, all_ in (world.split("/") for world in str(part["each"]).split())]
+
+
+def by_chance(gains: list[float]) -> float:
+    """How often the sum would be as low as it is if every difference could as well have had the other sign."""
+    moved = [gain for gain in gains if gain]
+    total, spread = sum(moved), math.sqrt(sum(gain * gain for gain in moved))
+    if len(moved) > 14:
+        return 0.5 * math.erfc(-total / spread / math.sqrt(2))
+    sums = [0.0]
+    for gain in moved:
+        sums = [s + sign * abs(gain) for s in sums for sign in (1, -1)]
+    return sum(s <= total + 1e-12 for s in sums) / len(sums)
+
+
+def _lost_by_world(before: list[tuple[int, int]], after: list[tuple[int, int]]) -> str:
+    """An app that walks by itself sees other things as soon as it acts otherwise, so two runs never have the same checks. Every world is
+    compared with itself, by its share. A loss is a sum that chance would seldom make so low (one standard error, as for development
+    cases). Two worlds are not enough witnesses for that, whatever they say: more worlds are."""
+    if len(before) != len(after):
+        return "was not measured in the same worlds"
+    if sum(total for _, total in after) < 0.8 * sum(total for _, total in before):
+        return "was looked at much less"
+    gains = [now / total_now - was / total for (was, total), (now, total_now) in zip(before, after) if total and total_now]
+    return f"got worse by {-sum(gains) / len(gains):.4f} in the mean of {len(gains)} worlds" if by_chance(gains) < 0.16 else ""
+
+
+def measured_stages(part: Any, flow: list[Mapping[str, Any]], base: Path, name: str) -> tuple[dict[str, tuple[int, int]], list[str]]:
+    """The results of a scenario run by stage, and what is missing. A model that ran has left a line in the log."""
+    if not isinstance(part, Mapping):
+        return {}, [f"{name}: run an N:N scenario first and give scenario, command, log and stages"]
+    problems = [f"{name}.{key} is missing" for key in ("scenario", "command", "log") if not str(part.get(key) or "").strip()]
+    file = base / str(part.get("log") or "?")
+    text = file.read_text(encoding="utf-8", errors="replace") if file.is_file() else ""
+    if part.get("log") and not text:
+        problems.append(f"{name}.log: {part['log']} does not exist or is empty")
+    results = part.get("stages") or {}
+    names = [stage.get("stage") for stage in flow]
+    problems += [f"{name}: {unknown} is not a stage of the flow" for unknown in sorted(set(results) - set(names))]
+    out: dict[str, tuple[int, int]] = {}
+    written = "\n".join(line for line in text.splitlines() if not line.startswith("no line in "))
+    for stage, words in ((stage.get("stage"), stage.get("trace") or []) for stage in flow):
+        result = results.get(stage) or {}
+        if str(result.get("not_measured") or "").strip():
+            continue
+        if not result:
+            problems.append(f"{name}: {stage} has no result; measure it or say in not_measured why not")
+            continue
+        refused = str(result.get("refused") or "").strip()  # what an app says that has no such ability: a word of the app, but only for a stage with nothing right
+        if words and not any(word in written for word in words) and not (refused and refused in written and result.get("passed") == 0):
+            problems.append(f"{name}: {stage}: the app itself wrote nothing about it ({' or '.join(words)}). A function called by a test is not what the app does")
+        try:
+            out[stage] = measure(result, text)
+        except ValueError as error:
+            problems.append(f"{name}: {stage}: {error}")
+    if not out:
+        problems.append(f"{name}: no stage was measured")
+    problems += _check_models(part.get("models"), f"{name}.models")
+    problems += [f"{name}.models: nothing in the log shows that {model.get('name')} ran; give the line in seen"
+                 for model in part.get("models") or [] if not str(model.get("seen") or "").strip() or model["seen"] not in text]
+    return out, problems
+
+
+def first_broken(flow: list[Mapping[str, Any]], results: Mapping[str, tuple[int, int]], ways: Mapping[str, list[str]]) -> tuple[str, str] | None:
+    """The earliest stage that fails a check or that no app reaches, and why. Later failures may only be its consequences."""
+    for stage in (s["stage"] for s in flow):
+        passed, total = results.get(stage, (0, 0))
+        if passed < total:
+            return stage, f"{total - passed} of {total} checks fail"
+        if not ways.get(stage):
+            return stage, "no app gets there"
+    return None
+
+
+def _read_json(base: Path, file: Any) -> dict[str, Any]:
+    path = base / str(file)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"": ""}
+
+
+def _scores(base: Path, pair: Any, name: str) -> tuple[dict[str, float], dict[str, float], list[str]]:
+    try:
+        old, new = ({str(k): float(v) for k, v in json.loads((base / file).read_text(encoding="utf-8")).items()} for file in pair)
+    except (OSError, TypeError, ValueError, AttributeError) as error:
+        return {}, {}, [f"{name}: give two score files, before and after ({type(error).__name__})"]
+    return old, new, [] if old and set(old) == set(new) else [f"{name}: both files must hold the same cases"]
+
+
+def _check_dev(dev: Any, base: Path, claim: str) -> list[str]:
+    """What was found while looking at cases shrinks on others, so the gain has to show on cases kept aside for that."""
+    dev = dev if isinstance(dev, Mapping) else {}
+    if claim == "fix" and str(dev.get("unaffected") or "").strip():
+        return []
+    old, new, problems = _scores(base, dev.get("explore"), "dev.explore") if claim == "gain" else ({}, {}, [])
+    old2, new2, more = _scores(base, dev.get("confirm"), "dev.confirm")
+    problems += more
+    if problems:
+        return problems
+    if set(old) & set(old2):
+        return ["dev.confirm shares cases with dev.explore"]
+    gains = {case: new2[case] - old2[case] for case in old2}
+    mean = sum(gains.values()) / len(gains)
+    # Pages of one site, or one passage in twelve languages, move together: they are one witness, not many.
+    together = _read_json(base, dev.get("groups")) if dev.get("groups") else {}
+    if together and set(gains) - set(together):
+        return ["dev.groups must name the group of every case"]
+    sums: dict[str, float] = {}
+    for case, gain in gains.items():
+        sums[str(together.get(case, case))] = sums.get(str(together.get(case, case)), 0.0) + gain - mean
+    error = sum(total ** 2 for total in sums.values()) ** 0.5 / len(gains)
+    if claim == "fix":
+        return [f"dev.confirm: the benchmark got worse by {-mean:.4f} +- {error:.4f}"] if mean < -error else []
+    tried = dev.get("tried")
+    if not (isinstance(tried, int) and tried >= 1):
+        return ["dev.tried: say how many changes were measured on the cases of dev.confirm before this one was put forward (1 when it was the only one)"]
+    # The best of ten changes without a gain looks like a gain one time in five (judge world, 2026-12-25).
+    needed = error * (1 + math.sqrt(2 * math.log(tried)))
+    if len(gains) < 10 or mean <= needed:
+        luck = f"; the luckiest of {tried} changes without a gain comes to {needed:+.4f}" if tried > 1 else ""
+        return [f"dev.confirm: {mean:+.4f} +- {error:.4f} on {len(gains)} cases is not a gain{luck}; do not spend held-out cases"]
+    return []
+
+
+def _check_tests(card: Mapping[str, Any], repo: Path, base: Path, changed: set[str]) -> list[str]:
+    """A fix stays fixed only if a test of the project, written or changed with it, says so."""
+    tests, text = (card.get("change") or {}).get("tests") or [], _log_of(card.get("nn_after"), base)
+    sources = [(repo / file).read_text(encoding="utf-8", errors="replace") for file in changed if (repo / file).is_file() and file.endswith((".rs", ".py", ".ts"))]
+    out = [] if tests else ["change.tests: name the tests that keep this defect away"]
+    for test in tests:
+        if not any(re.search(rf"\b{re.escape(test)}\b", source) for source in sources):
+            out.append(f"change.tests: {test} is not in a changed file of the project")
+        if not re.search(rf"^test (?:\S*::)?{re.escape(test)} \.\.\. ok", text, re.MULTILINE):
+            out.append(f"change.tests: the log of nn_after does not show {test} ... ok")
+    return out
+
+
+def _log_of(part: Any, base: Path) -> str:
+    log = base / str((part if isinstance(part, Mapping) else {}).get("log") or "?")
+    return log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+
+
+def _check_worlds(card: Mapping[str, Any], base: Path) -> list[str]:
+    """A stage seen in several worlds is summed; what one world gained must not hide what another one lost."""
+    before, after, out = card.get("nn") or {}, card.get("nn_after") or {}, []
+    old_log, new_log = _log_of(before, base), _log_of(after, base)
+    for stage, result in (before.get("stages") or {}).items():
+        changed = (after.get("stages") or {}).get(stage) or {}
+        if by_world(result) and by_world(changed):
+            continue
+        old, new = result.get("parts") or [], changed.get("parts") or []
+        if old and len(old) != len(new):
+            out.append(f"nn_after: {stage} was not measured in the same worlds")
+            continue
+        for number, (was, now) in enumerate(zip(old, new), 1):
+            (passed, total), (passed_now, total_now) = measure(was, old_log), measure(now, new_log)
+            if total_now < total or total_now - passed_now > total - passed:
+                out.append(f"nn_after: {stage} got worse in world {number} ({passed}/{total} before, {passed_now}/{total_now} now), whatever the others gained")
+    return out
+
+
+def _newly_broken(card: Mapping[str, Any]) -> list[str]:
+    """What was right before and is wrong now, by name. It is repaired, or the card says in ``nn_after.newly_broken`` why it has to be."""
+    after, out = card.get("nn_after") or {}, []
+    for stage, result in ((card.get("nn") or {}).get("stages") or {}).items():
+        now = (after.get("stages") or {}).get(stage) or {}
+        pairs = zip(result.get("parts") or [result], now.get("parts") or [now])
+        lost = [name for was, new in pairs if "fails" in was and "fails" in new for name in new["fails"] if name not in was["fails"]]
+        if lost and not str((after.get("newly_broken") or {}).get(stage) or "").strip():
+            out.append(f"nn_after: {stage}: {len(lost)} checks fail that did not fail before, whatever the others gained: {', '.join(lost[:6])}. "
+                       "Repair them, or say in nn_after.newly_broken why not")
+    return out
+
+
+def _red_tests(card: Mapping[str, Any], base: Path) -> list[str]:
+    """A test that fails in the evidence is work left undone, whoever broke it: the next one to fail would go unseen."""
+    red = re.findall(r"^test (\S+) \.\.\. FAILED", _log_of(card.get("nn_after"), base), re.MULTILINE)
+    return [f"nn_after: the test {test} is red; repair it, whoever broke it" for test in dict.fromkeys(red)]
+
+
+def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways: Mapping[str, list[str]], repo: Path, base: Path,
+          freezes: Path = FREEZES) -> list[str]:
+    """Return what is missing or wrong; an empty list means the round may go on.
+
+    ``axis`` comes from the profile of the project, ``ways`` says for each of its stages how an app gets there,
+    ``repo`` is the checkout of the project and ``base`` the folder that logs and programs are relative to.
+    """
+    if phase not in PHASES:
+        raise ValueError("phase must be one of " + ", ".join(PHASES))
+    claim, flow = card.get("claim"), axis["flow"]
+    needed = ("round", "axis", "weakness", *(("benchmark", "data", "why_this_benchmark") if claim == "gain" else ()))
+    problems = [f"{key} is missing" for key in needed if not str(card.get(key) or "").strip()]
+    if card.get("project") not in PROJECTS:
+        problems.append("project must be one of " + ", ".join(PROJECTS) + "; anything else is a model experiment and is not decided here")
+    if claim not in CLAIMS:
+        problems.append("claim: 'fix' for a defect the scenario shows, 'gain' for doing better on cases nobody looked at")
+
+    results, missing = measured_stages(card.get("nn"), flow, base, "nn")
+    problems += missing
+    broken, why = first_broken(flow, results, ways) or ("nothing", "all is well")
+    change = card.get("change") or {}
+    if change.get("stage") not in [stage["stage"] for stage in flow]:
+        problems.append("change.stage must be a stage of the axis")
+    elif phase == "plan" and change["stage"] != broken and not str(change.get("why_not_first_broken") or "").strip():
+        problems.append(f"change.stage is {change['stage']}, but {broken} breaks first ({why}); change that or explain in why_not_first_broken")
+    files = [str(file).replace("\\", "/") for file in change.get("files") or []]
+    if not files:
+        problems.append("change.files is missing")
+    for file in files:
+        if repo.resolve() not in (repo / file).resolve().parents:
+            problems.append(f"change.files: {file} is outside the project")
+        elif not file.startswith(tuple(axis["paths"])):
+            problems.append(f"change.files: {file} does not belong to this axis; hand the failure to the axis it belongs to")
+    if change.get("layer") not in layers(axis):
+        problems.append("change.layer must be one of " + ", ".join(layers(axis)))
+    if phase == "plan" or problems:
+        return problems
+
+    base_commit = str(change.get("base_commit") or "")
+    changed = _changed_files(repo, base_commit)
+    if changed is None:
+        problems.append("change.base_commit: git cannot compare with it")
+    else:
+        problems += [f"change.files: {file} is the same as in {base_commit}" for file in files if file not in changed]
+    if not ways.get(change["stage"]):
+        problems.append(f"no app gets to {change['stage']}: only tests or a benchmark would improve. Connect it first")
+    if claim == "gain":
+        problems += _check_program(card.get("answers") or {}, repo, base, files)
+    if phase == "change" or problems:
+        return problems
+
+    after, missing = measured_stages(card.get("nn_after"), flow, base, "nn_after")
+    problems += missing
+    if (card.get("nn_after") or {}).get("scenario") != (card.get("nn") or {}).get("scenario"):
+        problems.append("nn_after must be the same scenario as nn")
+    if (card.get("nn_after") or {}).get("log") == (card.get("nn") or {}).get("log"):
+        problems.append("nn_after needs its own run and its own log")
+    for stage, (passed, total) in results.items():
+        worlds = [by_world(((card.get(part) or {}).get("stages") or {}).get(stage) or {}) for part in ("nn", "nn_after")]
+        if stage in after and all(worlds):
+            problems += [f"nn_after: {stage} {lost}" for lost in [_lost_by_world(*worlds)] if lost]
+        elif after.get(stage, (0, 0))[1] < total or after[stage][0] - passed < after[stage][1] - total:
+            problems.append(f"nn_after: {stage} got worse or was not measured the same way ({passed}/{total} before)")
+    if not missing:
+        problems += _check_worlds(card, base) + _newly_broken(card)
+    problems += _red_tests(card, base)
+    if claim == "fix":
+        problems += _check_tests(card, repo, base, changed or set())
+    if claim == "gain" or axis.get("benchmarks"):
+        problems += _check_dev(card.get("dev"), base, claim)
+    if phase == "compare" or problems or claim == "fix":
+        return problems
+
+    freeze = frozen(card, freezes)
+    if freeze is None:
+        problems.append("freeze the card before the held-out cases are answered (scripts/loop.py freeze)")
+    elif freeze["sha256"] != card_hash(card):
+        problems.append("the card was changed after it was frozen; start a new round")
+    return problems
+
+
+def _check_program(answers: Mapping[str, Any], repo: Path, base: Path, files: list[str]) -> list[str]:
+    """The answers come from the changed project itself and from nothing else."""
+    problems, program = [], base / str(answers.get("program") or "")
+    if not answers.get("program") or not program.is_file():
+        problems.append("answers.program: the program of the project that gave the answers is missing")
+    else:
+        newest = max(((repo / f).stat().st_mtime for f in files if (repo / f).is_file()), default=0)
+        if program.stat().st_mtime < newest:
+            problems.append("answers.program is older than the changed files; build it again")
+        if answers.get("sha256") != sha256(program):
+            problems.append("answers.sha256 does not match the program")
+    if answers.get("ran_without_helper_keys") is not True:
+        problems.append("answers.ran_without_helper_keys must be true")
+    return problems + _check_models(answers.get("models"), "answers.models")
+
+
+def _check_models(models: Any, name: str) -> list[str]:
+    if not isinstance(models, list):
+        return [f"{name}: list the local models of the project that ran, [] when there was none"]
+    problems = []
+    for model in models:
+        called, path = str(model.get("name") or ""), str(model.get("path") or "")
+        if HELPERS.search(called):
+            problems.append(f"{name}: {called} helps to develop, it does not answer")
+        elif not path or not Path(path).exists():
+            problems.append(f"{name}: {called or 'a model'} is not on this machine, so something else answered in its place")
+    return problems
+
+
+def card_hash(card: Mapping[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(card, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _rows(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+
+
+def _append(path: Path, row: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def _axis_of(card: Mapping[str, Any]) -> str:
+    return f"{card.get('project')}.{card.get('axis')}"
+
+
+def frozen(card: Mapping[str, Any], freezes: Path = FREEZES) -> dict[str, Any] | None:
+    """Every axis counts its own rounds, so the number alone names no card."""
+    return next((row for row in _rows(freezes) if (row["axis"], row["round"]) == (_axis_of(card), card.get("round"))), None)
+
+
+def freeze(card: Mapping[str, Any], freezes: Path = FREEZES) -> dict[str, Any]:
+    """Write down what will be decided on. A round is frozen once; another try is another round."""
+    if frozen(card, freezes):
+        raise ValueError(f"{_axis_of(card)} {card['round']} is frozen already; start a new round")
+    row = {"axis": _axis_of(card), "round": card["round"], "sha256": card_hash(card), "at": datetime.now(timezone.utc).isoformat()}
+    _append(freezes, row)
+    return row
+
+
+def _case(case: str) -> str:
+    return hashlib.sha256(case.encode("utf-8")).hexdigest()[:12]
+
+
+def used_before(data: str, cases: Iterable[str], used: Path = HOLDOUT_USED) -> dict[str, int]:
+    """How many of the cases already decided something for this data, by decision. The name of the probe does not matter."""
+    mine = {_case(str(case)) for case in cases}
+    return {row["loop_id"]: n for row in _rows(used) if row["data"] == data and (n := len(mine & set(row["cases"])))}
+
+
+def mark_used(data: str, cases: Iterable[str], loop_id: str, used: Path = HOLDOUT_USED) -> None:
+    _append(used, {"data": data, "loop_id": loop_id, "cases": sorted({_case(str(case)) for case in cases})})
+
+
+def _changed_files(repo: Path, base_commit: str) -> set[str] | None:
+    if not base_commit or base_commit.startswith("-"):
+        return None
+    out: set[str] = set()
+    for command in (["diff", "--name-only", base_commit, "--"], ["ls-files", "--others", "--exclude-standard"]):
+        run = subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8")
+        if run.returncode:
+            return None
+        out.update(run.stdout.splitlines())
+    return out
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
