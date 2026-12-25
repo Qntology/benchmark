@@ -24,7 +24,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from . import project_profile, round_card
+from . import project_profile, relay, round_card
 from .improvement_loop import read_loops
 from .manifest import REPO_ROOT
 from .product_code import Products
@@ -323,6 +323,8 @@ def spread(tracks: Mapping[str, dict[str, Any]], world: World, key: str, now: da
     for name in world.axes[key].get("benchmarks") or []:
         if last.get("new_answers") and world.benchmarks[name].get("official") and not world.benchmarks[name].get("resting"):
             world.benchmarks[name]["official_due"] = True
+    if last.get("new_answers"):
+        relay.moved(world.benchmarks, key, last.get("stage") or "", last["loop_id"])
     touched = [name for name in project_profile.above(world.profiles, key) if name in tracks]
     for name in touched:
         tracks[name]["recheck"].append({"because": f"{last['loop_id']} in {key}", "since": now.isoformat()})
@@ -406,7 +408,11 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
                     "do": f"waits for {track['parked']['waits_for']}: {track['parked']['why']}"} for key, track in mine.items() if track.get("parked")]
     act.sort(key=lambda row: row["kind"] != "restart")
     act += [{"kind": "official", "axis": bench["axis"], "do": f"{name}: {official_state(bench, now.date())}"} for name, bench in world.benchmarks.items() if bench.get("official_due")]
-    act += [row for *_, row in sorted(turns, key=lambda item: item[:4])]
+    # A relay fills the inboxes and proves what came up. It waits for what is open and never decides whose turn it is.
+    turns = sorted(turns, key=lambda item: item[:4])
+    act += [row for fresh, *_, row in turns if not fresh]
+    act += [{"kind": "relay", "axis": name, "do": f"run it with the apps on development cases, count every leg, gather it in parents/ and loop.py relay {name} --card: {why}"} for name, why in relay.due(world.benchmarks)[:1]]
+    act += [row for fresh, *_, row in turns if fresh]
     if not act and not wait:
         idle = [row["axis"] for row in parked if "waits for user" not in row["do"]]
         act.append({"kind": "choose", "axis": "-", "do": "every axis waits: " + ("find another approach for " + idle[0] if idle else "ask the user for what is listed below") + ", or add an axis"})

@@ -7,5 +7,40 @@
   "held_out": "100 tasks decided IL-030; use others"
  },
  "note": "정답 요소가 몇 번째에 오는가만 프로젝트 점수다. 행동을 모델이 고르는 점수는 모델 실험이다",
- "moves_together": "site of the task"
+ "moves_together": "site of the task",
+ "answered_by": "test program",
+ "legs": [
+  {
+   "axis": "logis-center.pages",
+   "stage": "줄로 바꾸기",
+   "truth": "요소를 말로 옮기는 방법마다 정답 요소의 순위를 견준다",
+   "state": "없음",
+   "now": "파이썬이 대신한다"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "질의 나누기",
+   "truth": "일부만: 지난 행동으로 남은 조건을 안다",
+   "state": "후보"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "후보 모으기",
+   "truth": "낱말만으로 세운 정답 요소의 순위",
+   "state": "시험"
+  },
+  {
+   "axis": "premium-discount.relative",
+   "stage": "허브 누르기",
+   "truth": "뜻만으로 세운 정답 요소의 순위",
+   "state": "시험"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "순위 합치기",
+   "truth": "합친 뒤의 순위",
+   "state": "시험",
+   "now": "앱의 함수가 아니다"
+  }
+ ]
 }

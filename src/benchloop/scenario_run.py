@@ -42,6 +42,13 @@ def changed_since(program: Path, repo: Path) -> list[str]:
                   and (repo / file).is_file() and (repo / file).stat().st_mtime > built)
 
 
+def version(repo: Path) -> str:
+    """Which version of the project answers: its commit, and how many files no commit has."""
+    commit, changed = (subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8", check=True).stdout for command in (["rev-parse", "HEAD"], ["status", "--porcelain"]))
+    files = [line for line in changed.splitlines() if line.endswith((".rs", ".toml", ".lock", ".json"))]
+    return f"VERSION {repo.resolve().name} {commit.strip()}" + (f" with {len(files)} changed files" if files else "")
+
+
 def remembers(env: Mapping[str, str]) -> str | None:
     """A data folder that is not empty: the app would answer from what an earlier run, perhaps an older program, left there."""
     return next((f"{name}={value}" for name, value in env.items() if OWN_FOLDER.search(name) and Path(value).is_dir() and any(part.is_file() for part in Path(value).rglob("*"))), None)
@@ -63,7 +70,7 @@ def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = No
         raise ValueError(f"{command[0]} is older than {', '.join(newer[:4])}; build it again")
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("a" if resume else "w", encoding="utf-8", newline="\n") as out:
-        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(Path(program))[:12]} {' '.join(command)}\n")
+        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(Path(program))[:12]} {' '.join(command)}\n" + (version(repo) + "\n" if repo else ""))
         out.flush()
         return subprocess.run([program, *command[1:]], cwd=cwd, env=alone({**os.environ, **(env or {})}), stdout=out, stderr=subprocess.STDOUT).returncode
 

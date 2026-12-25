@@ -15,6 +15,10 @@
     python scripts/loop.py job logis-center.pages --job "..." --log L --done-text T --restart "..." [--silent-minutes 30]
     python scripts/loop.py park logis-center.pages --waits-for user --why "..."      python scripts/loop.py unpark logis-center.pages
 
+    python scripts/loop.py relay one-world                        # a benchmark as a relay of the three projects: its legs, and where it broke first
+    python scripts/loop.py relay one-world --card parents/one-world-P001.json      # take over a run that was counted leg by leg
+    python scripts/loop.py hand one-world.4 --why "what kind of failure"            # from a leg to the axis that owns it
+
     python scripts/loop.py test                                   # the harness's own tests; needed after every change of it
     python scripts/loop.py health                                 # how much the harness sees, and its blind spots
     python scripts/loop.py miss --why "what got through" --found-by user
@@ -32,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import harness, loop_state, project_profile, round_card  # noqa: E402
+from benchloop import harness, loop_state, project_profile, relay, round_card  # noqa: E402
 from benchloop.improvement_loop import fixed, record_loop  # noqa: E402
 from benchloop.loop_state import Blocked  # noqa: E402
 
@@ -100,9 +104,9 @@ def keep_run(key: str, seen: dict) -> None:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", *ON_AXIS])
+    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", "relay", *ON_AXIS])
     parser.add_argument("name", nargs="?", default="")
-    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart"):
+    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart", "--card"):
         parser.add_argument(name, default="")
     parser.add_argument("--found-by", choices=harness.FOUND_BY)
     parser.add_argument("--waits-for", choices=loop_state.WAITS_FOR)
@@ -111,7 +115,10 @@ def main() -> int:
     args = parser.parse_args()
     world, tracks = loop_state.World(ROOT), loop_state.load(LOOPS)
     key = args.name if args.name in world.axes else next((k for k in world.axes if k.partition(".")[2] == args.name), args.name)
-    if args.what in ON_AXIS and (key not in world.axes or key not in tracks and args.what not in ("show", "start")):
+    leg = args.name if args.name in relay.every_leg(world.benchmarks) else ""
+    if args.what == "relay" and args.name not in world.benchmarks:
+        parser.error("choose one of " + ", ".join(world.benchmarks))
+    if args.what in ON_AXIS and not (leg and args.what == "hand") and (key not in world.axes or key not in tracks and args.what not in ("show", "start")):
         parser.error("choose one of " + ", ".join(world.axes))
     track, now = tracks.get(key), datetime.now(timezone.utc)
     try:
@@ -139,6 +146,11 @@ def main() -> int:
                 miss["guard"] = args.check
             loop_state.save(ROOT / "harness", "misses", known)
             print(known[-1] if args.what == "miss" else miss)
+        elif args.what == "relay":
+            if args.card:
+                relay.accept(world, args.name, ROOT / args.card, now)
+                loop_state.save(ROOT / "benchmarks", args.name, world.benchmarks[args.name])
+            print("\n".join(relay.show(world, args.name)))
         elif args.what == "show":
             show(world, key, track)
         elif args.what == "missing":
@@ -167,6 +179,8 @@ def main() -> int:
                 print("now:", loop_state.fail(track, world, args.why, now), track["round"])
             elif args.what == "climb":
                 print("the layer is now", loop_state.climb(track, world, args.why))
+            elif args.what == "hand" and leg:
+                print("handed to", relay.hand_down(tracks, world, leg, args.why, now))
             elif args.what == "hand":
                 loop_state.hand_over(tracks, world, key, args.to, args.why, now)
             elif args.what == "take":

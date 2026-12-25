@@ -6,5 +6,38 @@
   "development": "maps used so far are in the memory note of the project",
   "held_out": "maps with new seeds, harder than those near 100"
  },
- "moves_together": "map"
+ "moves_together": "map",
+ "answered_by": "test program",
+ "legs": [
+  {
+   "axis": "louis-vision.act",
+   "stage": "칸 알아보기",
+   "truth": "블록만 알려 주고 논다(told_blocks)",
+   "state": "앱"
+  },
+  {
+   "axis": "louis-vision.act",
+   "stage": "몹 보기",
+   "truth": "몹만 알려 주고 논다(told_mobs)",
+   "state": "앱"
+  },
+  {
+   "axis": "louis-vision.act",
+   "stage": "땅 높이 읽기",
+   "truth": "앱이 적는 [PLAY LOOK]",
+   "state": "앱"
+  },
+  {
+   "axis": "premium-discount.relative",
+   "stage": "기준선 쌓기",
+   "truth": "본 지 오래된 것을 덜 믿는다. 그림에 실제로 보인 것만 센 판(in_view)과 견준다",
+   "state": "후보"
+  },
+  {
+   "axis": "louis-vision.act",
+   "stage": "계획하고 움직이기",
+   "truth": "모두 알려 주어도(told) 못 오른 단은 움직임의 몫이다",
+   "state": "앱"
+  }
+ ]
 }

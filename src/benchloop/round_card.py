@@ -131,6 +131,10 @@ def measured_stages(part: Any, flow: list[Mapping[str, Any]], base: Path, name: 
             out[stage] = measure(result, text)
         except ValueError as error:
             problems.append(f"{name}: {stage}: {error}")
+    # A simpler way that steps in answers too, and nobody notices that the real one was not there.
+    why = part.get("substitutes") or {}
+    problems += [f"{name}: {stage['stage']}: something else took its place ({word}). Put what is missing there, or say in {name}.substitutes why this result counts all the same"
+                 for stage in flow for word in stage.get("substitute") or [] if word in written and stage["stage"] in out and not str(why.get(stage["stage"]) or "").strip()]
     if not out:
         problems.append(f"{name}: no stage was measured")
     problems += _check_models(part.get("models"), f"{name}.models")

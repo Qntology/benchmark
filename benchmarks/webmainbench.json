@@ -7,7 +7,7 @@
   "score": 0.9098,
   "who": "Dripper + DeepSeek-V3.2",
   "cases": 7809,
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "url": "https://github.com/opendatalab/WebMainBench",
   "submit": "GitHub PR, ask the user first"
  },
@@ -23,6 +23,40 @@
   "ran_without_helper_keys": true,
   "mean": 0.7654
  },
- "note": "순위표의 작은 모델 최고는 Dripper 0.6B 0.8925, CPU 방식은 htmlsift mini 0.8463. 정답 표시(cc-select, mark-selected)를 먼저 지운다",
- "moves_together": "site of the page"
+ "note": "순위표의 작은 모델 최고는 Dripper_fallback 0.8925(Dripper 0.6B만은 0.8779), CPU 방식은 htmlsift mini 0.8510. 0.9042는 GPT-5의 중간 난도 칸이지 작은 모델의 점수가 아니다. 정답 표시(cc-select, mark-selected)를 먼저 지운다",
+ "moves_together": "site of the page",
+ "answered_by": "test program",
+ "legs": [
+  {
+   "axis": "louis-vision.documents",
+   "stage": "형식 풀기",
+   "truth": "투명하거나 크기가 0인 글까지 숨은 글로 아는 규칙(html_native.rs)으로 바꿔 끼운다. 숨은 상자에 정답이 든 쪽도 있으므로 먼저 잰다",
+   "state": "후보"
+  },
+  {
+   "axis": "logis-center.pages",
+   "stage": "줄로 바꾸기",
+   "truth": "고르기도 전에 버린 상자(입력칸, 곁단)에 든 정답 낱말",
+   "state": "시험"
+  },
+  {
+   "axis": "logis-center.pages",
+   "stage": "본문 고르기",
+   "truth": "상자를 참값으로 바꾸면 0.796 → 0.885, 안의 틀린 상자까지 빼면 0.916 (개발용 416쪽)",
+   "state": "시험"
+  },
+  {
+   "axis": "premium-discount.relative",
+   "stage": "이중 중심화",
+   "truth": "쪽마다 가장 나은 기준을 고르면 0.860. 그것을 찾는 방법은 아직 없다",
+   "state": "후보"
+  },
+  {
+   "axis": "premium-discount.promotion",
+   "stage": "승격과 되돌리기",
+   "truth": "글 덩어리를 하나씩 완벽히 고르면 0.952",
+   "state": "없음",
+   "now": "진단한 작은 순환망을 돌리는 Rust 코드가 세 저장소에 없다"
+  }
+ ]
 }

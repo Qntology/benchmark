@@ -16,11 +16,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import project_profile
+from . import project_profile, relay
 from .loop_state import Blocked, World, save
 
 FOUND_BY = ("user", "self", "harness")
-BETTER = ("measured", "checks", "level", "guards")  # of the numbers, those that say how well the harness sees
+BETTER = ("measured", "checks", "level", "guards", "legs_in_app", "relays_counted")  # of the numbers, those that say how well the harness sees
 
 
 def misses(base: Path) -> list[dict[str, Any]]:
@@ -85,6 +85,7 @@ def wrong(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
     out += [f"{miss['id']} has no test yet ({miss['what']}): write one that fails without the guard and name it with loop.py guard"
            for miss in misses(world.base) if not guarded(miss, world.base)]
     out += project_profile.problems(world.profiles, world.benchmarks)
+    out += relay.problems(world)
     out += [f"loops/{key}.json is missing; loop.py start {key}" for key in world.axes if key not in tracks]
     if not out and review_due(world, tracks):
         out.append("every project had its turn: loop.py review --learned \"...\", then the next cycle")
@@ -112,6 +113,7 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "guards": sum(guarded(miss, world.base) for miss in known),
         "found_by_user": sum(miss["found_by"] == "user" for miss in known),
         "misses": len(known),
+        **relay.numbers(world.benchmarks),
     }
 
 
@@ -132,7 +134,7 @@ def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[s
             parts.append("no public benchmark, so only unseen scenario seeds can prove a gain")
         if parts:
             out.append(f"{key}: " + "; ".join(parts))
-    return out
+    return out + relay.blind_spots(world.benchmarks)
 
 
 def review(world: World, tracks: Mapping[str, Mapping[str, Any]], learned: str, now: datetime | None = None) -> dict[str, Any]:

@@ -8,5 +8,38 @@
  },
  "note": "자료의 저자가 학습에 쓰지 말라고 했다. 평가에만 쓴다",
  "moves_together": "passage (the same one in twelve languages)",
- "how": "premium-discount's app stores the passages in twelve languages and answers (scripts/run_passages.py). all = share of the twelve right passages among the first twelve; first = the first is right"
+ "how": "premium-discount's app stores the passages in twelve languages and answers (scripts/run_passages.py). all = share of the twelve right passages among the first twelve; first = the first is right",
+ "answered_by": "premium-discount",
+ "legs": [
+  {
+   "axis": "louis-vision.documents",
+   "stage": "형식 풀기",
+   "truth": "세계판에서만: 우리 글을 업무 문서에 담고, 그린 프로그램이 안다",
+   "state": "후보"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "검사와 거르기",
+   "truth": "문단은 모두 깨끗하다. 막힌 것은 모두 헛막음이다",
+   "state": "앱"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "뜻 벡터",
+   "truth": "같은 벡터로 내적을 빠짐없이 계산한 순위",
+   "state": "앱"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "내 글에서 찾기",
+   "truth": "앱의 순위와 위 순위의 차이",
+   "state": "앱"
+  },
+  {
+   "axis": "logis-center.search",
+   "stage": "순위 합치기",
+   "truth": "같은 문단을 logis-center의 저장소에 넣고 앱에 묻는다. 낱말의 순위를 더한 몫을 잰다",
+   "state": "후보"
+  }
+ ]
 }

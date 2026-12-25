@@ -1,7 +1,7 @@
 {
  "axis": "logis-center.search",
- "step": "plan",
- "turn": "2026-12-24T23:35:50.233403+00:00",
+ "step": "scenario",
+ "turn": "2026-12-25T12:18:21.355045+00:00",
  "seen": {
   "level": 1,
   "stages": {
@@ -43,6 +43,12 @@
    "decision": "dropped in development",
    "layer": "rule",
    "why": "질문 벡터에서 언어의 몫을 덜고 순위 합치기에 썼으나 136문항에서 맨 앞 정답이 123 → 122였다(다른 언어로 물은 127문항은 114 → 113). 이 세계의 질문은 거의 모두 이름, 번호, 유형을 말해 낱말과 연결이 순위를 정한다. 코드는 되돌렸다"
+  },
+  {
+   "round": "R002",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "서식 이름이 글자 그대로 적혀 있으면 비슷하게 들리는 낱말(verschifft를 환어음으로)을 서식에서 빼게 했다. 코드는 돌아 범위에서 환어음이 빠졌지만 틀린 문항은 이름까지 같았다(순위 합치기 122 → 122 / 136). 맨 앞의 틀린 답은 처음부터 다른 선하증권이었다. 원인은 번역된 상품 이름이다. 맨 앞에 무엇이 서 있는지 먼저 보고 원인을 정한다. 코드는 되돌렸다"
   }
  ],
  "recheck": [
@@ -66,14 +72,10 @@
   }
  ],
  "round": {
-  "id": "R002",
-  "card": "rounds/logis-center.search-R002.json",
-  "layer": "rule",
-  "tries": 1,
+  "id": "R003",
+  "card": "rounds/logis-center.search-R003.json",
+  "layer": "sds",
+  "tries": 0,
   "sharpened": 0
- },
- "broken": [
-  "어디서 찾기",
-  "5 of 108 checks fail"
- ]
+ }
 }

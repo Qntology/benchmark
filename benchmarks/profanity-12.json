@@ -5,5 +5,46 @@
  "cases": {
   "development": "C:/Users/lp/bench/safety dev set",
   "held_out": "judge12 and judge_real are used; a new sealed set is needed"
- }
+ },
+ "answered_by": "premium-discount",
+ "legs": [
+  {
+   "axis": "logis-center.pages",
+   "stage": "행 나누기",
+   "truth": "세계판에서만: 리뷰 목록에 담긴 글이 한 건씩 나오는가",
+   "state": "후보"
+  },
+  {
+   "axis": "louis-vision.documents",
+   "stage": "정리와 가림",
+   "truth": "세계판에서만: 숨은 글자와 닮은 글자로 꾸민 말을 문서에서 풀어 내는가",
+   "state": "후보"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "뜻 벡터",
+   "truth": "벡터를 고정하고 헤드만 바꾼다",
+   "state": "앱"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "욕설 점수",
+   "truth": "문턱 없이 잰 언어마다의 AUC",
+   "state": "앱",
+   "now": "헤드 파일이 있을 때만이고 배포본에는 없다"
+  },
+  {
+   "axis": "premium-discount.judge",
+   "stage": "문턱 정하기",
+   "truth": "같은 헛막음 비율에서 잡아낸 몫",
+   "state": "후보"
+  },
+  {
+   "axis": "premium-discount.meaning",
+   "stage": "저장하고 보내기",
+   "truth": "막은 글이 나가지 않는가",
+   "state": "앱",
+   "now": "데스크톱의 저장 길은 헤드에 묻지 않는다"
+  }
+ ]
 }

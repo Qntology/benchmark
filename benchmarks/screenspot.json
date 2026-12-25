@@ -7,5 +7,40 @@
   "held_out": "ScreenSpot-Pro: 600 questions decided IL-032 and IL-033; use others"
  },
  "note": "지금까지의 점수(33.3%, Pro 2.3%)는 따로 만든 시험 프로그램의 것이다. 앱의 코드로 다시 잰다",
- "moves_together": "screenshot"
+ "moves_together": "screenshot",
+ "answered_by": "test program",
+ "legs": [
+  {
+   "axis": "louis-vision.find",
+   "stage": "이름의 뜻",
+   "truth": "참값이 없다. 묻는 말을 바꿔 견준다",
+   "state": "시험"
+  },
+  {
+   "axis": "louis-vision.find",
+   "stage": "그림의 조각",
+   "truth": "늘 맞는 조각을 고르면 91.7% (560조각)",
+   "state": "시험"
+  },
+  {
+   "axis": "louis-vision.find",
+   "stage": "견주기",
+   "truth": "맞는 조각이 앞 열 안에 든 것은 40.6%. 가장 크게 잃는 곳이다",
+   "state": "시험"
+  },
+  {
+   "axis": "premium-discount.relative",
+   "stage": "허브 누르기",
+   "truth": "위와 같은 순위",
+   "state": "후보",
+   "now": "평균을 빼는 방법은 이득이 없었다(IL-032)"
+  },
+  {
+   "axis": "louis-vision.find",
+   "stage": "자리 정하기",
+   "truth": "자리가 정답 상자 안인가",
+   "state": "시험"
+  }
+ ],
+ "waits_for": "user: gemma_dense_patch_head.safetensors"
 }
