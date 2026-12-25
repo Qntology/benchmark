@@ -56,5 +56,44 @@
    "truth": "첫 줄이 정답인가",
    "state": "앱"
   }
- ]
+ ],
+ "relay": {
+  "card": "parents/one-world-P001.json",
+  "at": "2026-12-25T12:43:00.008819+00:00",
+  "versions": {
+   "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  },
+  "seen": {
+   "one-world.2": [
+    229,
+    229
+   ],
+   "one-world.3": [
+    60,
+    60
+   ],
+   "one-world.4": [
+    1797,
+    1798
+   ],
+   "one-world.5": [
+    156,
+    156
+   ],
+   "one-world.6": [
+    156,
+    156
+   ],
+   "one-world.7": [
+    32,
+    40
+   ]
+  },
+  "first_broken": "one-world.4",
+  "blind_before": [
+   "one-world.1"
+  ]
+ }
 }

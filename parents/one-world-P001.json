@@ -1,0 +1,100 @@
+{
+ "relay": "one-world",
+ "number": "P001",
+ "run": {
+  "scenario": "가게 둘(copper, kranich)의 화면 22장을 앱이 읽어 저장하고, 그 저장소에 질문 40개를 묻는다. 같은 질문을 정답 기록에도 묻는다",
+  "command": "bash run_one_world.sh EXE one_P001 (scripts/one_world.py make; scripts/run_offline.py --repo … synthetic_eval::run_plan); scripts/count_shop_pages.py C:/Users/lp/bench/nn/run_one_P001.log C:/Users/lp/bench/nn/result_one_P001_pages.jsonl C:/Users/lp/bench/nn/one_world/pages.jsonl; scripts/count_search.py C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/run_one_P001.log --by template; scripts/one_world.py share C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_true_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_true_asked.jsonl",
+  "log": "C:/Users/lp/bench/nn/one_P001.log",
+  "stages": {
+   "행 나누기": {
+    "passed": 229,
+    "total": 229,
+    "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+    "fails": []
+   },
+   "필드에 배정": {
+    "passed": 60,
+    "total": 60,
+    "quote": "STAGE 필드에 배정: 60 of 60 values stand at their own field",
+    "fails": []
+   },
+   "저장과 색인": {
+    "parts": [
+     {
+      "passed": 1737,
+      "total": 1738,
+      "quote": "STAGE 저장과 색인: 1737 of 1738 values of the lists are right in the saved records and rows with no value at a second field",
+      "fails": [
+       "kranich-event-list-1 EV718 title"
+      ]
+     },
+     {
+      "passed": 60,
+      "total": 60,
+      "quote": "STAGE 저장과 색인: 60 of 60 values are right in the saved record",
+      "fails": []
+     }
+    ]
+   },
+   "후보 모으기": {
+    "passed": 156,
+    "total": 156,
+    "quote": "STAGE 후보 모으기: 156 of 156 records that answer the questions stand on the screen",
+    "fails": []
+   },
+   "건너가기": {
+    "passed": 156,
+    "total": 156,
+    "quote": "STAGE 건너가기: 156 of 156 records that lie one or two links away from what the question names were reached",
+    "fails": []
+   },
+   "순위 합치기": {
+    "passed": 32,
+    "total": 40,
+    "quote": "STAGE 순위 합치기: 32 of 40 questions show a right record first",
+    "fails": [
+     "C5-copper-en",
+     "C5-copper-de",
+     "C5-copper-it",
+     "C5-copper-cs",
+     "C5-kranich-ja",
+     "C5-kranich-fr",
+     "C5-kranich-pt",
+     "C5-kranich-ar"
+    ]
+   },
+   "형식 풀기": {
+    "not_measured": "첫 판에는 서류를 넣지 않았다. 화면 22장만 읽었다"
+   }
+  },
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "substitutes": {
+   "질의 나누기": "분석기(Stanza) 모델이 이 PC에 없다. 읽은 기록과 정답 기록 모두 같은 대체 방법이 답해 견줄 수는 있다"
+  }
+ },
+ "share": {
+  "first_answer_right": {
+   "read": 32,
+   "true": 39,
+   "of": 40
+  },
+  "on_the_screen": {
+   "read": 40,
+   "true": 40,
+   "of": 40
+  },
+  "quote": "SHARE first answer is right: 32.0 of 40 with the records the app read, 39.0 with the true ones; reading costs 7.0"
+ },
+ "found": "읽은 값은 1,738개 중 1,737개가 맞는데 맨 앞의 정답은 39 → 32개로 준다. 잃은 것은 모두 쿠폰을 쓴 주문을 묻는 질문(C5)이다. 화면의 쿠폰 링크를 앱이 알아보고도([LINK COLUMNS]) 저장한 주문에 잇지 않는다"
+}

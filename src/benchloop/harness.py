@@ -41,11 +41,11 @@ def guarded(miss: Mapping[str, Any], base: Path) -> bool:
 
 
 def code_of(base: Path) -> str:
-    """A fingerprint of the harness's own code and tests; empty when there is none."""
+    """A fingerprint of the harness's own code and tests; empty when there is none. Git writes other line ends when it changes the branch; that is no change."""
     files = sorted(file for folder in ("src", "scripts", "tests") for file in (base / folder).rglob("*.py"))
     digest = hashlib.sha256()
     for file in files:
-        digest.update(file.relative_to(base).as_posix().encode() + b"\0" + file.read_bytes())
+        digest.update(file.relative_to(base).as_posix().encode() + b"\0" + file.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest() if any((base / "src") in file.parents for file in files) else ""
 
 
