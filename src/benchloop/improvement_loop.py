@@ -135,15 +135,17 @@ def decide(
     return {**record, "decision": "reject", "next": "no reliable gain; look at the failing cases again"}
 
 
-def agree(record: dict[str, Any], verdict: Mapping[str, Any], program_sha256: str) -> dict[str, Any]:
-    """Two calculations, one decision: premium-discount's judge has to see the same, slice by slice, or nothing is adopted."""
-    judged = {**record, "judge": {**verdict, "program_sha256": program_sha256}}
+def agree(record: dict[str, Any], verdict: Mapping[str, Any], program_sha256: str, name: str = "judge") -> dict[str, Any]:
+    """Two calculations, one decision: premium-discount's judge has to see the same, slice by slice, or nothing is adopted.
+    Asked again as ``judge_before`` it is the judge of the last turn of the ring: a measure must not change together with what it measures."""
+    judged = {**record, name: {**verdict, "program_sha256": program_sha256}}
     if record["decision"] != "adopt" or verdict["verdict"] == "gain":
         return judged
     if verdict["verdict"] == "slice_worse":
         worse = ", ".join(str(part["slice"]) for part in verdict["worse_slices"])
         return {**judged, "decision": "reject", "next": f"better on average, but worse in: {worse}"}
-    return {**judged, "decision": "inconclusive", "next": f"premium-discount's judge says {verdict['verdict']}; find out why the two differ before anything is adopted"}
+    who = "premium-discount's judge" if name == "judge" else "the judge of the last turn of the ring"
+    return {**judged, "decision": "inconclusive", "next": f"{who} says {verdict['verdict']}; find out why the two differ before anything is adopted"}
 
 
 def needs_groups(probe: str, given: bool, benchmarks: Mapping[str, Mapping[str, Any]]) -> list[str]:

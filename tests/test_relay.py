@@ -1,17 +1,16 @@
 import json
-import subprocess
+import sys
 import unittest
 from pathlib import Path
 
-import sys
-
 sys.path.insert(0, str(Path(__file__).parent))
 
-from loop_world import NOW, LoopWorld, git  # noqa: E402
+from loop_world import NOW, LoopWorld, git, later  # noqa: E402
 
 from benchloop import harness, loop_state, relay, scenario_run  # noqa: E402
 
 LEGS = [("louis-vision.find", "look", "앱"), ("logis-center.pages", "read", "앱"), ("logis-center.pages", "split", "앱"), ("premium-discount.judge", "slices", "후보")]
+JOINED = "benchmark.joined"
 
 
 class RelayTests(LoopWorld):
@@ -19,17 +18,16 @@ class RelayTests(LoopWorld):
         super().setUp()
         self.bench()
         self.write_documents()
+        self.tracks[JOINED] = loop_state.new_track(JOINED, "rule")
 
-    def bench(self, **more):
-        loop_state.save(self.base / "benchmarks", "joined", {"axis": "logis-center.pages", "answered_by": "logis-center",
-                                                             "legs": [{"axis": axis, "stage": stage, "truth": "t", "state": state} for axis, stage, state in LEGS], **more})
-
-    def table(self, rows):
-        return "\n".join(["| 마디 | 갈래 | 참값 | 지금 |", "|---|---|---|---|", *(f"| `joined.{n}` | {axis} · {stage} | how | {state}. more |" for n, axis, stage, state in rows)]) + "\n"
+    def bench(self, legs=LEGS, **more):
+        rows = [row if isinstance(row, dict) else dict(zip(("axis", "stage", "state"), row), truth="t") for row in legs]
+        loop_state.save(self.base / "benchmarks", "joined", {"axis": "logis-center.pages", "legs": rows, **more})
 
     def write_documents(self, change=lambda rows: rows):
         rows = [(n, axis, stage, state) for n, (axis, stage, state) in enumerate(LEGS, 1)]
-        (self.base / "HARNESS.md").write_text(self.table(change(rows)), encoding="utf-8")
+        table = [f"| `joined.{n}` | {axis} · {stage} | how | {state}. more |" for n, axis, stage, state in change(rows)]
+        (self.base / "HARNESS.md").write_text("\n".join(["| 마디 | 갈래 | 참값 | 지금 |", "|---|---|---|---|", *table]) + "\n", encoding="utf-8")
         for project, repo in self.repos.items():
             mine = [f"| `joined.{n}` | {axis.partition('.')[2]} · {stage} | world |" for n, axis, stage, _ in rows if axis.startswith(project)]
             (repo / "HARNESS.md").write_text("\n".join(mine) + "\n", encoding="utf-8")
@@ -44,15 +42,84 @@ class RelayTests(LoopWorld):
         git(self.repos["logis-center"], "commit", "-qm", "pins")
         return {**heads, "logis-center": git(self.repos["logis-center"], "rev-parse", "HEAD").strip()}
 
-    def card(self, header=None, **stages):
-        run = self.log("run.log", **{"look": (3, 3), "read": (9, 10), "split": (4, 8), **stages})
-        text = (self.base / "run.log").read_text(encoding="utf-8")
-        (self.base / "run.log").write_text((header or scenario_run.version(self.repos["logis-center"])) + "\n" + text, encoding="utf-8")
-        run["stages"]["slices"] = {"not_measured": "not in this relay yet"}
-        file = self.base / "parents" / "joined-P001.json"
-        file.parent.mkdir(exist_ok=True)
-        file.write_text(json.dumps({"relay": "joined", "number": "P001", "run": run}), encoding="utf-8")
-        return file
+    def run_it(self, name="run.log", header=None, **stages):
+        """A run of the relay, entered in the card like the run of any scenario."""
+        run = self.log(name, **{"look": (3, 3), "read": (9, 10), "split": (4, 8), **stages})
+        text = (self.base / name).read_text(encoding="utf-8")
+        (self.base / name).write_text((header or scenario_run.version(self.repos["logis-center"])) + "\n" + text, encoding="utf-8")
+        self.write_card(JOINED, nn=run)
+
+    def test_a_benchmark_is_an_axis_one_level_above_and_what_is_not_in_the_relay_is_no_stage(self):
+        world = self.world()
+        axis = world.axes[JOINED]
+        self.assertEqual([(stage["stage"], stage.get("leg")) for stage in axis["flow"]], [("look", "joined.1"), ("read", "joined.2"), ("split", "joined.3")])
+        self.assertEqual((axis["relies_on"], world.repo(JOINED), world.above("logis-center.pages")), (["louis-vision.find", "logis-center.pages"], self.base, [JOINED]))
+        self.assertNotIn(JOINED, world.children)
+        self.bench(ways={"one": {"legs": ["joined.1"]}, "two": {"legs": ["joined.2"]}})
+        self.assertEqual(self.world().axes[JOINED]["flow"][0]["stage"], relay.CHOOSE, "with two ways somebody has to choose")
+
+    def test_the_parent_walks_the_same_steps_and_hands_a_broken_leg_down(self):
+        heads = self.pin()
+        self.run_it()
+        self.assertEqual(self.advance(JOINED), "plan")
+        parent, child = self.tracks[JOINED], self.tracks["logis-center.pages"]
+        self.assertEqual((parent["broken"][0], parent["seen"]["versions"]), ("read", heads))
+        self.stops("joined.2 breaks first, and a leg is repaired by the axis it belongs to", self.advance, JOINED)
+        self.write_card(JOINED, claim="gain", change={"stage": "read", "layer": "rule", "files": ["ways/x.py"]})
+        self.stops("the parent changes only how the three are put together", self.advance, JOINED)
+        axis = relay.hand_down(self.tracks, self.world(), "joined.2", "rows run together where a line is missing", NOW)
+        loop_state.handed(parent, self.world(), "joined.2", axis, NOW)
+        self.assertEqual((axis, child["inbox"][0]["from"], parent["history"][-1]["decision"], parent["round"]["id"]), ("logis-center.pages", "joined.2", "handed down", "R002"))
+        rows = {row["axis"]: row for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW)}
+        self.assertEqual((rows[JOINED]["kind"], rows["logis-center.pages"]["kind"]), ("waits", "step"), "it would only measure the same again")
+
+    def test_a_repair_below_calls_the_parent_again_only_if_the_answers_changed(self):
+        for new_answers, called in ((False, []), (True, [JOINED])):
+            self.tracks[JOINED]["recheck"] = []
+            self.tracks["logis-center.pages"]["history"] = [{"round": "R001", "decision": "fix", "loop_id": "IL-9", "stage": "read", "new_answers": new_answers}]
+            self.assertEqual(loop_state.spread(self.tracks, self.world(), "logis-center.pages", NOW), called)
+            self.assertEqual([row["because"] for row in self.tracks[JOINED]["recheck"]], ["IL-9 in logis-center.pages"] * len(called))
+
+    def test_a_repair_the_parent_asked_for_always_comes_back_to_it(self):
+        """The card says that no benchmark is touched, because the axis has none. The relay that showed the failure still has to look."""
+        relay.hand_down(self.tracks, self.world(), "joined.3", "rows run together", NOW)
+        child = self.tracks["logis-center.pages"]
+        loop_state.hand_over(self.tracks, self.world(), "logis-center.pages", "louis-vision.find", "the lines come in the wrong order", NOW, "joined.3")
+        below = self.tracks["louis-vision.find"]
+        self.assertEqual(below["inbox"][0]["trail"], ["joined.3", "logis-center.pages"])
+        child["inbox"] = []
+        self.assertEqual(relay.waits_for(self.tracks, JOINED), ["louis-vision.find"], "it waits for whoever has it now")
+        below["round"]["for"], below["inbox"] = [{"from": "logis-center.pages", "trail": below["inbox"][0]["trail"]}], []
+        self.write_card("louis-vision.find", change={"stage": "look", "files": ["crates/lv-see/src/lib.rs"]}, dev={"unaffected": "no benchmark"})
+        world = self.world()
+        world.decision = lambda track: {"decision": "fix", "loop_id": "IL-9"}
+        loop_state._close(below, world, world.card(below), NOW)
+        self.assertEqual((below["history"][-1]["new_answers"], below["history"][-1]["asked_by"]), (False, ["joined.3", "logis-center.pages"]))
+        self.assertEqual(sorted(loop_state.spread(self.tracks, world, "louis-vision.find", NOW)), [JOINED, "logis-center.pages"])
+        self.assertEqual([row["because"] for row in self.tracks[JOINED]["recheck"]], ["IL-9 in louis-vision.find"])
+
+    def test_an_answer_of_an_unknown_version_does_not_count(self):
+        self.pin()
+        for header, about in (("OFFLINE RUN", "does not say which version"), (f"VERSION logis-center {'a' * 40} with 2 changed files", "no commit has"), (f"VERSION premium-discount {'a' * 40}", "which logis-center answered")):
+            self.run_it(header=header)
+            self.stops(about, self.advance, JOINED)
+        (self.repos["logis-center"] / "apps/desktop/src/lib.rs").write_text("pub fn run() {}\n", encoding="utf-8")
+        self.assertRegex(scenario_run.version(self.repos["logis-center"]), r"^VERSION logis-center [0-9a-f]{40} with 1 changed files$")
+
+    def test_the_parent_may_call_a_library_itself_but_only_the_code_of_the_stage(self):
+        leg = {"axis": "logis-center.pages", "stage": "split", "truth": "t", "state": "조합", "call": "crates/lc-read/examples/split.rs"}
+        file = self.repos["logis-center"] / leg["call"]
+        self.bench(legs=[leg])
+        self.assertIn("name the file of the program", "\n".join(relay.problems(self.world())))
+        file.parent.mkdir(parents=True)
+        file.write_text("fn main() { my_own_split(); }", encoding="utf-8")
+        self.assertIn("does not call split", "\n".join(relay.problems(self.world())))
+        file.write_text("fn main() { lc_read::split(); }", encoding="utf-8")
+        self.assertNotIn("split", "\n".join(row for row in relay.problems(self.world()) if "call" in row))
+        self.assertTrue(self.world().ways(JOINED)["split"], "then a repair of the project moves the benchmark")
+        self.bench(legs=[{**leg, "state": "시험"}])
+        self.assertEqual(self.world().ways(JOINED)["split"], [])
+        self.assertIn("no repair of a project moves it", relay.blind_spots(self.world().benchmarks)[0])
 
     def test_the_documents_and_the_legs_say_the_same(self):
         self.assertEqual(relay.problems(self.world()), [])
@@ -66,66 +133,26 @@ class RelayTests(LoopWorld):
 
     def test_a_leg_no_app_gets_to_is_not_called_one_of_an_app(self):
         self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"].append({"stage": "body", "code": "crates/lc-read/src/lonely.rs::fn body", "does": "d"}))
-        self.bench(legs=[{"axis": "logis-center.pages", "stage": "body", "truth": "t", "state": "앱"}, {"axis": "logis-center.pages", "stage": "nowhere", "truth": "", "state": "x"}])
+        self.bench(legs=[("logis-center.pages", "body", "앱"), {"axis": "logis-center.pages", "stage": "nowhere", "truth": "", "state": "x"}], ways={"w": {"legs": ["joined.7"]}})
         said = "\n".join(relay.problems(self.world()))
-        for about in ("no app gets to logis-center.pages · body", "nowhere is not a stage", "how the truth", "the state is one of"):
+        for about in ("no app gets to logis-center.pages · body", "nowhere is not a stage", "how the truth", "the state is one of", "the way w runs over joined.7"):
             self.assertIn(about, said)
 
-    def test_a_relay_says_who_answered_and_where_it_broke_first(self):
-        heads = self.pin()
-        found = relay.accept(world := self.world(), "joined", self.card(), NOW)
-        self.assertEqual((found["versions"], found["first_broken"], found["blind_before"]), (heads, "joined.2", []))
-        self.assertEqual(found["seen"], {"joined.1": [3, 3], "joined.2": [9, 10], "joined.3": [4, 8]})
-        self.assertEqual(world.benchmarks["joined"]["relay"]["card"], "parents/joined-P001.json")
-        self.assertIn("loop.py hand joined.2", "\n".join(relay.show(world, "joined")))
-
-    def test_an_answer_of_an_unknown_version_does_not_count(self):
-        self.pin()
-        for header, about in (("OFFLINE RUN", "does not say which version"), (f"VERSION logis-center {'a' * 40} with 2 changed files", "no commit has"), (f"VERSION premium-discount {'a' * 40}", "which logis-center answered")):
-            with self.assertRaisesRegex(ValueError, about):
-                relay.accept(self.world(), "joined", self.card(header), NOW)
-        (self.repos["logis-center"] / "apps/desktop/src/lib.rs").write_text("pub fn run() {}\n", encoding="utf-8")
-        self.assertRegex(scenario_run.version(self.repos["logis-center"]), r"^VERSION logis-center [0-9a-f]{40} with 1 changed files$")
-
-    def test_a_leg_is_measured_or_says_why_not(self):
-        self.pin()
-        file = self.card()
-        card = json.loads(file.read_text(encoding="utf-8"))
-        card["run"]["stages"].pop("slices")
-        card["run"]["stages"]["look"]["passed"] = 2
-        file.write_text(json.dumps(card), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "slices has no result"):
-            relay.accept(self.world(), "joined", file, NOW)
-
-    def test_a_failure_goes_straight_to_the_axis_of_the_leg_but_no_case_does(self):
+    def test_no_case_of_a_benchmark_goes_down_with_a_failure(self):
         self.tracks["louis-vision.find"]["parked"] = {"waits_for": "new-approach", "why": "w"}
         self.assertEqual(relay.hand_down(self.tracks, self.world(), "joined.1", "small signs beside large ones", NOW), "louis-vision.find")
         item = self.tracks["louis-vision.find"]["inbox"][0]
-        self.assertEqual((item["from"], item["what"], item["check"]), ("joined.1", "look: small signs beside large ones", None))
+        self.assertEqual((item["from"], item["what"], item["check"], item["trail"]), ("joined.1", "look: small signs beside large ones", None, ["joined.1"]))
         self.assertNotIn("parked", self.tracks["louis-vision.find"])
         for what, about in (("page https://shop.example/1 is wrong", "names a case"), ("0123456789ab fails", "names a case"), (" ", "what kind")):
             with self.assertRaisesRegex(ValueError, about):
                 relay.hand_down(self.tracks, self.world(), "joined.2", what, NOW)
 
-    def test_a_repair_below_calls_the_relay_again_only_if_an_app_answers(self):
-        self.pin()
-        world = self.world()
-        self.assertEqual([name for name, _ in relay.due(world.benchmarks)], ["joined"], "never counted")
-        relay.accept(world, "joined", self.card(), NOW)
-        self.assertEqual(relay.due(world.benchmarks), [])
-        self.assertEqual(relay.moved(world.benchmarks, "premium-discount.judge", "slices", "IL-1"), [], "this leg is not in the app")
-        self.assertEqual(relay.moved(world.benchmarks, "logis-center.pages", "read", "IL-2"), ["joined"])
-        self.assertIn("IL-2", relay.due(world.benchmarks)[0][1])
-        world.benchmarks["joined"]["answered_by"] = "test program"
-        self.assertEqual(relay.due(world.benchmarks), [])
-        self.assertIn("no repair of a project moves it", relay.blind_spots(world.benchmarks)[0])
-
-    def test_a_relay_waits_for_the_open_rounds_and_never_takes_a_turn(self):
-        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
-        self.assertEqual([row["kind"] for row in rows].count("relay"), 1)
-        self.tracks["premium-discount.judge"]["step"] = "plan"
-        kinds = [(row["kind"], row["axis"]) for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW)]
-        self.assertLess(kinds.index(("step", "premium-discount.judge")), kinds.index(("relay", "joined")))
+    def test_the_parent_takes_its_turn_like_the_others(self):
+        for number, key in enumerate(("premium-discount.judge", "louis-vision.find", "logis-center.pages", JOINED)):
+            self.tracks[key]["turn"] = later(days=number).isoformat()
+        order = [row["axis"] for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW)]
+        self.assertEqual(order, ["premium-discount.judge", "louis-vision.find", "logis-center.pages", JOINED])
 
     def test_the_four_documents_of_this_repository_agree(self):
         world = loop_state.World(Path(__file__).resolve().parents[1])

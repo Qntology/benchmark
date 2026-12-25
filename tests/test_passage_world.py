@@ -56,6 +56,40 @@ class PassageWorldTests(unittest.TestCase):
         self.assertEqual({whole[a["case"]] for a in answers if a["passage"] != "passage 1"} or {1.0}, {1.0})
         self.assertEqual(set(first.values()), {1.0})
 
+    def test_what_the_vector_loses_is_not_the_loss_of_the_search(self):
+        class Server:
+            """Compared one by one, the Korean passages are never near. The archive of the app shows one passage less than are near."""
+            def __init__(self, app):
+                self.app, self.questions = app, []
+
+            def nearest(self, asked, count):
+                return [text for text in self.app.kept if text.split()[0] == asked and " ko " not in text][:count]
+
+        class App(FakeApp):
+            def call(self, command, **args):
+                if command == "cmd_search_merged":
+                    server.questions.append(args["query"].split()[0])
+                    return {"ok": True, "result": {"matches": []}}
+                reply = super().call(command, **args)
+                return {"ok": True, "result": reply["result"][1:]} if command == "cmd_search_local" else reply
+
+        passages, questions = world_of.read(self.folder, world_of.part_of(1))
+        few, app = world_of.pick(questions, 1), App()
+        server = Server(app)
+        answers = list(world_of.ask_app(app, passages, few, server))
+        legs = world_of.by_leg(answers)
+        count = {leg: (sum(checks.values()), len(checks)) for leg, checks in legs.items()}
+        self.assertEqual(count[world_of.LEGS[0]], (len(passages) - 1, len(passages)))
+        self.assertIn("passage 1 ko was blocked", [name for name, ok in legs[world_of.LEGS[0]].items() if not ok])
+        self.assertEqual(count[world_of.LEGS[1]], (11 * len(few), 12 * len(few)))
+        self.assertEqual({name.rpartition(": ")[2] for name, ok in legs[world_of.LEGS[1]].items() if not ok}, {"ko"})
+        right, total = count[world_of.LEGS[2]]
+        self.assertEqual((total, 0 < total - right <= len(few)), (11 * len(few), True))
+        self.assertFalse(any("http" in name for checks in legs.values() for name in checks), "the address of a case stays in the data")
+        silent = FakeApp()
+        with self.assertRaisesRegex(RuntimeError, "nobody knows the vector"):
+            list(world_of.ask_app(silent, passages, few, Server(silent)))
+
     def test_an_app_that_takes_no_more_texts_ends_the_run(self):
         class Full(FakeApp):
             def call(self, command, **args):

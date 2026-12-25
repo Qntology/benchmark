@@ -31,6 +31,8 @@ from .manifest import REPO_ROOT
 from .project_profile import PROJECTS, layers
 from .scenario_run import sha256
 
+PARENT = "benchmark"  # the level above the projects, see relay.py
+
 PHASES = ("plan", "change", "compare", "decide")
 CLAIMS = ("fix", "gain")
 HELPERS = re.compile(r"qwen-?4|deepseek|gpt|claude|gemini|coralbricks|ergo", re.IGNORECASE)
@@ -262,10 +264,22 @@ def _newly_broken(card: Mapping[str, Any], base: Path) -> list[str]:
     return out
 
 
+def _other_models(card: Mapping[str, Any], base: Path, words: Mapping[str, str]) -> list[str]:
+    """A model that came to this machine between the two runs answers in one of them only. Then it is measured together with the change."""
+    logs = [_log_of(card.get(run), base) for run in ("nn", "nn_after")]
+    return [f"nn_after: {name} answered in only one of the two runs ({word}); run both with the same models" for name, word in words.items() if (word in logs[0]) != (word in logs[1])]
+
+
 def _red_tests(card: Mapping[str, Any], base: Path) -> list[str]:
     """A test that fails in the evidence is work left undone, whoever broke it: the next one to fail would go unseen."""
     red = re.findall(r"^test (\S+) \.\.\. FAILED", _log_of(card.get("nn_after"), base), re.MULTILINE)
     return [f"nn_after: the test {test} is red; repair it, whoever broke it" for test in dict.fromkeys(red)]
+
+
+def _tested_also(card: Mapping[str, Any], base: Path, elsewhere: Mapping[str, str]) -> list[str]:
+    """Tests that pass with what this machine has can fail where the project is checked, and nobody here would see it."""
+    log = _log_of(card.get("nn_after"), base)
+    return [f"nn_after: the evidence does not say that the tests pass {where} ({word})" for where, word in elsewhere.items() if word not in log]
 
 
 def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways: Mapping[str, list[str]], repo: Path, base: Path,
@@ -280,8 +294,8 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
     claim, flow = card.get("claim"), axis["flow"]
     needed = ("round", "axis", "weakness", *(("benchmark", "data", "why_this_benchmark") if claim == "gain" else ()))
     problems = [f"{key} is missing" for key in needed if not str(card.get(key) or "").strip()]
-    if card.get("project") not in PROJECTS:
-        problems.append("project must be one of " + ", ".join(PROJECTS) + "; anything else is a model experiment and is not decided here")
+    if card.get("project") not in (*PROJECTS, PARENT):
+        problems.append("project must be one of " + ", ".join((*PROJECTS, PARENT)) + "; anything else is a model experiment and is not decided here")
     if claim not in CLAIMS:
         problems.append("claim: 'fix' for a defect the scenario shows, 'gain' for doing better on cases nobody looked at")
 
@@ -291,6 +305,8 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
     change = card.get("change") or {}
     if change.get("stage") not in [stage["stage"] for stage in flow]:
         problems.append("change.stage must be a stage of the axis")
+    elif leg := next((stage.get("leg") for stage in flow if stage["stage"] == change["stage"]), None):
+        problems.append(f"change.stage is a leg: the parent changes only how the three are put together. loop.py hand {leg}")
     elif phase == "plan" and change["stage"] != broken and not str(change.get("why_not_first_broken") or "").strip():
         problems.append(f"change.stage is {change['stage']}, but {broken} breaks first ({why}); change that or explain in why_not_first_broken")
     files = [str(file).replace("\\", "/") for file in change.get("files") or []]
@@ -333,7 +349,7 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
             problems.append(f"nn_after: {stage} got worse or was not measured the same way ({passed}/{total} before)")
     if not missing:
         problems += _check_worlds(card, base) + _newly_broken(card, base)
-    problems += _red_tests(card, base)
+    problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _tested_also(card, base, axis.get("tested_also") or {})
     if claim == "fix":
         problems += _check_tests(card, repo, base, changed or set())
     if claim == "gain" or axis.get("benchmarks"):

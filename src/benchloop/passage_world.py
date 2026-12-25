@@ -12,10 +12,14 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from .answering_server import Server
 from .meaning_world import LANGS, SITE, App, matches
 
 FILES = {"en": "eng_Latn", "de": "deu_Latn", "es": "spa_Latn", "fr": "fra_Latn", "ja": "jpn_Jpan", "pt": "por_Latn", "ar": "arb_Arab", "cs": "ces_Latn", "it": "ita_Latn", "ko": "kor_Hang", "nl": "nld_Latn", "zh": "zho_Hans"}
 PARTS = {"explore": (0,), "confirm": (1,), "held-out": (2, 3)}
+LEGS = ("검사와 거르기", "뜻 벡터", "내 글에서 찾기")
+MEANS = ("passages were taken into the archive; all of them are clean", "right passages are among the twelve nearest when the question is compared with every one of them",
+         "of the twelve nearest passages are among the twelve the app shows")
 
 
 def part_of(number: int) -> str:
@@ -57,17 +61,43 @@ def pick(questions: Sequence[dict[str, str]], each: int) -> list[dict[str, str]]
     return sorted(kept, key=lambda q: q["case"])
 
 
-def ask_app(app: App, passages: Mapping[tuple[str, str], str], questions: Iterable[Mapping[str, str]]) -> Iterator[dict[str, Any]]:
+def ask_app(app: App, passages: Mapping[tuple[str, str], str], questions: Iterable[Mapping[str, str]], server: Server | None = None) -> Iterator[dict[str, Any]]:
+    """With ``server`` the same question goes there too, with the vector the app made of it. Compared with every passage it tells
+    whether the vector or the search in the archive has lost a passage."""
     kept: dict[str, tuple[str, str]] = {}
+    blocked: list[str] = []
     for key, text in sorted(passages.items(), key=lambda item: hashlib.sha256(repr(item[0]).encode()).hexdigest()):
         reply = app.call("cmd_submit_evaluation", text=text, cc=SITE)
         if not reply.get("ok"):  # a smaller archive would be easier in one way and unfair in another; it is not the archive of this benchmark
             raise RuntimeError(f"the app did not take {key} after {len(kept)} passages: {json.dumps(reply, ensure_ascii=False)[:300]}")
         if reply["result"]["status"] != "blocked":
             kept[text.strip()] = key
+        else:
+            blocked.append(" ".join(key))
     for question in questions:
         found = [kept.get(text.strip()) for text in matches(app.call("cmd_search_local", query=question["question"], top_k=len(LANGS)))]
-        yield {"case": question["case"], "lang": question["lang"], "passage": question["passage"], "stored": len(kept), "found": [list(key) if key else None for key in found]}
+        answer = {"case": question["case"], "lang": question["lang"], "passage": question["passage"], "stored": len(kept), "blocked": blocked, "found": [list(key) if key else None for key in found]}
+        if server:
+            before = len(server.questions)
+            app.call("cmd_search_merged", query=question["question"], top_k=len(LANGS))
+            if len(server.questions) != before + 1:
+                raise RuntimeError("the app did not ask its server, so nobody knows the vector of the question")
+            answer["nearest"] = [list(key) if key else None for key in (kept.get(text.strip()) for text in server.nearest(server.questions[-1], len(LANGS)))]
+        yield answer
+
+
+def by_leg(answers: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, bool]]:
+    """Every check of every leg by its name. A passage that the vector does not bring near is not lost by the search."""
+    out: dict[str, dict[str, bool]] = {leg: {} for leg in LEGS}
+    if answers:
+        out[LEGS[0]] = {**{f"stored {number}": True for number in range(answers[0]["stored"])}, **{f"{name} was blocked": False for name in answers[0]["blocked"]}}
+    for answer in answers:
+        near = [tuple(key) for key in answer["nearest"] if key]
+        shown = {tuple(key) for key in answer["found"] if key}
+        about = f"{answer['passage']}, question {answer['case'].rpartition('/')[2]} in {answer['lang']}"  # never the address of the case
+        out[LEGS[1]].update({f"{about}: {lang}": (answer["passage"], lang) in near for lang in LANGS})
+        out[LEGS[2]].update({f"{about}: {' '.join(key)}": key in shown for key in near})
+    return out
 
 
 def scores(answers: Iterable[Mapping[str, Any]], what: str) -> dict[str, float]:

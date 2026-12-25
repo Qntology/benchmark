@@ -7,3 +7,6 @@ __pycache__/
 
 # keys for local runs
 /env
+
+# copies of the judges of closed turns of the ring; programs stay on this machine
+/harness/judges/

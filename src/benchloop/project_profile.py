@@ -24,18 +24,15 @@ def load(folder: Path) -> dict[str, dict[str, Any]]:
 
 
 def axes(profiles: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
-    """All axes as ``project.axis``, lower projects first."""
-    return {f"{project}.{name}": axis for project, profile in profiles.items() for name, axis in (profile.get("axes") or {}).items()}
+    """All axes as ``project.axis``, lower projects first. ``answered_by``: what the app writes when one of its models answers.
+    ``tested_also``: where else the tests of the project have to pass, and what the evidence says when they do."""
+    words = {project: {model["name"]: model["seen"] for model in profile.get("models") or [] if model.get("seen")} for project, profile in profiles.items()}
+    return {f"{project}.{name}": {**axis, "answered_by": words[project], "tested_also": profile.get("tested_also") or {}} for project, profile in profiles.items() for name, axis in (profile.get("axes") or {}).items()}
 
 
 def layers(axis: Mapping[str, Any]) -> list[str]:
     """The layers that can do something here; the others are null in ``levers``."""
     return [layer for layer in LAYERS if (axis.get("levers") or {}).get(layer)]
-
-
-def above(profiles: Mapping[str, Any], key: str) -> list[str]:
-    """The axes that stand on this one."""
-    return [other for other, axis in axes(profiles).items() if key in (axis.get("relies_on") or [])]
 
 
 def place(repo: Path, where: Any, name: str) -> list[str]:
@@ -68,7 +65,7 @@ def older_than_its_model(profile: Mapping[str, Any], axis: Mapping[str, Any], me
 def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list[str]:
     """What in the profiles is missing or no longer true."""
     out = [f"projects/{project}.json is missing" for project in PROJECTS if project not in profiles]
-    known: list[str] = []
+    known = axes(profiles)
     for project, profile in profiles.items():
         out += [f"{project}.{key} is missing" for key in ("is", "never", "repo", "axes") if not profile.get(key)]
         for model in profile.get("models") or []:
@@ -97,7 +94,6 @@ def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list
                 out.append(f"{key}.levers: say for each of {', '.join(LAYERS)} what it can do here, null when nothing")
             out += [f"{key}.scenario.{part} is missing" for part in ("family", "command", "harder") if not (axis.get("scenario") or {}).get(part)]
             out += [f"{key}: there is no benchmarks/{b}.json" for b in axis.get("benchmarks") or [] if b not in benchmarks]
-            # Only downwards: a circle would never come to rest.
-            out += [f"{key}.relies_on: {lower} is not an axis below this one" for lower in axis.get("relies_on") or [] if lower not in known]
-            known.append(key)
+            # The projects use each other in a circle; the axes must not, and ring.problems looks at that with the crates at hand.
+            out += [f"{key}.relies_on: {lower} is not an axis" for lower in axis.get("relies_on") or [] if lower not in known or lower == key]
     return out

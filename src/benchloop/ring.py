@@ -1,0 +1,304 @@
+"""The three projects are a ring, and improvement goes around it until nothing gets better any more.
+
+premium-discount lends its measures to louis-vision and borrows the eye back for its own app and its vision evaluator;
+logis-center borrows from both; the benchmarks put all three together. As projects they are a circle. As crates they are
+not (cargo would refuse that), so the circle can be walked: every crate has a *level*, the number of times the project
+changes on the way down from it. A repair is carried up level by level, a failure is handed down, and where they meet the
+ring turns once more.
+
+What keeps a circle from running for ever, or from praising itself:
+
+* it rests when no pin is behind, nobody waits to look again, no inbox is open and no round is half done,
+* a failure never comes back to an axis it has been at: then it belongs to two of them, and needs a scenario of both,
+* an axis that looked again ``AROUND`` times in one turn because of the others stops: two repairs undo each other,
+* what is measured never changes together with the measure: yesterday's judge has to agree with today's,
+* everything one project lends to another has somebody who answers for it.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from . import relay
+from .scenario_run import sha256
+
+if TYPE_CHECKING:
+    from .loop_state import World
+
+AROUND = 3  # there are three projects: after three looks for the same turn everybody has been asked
+NO_CODE = ("tests", "examples", "benches")
+KEPT = "harness/judges"  # copies of the judges of closed turns, on this machine only
+
+
+@dataclass
+class Crates:
+    """The crates of the products and what they stand on, without tools, adapters and vendored code."""
+    home: dict[str, tuple[str, str]]                       # name -> project, folder
+    needs: dict[str, set[str]]
+    _levels: dict[str, int] = field(default_factory=dict)
+
+    def level(self, name: str) -> int:
+        if name not in self._levels:
+            self._levels[name] = 0  # cargo allows no circle; this only keeps a broken manifest from running for ever
+            self._levels[name] = max((self.level(below) + (self.home[below][0] != self.home[name][0]) for below in self.needs[name]), default=0)
+        return self._levels[name]
+
+    def below(self, names: Iterable[str]) -> set[str]:
+        """The crates and all they stand on."""
+        todo = list(names)
+        seen = set(todo)
+        while todo:
+            new = self.needs[todo.pop()] - seen
+            seen |= new
+            todo += new
+        return seen
+
+    def lent(self) -> dict[str, set[str]]:
+        """Crate -> the crates of other projects that use it directly."""
+        out: dict[str, set[str]] = defaultdict(set)
+        for name, needs in self.needs.items():
+            for below in needs:
+                if self.home[below][0] != self.home[name][0]:
+                    out[below].add(name)
+        return dict(out)
+
+    def circles(self) -> list[tuple[str, str]]:
+        """Pairs of projects that use each other."""
+        uses = {(self.home[user][0], self.home[name][0]) for name, users in self.lent().items() for user in users}
+        return sorted((one, other) for one, other in uses if one < other and (other, one) in uses)
+
+    def of(self, project: str, path: str) -> str | None:
+        """The crate a file belongs to: the innermost folder that holds it."""
+        found = [(len(folder), name) for name, (owner, folder) in self.home.items() if owner == project and (folder == "." or path.startswith(folder + "/"))]
+        return max(found)[1] if found else None
+
+
+def crates(world: World) -> Crates:
+    found = world.products.crates()
+    home = {name: (project, folder) for (project, folder), (name, _) in found.items()}
+    return Crates(home, {name: {need for need in needs if need in home and need != name} for name, needs in found.values()})
+
+
+def stage_crates(world: World, known: Crates, key: str) -> set[str]:
+    if relay.is_parent(key):
+        return set()  # a relay has no code of its own but the choice of the way
+    project = key.partition(".")[0]
+    return {name for stage in world.axes[key]["flow"] if (name := known.of(project, stage["code"].partition("::")[0]))}
+
+
+def axis_level(world: World, known: Crates, key: str, way: tuple[str, ...] = ()) -> int:
+    """How high an axis stands: as high as its highest stage and as the axes it stands on. The app of premium-discount is above louis-vision, its measures are below,
+    and a benchmark is above everything it puts together."""
+    if key in way:
+        return 0
+    below = [axis_level(world, known, other, (*way, key)) + relay.is_parent(key) for other in world.axes[key].get("relies_on") or [] if other in world.axes]
+    return max([known.level(name) for name in stage_crates(world, known, key)] + below, default=0)
+
+
+def owners(world: World, known: Crates, crate: str) -> list[str]:
+    """Who answers for a crate: the axes that may change it, or the axis its profile names for one that makes no choice of its own."""
+    project, folder = known.home[crate]
+    may = [key for key, axis in world.children.items() if key.startswith(project + ".") and any((folder + "/").startswith(path) or path.startswith(folder + "/") for path in axis.get("paths") or [])]
+    named = ((world.profiles[project].get("lends") or {}).get(crate) or {}).get("seen_in")
+    return may or ([named] if named else [])
+
+
+def problems(world: World) -> list[str]:
+    """Seams of the ring nobody answers for, and relations that would never come to rest."""
+    known, out = crates(world), []
+    lent = known.lent()
+    for crate, users in sorted(lent.items()):
+        if not owners(world, known, crate):
+            out.append(f"{known.home[crate][0]} lends {crate} to {', '.join(sorted({known.home[user][0] for user in users}))}, and no axis answers for it: "
+                       "add it to the paths of an axis, or to `lends` of the profile with the axis whose scenario shows when it fails")
+    for project, profile in world.profiles.items():
+        for crate, row in (profile.get("lends") or {}).items():
+            if crate not in lent or known.home[crate][0] != project:
+                out.append(f"{project}.lends: {crate} is lent to nobody")
+            if row.get("seen_in") not in world.children or not str(row.get("why") or "").strip():
+                out.append(f"{project}.lends.{crate}: name an axis in seen_in and say in why it needs no axis of its own")
+    for key, axis in world.children.items():
+        mine = stage_crates(world, known, key)
+        for below in (other for other in axis.get("relies_on") or [] if other in world.axes):
+            theirs = stage_crates(world, known, below)
+            if mine and theirs and mine & known.below(theirs) - theirs and not theirs & known.below(mine):
+                out.append(f"{key} is said to stand on {below}, but in the code it is the other way round: {', '.join(sorted(theirs))} uses {', '.join(sorted(mine & known.below(theirs)))}")
+    if circle := _circle({key: [below for below in axis.get("relies_on") or [] if below in world.axes] for key, axis in world.axes.items()}):
+        out.append(f"a circle would never come to rest: {' -> '.join(circle)}. Split the axis that is at both ends")
+    return out
+
+
+def _circle(edges: Mapping[str, Iterable[str]]) -> list[str]:
+    done: set[str] = set()
+
+    def walk(node: str, way: list[str]) -> list[str]:
+        if node in way:
+            return [*way[way.index(node):], node]
+        if node in done:
+            return []
+        for below in edges.get(node) or []:
+            if found := walk(below, [*way, node]):
+                return found
+        done.add(node)
+        return []
+
+    return next((found for start in edges if (found := walk(start, []))), [])
+
+
+def _git(repo: Path, *command: str) -> str | None:
+    """What git says, or None when it cannot answer."""
+    run = subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8", errors="replace", check=False)
+    return run.stdout if run.returncode == 0 else None
+
+
+def pins(repo: Path) -> dict[str, str]:
+    """Which version of the others the project names in its merged manifests. Two versions of one project are an error of the project's own check."""
+    text = _git(repo, "grep", "-hE", "Qntology/.*rev", "HEAD", "--", "*Cargo.toml") or ""
+    return {project: rev for project, rev in relay.PINNED.findall(text)}
+
+
+def behind(world: World, known: Crates | None = None) -> list[tuple[str, str, list[str]]]:
+    """Projects whose pins do not hold what changed below them: who, of whom, and which of the crates they use."""
+    known, out = known or crates(world), []
+    for project, profile in world.profiles.items():
+        mine = known.below(name for name, (owner, _) in known.home.items() if owner == project)
+        for other, rev in pins(Path(profile["repo"])).items():
+            if other not in world.profiles or other == project:
+                continue
+            files = _git(Path(world.profiles[other]["repo"]), "diff", "--name-only", rev, "HEAD")
+            if files is None:
+                out.append((project, other, [f"the version {rev[:8]} is not in the checkout"]))
+                continue
+            code = [path for path in files.splitlines() if not path.endswith(".md") and not any(part in NO_CODE for part in path.split("/"))]
+            changed = {name for path in code if (name := known.of(other, path))} & mine
+            if changed:
+                out.append((project, other, sorted(changed)))
+    return out
+
+
+def turns(base: Path) -> list[dict[str, Any]]:
+    file = base / "harness" / "ring.jsonl"
+    return [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines() if line.strip()] if file.is_file() else []
+
+
+def state(world: World, tracks: Mapping[str, Mapping[str, Any]], known: Crates | None = None) -> dict[str, Any]:
+    """Where the ring stands. It rests only when nobody has anything left to look at because of somebody else."""
+    since = (turns(world.base) or [{"at": ""}])[-1]["at"]
+    from .improvement_loop import read_loops
+    changes = [row["loop_id"] for row in read_loops(world.ledger) if row.get("decision") in ("adopt", "fix") and str(row.get("created_at") or "") > since]
+    waiting = {key: [row["because"] for row in track.get("recheck") or []] + [row["from"] for row in track.get("inbox") or []] for key, track in tracks.items()}
+    found = {
+        "turn": len(turns(world.base)) + 1,
+        "changes": changes,
+        "behind": behind(world, known),
+        "waiting": {key: why for key, why in waiting.items() if why},
+        "open_rounds": [key for key, track in tracks.items() if track["step"] in ("change", "compare", "decide", "close")],
+    }
+    return {**found, "rests": not any(found[part] for part in ("behind", "waiting", "open_rounds"))}
+
+
+def looked_again(track: dict[str, Any], because: str, today: str) -> None:
+    """Somebody else changed what this axis stands on. After ``AROUND`` times in one turn two repairs undo each other."""
+    track["around"] = [*(track.get("around") or []), because]
+    if len(track["around"]) > AROUND:
+        track["parked"] = {"waits_for": "new-approach", "since": today,
+                           "why": f"the ring turns in place: {track['axis']} had to look again {len(track['around'])} times in one turn ({', '.join(track['around'])}). "
+                                  "Two repairs undo each other; make one scenario that holds both"}
+
+
+def trail(source: str, track: Mapping[str, Any], target: str, about: str) -> list[str]:
+    """Where a failure has been. Raises when it would come back: then it belongs to the seam between two axes and to none of them alone."""
+    items = [*((track.get("round") or {}).get("for") or []), *(track.get("inbox") or [])]
+    if about and about != "nothing" and not any(item["from"] == about for item in items):
+        raise ValueError(f"{source} has nothing from {about}; it has: {', '.join(item['from'] for item in items) or 'nothing'}")
+    if len(items) > 1 and not about:
+        raise ValueError(f"say with --about which of these it is, or --about nothing: {', '.join(item['from'] for item in items)}")
+    mine = [] if about == "nothing" else [item for item in items if not about or item["from"] == about][:1]
+    way = [*(mine[0].get("trail") or [mine[0]["from"]] if mine else []), source]
+    if target in way:
+        raise ValueError(f"this failure has been at {target} already: {' -> '.join([*way, target])}. It belongs to neither alone. "
+                         f"Write one scenario that goes through {source} and {target} together, as a leg of a relay, and hand that down")
+    return way
+
+
+def last_judge(base: Path) -> Path | None:
+    """The judge of the last closed turn, if this machine has kept it."""
+    for row in reversed(turns(base)):
+        if row.get("judge"):
+            file = base / KEPT / f"{row['judge'][:12]}{Path(row['judge_name']).suffix}"
+            return file if file.is_file() and sha256(file) == row["judge"] else None
+    return None
+
+
+def both_judges(base: Path, today: Path) -> list[Path]:
+    """Who has to agree: today's judge, and yesterday's when the measure itself was changed since."""
+    old = last_judge(base)
+    return [today] + ([old] if old and sha256(old) != sha256(today) else [])
+
+
+def close(world: World, tracks: Mapping[str, dict[str, Any]], learned: str, judge: Path | None, now: datetime | None = None) -> dict[str, Any]:
+    """The ring rests: keep which versions rested, what every axis reached and the judge that said so. Refused while anything is open or got worse."""
+    found = state(world, tracks)
+    if not learned.strip():
+        raise ValueError("say what this turn of the ring taught")
+    if not found["rests"]:
+        raise ValueError("the ring does not rest yet:\n" + "\n".join(describe(found)))
+    if not found["changes"]:
+        raise ValueError("nothing changed since the last turn, so there is nothing to close. Make a world harder, or look what the benchmarks lose by the way they are put together")
+    seen = {key: {stage: list(result) for stage, result in ((track.get("seen") or {}).get("stages") or {}).items()} for key, track in tracks.items()}
+    before = (turns(world.base) or [{}])[-1].get("seen") or {}
+    worse = [f"{key} {stage}: {was[0]} -> {seen[key][stage][0]} of {was[1]}" for key, stages in before.items() for stage, was in stages.items()
+             if stage in seen.get(key, {}) and seen[key][stage][1] == was[1] and seen[key][stage][0] < was[0]]
+    if worse:
+        raise ValueError("something is worse than when the ring rested last:\n" + "\n".join(worse))
+    row: dict[str, Any] = {"turn": found["turn"], "at": (now or datetime.now(timezone.utc)).isoformat(), "changes": found["changes"],
+                           "versions": {project: (_git(Path(profile["repo"]), "rev-parse", "HEAD") or "").strip() for project, profile in world.profiles.items()},
+                           "seen": seen, "learned": learned}
+    if judge:
+        mark = sha256(judge)
+        keep = world.base / KEPT / f"{mark[:12]}{judge.suffix}"
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        if not keep.is_file():
+            shutil.copy2(judge, keep)
+        row |= {"judge": mark, "judge_name": judge.name}
+    file = world.base / "harness" / "ring.jsonl"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    with file.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    for track in tracks.values():
+        track.pop("around", None)
+    return row
+
+
+def describe(found: Mapping[str, Any]) -> list[str]:
+    lines = [f"turn {found['turn']} of the ring: {len(found['changes'])} changes since the last rest" + (f" ({', '.join(found['changes'])})" if found["changes"] else "")]
+    lines += [f"  behind: {project} names an older {other}; changed since: {', '.join(changed)}" for project, other, changed in found["behind"]]
+    lines += [f"  has to look again: {key} because of {', '.join(why)}" for key, why in found["waiting"].items()]
+    lines += [f"  open round: {key}" for key in found["open_rounds"]]
+    return lines + (["  the ring rests"] if found["rests"] else [])
+
+
+def show(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """The ring as the code has it: levels, circles, seams, and where the turn stands."""
+    known = crates(world)
+    at: dict[int, list[str]] = defaultdict(list)
+    for key in world.axes:
+        at[axis_level(world, known, key)].append(key)
+    lines = [f"level {level}: {', '.join(keys)}" for level, keys in sorted(at.items())]
+    lines += [f"{one} and {other} use each other" for one, other in known.circles()]
+    lent = known.lent()
+    lines.append(f"{len(lent)} crates are lent from one project to another; without anybody who answers for them: {sum(not owners(world, known, crate) for crate in lent)}")
+    return lines + describe(state(world, tracks, known))
+
+
+def numbers(world: World) -> dict[str, int]:
+    known = crates(world)
+    lent = known.lent()
+    return {"seams": len(lent), "seams_owned": sum(bool(owners(world, known, crate)) for crate in lent), "ring_turns": len(turns(world.base))}

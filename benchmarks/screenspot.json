@@ -8,7 +8,6 @@
  },
  "note": "지금까지의 점수(33.3%, Pro 2.3%)는 따로 만든 시험 프로그램의 것이다. 앱의 코드로 다시 잰다",
  "moves_together": "screenshot",
- "answered_by": "test program",
  "legs": [
   {
    "axis": "louis-vision.find",
@@ -42,5 +41,9 @@
    "state": "시험"
   }
  ],
- "waits_for": "user: gemma_dense_patch_head.safetensors"
+ "waits_for": "user: gemma_dense_patch_head.safetensors",
+ "name": "말로 부른 것의 자리 찾기",
+ "learned": [
+  "2026-12-24의 시험 프로그램, 624문항: 가장 나은 한 방법(네 부분 확대) 37.3%, 문항마다 옳게 고르면 많아야 48.6%"
+ ]
 }

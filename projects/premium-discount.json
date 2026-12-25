@@ -5,7 +5,7 @@
   "화면이나 문서를 보는 일은 louis-vision이 한다",
   "쪽을 구조로 바꾸고 업무 자료를 잇는 일은 logis-center가 한다",
   "욕설이나 도메인 낱말을 소스에 적지 않는다",
-  "위 두 프로젝트를 부르지 않는다"
+  "라이브러리(crates)는 위의 두 프로젝트를 부르지 않는다. 앱과 비전 평가기만 louis-vision의 눈을 빌린다"
  ],
  "repo": "C:/Users/lp/bench/wt/premium-discount",
  "side_code": [
@@ -217,7 +217,8 @@
     "scripts/question_means.py"
    ],
    "relies_on": [
-    "premium-discount.relative"
+    "premium-discount.relative",
+    "louis-vision.encode"
    ],
    "scenario": {
     "family": "12개 언어의 보관함: 주제 28개마다 서로 반대되는 두 주장을 12개 언어로(글 672개), 그 사이에 실제의 거친 글과 점잖은 글. 짧은 질문과 다른 말로 한 문장으로 찾는다. 정답은 같은 주장, 가장 헷갈리는 오답은 같은 주제의 반대 주장",
@@ -318,6 +319,94 @@
     "평결은 cron이 실제로 부르지만, 쉬는 동안 배우기와 승격은 시험만 있고 어느 앱도 시작하지 않는다",
     "IL-052: 누가 표를 주었느냐가 평결을 바꾼다. 같은 평가에 표를 준 다른 사람들보다 얼마나 더 칭찬하는지를 그 사람의 버릇으로 보고 표에서 덜면(pd-verdict/4) 처음 보는 세계 12곳에서 뚜렷한 평결 369개 중 300 → 320개가 맞는다. 표 일곱 개는 적어서 정답률은 거의 운이다(이상적인 판정자도 60%). 규칙만으로(우연보다 큰 차이만 등급으로, 흩어짐에서 우연 빼기) 해 본 두 가지는 이득이 없었다"
    ]
+  },
+  "eyesight": {
+   "name": "보는 눈 재기",
+   "ability": "louis-vision이 본 것이 맞는지, 무엇을 놓쳤는지를 정답을 아는 그림과 문서로 정한다",
+   "only_here": "재는 자가 눈을 빌려 그 눈을 다시 재는 곳은 여기뿐이다. 그래서 고리가 닫힌다",
+   "flow": [
+    {
+     "stage": "문서 재기",
+     "code": "crates/premium-discount-vision-eval/src/doc_eval.rs::pub fn run_doc_eval_suite",
+     "does": "문서 그림에서 읽은 글자와 표를 정답과 견준다"
+    },
+    {
+     "stage": "화면 재기",
+     "code": "crates/premium-discount-vision-eval/src/screen_eval.rs::pub fn run_screen_eval_suite",
+     "does": "화면에서 가린 것과 본 것이 맞는지 센다"
+    },
+    {
+     "stage": "공간 재기",
+     "code": "crates/premium-discount-vision-eval/src/spatial_eval.rs::pub fn run_spatial_eval_suite",
+     "does": "물건의 자리와 거리를 정답과 견준다"
+    }
+   ],
+   "paths": [
+    "crates/premium-discount-vision-eval/"
+   ],
+   "relies_on": [
+    "premium-discount.judge",
+    "louis-vision.documents",
+    "louis-vision.find"
+   ],
+   "scenario": {
+    "family": "눈의 세계: louis-vision이 답한 문서와 화면에 일부러 틀린 답을 섞어 주고, 맞은 것은 받고 틀린 것은 잡아내는지 센다",
+    "command": "아직 없음: 평가기가 바깥에서 준 답을 재는 명령이 있어야 한다. 지금은 정해 둔 숫자로 저를 시험할 뿐이다",
+    "harder": [
+     "거의 맞은 답",
+     "없는 것을 봤다고 한 답",
+     "열두 언어의 문서"
+    ]
+   },
+   "benchmarks": [],
+   "levers": {
+    "rule": "답과 정답을 받아 재는 명령을 연다",
+    "sds": "같은 화면의 다른 답들과 견주어 틀린 답을 찾는다",
+    "distill": null,
+    "local-model": null
+   },
+   "learned": [
+    "2026-12-25에 소스를 읽었다: 세 평가 모두 코드 안의 정해진 숫자로 저를 시험하며, 문서 재기만 프로그램이 부른다. louis-vision의 답을 이것으로 잰 적은 없다",
+    "눈을 빌려 눈을 재므로, louis-vision을 고친 바퀴에서는 핀을 올리기 전의 평가기로 잰다. 핀이 어제의 눈을 지켜 준다"
+   ]
+  }
+ },
+ "lends": {
+  "premium-discount-cpu-kernels": {
+   "seen_in": "louis-vision.encode",
+   "why": "벡터를 만드는 곱셈이다. 스스로 고르는 것이 없고, 틀리면 벡터가 제자리를 벗어난다"
+  },
+  "premium-discount-quant": {
+   "seen_in": "louis-vision.encode",
+   "why": "정밀도를 낮추는 계산이다. 틀리면 정밀도마다 다른 벡터가 나온다"
+  },
+  "premium-discount-manifest": {
+   "seen_in": "louis-vision.encode",
+   "why": "모델 파일의 자리와 해시를 확인한다. 틀리면 모델이 열리지 않거나 남의 것을 읽는다"
+  },
+  "premium-discount-identity": {
+   "seen_in": "louis-vision.documents",
+   "why": "지갑 문구와 개인 정보를 알아보고 해시를 센다. 틀리면 문서의 정리와 가림에서 드러난다"
+  },
+  "premium-discount-nav": {
+   "seen_in": "louis-vision.documents",
+   "why": "문서 앱이 이름 하나만 빌린다"
+  },
+  "premium-discount-window": {
+   "seen_in": "louis-vision.documents",
+   "why": "창의 자리를 계산하는 순수 함수다. 문서 앱의 창에서만 쓴다"
+  },
+  "premium-discount-nlp": {
+   "seen_in": "logis-center.search",
+   "why": "질의를 낱말로 나누는 분석기다. 틀리면 질의 나누기에서 드러난다"
+  },
+  "premium-discount-relay": {
+   "seen_in": "logis-center.search",
+   "why": "같은 주제의 기록을 잇는 열쇠를 뽑는다. 틀리면 건너가기에서 드러난다"
+  },
+  "premium-discount-schema": {
+   "seen_in": "logis-center.fields",
+   "why": "필드와 언어의 이름표다. 틀리면 필드에 배정에서 드러난다"
   }
  }
 }

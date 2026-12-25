@@ -27,6 +27,7 @@ def main() -> int:
     parser.add_argument("--by", choices=["kind", "lang", "theme", "shop"], default="kind")
     parser.add_argument("--lost", choices=(*shop_pages.PAGE_STAGES, *shop_pages.STAGES), help="list what was right before this stage and wrong after it")
     parser.add_argument("--although", default="", help="why a run that was not alone can be used all the same")
+    parser.add_argument("--end", type=Path, help="a result file with the whole store after the last page (kind dump), when the result itself has none")
     args = parser.parse_args()
     log = args.log.read_text(encoding="utf-8", errors="replace")
     doubt = scenario_run.doubt(log)
@@ -38,13 +39,9 @@ def main() -> int:
     repo = Path(project_profile.load(ROOT / "projects")["logis-center"]["repo"])
     scorer = shop_pages.scorer_of(repo)
     pages, parts = shop_pages.load(repo, args.plan, scorer), shop_pages.by_task(log)
-    saved: dict[str, list] = {}   # what a page changed, and all that is saved after it
-    stores: dict[str, list] = {}
-    store: dict[str, dict] = {}
-    for row in map(json.loads, args.result.read_text(encoding="utf-8").splitlines()):
-        saved[row["id"]] = row.get("items") or []
-        store.update({item["id"]: item for item in saved[row["id"]]})
-        stores[row["id"]] = list(store.values())
+    read = {file: [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()] for file in (args.result, args.end) if file}
+    whole = next((row["items"] for rows in read.values() for row in rows if row.get("kind") == "dump"), [])
+    saved, stores = shop_pages.kept([row for row in read[args.result] if row.get("kind") != "dump"], whole)
     judged = {stage: [0, 0] for stage in shop_pages.PAGE_STAGES}
     failed: dict[tuple[str, bool], list[str]] = collections.defaultdict(list)  # a stage of the pages, or of the values of detail pages
     for page in pages:

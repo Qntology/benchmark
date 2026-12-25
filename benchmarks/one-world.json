@@ -8,7 +8,6 @@
  },
  "moves_together": "shop",
  "note": "자체 벤치마크. 공식 순위가 없다. 화면과 서류에서 뽑은 기록으로 채우고 말로 묻는다. 정답 기록으로 채우고 물은 것과의 차이가 뽑기의 몫이다",
- "answered_by": "logis-center",
  "legs": [
   {
    "axis": "louis-vision.documents",
@@ -57,43 +56,20 @@
    "state": "앱"
   }
  ],
- "relay": {
-  "card": "parents/one-world-P001.json",
-  "at": "2026-12-25T12:43:00.008819+00:00",
-  "versions": {
-   "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
-   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
-   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
-  },
-  "seen": {
-   "one-world.2": [
-    229,
-    229
-   ],
-   "one-world.3": [
-    60,
-    60
-   ],
-   "one-world.4": [
-    1797,
-    1798
-   ],
-   "one-world.5": [
-    156,
-    156
-   ],
-   "one-world.6": [
-    156,
-    156
-   ],
-   "one-world.7": [
-    32,
-    40
-   ]
-  },
-  "first_broken": "one-world.4",
-  "blind_before": [
-   "one-world.1"
+ "name": "화면과 서류에서 답까지",
+ "learned": [
+  "2026-12-25 첫 판: 읽은 값은 1,738개 중 1,737개가 맞는데 맨 앞의 정답은 정답 기록에 물었을 때 39, 읽은 기록에 물었을 때 32다(40문항). 단계마다 따로 재면 만점에 가까워 보이지 않던 고장이다",
+  "2026-12-25 고친 뒤(IL-059, 머지 전 코드): 화면이 이어 준 쌍 234 → 301 / 309, 맨 앞의 정답 63 → 79 / 80. 정답 기록에 물으면 78이라, 읽기에서 잃는 것은 없다. 질문의 종류가 절반뿐이라 이벤트의 상품을 묻는 질문이 모두 틀리는 것을 몰랐다",
+  "앱이 볼 수 없는 것을 물으면 앱의 잘못처럼 보인다. 목록은 주문의 대표 상품만 보여 준다"
+ ],
+ "scenario": {
+  "family": "가게 둘(copper, kranich)의 화면 22장을 앱이 읽어 저장하고, 그 저장소에 질문 40개를 묻는다. 같은 질문을 정답 기록에도 묻는다. 그 차이가 읽기의 몫이다",
+  "command": "scripts/one_world.py make; scripts/run_offline.py --repo … synthetic_eval::run_plan; scripts/count_shop_pages.py --end; scripts/one_world.py links; scripts/count_search.py; scripts/one_world.py share",
+  "harder": [
+   "두 가게에는 질문 틀의 절반(C1, C3, C5, C7, C9)만 물었다. 나머지 다섯을 더한다",
+   "무역 서류를 더해 형식 풀기를 보이게 한다",
+   "메뉴와 상자가 저를 밝히지 않는 화면으로 읽는다",
+   "다른 두 가게(komorebi, sorae)는 판정할 때까지 열지 않는다"
   ]
  }
 }

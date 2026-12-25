@@ -23,12 +23,14 @@ GUEST = "0x" + "0" * 39 + "1"
 class Server:
     """``with Server() as server: …`` listens at ``server.url``. ``close`` makes it unreachable, ``open`` brings it back at the same address."""
 
-    def __init__(self) -> None:
+    def __init__(self, ranks: bool = True) -> None:
+        self.ranks, self._matrix = ranks, ()  # without ranks it only takes the question; whoever asked compares by itself
         self.lock = threading.Lock()
         self.kept: dict[str, dict[str, Any]] = {}  # request -> what the server says about it, with the text and its vector
         self.asked: Counter[str] = Counter()       # request -> how often it was sent
         self.refused: list[str] = []
         self.unwanted: set[str] = set()
+        self.questions: list[list[float]] = []     # the vectors it was asked with, as the app sent them
         self.port = 0
         self.http: ThreadingHTTPServer | None = None
         self.open()
@@ -89,8 +91,20 @@ class Server:
             self.kept[request] = {"id": new, "root": above["root"] if above else new, "ref": body.get("ref"), "from": body.get("from") or GUEST, "status": "rejected" if text.strip() in self.unwanted else "stored", "to": body.get("to"), "cc": body.get("cc"), "text": text, "vector": vector}
         return 200, self.public(self.kept[request])
 
+    def nearest(self, asked: Sequence[float], count: int) -> list[str]:
+        """The texts nearest to a vector, every one of them compared: what an index would have to find."""
+        import numpy as np
+        rows = [row for row in self.kept.values() if row["status"] == "stored"]
+        if len(rows) != len(self._matrix):
+            self._matrix = np.asarray([row["vector"] for row in rows], dtype=np.float32)
+        order = np.argsort(-(self._matrix @ np.asarray(asked, dtype=np.float32)), kind="stable")[:count] if rows else []
+        return [rows[at]["text"] for at in order]
+
     def search(self, body: Mapping[str, Any]) -> list[dict[str, Any]]:
         asked = body.get("vector") or []
+        self.questions.append(list(asked))
+        if not self.ranks:
+            return []
         rows = [row for row in self.kept.values() if row["status"] == "stored" and all(body.get(key) in (None, row[key]) for key in ("cc", "root", "ref", "to"))]
         scored = sorted(((sum(a * b for a, b in zip(asked, row["vector"])), row) for row in rows), key=lambda pair: -pair[0])
         return [{"id": row["id"], "score": score, "cc": row["cc"], "root": row["root"], "ref": row["ref"], "to": row["to"], "verdict": None} for score, row in scored[:int(body.get("topK") or 10)]]

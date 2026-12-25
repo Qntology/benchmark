@@ -8,7 +8,6 @@
  },
  "note": "정답 요소가 몇 번째에 오는가만 프로젝트 점수다. 행동을 모델이 고르는 점수는 모델 실험이다",
  "moves_together": "site of the task",
- "answered_by": "test program",
  "legs": [
   {
    "axis": "logis-center.pages",
@@ -42,5 +41,37 @@
    "state": "시험",
    "now": "앱의 함수가 아니다"
   }
- ]
+ ],
+ "name": "부탁에 맞는 단추 찾기",
+ "ways": {
+  "words": {
+   "legs": [
+    "mind2web1-elements.3"
+   ],
+   "how": "낱말만으로 순위를 세운다"
+  },
+  "meaning": {
+   "legs": [
+    "mind2web1-elements.4"
+   ],
+   "how": "뜻만으로 순위를 세운다"
+  },
+  "both": {
+   "legs": [
+    "mind2web1-elements.3",
+    "mind2web1-elements.4",
+    "mind2web1-elements.5"
+   ],
+   "how": "둘을 섞는다"
+  }
+ },
+ "scenario": {
+  "family": "쪽마다 후보 요소 50개를 낱말, 뜻, 둘을 섞은 것의 세 방법으로 줄 세우고, 행동마다 가장 나은 방법과 견준다",
+  "command": "scripts/run_offline.py --repo logis-center --answers ADAPTER -- python scripts/run_mind2web1_rerank.py --binary ADAPTER …; scripts/count_elements.py FEATURES OUT; scripts/weigh_ways.py words=… meaning=… both=… --chosen both",
+  "harder": [
+   "이전 행동으로 남은 조건만 묻는다(mind2web1-elements.2)",
+   "요소를 앱의 줄 바꾸기로 옮긴다(mind2web1-elements.1)",
+   "후보를 50개에서 100개로 늘린다"
+  ]
+ }
 }

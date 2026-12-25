@@ -84,7 +84,9 @@ class App:
         reply = self.process.stdout.readline()
         if not reply:
             raise RuntimeError(f"the app ended at {command}")
-        return json.loads(reply)
+        said = json.loads(reply)
+        self.__dict__.setdefault("asked", Counter())[command] += bool(said.get("ok"))  # how often the app did what it was asked
+        return said
 
     def close(self) -> None:
         self.call("cmd_shutdown")

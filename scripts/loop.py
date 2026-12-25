@@ -10,14 +10,15 @@
     python scripts/loop.py fix logis-center.pages --why "..."     # record a repaired defect (step decide, claim fix)
     python scripts/loop.py freeze logis-center.pages              # before the held-out cases are answered (claim gain)
     python scripts/loop.py again logis-center.pages               # before the change: judge the scenario anew
-    python scripts/loop.py hand logis-center.fields --to louis-vision.documents --why "what fails"   # down, or up: "use this"
+    python scripts/loop.py hand logis-center.fields --to louis-vision.documents --why "what fails" [--about one-world.4]   # down, or up: "use this"
     python scripts/loop.py take louis-vision.documents --check "test name or line of the log"
     python scripts/loop.py job logis-center.pages --job "..." --log L --done-text T --restart "..." [--silent-minutes 30]
     python scripts/loop.py park logis-center.pages --waits-for user --why "..."      python scripts/loop.py unpark logis-center.pages
 
-    python scripts/loop.py relay one-world                        # a benchmark as a relay of the three projects: its legs, and where it broke first
-    python scripts/loop.py relay one-world --card parents/one-world-P001.json      # take over a run that was counted leg by leg
-    python scripts/loop.py hand one-world.4 --why "what kind of failure"            # from a leg to the axis that owns it
+    python scripts/loop.py show benchmark.one-world               # the level above the projects walks the same steps with the same commands
+    python scripts/loop.py hand one-world.4 --why "what kind of failure"      # a leg that broke goes to the axis it belongs to
+    python scripts/loop.py ring                                   # who uses whom, what is behind, who has to look again, does the ring rest
+    python scripts/loop.py ring --learned "..."                   # close the turn once it rests; its judge is kept for the next one
 
     python scripts/loop.py test                                   # the harness's own tests; needed after every change of it
     python scripts/loop.py health                                 # how much the harness sees, and its blind spots
@@ -36,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import harness, loop_state, project_profile, relay, round_card  # noqa: E402
+from benchloop import harness, judge, known_bugs, loop_state, project_profile, relay, ring, round_card  # noqa: E402
 from benchloop.improvement_loop import fixed, record_loop  # noqa: E402
 from benchloop.loop_state import Blocked  # noqa: E402
 
@@ -51,28 +52,29 @@ def say(world: loop_state.World, tracks: dict) -> None:
     for name, bench in world.benchmarks.items():
         if bench.get("official"):
             print(f"   official {name}: {loop_state.official_state(bench, date.today())}")
-    for key, track in tracks.items():
-        for left in track["uncommitted"]:
-            print(f"   not committed yet, the user decides: {key} {left['loop_id']}: {', '.join(left['files'])}")
+    for key, loop_id, files in loop_state.uncommitted(world, tracks):
+        print(f"   not committed yet, the user decides: {key} {loop_id}: {', '.join(files)}")
 
 
 def show(world: loop_state.World, key: str, track: dict | None) -> None:
     project, axis = key.partition(".")[0], world.axes[key]
-    profile, seen = world.profiles[project], ((track or {}).get("seen") or {"stages": {}, "level": 0})
+    profile, seen = relay.PROFILE if relay.is_parent(key) else world.profiles[project], ((track or {}).get("seen") or {"stages": {}, "level": 0})
     print(f"{project}: {profile['is']}\n  not here: " + "; ".join(profile["never"]))
     print(f"{key} = {axis['name']}: {axis['ability']}\n  only here: {axis['only_here']}")
     for stage, way in world.ways(key).items():
-        code = next(s["code"] for s in axis["flow"] if s["stage"] == stage)
+        row = next(s for s in axis["flow"] if s["stage"] == stage)
+        code = row.get("code") or (f"{row['leg']} of {row['axis']}" if row.get("leg") else ", ".join(way))
         result = seen["stages"].get(stage)
         print(f"  {stage} [{code}]\n     {'%d of %d checks' % tuple(result) if result else 'not measured'}; "
               + ("app: " + " -> ".join(step.split(":", 1)[1] for step in way) if way else "NO APP GETS THERE"))
     print(f"  scenario (level {seen['level']}): {axis['scenario']['family']}\n     {axis['scenario']['command']}\n     harder: " + "; ".join(axis["scenario"]["harder"]))
     for layer in project_profile.layers(axis):
         print(f"  {'>' if track and track['round']['layer'] == layer else ' '} {layer}: {axis['levers'][layer]}")
-    print("  stands on: " + (", ".join(axis.get("relies_on") or []) or "nothing") + "; carries: " + (", ".join(project_profile.above(world.profiles, key)) or "nothing"))
+    print("  stands on: " + (", ".join(axis.get("relies_on") or []) or "nothing") + "; carries: " + (", ".join(world.above(key)) or "nothing"))
     print("  benchmarks: " + (", ".join(axis.get("benchmarks") or []) or "none"))
     for text in axis.get("learned") or []:
         print(f"  learned: {text}")
+    print("".join(line + "\n" for line in known_bugs.lines(world, key)), end="")
     for row in ((track or {}).get("history") or [])[-6:]:
         print(f"  history: {row['round']} {row['decision']} {row.get('loop_id') or row.get('why') or ''}")
 
@@ -104,9 +106,9 @@ def keep_run(key: str, seen: dict) -> None:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", "relay", *ON_AXIS])
+    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", "ring", *ON_AXIS])
     parser.add_argument("name", nargs="?", default="")
-    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart", "--card"):
+    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart", "--about"):
         parser.add_argument(name, default="")
     parser.add_argument("--found-by", choices=harness.FOUND_BY)
     parser.add_argument("--waits-for", choices=loop_state.WAITS_FOR)
@@ -116,8 +118,6 @@ def main() -> int:
     world, tracks = loop_state.World(ROOT), loop_state.load(LOOPS)
     key = args.name if args.name in world.axes else next((k for k in world.axes if k.partition(".")[2] == args.name), args.name)
     leg = args.name if args.name in relay.every_leg(world.benchmarks) else ""
-    if args.what == "relay" and args.name not in world.benchmarks:
-        parser.error("choose one of " + ", ".join(world.benchmarks))
     if args.what in ON_AXIS and not (leg and args.what == "hand") and (key not in world.axes or key not in tracks and args.what not in ("show", "start")):
         parser.error("choose one of " + ", ".join(world.axes))
     track, now = tracks.get(key), datetime.now(timezone.utc)
@@ -146,11 +146,17 @@ def main() -> int:
                 miss["guard"] = args.check
             loop_state.save(ROOT / "harness", "misses", known)
             print(known[-1] if args.what == "miss" else miss)
-        elif args.what == "relay":
-            if args.card:
-                relay.accept(world, args.name, ROOT / args.card, now)
-                loop_state.save(ROOT / "benchmarks", args.name, world.benchmarks[args.name])
-            print("\n".join(relay.show(world, args.name)))
+        elif args.what == "ring":
+            if args.learned:
+                try:
+                    today = judge.program()
+                except judge.JudgeMissing:
+                    today = None
+                print(json.dumps({key: value for key, value in ring.close(world, tracks, args.learned, today, now).items() if key != "seen"}, ensure_ascii=False))
+                for name, one in tracks.items():
+                    loop_state.save(LOOPS, name, one)
+            else:
+                print("\n".join(ring.show(world, tracks)))
         elif args.what == "show":
             show(world, key, track)
         elif args.what == "missing":
@@ -180,9 +186,12 @@ def main() -> int:
             elif args.what == "climb":
                 print("the layer is now", loop_state.climb(track, world, args.why))
             elif args.what == "hand" and leg:
-                print("handed to", relay.hand_down(tracks, world, leg, args.why, now))
+                child = relay.hand_down(tracks, world, leg, args.why, now)
+                print("handed to", child)
+                if parent := tracks.get(f"{relay.PARENT}.{leg.rpartition('.')[0]}"):
+                    loop_state.handed(parent, world, leg, child, now)
             elif args.what == "hand":
-                loop_state.hand_over(tracks, world, key, args.to, args.why, now)
+                loop_state.hand_over(tracks, world, key, args.to, args.why, now, args.about)
             elif args.what == "take":
                 item = next((row for row in track["inbox"] if not row.get("check")), None)
                 if item is None or not args.check:
