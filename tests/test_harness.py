@@ -20,6 +20,16 @@ class Harness(LoopWorld):
             track["turn"] = later(days=n).isoformat()
             track["seen"] = {"level": 1, "stages": {"read": [n, n]}, "log": "x"}
 
+    def test_other_line_ends_are_no_change_of_the_harness(self):
+        file = self.base / "src" / "code.py"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(b"a = 1\nb = 2\n")
+        before = harness.code_of(self.base)
+        file.write_bytes(b"a = 1\r\nb = 2\r\n")
+        self.assertEqual(harness.code_of(self.base), before)
+        file.write_bytes(b"a = 1\r\nb = 3\r\n")
+        self.assertNotEqual(harness.code_of(self.base), before)
+
     def test_a_miss_is_a_debt_until_a_test_keeps_it_away(self):
         (self.base / "tests").mkdir()
         (self.base / "tests/test_x.py").write_text("def test_it():\n    pass\n", encoding="utf-8")
