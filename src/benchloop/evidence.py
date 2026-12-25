@@ -19,6 +19,7 @@ from .scenario_run import HEADER
 MODELS = ("Loading google/embeddinggemma", "Model loaded successfully", "loaded on", "embedder=", "[NN-EXTRACT]", '"ready": true', "[PLAY EYES]")
 REFUSED = "unknown command "  # an app that has no such ability says so; that line is evidence too
 LONGEST = 300
+LISTED = 100  # a card holds the names of so many failed checks; a longer list stays in the log and is compared there
 STAGE = re.compile(r"^STAGE (.+?): (\d+) of (\d+)\b.*$", re.MULTILINE)
 EACH = re.compile(r"\nEACH .+?: ((?:\d+/\d+ ?)+)$", re.MULTILINE)  # right behind its stage: what every world gave
 FAILS = re.compile(r"\nFAILS .+?: (.*)$", re.MULTILINE)  # and which checks failed, by name
@@ -29,6 +30,25 @@ def fails(stage: str, names: Iterable[str]) -> str:
     """The line for the counters to print behind a stage: every check that failed, by its name. A sum can rise while checks that
     were right are lost; names cannot hide that."""
     return f"FAILS {stage}: " + (" | ".join(" ".join(name.replace("|", "/").split()) for name in names) or "none")
+
+
+def named_behind(text: str, end: int) -> list[str] | None:
+    """The names of the failed checks that stand right behind a stage. None when the counter names none."""
+    found = FAILS.match(text, end)
+    return None if not found else [] if found.group(1) == "none" else found.group(1).split(" | ")
+
+
+def failed_checks(result: Mapping[str, Any], log: str) -> list[str] | None:
+    """What failed in a stage of a card, by name: from the card, or from its log when the list is long."""
+    if "fails" in result or not result.get("fails_in_log"):
+        return result.get("fails")
+    quote = str(result.get("quote") or "")
+    for found in re.finditer(re.escape(quote), log) if quote else ():
+        each = EACH.match(log, found.end())
+        names = named_behind(log, (each or found).end())
+        if names is not None and len(names) == result["fails_in_log"]:
+            return names
+    raise ValueError("the log does not name the checks that failed")
 
 
 def traces(flow: Iterable[Mapping[str, Any]]) -> list[str]:
@@ -57,10 +77,10 @@ def results(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, dict[str,
     for found in STAGE.finditer(text):
         if found.group(1) in names and int(found.group(3)):
             each = EACH.match(text, found.end())
-            failed = FAILS.match(text, (each or found).end())
+            failed = named_behind(text, (each or found).end())
             parts.setdefault(found.group(1), []).append({"passed": int(found.group(2)), "total": int(found.group(3)), "quote": found.group(0),
                                                          **({"each": each.group(1).strip()} if each else {}),
-                                                         **({"fails": [] if failed.group(1) == "none" else failed.group(1).split(" | ")} if failed else {})})
+                                                         **({} if failed is None else {"fails": failed} if len(failed) <= LISTED else {"fails_in_log": len(failed)})})
     return {name: rows[0] if len(rows) == 1 else {"parts": rows} for name, rows in parts.items()}
 
 

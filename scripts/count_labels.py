@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop import label_world, project_profile  # noqa: E402
+from benchloop.evidence import fails  # noqa: E402
 
 TOPS = {"usual": "기준선 쌓기", "centred": "이중 중심화", "hubs": "허브 누르기"}
 
@@ -29,11 +30,12 @@ def rows(file: Path) -> list[dict]:
 
 
 def count(tables: list[dict], pages: dict[str, dict], placed: dict[str, list[int | None]], name: str, stage: str = "") -> None:
-    got = label_world.total(label_world.count(table, label_world.truth(table, pages[table["id"]]), {table["fields"][f]: h for f, h in enumerate(placed[table["id"]]) if h is not None})
-                            for table in tables)
+    asked = [(table, label_world.truth(table, pages[table["id"]]), {table["fields"][f]: h for f, h in enumerate(placed[table["id"]]) if h is not None}) for table in tables]
+    got = label_world.total(label_world.count(*one) for one in asked)
     print(f"  {name}: {got['right']} of {got['wanted']} right, {got['wrong']} wrong, {got['left']} of {got['free']} others left alone")
     if stage:
         print(f"STAGE {stage}: {got['right']} of {got['wanted']} fields got their own label")
+        print(fails(stage, [f"{one[0]['id']} {name}" for one in asked for name in label_world.missed(*one)]))
 
 
 def sure(tables: list[dict], pages: dict[str, dict], answers: dict[str, dict], way: str) -> None:
@@ -77,9 +79,10 @@ def main() -> int:
     run = subprocess.run([str(args.program), str(args.tables)], capture_output=True, encoding="utf-8", check=True)
     answers = {answer["id"]: answer for answer in map(json.loads, run.stdout.splitlines())}
     for way in ("own", *TOPS):
-        hits = [label_world.on_top(table, label_world.truth(table, pages[table["id"]]), answers[table["id"]]["top"][way]) for table in tables]
-        passed, total = map(sum, zip(*hits))
-        print(f"{'STAGE ' + TOPS[way] if way in TOPS else '  no correction'}: {passed} of {total} labels have their own field on top")
+        hits = [(f"{table['id']} {label}", ok) for table in tables for label, ok in label_world.on_top(table, label_world.truth(table, pages[table["id"]]), answers[table["id"]]["top"][way])]
+        print(f"{'STAGE ' + TOPS[way] if way in TOPS else '  no correction'}: {sum(ok for _, ok in hits)} of {len(hits)} labels have their own field on top")
+        if way in TOPS:
+            print(fails(TOPS[way], [name for name, ok in hits if not ok]))
     for way in answers[tables[0]["id"]]["placed"]:
         count(tables, pages, {name: answer["placed"][way] for name, answer in answers.items()}, way, "하나씩 배정" if way == args.way else "")
     sure(tables, pages, answers, args.way)

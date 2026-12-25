@@ -20,13 +20,16 @@ import json
 import math
 import re
 import subprocess
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .evidence import failed_checks
 from .manifest import REPO_ROOT
 from .project_profile import PROJECTS, layers
+from .scenario_run import sha256
 
 PHASES = ("plan", "change", "compare", "decide")
 CLAIMS = ("fix", "gain")
@@ -62,7 +65,8 @@ def measure(result: Mapping[str, Any], log: str) -> tuple[int, int]:
         worlds = by_world(result)
         if str(result["each"]) not in log or (sum(right for right, _ in worlds), sum(all_ for _, all_ in worlds)) != (passed, total):
             raise ValueError("each must stand in the log and add up to passed and total")
-    if "fails" in result and (len(result["fails"]) != total - passed or " | ".join(result["fails"]) not in log):
+    failed = failed_checks(result, log)
+    if failed is not None and (len(failed) != total - passed or " | ".join(failed) not in log):
         raise ValueError("fails must stand in the log and name as many checks as failed")
     return passed, total
 
@@ -231,13 +235,23 @@ def _check_worlds(card: Mapping[str, Any], base: Path) -> list[str]:
     return out
 
 
-def _newly_broken(card: Mapping[str, Any]) -> list[str]:
+def _newly_broken(card: Mapping[str, Any], base: Path) -> list[str]:
     """What was right before and is wrong now, by name. It is repaired, or the card says in ``nn_after.newly_broken`` why it has to be."""
     after, out = card.get("nn_after") or {}, []
+    logs = [_log_of(card.get(run), base) for run in ("nn", "nn_after")]
+
+    def failed(result: Mapping[str, Any], log: str) -> Counter[str] | None:
+        try:
+            names = failed_checks(result, log)
+        except ValueError:  # said already where the stage was measured
+            return None
+        return None if names is None else Counter(names)
+
     for stage, result in ((card.get("nn") or {}).get("stages") or {}).items():
         now = (after.get("stages") or {}).get(stage) or {}
         pairs = zip(result.get("parts") or [result], now.get("parts") or [now])
-        lost = [name for was, new in pairs if "fails" in was and "fails" in new for name in new["fails"] if name not in was["fails"]]
+        both = [(failed(was, logs[0]), failed(new, logs[1])) for was, new in pairs]
+        lost = [name for was, new in both if was is not None and new is not None for name in (new - was).elements()]
         if lost and not str((after.get("newly_broken") or {}).get(stage) or "").strip():
             out.append(f"nn_after: {stage}: {len(lost)} checks fail that did not fail before, whatever the others gained: {', '.join(lost[:6])}. "
                        "Repair them, or say in nn_after.newly_broken why not")
@@ -314,7 +328,7 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
         elif after.get(stage, (0, 0))[1] < total or after[stage][0] - passed < after[stage][1] - total:
             problems.append(f"nn_after: {stage} got worse or was not measured the same way ({passed}/{total} before)")
     if not missing:
-        problems += _check_worlds(card, base) + _newly_broken(card)
+        problems += _check_worlds(card, base) + _newly_broken(card, base)
     problems += _red_tests(card, base)
     if claim == "fix":
         problems += _check_tests(card, repo, base, changed or set())
@@ -416,7 +430,3 @@ def _changed_files(repo: Path, base_commit: str) -> set[str] | None:
             return None
         out.update(run.stdout.splitlines())
     return out
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()

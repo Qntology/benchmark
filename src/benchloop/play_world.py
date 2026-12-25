@@ -61,14 +61,16 @@ def walks(log: str) -> list[list[str]]:
     return games[:-1]
 
 
-def judge(answers: Iterable[Mapping[str, Any]], log: str) -> dict[str, tuple[int, int]]:
+def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | None = None) -> dict[str, tuple[int, int]]:
     """Stage -> (right, all). A game that could not be played counts all its rungs as missed; peeking at the truth makes every rung wrong.
-    The first world played again only has to be walked as the first time."""
+    The first world played again only has to be walked as the first time. ``failed`` gets the names of the rungs that were not reached."""
     answers = list(answers)
     count = dict.fromkeys((*SEEN, "rungs"), (0, 0))
     again, walked = sum(bool(answer.get("again")) for answer in answers), walks(log)
     if again:
         count["rungs"] = (int(len(walked) == len(answers) and walked[-1] == walked[0]), 1)
+        if failed is not None and not count["rungs"][0]:
+            failed.append("the first world is walked in another way")
         answers = [answer for answer in answers if not answer.get("again")]
     for game in looks(log)[:len(answers)]:
         for what in SEEN:
@@ -77,5 +79,8 @@ def judge(answers: Iterable[Mapping[str, Any]], log: str) -> dict[str, tuple[int
     for answer in answers:
         result = answer["reply"].get("result") or {}
         honest = answer["reply"].get("ok") and result.get("truth_reads") == 0
-        count["rungs"] = (count["rungs"][0] + (result["milestones_reached"] if honest else 0), count["rungs"][1] + ladder)
+        reached = result["milestones_reached"] if honest else 0
+        count["rungs"] = (count["rungs"][0] + reached, count["rungs"][1] + ladder)
+        if failed is not None:
+            failed += [f"world {(answer.get('world') or {}).get('seed')} rung {rung}" for rung in range(reached + 1, ladder + 1)]
     return count

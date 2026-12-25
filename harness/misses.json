@@ -271,5 +271,19 @@
   "what": "필드 배정이 624 → 668로 오르는 동안, 맞던 발송일 열 여섯과 합계 열 하나가 틀리게 되었다. 합계만 보면 좋아진 것이라 하네스는 통과시켰다. 이제 틀린 검사의 이름을 남기고, 전에 맞던 것이 틀리면 고치거나 까닭을 적어야 한다",
   "found_by": "harness",
   "guard": "tests/test_round_card.py::test_a_sum_that_rises_does_not_hide_what_was_lost"
+ },
+ {
+  "id": "M-40",
+  "date": "2026-12-25",
+  "what": "고친 소스보다 오래된 프로그램을 막는 검사가 커밋하지 않은 파일만 보았다. 머지하고 나면 남은 변경이 없어, 고치기 전에 지은 프로그램도 지금 코드의 답인 것처럼 통과했다. 이제 저장소의 모든 소스와 견준다",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_program_without_the_latest_change_does_not_answer"
+ },
+ {
+  "id": "M-41",
+  "date": "2026-12-25",
+  "what": "답한 문항만 세어, 묻지 않았거나 답이 없는 문항은 보이지 않았다. 세계의 문항을 모두 놓고 세자 절반이 물은 적 없는 몫(check)임이 드러났다. 이제 물어야 할 몫을 정하고, 답이 없으면 틀린 것으로 센다",
+  "found_by": "harness",
+  "guard": "tests/test_document_fields.py::test_a_question_nobody_answered_is_a_wrong_one"
  }
 ]

@@ -57,6 +57,14 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual([part["fails"] for part in found["rows"]["parts"]], [["list-1 A/1", "list-2 B"], []])
         self.assertEqual((found["fields"]["each"], found["fields"]["fails"]), ("3/4 4/4", ["list-1 Total"]))
         self.assertNotIn("fails", found["kind"], "a counter that names nothing does not say that nothing failed")
+        many = [f"page {number}" for number in range(evidence.LISTED + 1)]
+        long = "\n".join([f"STAGE rows: 0 of {len(many)} rows", evidence.fails("rows", many)])
+        listed = evidence.results(long, [{"stage": "rows"}])["rows"]
+        self.assertEqual((listed["fails_in_log"], "fails" in listed), (len(many), False), "a card is no place for thousands of names")
+        self.assertEqual(evidence.failed_checks(listed, long), many)
+        self.assertEqual(measure(listed, long), (0, len(many)))
+        with self.assertRaisesRegex(ValueError, "does not name"):
+            measure(listed, long.replace("page 7 |", "page 7"))
         self.assertEqual([measure(found[stage], text) for stage in ("rows", "fields")], [(3, 5), (7, 8)])
         with self.assertRaisesRegex(ValueError, "name as many checks"):
             measure({**found["fields"], "fails": []}, text)

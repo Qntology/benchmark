@@ -172,7 +172,7 @@ class RoundCard(LoopWorld):
         lines = f"STAGE read: {right} of {right + len(failed)} columns", f"FAILS read: {' | '.join(failed) or 'none'}"
         with (self.base / name).open("a", encoding="utf-8") as log:
             log.write("\n" + "\n".join(lines) + "\n")
-        part["stages"]["read"] = {"passed": right, "total": right + len(failed), "quote": lines[0], "fails": list(failed)}
+        part["stages"]["read"] = {"passed": right, "total": right + len(failed), "quote": lines[0], **({"fails": list(failed)} if len(failed) <= 100 else {"fails_in_log": len(failed)})}
         return part
 
     def test_a_sum_that_rises_does_not_hide_what_was_lost(self):
@@ -183,6 +183,9 @@ class RoundCard(LoopWorld):
         self.assertStops(self.problems("compare", nn=before, nn_after=lost, **why), "read: 1 checks fail that did not fail before, whatever the others gained: e Shipped on")
         self.assertEqual(self.problems("compare", nn=before, nn_after={**lost, "newly_broken": {"read": "the label stands for two dates"}}, **why), [])
         self.assertStops(self.problems("compare", nn=before, nn_after={**lost, "newly_broken": {"split": "another stage"}}, **why), "did not fail before")
+        many = [f"page {number}" for number in range(300)]  # so many names stand in the log only
+        self.assertStops(self.problems("compare", nn=self.named("one.log", 6, *many), nn_after=self.named("two.log", 105, *many[:200], "page 7"), **why), "read: 1 checks fail that did not fail before, whatever the others gained: page 7")
+        self.assertEqual(self.problems("compare", nn=self.named("one.log", 6, *many), nn_after=self.named("two.log", 106, *many[:200]), **why), [])
 
     def walked(self, name, worlds):
         """The stage read, seen by an app that decides itself where it looks, in every world on its own."""

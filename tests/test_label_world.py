@@ -102,7 +102,9 @@ class LabelWorldTests(unittest.TestCase):
         self.assertEqual(label_world.count(table, right, {"sale_price": 1, "supply_price": 1, "title": 2}), {"wanted": 2, "right": 1, "wrong": 2, "free": 3, "left": 2})
         self.assertEqual(label_world.total([label_world.count(table, right, {"sale_price": 0}), label_world.count(table, right, {})]),
                          {"wanted": 4, "right": 1, "wrong": 0, "free": 6, "left": 6})
-        self.assertEqual(label_world.on_top(table, right, [0, 0, 1, None, 2]), (1, 2))
+        self.assertEqual(label_world.on_top(table, right, [0, 0, 1, None, 2]), [("Price", True), ("Unit cost", False)])
+        self.assertEqual(label_world.missed(table, right, {"sale_price": 1, "supply_price": 1, "title": 2}), ["sale_price"])
+        self.assertEqual(label_world.missed(table, right, {}), ["sale_price", "supply_price"])
 
     def test_the_table_inside_an_order_also_names_what_was_ordered(self):
         page = {"labels": [["Items", "Mug + 1 more", "goods"], ["Coupon", "Mug", ""]], "lists": {"goods": "Mug"}}

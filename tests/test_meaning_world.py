@@ -94,14 +94,18 @@ class MeaningWorldTests(unittest.TestCase):
         self.assertEqual((found["asked"], found["same"]), ((6, 6), (72, 72)), "the fake app knows topic and claim by its first word")
         self.assertLess(found["merged"][0], found["merged"][1], "always the same first text is wrong for the other claim")
         self.assertEqual((found["stored at once"], found["answered at once"]), ((2, 2), (1, 1)))
-        wrong = [{**answer, "reply": {"ok": False}} for answer in answers]
-        self.assertEqual({right for right, _ in world_of.judge(wrong, self.world).values()}, {0}, "an app that fails gets nothing, not even for the rude lines")
+        wrong, failed = [{**answer, "reply": {"ok": False}} for answer in answers], {}
+        found = world_of.judge(wrong, self.world, failed)
+        self.assertEqual({right for right, _ in found.values()}, {0}, "an app that fails gets nothing, not even for the rude lines")
+        self.assertEqual({part: len(names) for part, names in failed.items()}, {part: total for part, (_, total) in found.items()}, "every failed check has a name")
+        self.assertIn("noise a de again finds ko", [name.replace(name.split()[2], "de", 1) for name in failed["same"]])
+        self.assertFalse([name for name in failed["rude"] if "line" in name], "a rude line is named by a number, never shown")
 
     def test_an_archive_that_gets_slow_as_it_grows_is_counted(self):
-        self.assertEqual(world_of.stays_fast([0.2] * 200), (6, 6))
-        self.assertEqual(world_of.stays_fast([0.2 + i * 0.001 for i in range(200)]), (2, 6), "a second more for every thousand texts")
-        self.assertEqual(world_of.stays_fast([0.2] * 50 + ([0.2] * 20 + [3.0] * 5) * 6), (6, 6), "a slow moment is no slow archive")
-        self.assertEqual(world_of.stays_fast([0.2] * 40), (0, 0))
+        self.assertEqual(world_of.stays_fast([0.2] * 200), [True] * 6)
+        self.assertEqual(world_of.stays_fast([0.2 + i * 0.001 for i in range(200)]), [True] * 2 + [False] * 4, "a second more for every thousand texts")
+        self.assertEqual(world_of.stays_fast([0.2] * 50 + ([0.2] * 20 + [3.0] * 5) * 6), [True] * 6, "a slow moment is no slow archive")
+        self.assertEqual(world_of.stays_fast([0.2] * 40), [])
 
     def test_the_server_comes_back_and_another_person_asks_it(self):
         def told(fault=""):

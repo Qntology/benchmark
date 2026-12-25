@@ -161,6 +161,11 @@ def count(table: Mapping[str, Any], right: Sequence[str | None], assigned: Mappi
     return {"wanted": len(wanted), "right": len(hit & wanted), "wrong": len(assigned) - len(hit) - twins, "free": len(free), "left": len(set(free) - set(assigned.values()))}
 
 
+def missed(table: Mapping[str, Any], right: Sequence[str | None], assigned: Mapping[str, int]) -> list[str]:
+    """The fields that did not get their own column."""
+    return sorted({name for name in right if name and name in table["fields"]} - {name for name, column in assigned.items() if right[column] == name})
+
+
 def surest(answers: Iterable[tuple[float, bool]], wanted: int) -> tuple[int, int]:
     """Right ones among the surest answers, out of a number the world fixes: ``SUREST`` of the fields to be found.
 
@@ -171,10 +176,10 @@ def surest(answers: Iterable[tuple[float, bool]], wanted: int) -> tuple[int, int
     return sum(right for _, right in sorted(answers, key=lambda answer: -answer[0])[:asked]), asked
 
 
-def on_top(table: Mapping[str, Any], right: Sequence[str | None], top: Sequence[int | None]) -> tuple[int, int]:
-    """How many of the labels with a field have it on top of their column."""
-    named = [(name, best) for name, best in zip(right, top, strict=True) if name in table["fields"]]
-    return sum(best is not None and TWINS.get(table["fields"][best], table["fields"][best]) == name for name, best in named), len(named)
+def on_top(table: Mapping[str, Any], right: Sequence[str | None], top: Sequence[int | None]) -> list[tuple[str, bool]]:
+    """The labels with a field: is it on top of their column?"""
+    named = [(label, name, best) for label, name, best in zip(table["labels"], right, top, strict=True) if name in table["fields"]]
+    return [(label, best is not None and TWINS.get(table["fields"][best], table["fields"][best]) == name) for label, name, best in named]
 
 
 def total(counts: Iterable[Mapping[str, int]]) -> dict[str, int]:

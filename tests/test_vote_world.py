@@ -43,8 +43,11 @@ class VoteWorldTests(unittest.TestCase):
         turned = {"premium": "discount", "discount": "premium", "neutral": "neutral"}
         found = world_of.judge(self.world, self.told(lambda said: {**said, "value": -said["value"], "tier": turned[said["tier"]], "up": said["up"] + 1}))
         self.assertEqual((found["votes"][0], found["better"][0], found["opposite"][0]), (0, 0, 0))
-        nothing = world_of.judge(self.world, {})
+        failed = {}
+        nothing = world_of.judge(self.world, {}, failed)
         self.assertEqual((nothing["better"][0], nothing["tier"][0]), (0, 0))
+        self.assertEqual({part: len(names) for part, names in failed.items()}, {part: total - right for part, (right, total) in nothing.items() if total > right}, "every failed check has a name")
+        self.assertTrue(all(len(set(names)) == len(names) for names in failed.values()), "and no two have the same")
 
     def test_the_floor_of_the_server_is_no_mistake_if_the_rank_points_the_right_way(self):
         def held(sign):

@@ -129,30 +129,32 @@ def scores(world: World, verdicts: Mapping[str, Mapping[str, Any]]) -> dict[str,
     return {name: likely.get(worth.get(verdicts.get(name, {}).get("tier"), ""), 0.0) for name, likely in knowing(world).items() if len(votes[name]) >= ENOUGH}
 
 
-def judge(world: World, verdicts: Mapping[str, Mapping[str, Any]]) -> dict[str, tuple[int, int]]:
-    """What the server says at the end. ``verdicts``: evaluation -> up, down, value, tier, rank, reasons."""
+def judge(world: World, verdicts: Mapping[str, Mapping[str, Any]], failed: dict[str, list[str]] | None = None) -> dict[str, tuple[int, int]]:
+    """What the server says at the end. ``verdicts``: evaluation -> up, down, value, tier, rank, reasons. ``failed`` gets the names of what is wrong."""
     votes, right = counted(world), {"votes": [0, 0], "better": [0, 0], "tier": [0, 0], "opposite": [0, 0]}
     known = {name: likely for name, likely in knowing(world).items() if len(votes[name]) >= ENOUGH}
 
-    def add(part: str, passed: bool) -> None:
+    def add(part: str, name: str, passed: bool) -> None:
         right[part][0] += passed
         right[part][1] += 1
+        if failed is not None and not passed:
+            failed.setdefault(part, []).append(name)
 
     for name, own in votes.items():
         said = verdicts.get(name, {})
-        add("votes", (said.get("up", 0), said.get("down", 0)) == (sum(v.value > 0 for v in own.values()), sum(v.value < 0 for v in own.values())))
+        add("votes", name, (said.get("up", 0), said.get("down", 0)) == (sum(v.value > 0 for v in own.values()), sum(v.value < 0 for v in own.values())))
     place = {evaluation.name: evaluation.place for evaluation in world.evaluations}
     for name, likely in known.items():
         worth, said = max(likely, key=lambda of: likely[of]), verdicts.get(name, {})
         if likely[worth] >= SURE:
             held_back = "floor" in (said.get("reasons") or ()) and (said.get("rank") or 0.0) * WORTH[worth] > 0
-            add("tier", said.get("tier") == TIER[worth] or held_back)
+            add("tier", name, said.get("tier") == TIER[worth] or held_back)
             if worth != "ordinary":
-                add("opposite", said.get("tier") != TIER["bad" if worth == "good" else "good"])
+                add("opposite", name, said.get("tier") != TIER["bad" if worth == "good" else "good"])
         for other, theirs in known.items():
             lead = (likely["good"] - likely["bad"]) - (theirs["good"] - theirs["bad"])
             if place[name] == place[other] and lead >= SURE:
-                add("better", said.get("value", 0.0) > verdicts.get(other, {}).get("value", 0.0))
+                add("better", f"{name} over {other}", said.get("value", 0.0) > verdicts.get(other, {}).get("value", 0.0))
     return {part: (passed, total) for part, (passed, total) in right.items()}
 
 

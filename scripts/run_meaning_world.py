@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop import meaning_world, pd_server  # noqa: E402
+from benchloop.evidence import fails  # noqa: E402
 
 MEANS = {"검사와 거르기": (("rude", "polite"), "lines were judged rightly: the rude ones stay out and the others come in"),
          "뜻 벡터": (("same",), "texts that say the same in twelve languages are the first twelve for a sentence that says it with other words"),
@@ -69,11 +70,13 @@ def main() -> int:
     answers = [json.loads(line) for line in args.files[0].read_text(encoding="utf-8").splitlines()]
     stored = sum(text.kind == "text" for text in world)
     print(f"{stored} opinions about {len({text.about for text in world if text.kind == 'text'})} claims, {len(answers)} answers, {sum(answer['seconds'] for answer in answers):.0f} s")
-    found = meaning_world.judge(answers, world)
+    failed: dict[str, list[str]] = {}
+    found = meaning_world.judge(answers, world, failed)
     stages = {"욕설 점수": MEANS["검사와 거르기"]} if args.head else MEANS
     for stage, (parts, means) in stages.items():
         right, total = (sum(found.get(part, (0, 0))[i] for part in parts) for i in (0, 1))
         print(f"STAGE {stage}: {right} of {total} {means} ({', '.join('{} {}/{}'.format(part, *found.get(part, (0, 0))) for part in parts)})")
+        print(fails(stage, [f"{part} {name}" for part in parts for name in failed.get(part, [])]))
     if args.by:
         for group in sorted({answer[args.by] for answer in answers}):
             own = meaning_world.judge([answer for answer in answers if answer[args.by] == group], world)

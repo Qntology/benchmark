@@ -6,6 +6,7 @@ anybody asking, and a model that arrives halfway changes the answers. On 2026-12
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -13,8 +14,6 @@ import subprocess
 from collections.abc import Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
-
-from .round_card import sha256
 
 NOWHERE = "http://127.0.0.1:9"  # nobody listens there
 PROXIES = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
@@ -24,6 +23,10 @@ HEADER = "OFFLINE RUN"
 MOVING = re.compile(r"\d\s*[KMG]i?B/s")  # a transfer that makes progress
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def alone(env: Mapping[str, str]) -> dict[str, str]:
     """The environment without secrets and without a way out; programs on this machine can still be reached."""
     kept = {name: value for name, value in env.items() if not SECRET.search(name) and name.upper() not in (*PROXIES, "NO_PROXY")}
@@ -31,11 +34,11 @@ def alone(env: Mapping[str, str]) -> dict[str, str]:
 
 
 def changed_since(program: Path, repo: Path) -> list[str]:
-    """The changed source files of the checkout that are newer than the program: it does not contain them."""
-    listed = [subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8", check=True).stdout.splitlines()
-              for command in (["diff", "--name-only", "HEAD"], ["ls-files", "--others", "--exclude-standard"])]
+    """The source files of the checkout that are newer than the program: it does not contain them. Committed ones count as well:
+    after a merge nothing is left uncommitted, and the program is as old as before."""
+    listed = subprocess.run(["git", "-C", str(repo), "ls-files", "--cached", "--others", "--exclude-standard"], capture_output=True, encoding="utf-8", check=True).stdout.splitlines()
     built = program.stat().st_mtime
-    return sorted(file for file in {*listed[0], *listed[1]} if file.endswith((".rs", ".toml")) and "/tests/" not in file and "/examples/" not in file
+    return sorted(file for file in set(listed) if file.endswith((".rs", ".toml")) and "/tests/" not in file and "/examples/" not in file
                   and (repo / file).is_file() and (repo / file).stat().st_mtime > built)
 
 

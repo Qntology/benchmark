@@ -26,7 +26,7 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 | `count_lines.py` | 화면에 그려진 글이 한 줄에 온전히 남는가 |
 | `count_labels.py` | 라벨을 필드에 배정하는 방법들(`premium-discount`의 `place_labels`) |
 | `count_documents.py` | 업무 문서 200건에서 읽은 글과 라벨 |
-| `count_fields.py` | `louis-vision`이 라벨을 바꾼 문서에서 채운 필드 |
+| `count_fields.py` | `louis-vision`이 라벨을 바꾼 문서에서 채운 필드(`count`)와, 문서를 말로 찾은 답(`search`). 문항의 절반(`check`)은 판정용으로 남겨 둔다 |
 | `run_meaning_world.py` | `premium-discount` 앱의 12개 언어 보관함: 거르기, 뜻 벡터, 저장하고 보내기, 찾기. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버가 돌아오며, 다른 사람도 그 서버에서 찾는다 |
 | `run_vote_world.py` | 석 달 동안의 표를 `premium-discount`의 서버에 누르고 앱으로 평결을 읽는다. 모든 사람을 아는 판정자가 뚜렷하다고 보는 것만 견준다 |
 | `pd_server.mjs` | `premium-discount`의 서버(www, cron, D1)를 이 PC 안에서 돌린다. 벡터 저장소, 요청 제한, 욕설을 묻는 바깥 서비스만 흉내 낸다. 파이썬에서는 `benchloop/pd_server.py`로 쓴다 |

@@ -55,12 +55,19 @@ class DocumentFieldsTests(unittest.TestCase):
         render = sys.modules["render"]
         self.assertEqual((render.SHIFT, render.FORMATS["invoice"], render.Lg.LABELS_SHIFT["total"]["en"]), (False, ("pdf", "xlsx"), "Amount due"))
 
+    def test_a_question_nobody_answered_is_a_wrong_one(self):
+        self.write("queries.jsonl", [{"id": "q1", "split": "diag", "relevant": ["D0", "D1"]}, {"id": "q2", "split": "diag", "relevant": ["D1"]},
+                                     {"id": "q3", "split": "diag", "relevant": ["D0"]}, {"id": "q4", "split": "check", "relevant": ["D0"]}])
+        answers = self.write("s.jsonl", [{"id": "q1", "hits": [{"doc_id": "D1"}]}, {"id": "q2", "hits": [{"doc_id": "D0"}, {"doc_id": "D1"}]}])
+        self.assertEqual(document_fields.found_first(self.folder, answers, "diag"), [("q1", True), ("q2", False), ("q3", False)])
+        self.assertEqual(document_fields.found_first(self.folder, answers, "check"), [("q4", False)])
+
     def test_what_a_document_does_not_say_is_counted_too(self):
         self.write("records.jsonl", self.records)
 
         def judged(world, answers):
             said = {row["id"]: row["facts"]["key_values"] for row in document_fields.rows(answers)}
-            return [{"cls_ok": True, "data_lang": "en", "fields": {name: said[row["doc_id"]].get(name) == value for name, value in row["fields"].items()},
+            return [{"id": row["doc_id"], "cls_ok": True, "data_lang": "en", "fields": {name: said[row["doc_id"]].get(name) == value for name, value in row["fields"].items()},
                      "required": {name: said[row["doc_id"]].get(name) == value for name, value in row["required"].items()}} for row in self.records if row["doc_id"] in said]
 
         good = [{"id": "D0", "facts": {"key_values": {"total": 7, "order": "O1", "doc_date": "2026-01-01"}}}, {"id": "D1", "facts": {"key_values": {"total": 9, "reg_no": "ext. 2041"}}}]
@@ -70,6 +77,8 @@ class DocumentFieldsTests(unittest.TestCase):
         self.assertEqual(document_fields.lost(judged(self.folder, self.folder / "a.jsonl")), {"en note": 1})
         silent = document_fields.count(self.folder, self.write("b.jsonl", good[:1]), judged)
         self.assertEqual(silent["clean"], (1, 2), "a document nobody read is not a clean one")
+        self.assertEqual(document_fields.failed(self.folder, self.folder / "a.jsonl", judged), {"kind": [], "required": [], "clean": ["D1 says more"]})
+        self.assertEqual(document_fields.failed(self.folder, self.folder / "b.jsonl", judged), {"kind": ["D1"], "required": [], "clean": ["D1 unread"]})
 
 
 if __name__ == "__main__":

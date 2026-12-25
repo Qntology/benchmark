@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop import pd_server, vote_world  # noqa: E402
+from benchloop.evidence import fails  # noqa: E402
 from benchloop.meaning_world import App  # noqa: E402
 
 START = 1_788_000_000_000  # a moment in 2026; the clock of the server is the scenario's
@@ -134,13 +135,17 @@ def main() -> int:
         print(f"{sum(found.values()) / len(found):.4f} over {len(found)} evaluations of {len(worlds)} worlds")
         return 0
     total: dict[str, list[int]] = {}
+    failed: dict[str, list[str]] = {}
     for played in worlds:
-        for part, (right, of) in vote_world.judge(vote_world.world(played["seed"]), played["verdicts"]).items():
+        wrong: dict[str, list[str]] = {}
+        for part, (right, of) in vote_world.judge(vote_world.world(played["seed"]), played["verdicts"], wrong).items():
             total[part] = [total.get(part, [0, 0])[0] + right, total.get(part, [0, 0])[1] + of]
+            failed.setdefault(part, []).extend(f"{part} {played['seed']} {name}" for name in wrong.get(part, []))
     print(f"{len(worlds)} worlds of three months, {sum(len(vote_world.world(w['seed']).votes) for w in worlds)} votes for {sum(len(w['verdicts']) for w in worlds)} evaluations")
     for stage, (parts, means) in MEANS.items():
         right, of = (sum(total[part][i] for part in parts) for i in (0, 1))
         print(f"STAGE {stage}: {right} of {of} {means} ({', '.join('{} {}/{}'.format(part, *total[part]) for part in parts)})")
+        print(fails(stage, [name for part in parts for name in failed[part]]))
     return 0
 
 

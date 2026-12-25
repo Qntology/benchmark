@@ -83,6 +83,15 @@ def strays(records: Mapping[str, Mapping[str, Any]], answers: Sequence[Mapping[s
     return out
 
 
+def failed(world: Path, answers: Path, judged: Callable[[Path, Path], Sequence[Mapping[str, Any]]]) -> dict[str, list[str]]:
+    """The names behind ``count``: documents of a wrong kind, needed fields that are wrong, documents that say more than they show."""
+    found, records = {row["id"]: row for row in judged(world, answers)}, {row["doc_id"]: row for row in rows(world / "records.jsonl")}
+    noisy = {doc for doc, _, _ in strays(records, rows(answers))}
+    return {"kind": [doc for doc in records if not found.get(doc, {}).get("cls_ok")],
+            "required": [f"{doc} {field}" for doc, row in found.items() for field, ok in row["required"].items() if not ok],
+            "clean": [f"{doc} says more" if doc in noisy else f"{doc} unread" for doc in records if doc in noisy or doc not in found]}
+
+
 def count(world: Path, answers: Path, judged: Callable[[Path, Path], Sequence[Mapping[str, Any]]]) -> dict[str, tuple[int, int]]:
     """Kind of the document, all fields, the ones that must be there, and one check per document: nothing else was said."""
     found, records = judged(world, answers), {row["doc_id"]: row for row in rows(world / "records.jsonl")}
@@ -90,6 +99,13 @@ def count(world: Path, answers: Path, judged: Callable[[Path, Path], Sequence[Ma
     noisy = {doc for doc, _, _ in strays(records, rows(answers))}
     return {"kind": (sum(bool(row["cls_ok"]) for row in found), len(records)), "fields": (sum(fields), len(fields)),
             "required": (sum(needed), len(needed)), "clean": (len(found) - len(noisy), len(records))}
+
+
+def found_first(world: Path, answers: Path, part: str) -> list[tuple[str, bool]]:
+    """Every question of a part of the world: does a document that answers it come first? A question nobody answered is a wrong one.
+    ``diag`` is for development; the project keeps ``check`` aside, the same questions about other companies."""
+    first = {row["id"]: next((hit["doc_id"] for hit in row.get("hits") or []), None) for row in rows(answers)}
+    return [(row["id"], first.get(row["id"]) in row["relevant"]) for row in rows(world / "queries.jsonl") if row["split"] == part]
 
 
 def lost(found: Sequence[Mapping[str, Any]]) -> Counter[str]:

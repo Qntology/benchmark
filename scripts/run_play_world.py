@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop import play_world  # noqa: E402
+from benchloop.evidence import fails  # noqa: E402
 
 STAGES = {"칸 알아보기": ("blocks", "blocks within 5 m were read as what they are, none was invented"),
           "몹 보기": ("mobs", "mobs within 7 m were seen in their place, none was invented"),
@@ -53,10 +54,13 @@ def main() -> int:
     results = [game["reply"].get("result") or {} for game in own]
     ends = [((result["agent"].get("stop") or {}).get("stop") or "nothing, the ladder was climbed") if result else "could not play" for result in results]
     print(f"{len(own)} worlds, eyes {dict(Counter(result.get('eyes', 'none') for result in results))}, {sum(game['seconds'] for game in games):.0f} s, stopped by {dict(Counter(ends))}")
-    found = play_world.judge(games, log)
+    failed: list[str] = []
+    found = play_world.judge(games, log, failed)
     for stage, (part, means) in STAGES.items():
         right, total = found[part]
         print(f"STAGE {stage}: {right} of {total} {means.format(again=', and the first world is walked the same way again' if len(own) < len(games) else '')}")
+        if part == "rungs":
+            print(fails(stage, failed))
         if part in play_world.SEEN:  # where it walks decides what it sees, so every world is compared with itself
             print(f"EACH {stage}: " + " ".join(f"{game[part][0]}/{game[part][1]}" for game in play_world.looks(log)[:len(own)]))
     games = own

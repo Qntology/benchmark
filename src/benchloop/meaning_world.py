@@ -10,6 +10,7 @@ asks the same server.
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
@@ -146,33 +147,41 @@ def matches(reply: Mapping[str, Any]) -> list[str]:
     return [str(match.get("text") or "") for match in (result.get("matches") or [] if isinstance(result, Mapping) else result)]
 
 
-def at_once(seconds: Sequence[float], longest: float) -> tuple[int, int]:
-    """Blocks of commands in a row that did not wait on the average. Now and then the app has to try whether the server is back."""
-    blocks = [seconds[i:i + BLOCK] for i in range(0, len(seconds), BLOCK)]
-    return sum(statistics.fmean(block) <= longest for block in blocks), len(blocks)
+def at_once(seconds: Sequence[float], longest: float) -> list[bool]:
+    """Blocks of commands in a row: did they not wait, on the average? Now and then the app has to try whether the server is back."""
+    return [statistics.fmean(seconds[i:i + BLOCK]) <= longest for i in range(0, len(seconds), BLOCK)]
 
 
-def stays_fast(seconds: Sequence[float]) -> tuple[int, int]:
-    """Blocks of texts that were stored about as fast as the first two blocks. A median forgives a slow moment of the machine."""
+def stays_fast(seconds: Sequence[float]) -> list[bool]:
+    """Blocks of texts after the first two: were they stored about as fast as those? A median forgives a slow moment of the machine."""
     blocks = [statistics.median(seconds[i:i + BLOCK]) for i in range(0, len(seconds) - BLOCK + 1, BLOCK)]
     usual = GROWTH * statistics.median(blocks[:2] or [0.0]) + 0.02
-    return sum(block <= usual for block in blocks[2:]), len(blocks[2:])
+    return [block <= usual for block in blocks[2:]]
 
 
-def judge(answers: Iterable[Mapping[str, Any]], world: Sequence[Text]) -> dict[str, tuple[int, int]]:
-    """Stage -> (right, all). A refused or failed command is no right answer."""
+def called(answer: Mapping[str, Any]) -> str:
+    """A name for what was stored or asked that can be written down. Real lines are never shown: some of them are rude."""
+    of = hashlib.sha256(answer["text"].encode()).hexdigest()[:8] if answer["kind"] == "line" else answer["kind"]
+    return " ".join(filter(None, (*answer["about"], answer["lang"], of)))
+
+
+def judge(answers: Iterable[Mapping[str, Any]], world: Sequence[Text], failed: dict[str, list[str]] | None = None) -> dict[str, tuple[int, int]]:
+    """Stage -> (right, all). A refused or failed command is no right answer. ``failed`` gets the names of the checks that failed."""
     answers = list(answers)
     says = {text.text: text.about for text in world if text.kind in ("text", "line")}
+    lang_of = {text.text: text.lang for text in world if text.kind == "text"}
     has = [row for answer in answers if answer["command"] == "server" for row in answer["reply"]["result"]]
     text_of = {row["id"]: row["text"] for row in has if row["id"]}  # what others wrote comes without its text
     longest = PATIENCE + statistics.median([answer["seconds"] for answer in answers if answer["command"] == "cmd_search_local"] or [0.0])
     count: dict[str, list[int]] = {}
     took: dict[str, list[float]] = {"stored at once": [], "answered at once": []}
 
-    def add(stage: str, right: int, total: int = 1) -> None:
+    def add(stage: str, checks: Mapping[str, bool]) -> None:
         entry = count.setdefault(stage, [0, 0])
-        entry[0] += right
-        entry[1] += total
+        entry[0] += sum(checks.values())
+        entry[1] += len(checks)
+        if failed is not None:
+            failed.setdefault(stage, []).extend(name for name, ok in checks.items() if not ok)
 
     if any(answer["command"] == "server" for answer in answers):
         came, stored = Counter(row["text"].strip() for row in has), Counter(row["text"].strip() for row in has if row["id"])
@@ -180,35 +189,34 @@ def judge(answers: Iterable[Mapping[str, Any]], world: Sequence[Text]) -> dict[s
             if answer["command"] != "cmd_submit_evaluation":
                 continue
             text, rude = answer["text"].strip(), answer["about"][0] == "rude"
-            add("no rude one is stored" if rude else "stored once", stored[text] == (0 if rude else 1))
+            add("no rude one is stored" if rude else "stored once", {called(answer): stored[text] == (0 if rude else 1)})
             if (answer["reply"].get("result") or {}).get("status") == "blocked":
-                add("blocked stay here", came[text] == 0)
+                add("blocked stay here", {called(answer): came[text] == 0})
     for answer in answers:
         about, reply = tuple(answer["about"]), answer["reply"]
         if answer["command"] in ("server", "cmd_flush_outbox"):
             continue
         if answer.get("act"):  # with the server: the first is right, and nothing is shown twice
             shown = [str(match.get("text") or text_of.get(match.get("id"), "")) for match in (reply.get("result") or {}).get("matches") or []]
-            add("with the server" if answer["act"] == "back" else "found by another", bool(shown) and says.get(shown[0]) == about and len(set(shown)) == len(shown))
+            add("with the server" if answer["act"] == "back" else "found by another", {called(answer): bool(shown) and says.get(shown[0]) == about and len(set(shown)) == len(shown)})
             continue
         took["stored at once" if answer["command"] == "cmd_submit_evaluation" else "answered at once"].append(answer["seconds"] if reply.get("ok") else math.inf)
         if answer["command"] == "cmd_submit_evaluation":
             kept = bool(reply.get("ok")) and reply["result"]["status"] != "blocked"
             blocked = bool(reply.get("ok")) and reply["result"]["status"] == "blocked"
-            add("rude" if about[0] == "rude" else "polite", blocked if about[0] == "rude" else kept)
+            add("rude" if about[0] == "rude" else "polite", {called(answer): blocked if about[0] == "rude" else kept})
             continue
-        found = [says.get(text) for text in matches(reply)]
-        first = bool(found) and found[0] == about
+        texts = matches(reply)
+        first = bool(texts) and says.get(texts[0]) == about
         if answer["command"] == "cmd_search_merged":
-            add("merged", first)
+            add("merged", {called(answer): first})
         elif answer["kind"] == "ask":
-            add("asked", first)
+            add("asked", {called(answer): first})
         else:
-            add("same", sum(other == about for other in found[:len(LANGS)]), len(LANGS))
-    fast, blocks = stays_fast([answer["seconds"] for answer in answers if answer["command"] == "cmd_submit_evaluation" and answer["reply"].get("ok") and answer["reply"]["result"]["status"] != "blocked"])
-    if blocks:
-        add("still fast later", fast, blocks)
-    for stage, seconds in took.items():
-        if seconds:
-            add(stage, *at_once(seconds, longest))
+            near = {lang_of.get(text) for text in texts[:len(LANGS)] if says.get(text) == about}
+            add("same", {f"{called(answer)} finds {lang}": lang in near for lang in LANGS})
+    fast = stays_fast([answer["seconds"] for answer in answers if answer["command"] == "cmd_submit_evaluation" and answer["reply"].get("ok") and answer["reply"]["result"]["status"] != "blocked"])
+    for stage, blocks in {"still fast later": fast, **{stage: at_once(seconds, longest) for stage, seconds in took.items()}}.items():
+        if blocks:
+            add(stage, {f"block {number}": ok for number, ok in enumerate(blocks, 1)})
     return {stage: (right, total) for stage, (right, total) in count.items()}

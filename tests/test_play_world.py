@@ -53,14 +53,18 @@ class PlayWorldTests(unittest.TestCase):
         self.assertEqual(([game.get("again", False) for game in games], games[0]["world"]), ([False, False, True], games[2]["world"]))
         self.assertEqual(world_of.judge(games, log)["rungs"], (27, 27))
         slow = log.replace("[PLAY LOOK] t5 ", "[PLAY LOOK] t35 ", 1)  # the first look after the start took its time
-        self.assertEqual(world_of.judge(games, slow)["rungs"], (26, 27))
+        failed = []
+        self.assertEqual(world_of.judge(games, slow, failed)["rungs"], (26, 27))
+        self.assertEqual(failed, ["the first world is walked in another way"])
         self.assertEqual(world_of.judge(games[:2], log)["rungs"], (26, 26), "a run from before nobody asked for it")
 
     def test_a_player_that_asked_the_world_or_could_not_play_reaches_nothing(self):
         games, log = self.games(world_of.worlds(1, 3))
         games[0]["reply"]["result"]["truth_reads"] = 2
         games[1]["reply"] = {"ok": False, "error": "no world"}
-        self.assertEqual(world_of.judge(games, log)["rungs"], (5 + 1, 39 + 1))
+        failed = []
+        self.assertEqual(world_of.judge(games, log, failed)["rungs"], (5 + 1, 39 + 1))
+        self.assertEqual((len(failed), failed[0], failed[-1]), (34, "world 1 rung 1", "world 3 rung 13"))
         nobody = [{**game, "reply": {"ok": False, "error": "unknown command"}} for game in games]
         self.assertEqual(world_of.judge(nobody, "")["rungs"], (0, 40), "an app without this command loses the same rungs as one that plays badly")
 
