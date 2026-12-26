@@ -2,11 +2,11 @@
  "round": "R001",
  "project": "benchmark",
  "axis": "one-world",
- "weakness": "읽은 값은 1,738개 중 1,737개가 맞는데 맨 앞의 정답은 39 → 32개로 준다. 잃은 것은 모두 쿠폰을 쓴 주문을 묻는 질문(C5)이다. 화면의 쿠폰 링크를 앱이 알아보고도([LINK COLUMNS]) 저장한 주문에 잇지 않는다",
+ "weakness": "합으로는 읽기에서 잃는 답이 없다(맨 앞의 정답이 읽은 기록에서도 정답 기록에서도 108개 중 106개, 다만 한 문항씩 서로 다르다). 남은 것은 저장의 아홉 곳(화면이 이어 준 쌍 여덟, 이벤트 제목 하나)과 순위의 둘이다",
  "nn": {
-  "scenario": "가게 둘(copper, kranich)의 화면 22장을 앱이 읽어 저장하고, 그 저장소에 질문 40개를 묻는다. 같은 질문을 정답 기록에도 묻는다",
-  "command": "bash run_one_world.sh EXE one_P001 (scripts/one_world.py make; scripts/run_offline.py --repo … synthetic_eval::run_plan); scripts/count_shop_pages.py C:/Users/lp/bench/nn/run_one_P001.log C:/Users/lp/bench/nn/result_one_P001_pages.jsonl C:/Users/lp/bench/nn/one_world/pages.jsonl; scripts/count_search.py C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/run_one_P001.log --by template; scripts/one_world.py share C:/Users/lp/bench/nn/result_one_P001_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_true_asked.jsonl C:/Users/lp/bench/nn/result_one_P001_true_asked.jsonl",
-  "log": "C:/Users/lp/bench/nn/one_P001.log",
+  "scenario": "가게 둘(copper, kranich)의 화면 22장과 무역 서류 14장을 앱이 읽어 저장하고, 그 저장소에 질문 108개를 묻는다. 같은 질문을 정답 기록에도 묻는다. 그 차이가 읽기의 몫이다",
+  "command": "bash run_parents3.sh world truth (scripts/one_world.py make; scripts/run_offline.py --repo logis-center … synthetic_eval::run_plan); scripts/one_world.py pages, links, papers, share; scripts/count_shop_pages.py; scripts/count_search.py --by template",
+  "log": "C:/Users/lp/bench/nn/one_S1_evidence.log",
   "models": [
    {
     "name": "embeddinggemma-2",
@@ -23,6 +23,12 @@
    "질의 나누기": "분석기(Stanza) 모델이 이 PC에 없다. 읽은 기록과 정답 기록 모두 같은 대체 방법이 답해 견줄 수는 있다"
   },
   "stages": {
+   "형식 풀기": {
+    "passed": 432,
+    "total": 432,
+    "quote": "STAGE 형식 풀기: 432 of 432 lines printed on the papers stand on the page where a second reader has them",
+    "fails": []
+   },
    "행 나누기": {
     "passed": 229,
     "total": 229,
@@ -50,52 +56,78 @@
       "total": 60,
       "quote": "STAGE 저장과 색인: 60 of 60 values are right in the saved record",
       "fails": []
+     },
+     {
+      "passed": 301,
+      "total": 309,
+      "quote": "STAGE 저장과 색인: 301 of 309 ties the screens show between two records are kept by one of the two",
+      "fails": [
+       "coupon cp5026 ~ event ev718 (copperleaf-goods.test)",
+       "coupon cp5026 ~ event ev718 (kranichhof-markt.test)",
+       "coupon cp5052 ~ event ev727 (copperleaf-goods.test)",
+       "coupon cp5052 ~ event ev727 (kranichhof-markt.test)",
+       "goods cl20246 ~ order 20260617-300284 (copperleaf-goods.test)",
+       "goods cl20451 ~ order 20260623-300213 (copperleaf-goods.test)",
+       "goods kr20451 ~ order 20260505-300497 (kranichhof-markt.test)",
+       "goods kr20615 ~ order 20260716-300639 (kranichhof-markt.test)"
+      ]
+     },
+     {
+      "passed": 260,
+      "total": 260,
+      "quote": "STAGE 저장과 색인: 260 of 260 values of the papers stand at their own field in the saved record",
+      "fails": []
+     },
+     {
+      "passed": 20,
+      "total": 20,
+      "quote": "STAGE 저장과 색인: 20 of 20 references of one paper to another are kept as ties",
+      "fails": []
      }
     ]
    },
    "후보 모으기": {
-    "passed": 156,
-    "total": 156,
-    "quote": "STAGE 후보 모으기: 156 of 156 records that answer the questions stand on the screen",
+    "passed": 356,
+    "total": 356,
+    "quote": "STAGE 후보 모으기: 356 of 356 records that answer the questions stand on the screen",
     "fails": []
    },
    "건너가기": {
-    "passed": 156,
-    "total": 156,
-    "quote": "STAGE 건너가기: 156 of 156 records that lie one or two links away from what the question names were reached",
+    "passed": 356,
+    "total": 356,
+    "quote": "STAGE 건너가기: 356 of 356 records that lie one or two links away from what the question names were reached",
     "fails": []
    },
    "순위 합치기": {
-    "passed": 32,
-    "total": 40,
-    "quote": "STAGE 순위 합치기: 32 of 40 questions show a right record first",
+    "passed": 106,
+    "total": 108,
+    "quote": "STAGE 순위 합치기: 106 of 108 questions show a right record first",
     "fails": [
-     "C5-copper-en",
-     "C5-copper-de",
-     "C5-copper-it",
-     "C5-copper-cs",
-     "C5-kranich-ja",
-     "C5-kranich-fr",
-     "C5-kranich-pt",
-     "C5-kranich-ar"
+     "R7-copper-ar",
+     "C8-kranich-es"
     ]
-   },
-   "형식 풀기": {
-    "not_measured": "첫 판에는 서류를 넣지 않았다. 화면 22장만 읽었다"
    }
   }
  },
  "share": {
   "first_answer_right": {
-   "read": 32,
-   "true": 39,
-   "of": 40
+   "read": 106,
+   "true": 106,
+   "of": 108
   },
   "on_the_screen": {
-   "read": 40,
-   "true": 40,
-   "of": 40
+   "read": 108,
+   "true": 108,
+   "of": 108
   },
-  "quote": "SHARE first answer is right: 32.0 of 40 with the records the app read, 39.0 with the true ones; reading costs 7.0"
+  "quote": "SHARE first answer is right: 106.0 of 108 with the records the app read, 106.0 with the true ones; reading costs 0.0"
+ },
+ "sharpened": {
+  "why": "첫 판에는 서류가 없어 형식 풀기가 보이지 않았고, 질문 틀도 절반만 물었다. 무역 서류 14장을 더하고 열일곱 틀을 모두 묻는다. 서류의 글이 제 쪽에 있는지는 다른 판독기와 견준다",
+  "files": [
+   "scripts/one_world.py",
+   "benchmarks/one-world.json",
+   "tests/test_one_world.py"
+  ]
  }
 }

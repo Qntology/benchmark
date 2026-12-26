@@ -6,7 +6,7 @@
  "nn": {
   "scenario": "쪽마다 후보 요소 50개를 낱말, 뜻, 둘을 섞은 것의 세 방법으로 줄 세우고, 행동마다 가장 나은 방법과 견준다",
   "command": "scripts/run_offline.py --repo logis-center --answers ADAPTER -- python scripts/run_mind2web1_rerank.py --binary ADAPTER …; scripts/count_elements.py FEATURES OUT; scripts/weigh_ways.py words=… meaning=… both=… --chosen both",
-  "log": "C:/Users/lp/bench/nn/mind2web1-elements-R001.log",
+  "log": "C:/Users/lp/bench/nn/mind2web1-elements_relay3_evidence.log",
   "models": [
    {
     "name": "embeddinggemma-2",

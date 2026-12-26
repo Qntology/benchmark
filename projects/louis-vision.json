@@ -63,7 +63,10 @@
     {
      "stage": "모델 열기",
      "code": "crates/lv-core/src/gemma_embed.rs::pub fn load_with_config_on",
-     "does": "함께 쓰는 폴더의 원본을 열고, 있으면 양자화해 둔 것을 읽는다"
+     "does": "함께 쓰는 폴더의 원본을 열고, 있으면 양자화해 둔 것을 읽는다",
+     "trace": [
+      "opened on"
+     ]
     },
     {
      "stage": "정밀도 바꾸기",
@@ -86,9 +89,11 @@
    ],
    "relies_on": [],
    "scenario": {
-    "family": "벡터의 세계: 열두 언어의 같은 글을 세 앱, 여러 정밀도, 하나씩과 묶어서로 벡터로 바꾸고, 서로와 원본(F32)에 견준다. 짧은 글과 긴 글을 섞어 묶는다",
-    "command": "아직 없음: 앱마다 벡터를 내보내는 길은 있다(premium-discount는 서버로 보내는 글에 벡터를 싣고, logis-center는 synthetic_eval::embed_dump, louis-vision은 bench_embed_text)",
+    "family": "벡터의 세계: 열두 언어의 글 2,232개를 앱이 인코더를 여는 세 가지 설정(원본, 낮은 정밀도, CPU의 묶음)으로 하나씩과 32개씩 묶어 벡터로 바꾸고, 원본을 하나씩 물은 자리와 견준다",
+    "command": "scripts/run_vector_world.py ask DRAFTS TEXTS; scripts/run_offline.py --repo louis-vision -- vector_world.exe MODEL_DIR TEXTS FOLDER whole pyramid packed; scripts/run_vector_world.py count DRAFTS FOLDER",
     "harder": [
+     "그림의 자리를 견준다(그림을 벡터로)",
+     "짧은 글과 아주 긴 글을 한 묶음에 섞는다",
      "그림과 글을 섞은 물음",
      "가장 낮은 정밀도",
      "한 앱이 만든 보관본을 다른 앱이 여는 경우"
@@ -102,7 +107,8 @@
     "local-model": null
    },
    "learned": [
-    "2026-12-24에 두 앱이 다르게 양자화한 모델에 같은 이름을 붙여, 한 앱이 남의 것을 조용히 읽을 수 있었다. 인코더의 이름을 열쇠에 넣어 막았다. 어느 갈래의 단계도 아니어서 아무도 재지 않던 곳이다"
+    "2026-12-24에 두 앱이 다르게 양자화한 모델에 같은 이름을 붙여, 한 앱이 남의 것을 조용히 읽을 수 있었다. 인코더의 이름을 열쇠에 넣어 막았다. 어느 갈래의 단계도 아니어서 아무도 재지 않던 곳이다",
+    "2026-12-26 벡터의 세계 첫 판(59a0069): 글 2,232개를 세 설정으로 물어 길이 1이 6,696 / 6,696, 낮은 정밀도에서 제자리 4,464 / 4,464, 묶어도 제자리 6,696 / 6,696. 하나씩은 글마다 11~16ms, 32개씩 묶으면 4.5ms다. CPU는 하나씩 800ms이고 묶으면 974ms로 오히려 느리다. 그림의 벡터는 아직 재지 않았다"
    ]
   },
   "documents": {

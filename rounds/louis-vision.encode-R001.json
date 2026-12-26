@@ -1,0 +1,41 @@
+{
+ "round": "R001",
+ "project": "louis-vision",
+ "axis": "encode",
+ "weakness": "글의 벡터는 설정을 바꾸고 묶어 물어도 제자리다. 그림의 벡터는 아직 아무도 재지 않았다",
+ "nn": {
+  "scenario": "열두 언어의 글 2,232개를 앱이 인코더를 여는 세 가지 설정(원본, 낮은 정밀도, CPU의 묶음)으로 하나씩과 32개씩 묶어 벡터로 바꾸고, 원본을 하나씩 물은 자리와 견준다",
+  "command": "scripts/run_vector_world.py ask DRAFTS TEXTS; scripts/run_offline.py --repo louis-vision -- vector_world.exe MODEL_DIR TEXTS FOLDER whole pyramid packed; scripts/run_vector_world.py count DRAFTS FOLDER",
+  "log": "C:/Users/lp/bench/nn/encode-R001.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "space embeddinggemma-2-768-v1"
+   }
+  ],
+  "stages": {
+   "모델 열기": {
+    "passed": 6696,
+    "total": 6696,
+    "quote": "STAGE 모델 열기: 6696 of 6696 vectors have the length one",
+    "fails": []
+   },
+   "정밀도 바꾸기": {
+    "passed": 4464,
+    "total": 4464,
+    "quote": "STAGE 정밀도 바꾸기: 4464 of 4464 texts keep their place when the weights are made smaller",
+    "fails": []
+   },
+   "글을 벡터로": {
+    "passed": 6696,
+    "total": 6696,
+    "quote": "STAGE 글을 벡터로: 6696 of 6696 texts have the same place in a batch as alone",
+    "fails": []
+   },
+   "그림을 벡터로": {
+    "not_measured": "이 세계에는 글만 있다. 그림의 자리를 견줄 참값을 만드는 것이 다음 일이다"
+   }
+  }
+ }
+}
