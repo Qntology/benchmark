@@ -117,6 +117,20 @@ class ColabCheckpoint(unittest.TestCase):
         self.assertTrue(replace_event[1].endswith(".tmp"))
         self.assertEqual(replace_event[2], str(path))
 
+    def test_a_file_that_is_being_read_is_replaced_a_moment_later(self):
+        """Windows refuses to replace a file while a virus scanner reads it. The whole test run was red for that once, and green a minute later."""
+        path, put, refused = self.root / "busy.json", os.replace, [PermissionError(5, "busy")] * 2
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        def replace(source, destination):
+            if refused:
+                raise refused.pop()
+            put(source, destination)
+
+        with mock.patch("benchloop.colab.checkpoint.os.replace", side_effect=replace):
+            atomic_write_json(path, {"ok": True})
+        self.assertEqual((json.loads(path.read_text(encoding="utf-8")), refused), ({"ok": True}, []))
+
     def test_promote_checkpoint_uses_part_fsync_and_os_replace(self):
         work_root = self.root / "work"
         drive_root = self.root / "drive"

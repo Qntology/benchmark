@@ -36,5 +36,14 @@ class FilterWorldTests(unittest.TestCase):
         self.assertFalse(any(row["text"].strip() and row["text"] in json.dumps(answers) for row in texts), "no text leaves its file")
 
 
+    def test_ordinary_sentences_that_look_rude_to_an_english_list_have_to_come_in(self):
+        """Belebele showed it: two polite French passages about a delay were blocked. The real polite texts had no such word."""
+        texts = filter_world.ordinary()
+        self.assertGreaterEqual(len({text["lang"] for text in texts}), 4)
+        self.assertEqual((len({text["id"] for text in texts}), {text["rude"] for text in texts}), (len(texts), {False}))
+        answers = [{**{key: text[key] for key in ("id", "lang", "rude")}, "status": "blocked" if number else "queued", "arrived": int(not number)} for number, text in enumerate(texts)]
+        self.assertEqual(sum(filter_world.by_leg(answers)["욕설 점수"].values()), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

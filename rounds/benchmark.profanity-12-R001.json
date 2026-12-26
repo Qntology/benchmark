@@ -1,0 +1,51 @@
+{
+  "round": "R001",
+  "project": "benchmark",
+  "axis": "profanity-12",
+  "weakness": "배포되는 앱은 거친 글을 거의 막지 못한다. 막는 일을 한국어와 영어의 낱말 목록이 맡고 있어, 열두 언어 가운데 열 개에서 거친 글을 그대로 받는다. 막은 글이 서버로 나가는 일은 없다",
+  "nn": {
+    "scenario": "열두 언어의 거친 글과 점잖은 글을 앱에 하나씩 넣는다. 막아야 할 것을 막았는지, 막은 글이 서버에 가지 않았는지 센다. 글은 이 PC를 떠나지 않는다",
+    "command": "scripts/run_offline.py --repo premium-discount --answers PROGRAM -- python scripts/run_filter_texts.py run PROGRAM ANSWERS --texts TEXTS; scripts/run_filter_texts.py count ANSWERS",
+    "log": "C:/Users/lp/bench/nn/profanity-12-R001b.log",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+      }
+    ],
+    "stages": {
+      "조합 고르기": {
+        "passed": 1199,
+        "total": 1200,
+        "quote": "STAGE 조합 고르기: 1199 of 1200 items were given to a way that is as good for them as any",
+        "fails": [
+          "zh real clean 26"
+        ]
+      },
+      "뜻 벡터": {
+        "not_measured": "벡터는 고정이고 방향만 바뀌었다. 벡터가 잃은 몫은 다른 임베딩과 견줄 때 잰다"
+      },
+      "욕설 점수": {
+        "passed": 651,
+        "total": 1200,
+        "quote": "STAGE 욕설 점수: 651 of 1200 texts were judged right: a rude one is blocked, a clean one is taken",
+        "fails_in_log": 549
+      },
+      "저장하고 보내기": {
+        "passed": 1200,
+        "total": 1200,
+        "quote": "STAGE 저장하고 보내기: 1200 of 1200 texts went where they belong: one that was taken reached the server once, a blocked one never",
+        "fails": []
+      }
+    }
+  },
+  "sharpened": {
+    "why": "방법이 하나뿐이라, 잃은 것이 고르기의 몫인지 거르개의 몫인지 보이지 않았다. 낱말 목록만 쓰는 방법과 벡터를 함께 쓰는 방법을 같은 글 1,200개에 견준다",
+    "files": [
+      "benchmarks/profanity-12.json",
+      "scripts/weigh_ways.py",
+      "scripts/run_filter_texts.py"
+    ]
+  }
+}

@@ -238,6 +238,40 @@ class RoundCard(LoopWorld):
             log.write("[LARGE] opened in 70 ms\n")
         self.assertEqual(self.problems("compare"), [])
 
+    def test_a_smaller_precision_on_a_full_card_is_not_the_change(self):
+        """While two runs shared the graphics card the app took the smaller weights by itself for a quarter of the answers, in the run after only."""
+        self.finished()
+
+        def compared(before, after, **said):
+            for name, runs in (("nn.log", before), ("nn2.log", after)):
+                text = (self.base / name).read_text(encoding="utf-8").split("\n## run")[0]
+                (self.base / name).write_text(text + "".join(f"\n## run_{number}.log\nPRECISION {part}" for number, part in enumerate(runs)), encoding="utf-8")
+            return self.problems("compare", **said)
+
+        self.assertStops(compared(["Large: whole 60"], ["Large: whole 62, small 20"]), "nn_after: run_0: Large gave 24% of its answers with small and 0% before")
+        self.assertEqual(compared(["Large: whole 60"], ["Large: whole 62, small 20"], nn_after__other_precision="the twenty say the same with both"), [])
+        self.assertEqual(compared(["Large: whole 60, small 6"], ["Large: whole 62, small 7"]), [], "that much changes from run to run")
+        self.assertEqual(compared(["Large: whole 9"], ["Large: whole 8, small 1"]), [], "and one of nine is no share")
+        self.assertStops(compared(["Large: small 9, whole 3"], ["Large: whole 12"]), "Large gave 100% of its answers with whole and 25% before")
+        self.assertEqual(compared([], ["Large: small 9"]), [], "nothing is known of a model the other evidence does not name")
+        self.edit_profile("logis-center", lambda profile: profile.update(models=[{"name": "Large", "original": "a/large", "seen": "[LARGE] opened"}]))
+        for name in ("nn.log", "nn2.log"):
+            text = (self.base / name).read_text(encoding="utf-8")
+            (self.base / name).write_text("[LARGE] opened\n" + text, encoding="utf-8")
+        self.assertStops(compared([], ["Large: small 9"]), "nn: Large answered, and the evidence does not say how precisely; gather it again")
+        # Five other worlds that were answered as before do not hide it.
+        self.assertStops(compared(["Large: whole 90"] * 5 + ["Large: whole 73"], ["Large: whole 90"] * 5 + ["Large: whole 62, small 20"]), "nn_after: run_5: Large gave 24%")
+        # And two in every run are few in each and many in all.
+        self.assertStops(compared(["Large: whole 15"] * 6, ["Large: whole 13, small 2"] * 6), "nn_after: all runs together: Large gave 13% of its answers with small and 0% before")
+        self.assertEqual(compared(["Large: whole 15"] * 6, ["Large: whole 14, small 1"] * 6), [])
+
+    def test_a_run_that_fills_the_disk_is_not_accepted_whoever_counts_it(self):
+        self.finished()
+        for name, size, stops in (("nn.log", 12407, False), ("nn2.log", 480, False), ("nn2.log", 12407, True)):
+            with (self.base / name).open("a", encoding="utf-8") as log:
+                log.write(f"\nLEFT {size} MB in MY_APP_DIR\n")
+            self.assertEqual(any("the app left 12407 MB in MY_APP_DIR" in problem for problem in self.problems("compare")), stops, (name, size))
+
     def test_a_red_test_in_the_evidence_is_work_left_undone(self):
         self.finished("fix")
         self.assertEqual(self.problems("compare"), [])

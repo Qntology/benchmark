@@ -1,0 +1,44 @@
+{
+ "round": "R001",
+ "project": "benchmark",
+ "axis": "minecraft-like",
+ "weakness": "사다리는 모두 오르지만 본 것이 다 맞지는 않다. 5m 안의 블록 6,155개 중 331개를 다른 것으로 읽고, 7m 안의 몹 1,215마리 중 413마리를 보지 못한다",
+ "nn": {
+  "scenario": "앱이 만드는 언덕 세계에서 놀이꾼이 본 것만으로 사다리 13단을 오른다. 본 것을 정답과 견주고, 첫 세계는 한 번 더 논다",
+  "command": "scripts/run_offline.py --repo louis-vision --answers PROGRAM -- python scripts/run_play_world.py run PROGRAM GAMES --first 900001 --count 16; scripts/run_play_world.py count GAMES LOG",
+  "log": "C:/Users/lp/bench/nn/minecraft-like-R001.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "[PLAY EYES] C:/Users/lp/bench/models/gemma2-column-reader/column_reader.safetensors on rocm:0"
+   }
+  ],
+  "stages": {
+   "칸 알아보기": {
+    "passed": 5824,
+    "total": 6155,
+    "quote": "STAGE 칸 알아보기: 5824 of 6155 blocks within 5 m were read as what they are, none was invented",
+    "each": "373/381 446/499 279/280 421/473 544/558 382/423 306/313 329/349 280/283 448/477 364/373 227/238 358/366 338/378 214/222 515/542"
+   },
+   "몹 보기": {
+    "passed": 802,
+    "total": 1215,
+    "quote": "STAGE 몹 보기: 802 of 1215 mobs within 7 m were seen in their place, none was invented",
+    "each": "38/42 57/91 60/84 95/156 147/187 17/32 47/76 23/37 40/58 29/46 27/60 4/10 56/78 37/57 47/66 78/135"
+   },
+   "땅 높이 읽기": {
+    "passed": 81067,
+    "total": 82035,
+    "quote": "STAGE 땅 높이 읽기: 81067 of 82035 columns within 5 m have the right level",
+    "each": "4189/4191 4305/4528 4516/4524 6203/6276 5630/5638 4352/4466 5405/5421 4867/4975 4409/4412 4214/4330 5727/5735 4154/4200 4674/4686 4694/4816 5855/5907 7873/7930"
+   },
+   "계획하고 움직이기": {
+    "passed": 209,
+    "total": 209,
+    "quote": "STAGE 계획하고 움직이기: 209 of 209 rungs of the ladder were reached without asking the world, and the first world is walked the same way again",
+    "fails": []
+   }
+  }
+ }
+}

@@ -39,7 +39,12 @@
    "new_answers": true
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-061 in premium-discount.meaning",
+   "since": "2026-12-25T17:22:59.477668+00:00"
+  }
+ ],
  "inbox": [],
  "uncommitted": [
   {
@@ -61,5 +66,8 @@
  "broken": [
   "근거의 무게",
   "6 of 2371 checks fail"
+ ],
+ "around": [
+  "IL-061"
  ]
 }

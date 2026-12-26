@@ -1,0 +1,41 @@
+{
+ "round": "R001",
+ "project": "benchmark",
+ "axis": "belebele",
+ "weakness": "점잖은 글이 제 언어의 평범한 낱말 때문에 막힌다. 막는 낱말 목록은 영어의 것인데 어느 언어의 글이든 재고, 악센트가 있는 낱말은 중간에서 잘라 앞부분만 본다. 찾기는 잃는 것이 없고(17,424개 모두 빠짐없이 견준 순위와 같다), 벡터가 다른 언어의 같은 문단을 1,575개(9%) 멀리 둔다",
+ "nn": {
+  "scenario": "열두 언어의 문단을 앱의 보관함 하나에 넣고 열두 언어로 묻는다. 같은 질문의 벡터를 서버에서도 받아 빠짐없이 견주고, 벡터가 잃은 것과 찾기가 잃은 것을 가른다",
+  "command": "scripts/run_offline.py --repo premium-discount --answers PROGRAM -- python scripts/run_passages.py run PROGRAM ANSWERS --data BELEBELE --part explore; scripts/run_passages.py count ANSWERS",
+  "log": "C:/Users/lp/bench/nn/belebele-R001.log",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "\"model_dir\": \"C:/Users/lp/bench/nn/pd_model_public/embeddinggemma-2\""
+   }
+  ],
+  "stages": {
+   "검사와 거르기": {
+    "passed": 1450,
+    "total": 1452,
+    "quote": "STAGE 검사와 거르기: 1450 of 1452 passages were taken into the archive; all of them are clean",
+    "fails": [
+     "passage 252 fr was blocked",
+     "passage 167 fr was blocked"
+    ]
+   },
+   "뜻 벡터": {
+    "passed": 15849,
+    "total": 17424,
+    "quote": "STAGE 뜻 벡터: 15849 of 17424 right passages are among the twelve nearest when the question is compared with every one of them",
+    "fails_in_log": 1575
+   },
+   "내 글에서 찾기": {
+    "passed": 17424,
+    "total": 17424,
+    "quote": "STAGE 내 글에서 찾기: 17424 of 17424 of the twelve nearest passages are among the twelve the app shows",
+    "fails": []
+   }
+  }
+ }
+}

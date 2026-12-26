@@ -1,17 +1,55 @@
 {
  "axis": "benchmark.belebele",
  "step": "scenario",
- "turn": null,
- "seen": null,
- "history": [],
+ "turn": "2026-12-25T18:02:33.136401+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "검사와 거르기": [
+    1452,
+    1452
+   ],
+   "뜻 벡터": [
+    15872,
+    17424
+   ],
+   "내 글에서 찾기": [
+    17424,
+    17424
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/belebele-R002.log",
+  "at": "2026-12-25T18:02:14.376442+00:00",
+  "versions": {
+   "premium-discount": "8cd874567fc4a96808c2c8030e3cd1d759ca699f",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  }
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "handed down",
+   "stage": "검사와 거르기",
+   "to": "premium-discount.meaning"
+  },
+  {
+   "round": "R002",
+   "decision": "handed down",
+   "stage": "뜻 벡터",
+   "to": "premium-discount.meaning"
+  }
+ ],
  "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/benchmark.belebele-R001.json",
+  "id": "R003",
+  "card": "rounds/benchmark.belebele-R003.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0
- }
+ },
+ "around": [
+  "IL-061"
+ ]
 }

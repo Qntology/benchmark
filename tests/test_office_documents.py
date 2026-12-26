@@ -1,10 +1,15 @@
+import importlib.util
+import re
 import sys
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from benchloop import evidence, project_profile  # noqa: E402
 from benchloop import office_documents as docs  # noqa: E402
 
 
@@ -32,6 +37,56 @@ class OfficeDocumentTests(unittest.TestCase):
         self.assertEqual(docs.fold("₩1,293,900"), docs.fold("₩1293900"))
         self.assertNotEqual(docs.fold("1,5"), docs.fold("15"), "a decimal comma stays")
         self.assertEqual(docs.fold("과제책\n임자  Kim"), docs.fold("과제책임자 Kim"), "Korean breaks a line without a space")
+
+    def test_a_sheet_holds_a_date_as_a_number_and_shows_a_date(self):
+        """All 200 documents of the world hold their dates as text. So nobody saw that a real date arrived as "Date | 46270"."""
+        with tempfile.TemporaryDirectory() as folder:
+            files = {document.name: document for document in docs.little_files(Path(folder))}
+            sheet = zipfile.ZipFile(files["book-invoice"].path).read("xl/worksheets/sheet1.xml").decode("utf-8")
+            self.assertIn('<c r="B2" s="1"><v>46270</v></c>', sheet)
+            self.assertIn('<c r="B4" s="0"><v>46270</v></c>', sheet, "the same number without the look of a date is a number")
+            self.assertEqual(dict(files["book-invoice"].rows)["Date"], "2026-09-05")
+            styles = zipfile.ZipFile(files["book-consegna"].path).read("xl/styles.xml").decode("utf-8")
+            self.assertEqual(re.findall('numFmtId="(\\d+)"', styles), [str(number) for number in docs.CELLS.values()])
+            as_numbers = "\n".join(f"{label} | {held}" for label, _, held, _ in docs.BOOKS["consegna"])
+            self.assertEqual(sum(docs.follow(files["book-consegna"], {"text": as_numbers})["read"].values()), 1, "only the weight is what the sheet shows")
+            self.assertIn("Johnson &amp; Johnson, R&amp;D", zipfile.ZipFile(files["letter-docx"].path).read("word/document.xml").decode("utf-8"))
+            self.assertNotIn("Johnson & Johnson", zipfile.ZipFile(files["letter-hwpx"].path).read("Contents/section0.xml").decode("utf-8"))
+
+    def test_an_empty_cell_keeps_its_place(self):
+        """The texts of the goods were all there, and the supplier stood under the order number."""
+        goods = docs.Document("goods", "xlsx", Path("goods.xlsx"), docs._under_names(docs.GOODS), docs.GOODS)
+        kept = docs.follow(goods, {"text": "Sheet1\n" + "\n".join(" | ".join(row) for row in docs.GOODS)})
+        self.assertTrue(all(kept["read"].values()) and all(kept["pair"].values()) and len(kept["pair"]) == 9)
+        moved = docs.follow(goods, {"text": "\n".join(" | ".join(filter(None, row)) for row in docs.GOODS)})
+        self.assertTrue(all(moved["read"].values()))
+        self.assertEqual([name for name, ok in moved["pair"].items() if not ok], ["Supplier of INV-1", "Quantity of INV-1", "Total of INV-1"])
+        self.assertFalse(any(docs.follow(goods, {"text": ""})["pair"].values()))
+
+    def test_the_place_of_a_cell_reaches_the_card_too(self):
+        spec = importlib.util.spec_from_file_location("count_documents", ROOT / "scripts" / "count_documents.py")
+        count_documents = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(count_documents)
+        flow = project_profile.load(ROOT / "projects")["louis-vision"]["axes"]["documents"]["flow"]
+        said = "".join(f"STAGE {count_documents.stage_name(step, '형식_풀기')}: {right} of 9 {means}\nFAILS {count_documents.stage_name(step, '형식_풀기')}: {failed}\n"
+                       for (step, (_, means)), right, failed in zip(count_documents.MEANS.items(), (9, 6), ("[]", '["INV-1 xlsx Quantity"]')))
+        parts = evidence.results(said, flow)["형식 풀기"]["parts"]
+        self.assertEqual([(part["passed"], part["total"]) for part in parts], [(9, 9), (6, 9)])
+        self.assertEqual([count_documents.stage_name(step, None) for step in count_documents.MEANS], ["파일 읽기", "서류의 쌍"], "for logis-center nothing changes")
+
+    def test_a_label_that_looks_like_an_address_has_to_stay(self):
+        with tempfile.TemporaryDirectory() as folder:
+            page, book = docs.to_clean(Path(folder))
+            self.assertIn("<p>Data: 15/09/2026</p>", page.path.read_text(encoding="utf-8"))
+            self.assertIn('name="P&amp;L" state="hidden"', zipfile.ZipFile(book.path).read("xl/workbook.xml").decode("utf-8"))
+        kept, hidden, empty = "\n".join(line for line, stays in docs.LINES if stays), f"hidden sheet P&L: {docs.HIDDEN}", {"text": ""}
+        self.assertTrue(all(docs.cleaned([{"text": kept}, empty]).values()))
+        everything = docs.cleaned([{"text": "\n".join(line for line, _ in docs.LINES)}, {"text": docs.HIDDEN}])
+        self.assertEqual([line for line, ok in everything.items() if ok], [line for line, stays in docs.LINES if stays], "what is dangerous or hidden was left")
+        struck_out = docs.cleaned([{"text": kept.replace("Data: 15/09/2026", "[BLOCKED_UNSAFE_URI] 15/09/2026")}, empty])
+        self.assertEqual([line for line, ok in struck_out.items() if not ok], ["Data: 15/09/2026"])
+        self.assertIn(hidden, struck_out)
+        self.assertFalse(any(docs.cleaned([empty, empty]).values()), "a page nobody could read has nothing right")
 
     def test_a_number_with_spaces_in_it_was_not_read(self):
         document = docs.Document("d2", "pdf", Path("d2.pdf"), [("Amount", "USD 1,264,925.93"), ("Issued", "19/04/2026")])

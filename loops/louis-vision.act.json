@@ -44,7 +44,17 @@
   }
  ],
  "recheck": [],
- "inbox": [],
+ "inbox": [
+  {
+   "from": "minecraft-like.1",
+   "what": "칸 알아보기: 5m 안의 블록을 스물에 하나꼴로 다른 것으로 읽는다. 세계마다 92~99%로 갈린다",
+   "since": "2026-12-25T14:57:52.553393+00:00",
+   "check": null,
+   "trail": [
+    "minecraft-like.1"
+   ]
+  }
+ ],
  "uncommitted": [
   {
    "loop_id": "IL-053",

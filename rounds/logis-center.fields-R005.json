@@ -1,0 +1,523 @@
+{
+  "round": "R005",
+  "project": "logis-center",
+  "axis": "fields",
+  "claim": "fix",
+  "weakness": "무역 서류는 어느 갈래에서도 재지 않던 길이다. 처음 재자 서류 14장의 값 260개 가운데 199개만 제 필드에 있었고, 서류끼리 가리키는 20쌍 가운데 17쌍만 이어졌다. 라벨과 값은 432줄 모두 짝지어지는데 그 뒤에서 잃는다: 모델이 이름의 철자를 틀리고, 보험증권을 선하증권으로 읽고, 관세 번호와 금액을 날짜로 알고, 쪽이 넘어가는 자리의 첫 품목을 잃고, 항구와 당사자를 서로 바꾼다",
+  "change": {
+    "stage": "필드에 배정",
+    "layer": "rule",
+    "base_commit": "aa0b96d93b8e51311dcd6242711e4a77626fc3f7",
+    "why_not_first_broken": "먼저 깨진 것으로 보이는 쌍 만들기(512/520)는 상세 화면의 추천 상품과 겹친 여덟 줄이고 지난 두 바퀴에서 따로 본 것이다. 이번에 처음 잰 무역 서류는 쌍이 모두 맞고 배정에서 61개를 잃는다",
+    "files": [
+      "apps/core/src/scheduler/trading.rs",
+      "apps/core/src/parsers/mod.rs",
+      "crates/logis-pug/src/utils/ai_utils.rs",
+      "crates/logis-llm/src/models/common/vocab_trim.rs",
+      "crates/logis-bias/src/bias.json",
+      "crates/logis-bias/src/full_bias.json"
+    ],
+    "what": "(1) 모델의 낱말표를 문서마다 줄일 때, 낱말이 빈칸 뒤에 올 때의 조각뿐 아니라 따옴표 뒤에 올 때의 조각도 남긴다. 없으면 Copperleaf를 Cupperleaf로 적는다. (2) 서류가 '書類コード: IP'처럼 제 종류를 밝히면 그대로 믿는다. (3) 숫자 둘뿐이면 있을 법한 해와 달이어야 날짜다: 6205.20은 관세 번호, 2251.20은 금액이다. (4) 쪽의 마지막 줄에 있는 제목은 다음 쪽이 이어받는다. (5) 사전에 글자 그대로 있는 이름이 비슷한 남의 이름을 이긴다(라벨과 당사자의 제목 모두). 한 당사자의 구역에 있는 줄은 다른 당사자의 자리로 가지 않는다. (6) 뒤쪽에 인쇄된 값이 앞쪽에서 모델이 넘겨짚은 값을 이긴다. (7) 다른 서류의 번호는 번호의 머리가 말하는 칸에 바로 넣고, 번호 칸에는 날짜를 넣지 않는다. (8) 무역 서류도 louis-vision의 판독기로 쪽마다 읽는다",
+    "tests": [
+      "a_word_of_the_prompt_can_be_written_after_a_quotation_mark",
+      "a_paper_that_names_its_form_is_that_form",
+      "a_tariff_number_and_an_amount_are_no_dates",
+      "a_heading_on_the_last_line_of_a_page_goes_on_to_the_next",
+      "a_label_that_is_a_field_s_own_name_is_that_field_s",
+      "a_heading_that_names_a_party_is_that_party",
+      "what_is_printed_on_a_later_page_beats_a_guess_and_fragments_of_one_row_meet",
+      "the_lines_of_a_paper_keep_their_label_and_their_heading",
+      "a_line_of_a_paper_is_a_row_with_the_label_in_a_cell_of_its_own",
+      "the_pages_of_the_trade_way_hold_every_value_too"
+    ]
+  },
+  "dev": {
+    "unaffected": "공개 벤치마크가 없는 갈래다"
+  },
+  "nn": {
+    "scenario": "합성 쇼핑몰 18곳: 목록 96장을 열의 필드까지, 상세 32장과 섞인 22장을 저장까지. 이어진 가게 둘(copper, kranich)의 화면 22장을 저장까지 읽고, 화면이 링크로 이어 준 두 기록을 앱도 이었는지 센다. 업무 문서 200건과 PDF로 찍은 40건의 글. 무역 서류 14장(두 쪽짜리 PDF, 두 가게)을 읽어 저장하고, 인쇄된 값 260개와 서류끼리 가리키는 번호 20개를 센다",
+    "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/one_world.py links; scripts/one_world.py papers; scripts/one_world.py read; scripts/count_documents.py",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "Loading google/embeddinggemma-2"
+      },
+      {
+        "name": "Qwen3-0.6B",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+        "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+      }
+    ],
+    "log": "C:/Users/lp/bench/nn/R005_fields_before.log",
+    "stages": {
+      "틀 벗기기": {
+        "parts": [
+          {
+            "passed": 884,
+            "total": 884,
+            "quote": "STAGE 틀 벗기기: 884 of 884 values stay and texts of the site's frame are gone",
+            "fails": []
+          },
+          {
+            "passed": 151,
+            "total": 151,
+            "quote": "STAGE 틀 벗기기: 151 of 151 values stay and texts of the site's frame are gone",
+            "fails": []
+          }
+        ]
+      },
+      "쌍 만들기": {
+        "parts": [
+          {
+            "passed": 452,
+            "total": 460,
+            "quote": "STAGE 쌍 만들기: 452 of 460 values arrive with a label",
+            "fails": [
+              "alameda-event-detail-EV303 title",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 title",
+              "alameda-goods-detail-ES10074 status",
+              "alameda-order-detail-20260629-100053 status",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 status",
+              "faro-event-detail-EV303 status"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 쌍 만들기: 60 of 60 values arrive with a label",
+            "fails": []
+          }
+        ]
+      },
+      "필드에 배정": {
+        "parts": [
+          {
+            "passed": 678,
+            "total": 678,
+            "quote": "STAGE 필드에 배정: 678 of 678 columns of the lists got their own field",
+            "fails": []
+          },
+          {
+            "passed": 446,
+            "total": 460,
+            "quote": "STAGE 필드에 배정: 446 of 460 values stand at their own field",
+            "fails": [
+              "alameda-event-detail-EV303 title",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 title",
+              "alameda-goods-detail-ES10074 status",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 status",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 status",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "faro-event-detail-EV303 title",
+              "faro-event-detail-EV303 status",
+              "dekade-event-detail-EV303 title",
+              "ribeira-order-detail-20260909-100212 sender_address"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 필드에 배정: 60 of 60 values stand at their own field",
+            "fails": []
+          },
+          {
+            "passed": 199,
+            "total": 260,
+            "quote": "STAGE 필드에 배정: 199 of 260 values of the papers stand at their own field in the saved record",
+            "fails": [
+              "CI CI-JP-2606-324 sender_name",
+              "CI CI-JP-2606-324 recipient_name",
+              "CI CI-JP-2606-324 CL20246 hs_code",
+              "PL PL-JP-2606-454 recipient_name",
+              "PL PL-JP-2606-454 pol",
+              "PL PL-JP-2606-454 pod",
+              "BL BL-JP81652912 issue_date",
+              "BL BL-JP81652912 sender_name",
+              "BL BL-JP81652912 recipient_name",
+              "BL BL-JP81652912 pod",
+              "BL BL-JP81652912 reference_invoice",
+              "BL BL-JP81652912 container_number",
+              "BL BL-JP81652912 description",
+              "CO CO-2026-JP-3862 recipient_name",
+              "CO CO-2026-JP-3862 pol",
+              "CO CO-2026-JP-3862 pod",
+              "CO CO-2026-JP-3862 ペットキャリーバッグ (CL20738) quantity",
+              "CO CO-2026-JP-3862 マイクロファイバーブランケット (CL20246) hs_code",
+              "IP IP-JP-834793 doc_type",
+              "IP IP-JP-834793 doc_number",
+              "IP IP-JP-834793 no",
+              "IP IP-JP-834793 issue_date",
+              "IP IP-JP-834793 sender_name",
+              "IP IP-JP-834793 recipient_name",
+              "IP IP-JP-834793 pol",
+              "IP IP-JP-834793 pod",
+              "IP IP-JP-834793 vessel",
+              "IP IP-JP-834793 currency",
+              "IP IP-JP-834793 reference_invoice",
+              "IP IP-JP-834793 reference_po",
+              "IP IP-JP-834793 reference_lc",
+              "IP IP-JP-834793 reference_bl",
+              "IP IP-JP-834793 ペットキャリーバッグ / マイクロファイバーブランケット description_of_goods",
+              "IP IP-JP-834793 description",
+              "CI CI-JP-2608-408 sender_name",
+              "CI CI-JP-2608-408 recipient_name",
+              "CI CI-JP-2608-408 CL20574 hs_code",
+              "BL BL-JP70174471 sender_name",
+              "BL BL-JP70174471 recipient_name",
+              "BL BL-JP70174471 pol",
+              "BL BL-JP70174471 pod",
+              "BL BL-JP70174471 description",
+              "CI CI-GB-2606-899 vessel",
+              "CI CI-GB-2606-899 KR20287 total_amount",
+              "CI CI-GB-2606-899 KR20287 hs_code",
+              "CI CI-GB-2606-899 KR20492 total_amount",
+              "CI CI-GB-2606-899 KR20492 hs_code",
+              "PL PL-GB-2606-408 vessel",
+              "BL BL-GB13666752 vessel",
+              "BL BL-GB13666752 description",
+              "CO CO-2026-GB-7174 vessel",
+              "CO CO-2026-GB-7174 Handheld mini fan (KR20287) hs_code",
+              "CO CO-2026-GB-7174 Plush house slippers (KR20492) hs_code",
+              "IP IP-GB-309063 pod",
+              "IP IP-GB-309063 vessel",
+              "IP IP-GB-309063 reference_invoice",
+              "IP IP-GB-309063 description",
+              "CI CI-GB-2608-727 vessel",
+              "CI CI-GB-2608-727 KR20369 total_amount",
+              "BL BL-GB85095836 vessel",
+              "BL BL-GB85095836 description"
+            ]
+          }
+        ]
+      },
+      "모델로 채우기": {
+        "parts": [
+          {
+            "passed": 764,
+            "total": 785,
+            "quote": "STAGE 모델로 채우기: 764 of 785 values are read out right and fields the page does not show stay empty",
+            "fails": [
+              "ulipy-goods-detail-CZ10074 empty: gtin",
+              "ulipy-order-detail-20260825-100159 empty: order_date",
+              "lindenhof-goods-detail-DE10074 empty: gtin",
+              "harbor-goods-detail-HP10074 empty: gtin",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 empty: gtin",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 payment_method",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "tilleuls-event-detail-EV303 empty: region_restrictions",
+              "tilleuls-goods-detail-FR10074 empty: gtin",
+              "tilleuls-order-detail-20260604-100106 empty: order_date",
+              "faro-event-detail-EV303 title",
+              "faro-event-detail-EV303 empty: address",
+              "faro-goods-detail-IT10074 empty: gtin",
+              "dekade-event-detail-EV303 title",
+              "ribeira-goods-detail-PT10074 empty: gtin",
+              "ribeira-order-detail-20260909-100212 sender_address",
+              "ribeira-order-detail-20260909-100212 empty: bank"
+            ]
+          },
+          {
+            "passed": 118,
+            "total": 118,
+            "quote": "STAGE 모델로 채우기: 118 of 118 values are read out right and fields the page does not show stay empty",
+            "fails": []
+          }
+        ]
+      },
+      "저장과 색인": {
+        "parts": [
+          {
+            "passed": 451,
+            "total": 460,
+            "quote": "STAGE 저장과 색인: 451 of 460 values are right in the saved record",
+            "fails": [
+              "alameda-event-detail-EV303 type",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 payment_method",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "faro-event-detail-EV303 title",
+              "dekade-event-detail-EV303 title",
+              "ribeira-order-detail-20260909-100212 sender_address"
+            ]
+          },
+          {
+            "passed": 1737,
+            "total": 1738,
+            "quote": "STAGE 저장과 색인: 1737 of 1738 values of the lists are right in the saved records and rows with no value at a second field",
+            "fails": [
+              "kranich-event-list-1 EV718 title"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 저장과 색인: 60 of 60 values are right in the saved record",
+            "fails": []
+          },
+          {
+            "passed": 301,
+            "total": 309,
+            "quote": "STAGE 저장과 색인: 301 of 309 ties the screens show between two records are kept by one of the two",
+            "fails": [
+              "coupon cp5026 ~ event ev718 (copperleaf-goods.test)",
+              "coupon cp5026 ~ event ev718 (kranichhof-markt.test)",
+              "coupon cp5052 ~ event ev727 (copperleaf-goods.test)",
+              "coupon cp5052 ~ event ev727 (kranichhof-markt.test)",
+              "goods cl20246 ~ order 20260617-300284 (copperleaf-goods.test)",
+              "goods cl20451 ~ order 20260623-300213 (copperleaf-goods.test)",
+              "goods kr20451 ~ order 20260505-300497 (kranichhof-markt.test)",
+              "goods kr20615 ~ order 20260716-300639 (kranichhof-markt.test)"
+            ]
+          },
+          {
+            "passed": 17,
+            "total": 20,
+            "quote": "STAGE 저장과 색인: 17 of 20 references of one paper to another are kept as ties",
+            "fails": [
+              "IP IP-JP-834793 ~ CI CI-JP-2606-324",
+              "IP IP-JP-834793 ~ BL BL-JP81652912",
+              "IP IP-GB-309063 ~ CI CI-GB-2606-899"
+            ]
+          }
+        ]
+      },
+      "파일 읽기": {
+        "passed": 1576,
+        "total": 1576,
+        "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read",
+        "fails": []
+      },
+      "원문과 대조": {
+        "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+      }
+    }
+  },
+  "nn_after": {
+    "scenario": "합성 쇼핑몰 18곳: 목록 96장을 열의 필드까지, 상세 32장과 섞인 22장을 저장까지. 이어진 가게 둘(copper, kranich)의 화면 22장을 저장까지 읽고, 화면이 링크로 이어 준 두 기록을 앱도 이었는지 센다. 업무 문서 200건과 PDF로 찍은 40건의 글. 무역 서류 14장(두 쪽짜리 PDF, 두 가게)을 읽어 저장하고, 인쇄된 값 260개와 서류끼리 가리키는 번호 20개를 센다",
+    "command": "scripts/run_offline.py … synthetic_eval::run_plan (목록 96장은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py; scripts/one_world.py links; scripts/one_world.py papers; scripts/one_world.py read; scripts/count_documents.py",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "Loading google/embeddinggemma-2"
+      },
+      {
+        "name": "Qwen3-0.6B",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+        "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+      }
+    ],
+    "log": "C:/Users/lp/bench/nn/R005_fields_after.log",
+    "stages": {
+      "파일 읽기": {
+        "parts": [
+          {
+            "passed": 1576,
+            "total": 1576,
+            "quote": "STAGE 파일 읽기: 1576 of 1576 texts of the documents were read",
+            "fails": []
+          },
+          {
+            "passed": 432,
+            "total": 432,
+            "quote": "STAGE 파일 읽기: 432 of 432 lines printed on the papers were read by the reader of the app",
+            "fails": []
+          }
+        ]
+      },
+      "틀 벗기기": {
+        "parts": [
+          {
+            "passed": 884,
+            "total": 884,
+            "quote": "STAGE 틀 벗기기: 884 of 884 values stay and texts of the site's frame are gone",
+            "fails": []
+          },
+          {
+            "passed": 151,
+            "total": 151,
+            "quote": "STAGE 틀 벗기기: 151 of 151 values stay and texts of the site's frame are gone",
+            "fails": []
+          }
+        ]
+      },
+      "쌍 만들기": {
+        "parts": [
+          {
+            "passed": 452,
+            "total": 460,
+            "quote": "STAGE 쌍 만들기: 452 of 460 values arrive with a label",
+            "fails": [
+              "alameda-event-detail-EV303 title",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 title",
+              "alameda-goods-detail-ES10074 status",
+              "alameda-order-detail-20260629-100053 status",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 status",
+              "faro-event-detail-EV303 status"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 쌍 만들기: 60 of 60 values arrive with a label",
+            "fails": []
+          }
+        ]
+      },
+      "필드에 배정": {
+        "parts": [
+          {
+            "passed": 678,
+            "total": 678,
+            "quote": "STAGE 필드에 배정: 678 of 678 columns of the lists got their own field",
+            "fails": []
+          },
+          {
+            "passed": 446,
+            "total": 460,
+            "quote": "STAGE 필드에 배정: 446 of 460 values stand at their own field",
+            "fails": [
+              "alameda-event-detail-EV303 title",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 title",
+              "alameda-goods-detail-ES10074 status",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 status",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 status",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "faro-event-detail-EV303 title",
+              "faro-event-detail-EV303 status",
+              "dekade-event-detail-EV303 title",
+              "ribeira-order-detail-20260909-100212 sender_address"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 필드에 배정: 60 of 60 values stand at their own field",
+            "fails": []
+          },
+          {
+            "passed": 260,
+            "total": 260,
+            "quote": "STAGE 필드에 배정: 260 of 260 values of the papers stand at their own field in the saved record",
+            "fails": []
+          }
+        ]
+      },
+      "모델로 채우기": {
+        "parts": [
+          {
+            "passed": 764,
+            "total": 785,
+            "quote": "STAGE 모델로 채우기: 764 of 785 values are read out right and fields the page does not show stay empty",
+            "fails": [
+              "ulipy-goods-detail-CZ10074 empty: gtin",
+              "ulipy-order-detail-20260825-100159 empty: order_date",
+              "lindenhof-goods-detail-DE10074 empty: gtin",
+              "harbor-goods-detail-HP10074 empty: gtin",
+              "alameda-event-detail-EV303 type",
+              "alameda-goods-detail-ES10074 empty: gtin",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 payment_method",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "tilleuls-event-detail-EV303 empty: region_restrictions",
+              "tilleuls-goods-detail-FR10074 empty: gtin",
+              "tilleuls-order-detail-20260604-100106 empty: order_date",
+              "faro-event-detail-EV303 title",
+              "faro-event-detail-EV303 empty: address",
+              "faro-goods-detail-IT10074 empty: gtin",
+              "dekade-event-detail-EV303 title",
+              "ribeira-goods-detail-PT10074 empty: gtin",
+              "ribeira-order-detail-20260909-100212 sender_address",
+              "ribeira-order-detail-20260909-100212 empty: bank"
+            ]
+          },
+          {
+            "passed": 118,
+            "total": 118,
+            "quote": "STAGE 모델로 채우기: 118 of 118 values are read out right and fields the page does not show stay empty",
+            "fails": []
+          }
+        ]
+      },
+      "원문과 대조": {
+        "not_measured": "모델이 지은 문장(요약 필드)만 거친다. 화면에 정답이 없어 따로 잰다"
+      },
+      "저장과 색인": {
+        "parts": [
+          {
+            "passed": 451,
+            "total": 460,
+            "quote": "STAGE 저장과 색인: 451 of 460 values are right in the saved record",
+            "fails": [
+              "alameda-event-detail-EV303 type",
+              "alameda-order-detail-20260629-100053 registration_date",
+              "alameda-order-detail-20260629-100053 payment_method",
+              "alameda-tracking-detail-894459860597 carrier",
+              "alameda-tracking-detail-894459860597 shipping_fee",
+              "tilleuls-event-detail-EV303 title",
+              "faro-event-detail-EV303 title",
+              "dekade-event-detail-EV303 title",
+              "ribeira-order-detail-20260909-100212 sender_address"
+            ]
+          },
+          {
+            "passed": 1737,
+            "total": 1738,
+            "quote": "STAGE 저장과 색인: 1737 of 1738 values of the lists are right in the saved records and rows with no value at a second field",
+            "fails": [
+              "kranich-event-list-1 EV718 title"
+            ]
+          },
+          {
+            "passed": 60,
+            "total": 60,
+            "quote": "STAGE 저장과 색인: 60 of 60 values are right in the saved record",
+            "fails": []
+          },
+          {
+            "passed": 301,
+            "total": 309,
+            "quote": "STAGE 저장과 색인: 301 of 309 ties the screens show between two records are kept by one of the two",
+            "fails": [
+              "coupon cp5026 ~ event ev718 (copperleaf-goods.test)",
+              "coupon cp5026 ~ event ev718 (kranichhof-markt.test)",
+              "coupon cp5052 ~ event ev727 (copperleaf-goods.test)",
+              "coupon cp5052 ~ event ev727 (kranichhof-markt.test)",
+              "goods cl20246 ~ order 20260617-300284 (copperleaf-goods.test)",
+              "goods cl20451 ~ order 20260623-300213 (copperleaf-goods.test)",
+              "goods kr20451 ~ order 20260505-300497 (kranichhof-markt.test)",
+              "goods kr20615 ~ order 20260716-300639 (kranichhof-markt.test)"
+            ]
+          },
+          {
+            "passed": 20,
+            "total": 20,
+            "quote": "STAGE 저장과 색인: 20 of 20 references of one paper to another are kept as ties",
+            "fails": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+ "round": "R004",
+ "project": "logis-center",
+ "axis": "search",
+ "claim": "fix",
+ "weakness": "이탈리아어와 네덜란드어 질문이 기록의 종류를 제 언어의 복수형으로 말하면(\"spedizioni\", \"zendingen\") 알아듣지 못한다(C10 넷). 사전에는 낱말의 뿌리가 있는데 이어 붙을 수 있는 어미는 영어의 것뿐이라, 이탈리아어 ordini, 독일어 Bestellungen도 아무 종류의 이름이 아니게 된다. 아무것도 가리키지 않는 질문은 상품을 묻는 것으로 본다",
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/search_R004_nn.log",
+  "stages": {
+   "어디서 찾기": {
+    "passed": 108,
+    "total": 108,
+    "quote": "STAGE 어디서 찾기: 108 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one",
+    "fails": []
+   },
+   "질의 나누기": {
+    "parts": [
+     {
+      "passed": 92,
+      "total": 96,
+      "quote": "STAGE 질의 나누기: 92 of 96 questions to the shop were understood: as being about a kind of record on their way, and in the month they name",
+      "fails": [
+       "C10-komorebi-it: kind",
+       "C10-komorebi-nl: kind",
+       "C10-sorae-it: kind",
+       "C10-sorae-nl: kind"
+      ]
+     },
+     {
+      "passed": 48,
+      "total": 78,
+      "quote": "STAGE 질의 나누기: 48 of 78 odd questions are read for what they say of time and of the kind of record",
+      "fails": [
+       "orders in June 2026 up to 50 euros: time",
+       "Bestellungen im Juni 2026 nach Berlin: time",
+       "Bestellungen im Juni 2026 nach Berlin: kinds",
+       "objednávky z června 2026 od Petra Nováka: time",
+       "Bestellungen 12.06.2026 spätestens: kinds",
+       "Bestellungen spätestens am 12.06.2026: time",
+       "Bestellungen spätestens am 12.06.2026: kinds",
+       "Bestellungen bis zum 12. Juni 2026: time",
+       "Bestellungen bis zum 12. Juni 2026: kinds",
+       "bestellingen tot in juni: time",
+       "bestellingen tot in juni: kinds",
+       "commandes jusqu'en juin: time",
+       "ordini fino a giugno: kinds",
+       "Bestellungen von Juni bis August 2026: kinds",
+       "orders in June and July: time",
+       "orders in June, July and August: time",
+       "bestellingen van aug en sep: time",
+       "bestellingen van aug en sep: kinds",
+       "objednávky v červnu a červenci: time",
+       "الطلبات في يونيو وفي يوليو: time",
+       "sales in Sep and Oct 2026: time",
+       "compare orders in May with orders in June: time",
+       "all orders except in June: time",
+       "Bestellungen, die nicht im Juni kamen: time",
+       "Bestellungen, die nicht im Juni kamen: kinds",
+       "bestellingen sinds Jan de Vries: kinds",
+       "envíos en junio a Julio Fernández: time",
+       "orders from May 2026 shipped in June: time",
+       "Welche Kopfhörer haben die besten Bewertungen?: kinds",
+       "Artikel aus zurückgesendeten Bestellungen: kinds"
+      ]
+     }
+    ]
+   },
+   "후보 모으기": {
+    "passed": 436,
+    "total": 436,
+    "quote": "STAGE 후보 모으기: 436 of 436 records that answer the questions stand on the screen",
+    "fails": []
+   },
+   "순위 합치기": {
+    "passed": 129,
+    "total": 136,
+    "quote": "STAGE 순위 합치기: 129 of 136 questions show a right record first",
+    "fails": [
+     "C4-komorebi-nl",
+     "R6-komorebi-de",
+     "R6-komorebi-fr",
+     "R6-komorebi-pt",
+     "X6-komorebi-de",
+     "X6-komorebi-fr",
+     "X6-komorebi-pt"
+    ]
+   },
+   "건너가기": {
+    "passed": 436,
+    "total": 436,
+    "quote": "STAGE 건너가기: 436 of 436 records that lie one or two links away from what the question names were reached",
+    "fails": []
+   }
+  },
+  "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다. 질의 분석기(Stanza)가 질문을 나눈다",
+  "command": "bash run_search6.sh it_papers2.exe search_L WORKTREE (scripts/run_offline.py --repo … synthetic_eval::run_plan); scripts/count_search.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   },
+   {
+    "name": "Stanza 질의 분석기",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/stanza",
+    "seen": "[STANZA]"
+   }
+  ]
+ },
+ "change": {
+  "stage": "질의 나누기",
+  "layer": "rule",
+  "base_commit": "4934e074a387e93eafe2e9e972ee1a1b167db4aa",
+  "files": [
+   "crates/logis-search/src/fusion.rs",
+   "crates/logis-bias/src/bias.json",
+   "crates/logis-bias/src/full_bias.json",
+   "apps/core/src/query.rs",
+   "crates/logis-pug/src/utils/ai_utils.rs",
+   "apps/core/src/model/query_commerce.rs",
+   "apps/core/src/model/query_shipping.rs"
+  ],
+  "what": "사전의 낱말 뒤에 올 수 있는 어미를 열두 언어의 수와 활용으로 넓힌다(닫힌 목록 21개: i, en, on, ones, í …). \"ordina per prezzo\"(차례로 놓아 달라)를 주문으로 알지 않도록 a는 넣지 않는다. 네 글자보다 짧은 낱말은 그대로일 때만 맞다. 프랑스어 avis와 colis는 어미를 받지 않는다(스페인어 aviso는 알림이다). 뿌리가 없던 이탈리아어 campagna를 이벤트의 이름에 더하고, 다른 말과 겹치던 낱말 둘(yaz, přejetí)을 계절과 화면 동작의 사전에서 뺀다 영어의 \"support\"는 영어 어미만 받는다(이탈리아어 supporto는 받침대다). 상품을 꾸밀 뿐인 종류의 낱말(\"scarpe in promozione\", \"Schuhe mit den besten Bewertungen\", \"in ordine di prezzo\", \"vestido para evento\") 곁에서는 상품을 빼지 않는다. 달 이름은 앞말과 같은 언어일 때만 달이다(\"a julio fernández\"와 \"Piet en Jan\"은 사람이다). 달이 둘 이상인 질문을 한 달로 자르지 않는다. 아직 오지 않은 달은 주문이면 지난해의 것이다(\"orders in December\"를 1월에 물으면). 짧게 줄인 달 이름은 다른 말일 때(\"im Set\") 달이 아니다. 서류를 묻는 질문은 서류라는 말이 있고 서류만 아는 이름을 부를 때 서류에서 찾는다(\"Versandunterlagen … ab Felixstowe\"). 항구 뒤의 나라는 그런 이름이 아니다 날짜 뒤의 앞말은 다음 말의 것이다(\"im Juni 2026 nach Berlin\", \"bis 50 Euro\"). 뒤에서 날짜를 말하는 것은 한국어, 일본어, 중국어의 말끝과 onward, spätestens 같은 몇 마디뿐이다. 앞에서는 전치사나 관사를 건너 \"tot in juni\", \"bis zum 12. Juni\"도 까지로 읽는다. 뺀 달(\"except in June\"), 견준 두 달, 해가 붙은 달과 다른 말의 달(\"from May 2026 shipped in June\")을 한 달의 질문으로 자르지 않는다. \"Mar del Plata\", \"Jan de Vries\", \"Abril López\"는 이름이다. 아직 오지 않은 날까지(\"12월 31일까지\")는 지난해로 옮기지 않는다. 질문이 달과 해 사이에서 나뉘면 달이 있는 쪽이 기간을 갖는다. 상품을 함께 찾는 규칙은 다른 언어의 어미로만 찾은 종류에 쓴다. 앱의 낱말표에는 모든 문자의 낱말이 있어, 작은 낱말표의 시험만 통과하고 앱에서는 꺼져 있었다",
+  "tests": [
+   "a_kind_is_named_by_its_plural_in_every_language",
+   "the_words_that_make_a_month_a_period_stay",
+   "every_month_is_read_in_every_language",
+   "a_name_stands_inside_a_question_or_in_another_script",
+   "what_stands_behind_a_date_is_the_next_words",
+   "a_period_of_the_question_is_found_again_in_a_part_of_it"
+  ]
+ },
+ "dev": {
+  "unaffected": "Mind2Web 1의 요소 순위는 시험 프로그램이 답하고 이 코드를 지나지 않는다"
+ }
+}

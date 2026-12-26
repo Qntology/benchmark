@@ -270,6 +270,77 @@ class LoopState(LoopWorld):
         rows = loop.next_actions(self.world(), self.tracks, [], now=NOW)
         self.assertEqual([(r["axis"], r["kind"]) for r in rows], [(JUDGE, "step"), (FIND, "step"), (PAGES, "parked")])
 
+    def test_a_failure_at_another_stage_begins_with_the_cheapest_layer(self):
+        """Two rules did not help the ranking. Then no month was read any more, and that was to be repaired with statistics because the rules were used up."""
+        for broken, layer in ((dict(read=(5, 5), split=(1, 2)), "sds"), (dict(read=(3, 5), split=(1, 2)), "rule")):
+            self.setUp()
+            self.look(read=(5, 5), split=(1, 2))
+            for number in range(loop.TRIES):
+                loop.fail(self.tracks[PAGES], self.world(), f"no gain {number}", NOW)
+            self.assertEqual([row["stage"] for row in self.tracks[PAGES]["history"]], ["split"] * loop.TRIES)
+            self.look(name="again.log", **broken)
+            self.assertEqual((self.tracks[PAGES]["step"], self.tracks[PAGES]["round"]["layer"]), ("plan", layer), broken)
+
+    def test_a_failure_left_for_later_does_not_put_the_layers_back(self):
+        """A card works at a later stage and says why. The stage that breaks first is always another one then, and the axis began with rules for ever."""
+        layers = []
+        for number in range(3):
+            self.look(name=f"run{number}.log", read=(9, 10), split=(1, 2))
+            layers.append(self.tracks[PAGES]["round"]["layer"])
+            for again in range(loop.TRIES):
+                self.write_card(PAGES, change={"stage": "split", "layer": layers[-1], "why_not_first_broken": "read waits for a file that is not on this machine"})
+                loop.fail(self.tracks[PAGES], self.world(), f"no gain {again}", NOW)
+        self.assertEqual(layers, ["rule", "sds", "distill"])
+        self.assertEqual({(row["stage"], row["broken"]) for row in self.tracks[PAGES]["history"]}, {("split", "read")})
+        self.assertIn("every layer was tried", self.tracks[PAGES]["parked"]["why"])
+
+    def test_the_layer_follows_the_stage_the_card_works_at(self):
+        """What was left for later was repaired at last, with a rule, and the loop asked for statistics because rules were used up at the other stage."""
+        later_on = {"stage": "split", "layer": "rule", "why_not_first_broken": "read waits for a file that is not on this machine"}
+        self.look(read=(9, 10), split=(1, 2))
+        for again in range(loop.TRIES):
+            self.write_card(PAGES, change=later_on)
+            loop.fail(self.tracks[PAGES], self.world(), f"no gain {again}", NOW)
+        self.look(name="again.log", read=(9, 10), split=(1, 2))
+        self.assertEqual(self.tracks[PAGES]["round"]["layer"], "sds")
+        for change, said in (({"stage": "read", "layer": "rule"}, []), ({"stage": "read", "layer": "sds"}, ["the card changes the layer sds, but rule is next"]),
+                             ({**later_on, "layer": "sds"}, []), (later_on, ["the card changes the layer rule, but sds is next"])):
+            self.write_card(PAGES, change=change)
+            self.assertEqual([problem for problem in loop.missing(self.tracks[PAGES], self.world()) if "is next" in problem], said, change)
+
+    def test_what_failed_is_written_down_with_the_layer_of_the_card(self):
+        """An idea for the stage that had been left for later was dropped before the plan was left. The history said that statistics had been tried there, and
+        the second rule was refused."""
+        self.look(read=(9, 10), split=(1, 2))
+        for again in range(loop.TRIES):
+            self.write_card(PAGES, change={"stage": "split", "layer": "rule", "why_not_first_broken": "read waits for a file"})
+            loop.fail(self.tracks[PAGES], self.world(), f"no gain {again}", NOW)
+        self.look(name="again.log", read=(9, 10), split=(1, 2))
+        self.write_card(PAGES, change={"stage": "read", "layer": "rule"})
+        loop.fail(self.tracks[PAGES], self.world(), "the first rule for read helped nobody", NOW)
+        track = self.tracks[PAGES]
+        self.assertEqual((track["history"][-1]["stage"], track["history"][-1]["layer"], track["round"]["layer"], track["round"]["tries"]), ("read", "rule", "rule", 1))
+        self.write_card(PAGES, change={"stage": "read", "layer": "rule"})
+        self.assertEqual([problem for problem in loop.missing(track, self.world()) if "is next" in problem], [], "a second rule may be tried")
+        for stage, layer, said in (("split", "sds", []), ("split", "rule", ["the card changes the layer rule, but sds is next"]), ("read", "sds", ["the card changes the layer sds, but rule is next"])):
+            self.write_card(PAGES, change={"stage": stage, "layer": layer, "why_not_first_broken": "w"})
+            self.assertEqual([problem for problem in loop.missing(track, self.world()) if "is next" in problem], said, "what is used up at one stage is so there, whatever was tried elsewhere since")
+        self.write_card(PAGES, change={"stage": "read", "layer": "rule"})
+        loop.fail(track, self.world(), "the second one neither", NOW)
+        self.write_card(PAGES, change={"stage": "read", "layer": "sds"})
+        track["step"] = "plan"
+        self.assertEqual([problem for problem in loop.missing(track, self.world()) if "is next" in problem], [])
+
+    def test_nobody_waits_for_an_axis_that_passes_everything(self):
+        """A relay had handed a failure down, it was repaired further below, and `next` still said that the relay waits for the axis in between."""
+        self.tracks[PAGES]["round"]["for"] = [{"from": "bench.3", "trail": ["bench.3"]}]
+        self.look(read=(5, 5), split=(2, 2))
+        for number in range(loop.TRIES):
+            self.write_card(PAGES, sharpened={"why": "w", "files": [FILE]})
+            self.look(name=f"all{number}.log", read=(6 + number, 6 + number), split=(2, 2))
+        self.assertEqual(self.tracks[PAGES]["history"][-1]["decision"], "held")
+        self.assertNotIn("for", self.tracks[PAGES]["round"])
+
     def test_there_is_always_something_to_do(self):
         for waits_for in ("user", "new-approach"):
             for track in self.tracks.values():

@@ -1,21 +1,25 @@
 {
  "axis": "premium-discount.meaning",
  "step": "scenario",
- "turn": "2026-12-25T02:12:45.541650+00:00",
+ "turn": "2026-12-25T17:22:59.477668+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "검사와 거르기": [
-    743,
-    800
+    774,
+    824
    ],
    "뜻 벡터": [
     1447,
     2016
    ],
+   "욕설 점수": [
+    651,
+    1200
+   ],
    "저장하고 보내기": [
-    868,
-    868
+    2075,
+    2075
    ],
    "내 글에서 찾기": [
     156,
@@ -26,8 +30,8 @@
     699
    ]
   },
-  "log": "C:/Users/lp/bench/nn/meaning_R003_after.log",
-  "at": "2026-12-25T02:12:45.541650+00:00"
+  "log": "C:/Users/lp/bench/nn/R004_meaning_after.log",
+  "at": "2026-12-25T17:22:59.477668+00:00"
  },
  "history": [
   {
@@ -60,10 +64,64 @@
    "layer": "rule",
    "stage": "저장하고 보내기",
    "new_answers": false
+  },
+  {
+   "round": "R004",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "낱말 목록 그대로: 실제 댓글 2,400개에서 거친 글의 6.9%만 막는다. 목록에 없는 말과 열 개 언어의 말은 그대로 지나간다"
+  },
+  {
+   "round": "R004",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "why": "목록에서 어느 언어에서나 욕설인 낱말만 남기면 점잖은 글은 하나도 막지 않지만 거친 글도 0.2%만 막는다"
+  },
+  {
+   "round": "R005",
+   "decision": "dropped in development",
+   "layer": "sds",
+   "why": "배우지 않고, 글이 제 언어의 점잖은 글들에서 얼마나 먼지로 가르면 AUC 0.555다"
+  },
+  {
+   "round": "R005",
+   "decision": "dropped in development",
+   "layer": "sds",
+   "why": "제 언어의 가장 가까운 점잖은 글 다섯 개에서 얼마나 먼지로 가르면 AUC 0.504다. 드문 글과 거친 글은 다르다"
+  },
+  {
+   "round": "R006",
+   "decision": "adopt",
+   "loop_id": "IL-061",
+   "layer": "distill",
+   "stage": "검사와 거르기",
+   "new_answers": true,
+   "asked_by": [
+    "belebele.2"
+   ]
   }
  ],
  "recheck": [],
- "inbox": [],
+ "inbox": [
+  {
+   "from": "belebele.3",
+   "what": "뜻 벡터: 같은 문단의 다른 언어 글 17,424개 가운데 1,552개(9%)를 벡터가 앞 열두 자리 밖에 둔다. 찾기가 잃는 것은 없고 막히는 문단도 이제 없으니 남은 몫은 모두 벡터의 것이다. 아랍어로 물을 때 가장 많다",
+   "since": "2026-12-25T18:02:33.136401+00:00",
+   "check": null,
+   "trail": [
+    "belebele.3"
+   ]
+  },
+  {
+   "from": "profanity-12.4",
+   "what": "욕설 점수: 거친 글을 가르는 힘이 모자란다. 보지 않은 실제 댓글에서 점잖은 글 99.9%를 지키며 막는 거친 글이 13%뿐이고, 일본어와 중국어는 1% 안팎이다. 고르기의 몫은 0.0008이라 거르개 자신의 몫이다",
+   "since": "2026-12-25T18:02:33.499388+00:00",
+   "check": null,
+   "trail": [
+    "profanity-12.4"
+   ]
+  }
+ ],
  "uncommitted": [
   {
    "loop_id": "IL-047",
@@ -87,11 +145,27 @@
    "files": [
     "apps/core/src/commands.rs"
    ]
+  },
+  {
+   "loop_id": "IL-061",
+   "files": [
+    "crates/premium-discount-filter/src/lib.rs",
+    "crates/premium-discount-distill/src/safety.rs",
+    "crates/premium-discount-distill/assets/gemma2_rude_direction.f32",
+    "apps/core/src/filter.rs",
+    "apps/core/src/pipeline.rs",
+    "apps/core/src/worker.rs",
+    "apps/desktop/src/lib.rs",
+    "crates/premium-discount-mcp/src/server.rs",
+    "web/desktop/main.ts",
+    "scripts/rude_direction.py"
+   ],
+   "head": "342cb8e4aaeeb29da5e3696d5f55e563edc9a0e6"
   }
  ],
  "round": {
-  "id": "R004",
-  "card": "rounds/premium-discount.meaning-R004.json",
+  "id": "R007",
+  "card": "rounds/premium-discount.meaning-R007.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0

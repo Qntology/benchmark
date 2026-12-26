@@ -213,6 +213,13 @@ def looked_again(track: dict[str, Any], because: str, today: str) -> None:
                                   "Two repairs undo each other; make one scenario that holds both"}
 
 
+def passed_on(track: Mapping[str, Any], about: str) -> Mapping[str, Any] | None:
+    """Which request ``about`` means: the one nobody made a check of yet, then the one this round works for."""
+    inbox, now = track.get("inbox") or [], (track.get("round") or {}).get("for") or []
+    rows = [*(row for row in inbox if not row.get("check")), *now, *(row for row in inbox if row.get("check"))]
+    return next((row for row in rows if not about or row["from"] == about), None) if about != "nothing" else None
+
+
 def trail(source: str, track: Mapping[str, Any], target: str, about: str) -> list[str]:
     """Where a failure has been. Raises when it would come back: then it belongs to the seam between two axes and to none of them alone."""
     items = [*((track.get("round") or {}).get("for") or []), *(track.get("inbox") or [])]
@@ -220,8 +227,8 @@ def trail(source: str, track: Mapping[str, Any], target: str, about: str) -> lis
         raise ValueError(f"{source} has nothing from {about}; it has: {', '.join(item['from'] for item in items) or 'nothing'}")
     if len(items) > 1 and not about:
         raise ValueError(f"say with --about which of these it is, or --about nothing: {', '.join(item['from'] for item in items)}")
-    mine = [] if about == "nothing" else [item for item in items if not about or item["from"] == about][:1]
-    way = [*(mine[0].get("trail") or [mine[0]["from"]] if mine else []), source]
+    mine = passed_on(track, about)
+    way = [*(mine.get("trail") or [mine["from"]] if mine else []), source]
     if target in way:
         raise ValueError(f"this failure has been at {target} already: {' -> '.join([*way, target])}. It belongs to neither alone. "
                          f"Write one scenario that goes through {source} and {target} together, as a leg of a relay, and hand that down")

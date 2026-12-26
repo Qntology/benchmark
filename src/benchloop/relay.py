@@ -65,7 +65,7 @@ def axes(benchmarks: Mapping[str, Mapping[str, Any]], children: Mapping[str, Map
             "name": bench.get("name") or name, "ability": bench.get("ability") or "세 프로젝트가 이어달려 한 문항을 푼다", "only_here": "세 프로젝트를 문항마다 알맞게 맞추는 일은 부모만 한다",
             "flow": flow, "paths": ["ways/"], "levers": bench.get("levers") or LEVERS, "learned": bench.get("learned") or [], "benchmarks": [name],
             "relies_on": list(dict.fromkeys(row["axis"] for row in running.values())),
-            "answered_by": {name: word for row in running.values() for name, word in ((children.get(row["axis"]) or {}).get("answered_by") or {}).items()},
+            **{said: {name: word for row in running.values() for name, word in ((children.get(row["axis"]) or {}).get(said) or {}).items()} for said in ("answered_by", "precision")},
             "scenario": bench.get("scenario") or {"family": "개발용 문항을 방법마다 풀고 마디마다 센다", "command": "scripts/weigh_ways.py", "harder": ["다른 프로젝트의 방법을 하나 더 이어 본다"]}}
     return out
 
@@ -188,10 +188,16 @@ def asked(key: str, trail: Iterable[str]) -> bool:
     return any(name.startswith(key.partition(".")[2] + ".") for name in trail)
 
 
+def runs_over(benchmarks: Mapping[str, Mapping[str, Any]], key: str, axis: str, stages: Iterable[str]) -> bool:
+    """Whether the app answers this relay at one of these stages of the axis."""
+    return any(leg["axis"] == axis and leg["stage"] in stages and leg.get("state") == APP for leg in legs(benchmarks, key.partition(".")[2]).values())
+
+
 def waits_for(tracks: Mapping[str, Mapping[str, Any]], key: str) -> list[str]:
-    """The children that still work on what this relay handed down. Until they are done it would only measure the same again."""
-    return [child for child, track in tracks.items()
-            if any(asked(key, item.get("trail") or [item["from"]]) for item in [*(track.get("inbox") or []), *((track.get("round") or {}).get("for") or [])])]
+    """The children that still work on what this relay handed down. Until they are done it would only measure the same again. One that has run out of
+    layers works on nothing: it keeps the request and calls when a repair comes after all, and the relay goes on with its other legs."""
+    return [child for child, track in tracks.items() if (track.get("parked") or {}).get("waits_for") != "new-approach"
+            and any(asked(key, item.get("trail") or [item["from"]]) for item in [*(track.get("inbox") or []), *((track.get("round") or {}).get("for") or [])])]
 
 
 def numbers(benchmarks: Mapping[str, Mapping[str, Any]], tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, int]:

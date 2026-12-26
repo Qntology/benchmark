@@ -43,6 +43,18 @@
   {
    "because": "IL-059 in logis-center.fields",
    "since": "2026-12-25T14:45:03.273292+00:00"
+  },
+  {
+   "because": "IL-062 in logis-center.search",
+   "since": "2026-12-25T18:45:47.844611+00:00"
+  },
+  {
+   "because": "IL-063 in logis-center.fields",
+   "since": "2026-12-25T19:05:06.952813+00:00"
+  },
+  {
+   "because": "IL-064 in louis-vision.documents",
+   "since": "2026-12-26T05:32:30.318251+00:00"
   }
  ],
  "inbox": [],

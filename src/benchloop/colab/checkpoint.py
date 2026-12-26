@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import shutil
+import time
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +46,16 @@ def _fsync_file(path: Path) -> bool:
         return False
 
 
+def _put_in_place(temporary: Path, destination: Path) -> None:
+    """``os.replace``. Windows refuses it for a moment while a virus scanner or the search index reads the file that is replaced."""
+    for pause in (0.05, 0.1, 0.2, 0.4, 0.8):
+        try:
+            return os.replace(temporary, destination)
+        except PermissionError:
+            time.sleep(pause)
+    os.replace(temporary, destination)
+
+
 def atomic_write_json(path: Path | str, data: dict[str, Any]) -> None:
     """Write JSON durably: temp file -> fsync -> os.replace -> dir fsync."""
     destination = Path(path)
@@ -55,7 +66,7 @@ def atomic_write_json(path: Path | str, data: dict[str, Any]) -> None:
         handle.write("\n")
         handle.flush()
         os.fsync(handle.fileno())
-    os.replace(temporary, destination)
+    _put_in_place(temporary, destination)
     _fsync_directory(destination.parent)
 
 

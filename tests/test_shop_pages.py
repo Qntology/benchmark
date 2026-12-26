@@ -1,4 +1,7 @@
+import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -129,6 +132,42 @@ class ShopPagesTests(unittest.TestCase):
         totals = [len(rows) for rows in shop_pages.follow(self.page, "", {}, scorer()).values()]
         self.assertEqual(totals, [len(rows) for rows in checks.values()], "a page that was not reached is counted all the same")
         self.assertFalse(any(any(rows.values()) for rows in shop_pages.follow(self.page, "", {}, scorer()).values()))
+
+    def test_a_plan_with_papers_in_it_gives_its_pages(self):
+        """The shared world reads screens and papers in one go. The counter of the screens took a PDF for a page and stopped."""
+        repo = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, repo)
+        for folder in ("crates/logis-bias/src", "world/output_html", "world/input_yamls"):
+            (repo / folder).mkdir(parents=True)
+        (repo / "crates/logis-bias/src/full_bias.json").write_text('{"en": {"goods": {"title": ""}}}', encoding="utf-8")
+        (repo / "world/output_html/p1.html").write_text(HTML, encoding="utf-8")
+        (repo / "world/input_yamls/p1.yaml").write_text(json.dumps({name: value for name, value in SPEC.items() if name != "page_id"}), encoding="utf-8")
+        plan = [{"id": "p1", "kind": "html", "path": str(repo / "world/output_html/p1.html")}, {"id": "c1", "kind": "document", "path": str(repo / "nowhere.pdf")}]
+        (repo / "plan.jsonl").write_text("\n".join(json.dumps(row) for row in plan), encoding="utf-8")
+        self.assertEqual([page.name for page in shop_pages.load(repo, repo / "plan.jsonl", scorer())], ["p1"])
+
+    def test_a_value_without_a_label_is_not_asked_for_one(self):
+        """A shop writes the name and the state in a box above the labels. Nobody can pair them with a label; the app puts them at their field by
+        their place, and was counted as wrong at two stages in every round."""
+        def page(html):
+            return shop_pages.page_from({**SPEC, "fields": {"id,link": "K1", "title": "Steel kettle", "status": "Sold out", "price": 48, "color": "blue"}}, html, [], scorer())
+
+        box = "<main><h1>Product</h1><section><img src='x'><p><a>K1</a></p><p>Steel kettle</p><p>Sold out</p></section>"
+        shop = page(box + "<ul><li><span>Price</span><span>48</span></li><li><span>Colour</span><span>blue</span></li></ul></main>")
+        self.assertEqual(shop.bare, {"title", "status"})
+        for labelled in ("<table><tr><th>Name</th><th>State</th></tr><tr><td>Steel kettle</td><td>Sold out</td></tr></table>",
+                         "<p><b>Name:</b> Steel kettle</p><section><p><b>State:</b> Sold out</p></section>",
+                         "<dl><dt>Name</dt><dd>Steel kettle</dd><dt>State</dt><dd>Sold out</dd></dl>",
+                         "<form><p><label>Name</label><input value='Steel kettle'></p><p><label>State</label><input value='Sold out'></p></form>"):
+            self.assertEqual(page(f"<main><h1>Product</h1>{labelled}</main>").bare, frozenset(), labelled)
+            self.assertEqual(page(f"{box}{labelled}</main>").bare, frozenset(), "said twice, once with a label")
+        log = """[FILTERED PUG] Line 3 : p | Steel kettle
+[EXCLUSIVE ASSIGN] 'category' (Text) <- Line 3 | "| Sold out"
+   ⚡ [CELL ANSWER] Successfully mapped without LLM: "status": "Sold out"
+"""
+        checks = shop_pages.follow(shop, log, {"status": "Sold out"}, scorer())
+        self.assertEqual(checks["쌍 만들기"], {"price": False, "color": False}, "only what the page labels is asked for a label")
+        self.assertEqual(checks["필드에 배정"], {"title": False, "status": True, "price": False, "color": False}, "its place put the state at its field")
 
 
 if __name__ == "__main__":

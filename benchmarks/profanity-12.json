@@ -4,7 +4,7 @@
  "probe": "pd-profanity-multilingual-12",
  "cases": {
   "development": "C:/Users/lp/bench/safety dev set",
-  "held_out": "judge12 and judge_real are used; a new sealed set is needed"
+  "held_out": "judge12, judge_real and relay_held (4,800 real comments, IL-061) are used; a new sealed set is needed"
  },
  "legs": [
   {
@@ -30,7 +30,7 @@
    "stage": "욕설 점수",
    "truth": "문턱 없이 잰 언어마다의 AUC",
    "state": "앱",
-   "now": "헤드 파일이 있을 때만이고 배포본에는 없다"
+   "now": "배포본은 저장할 벡터를 방향 하나와 내적한다. 큰 헤드는 공개할 수 없는 자료로 배워 배포본에 없다"
   },
   {
    "axis": "premium-discount.judge",
@@ -42,8 +42,7 @@
    "axis": "premium-discount.meaning",
    "stage": "저장하고 보내기",
    "truth": "막은 글이 나가지 않는가",
-   "state": "앱",
-   "now": "데스크톱의 저장 길은 헤드에 묻지 않는다"
+   "state": "앱"
   }
  ],
  "name": "거친 글 거르기",
@@ -55,5 +54,21 @@
    "리뷰 목록 화면에서 읽어 낸 글(profanity-12.1)",
    "욕설이 없는 언쟁과 인용"
   ]
+ },
+ "ways": {
+  "list": {
+   "legs": [
+    "profanity-12.6"
+   ],
+   "how": "낱말 목록만으로 정한다. IL-061 앞의 앱이 하던 대로다"
+  },
+  "vector": {
+   "legs": [
+    "profanity-12.3",
+    "profanity-12.4",
+    "profanity-12.6"
+   ],
+   "how": "저장할 벡터를 방향 하나와 내적한다. 목록의 낱말은 어느 언어에서나 욕설인 것만 혼자 막는다"
+  }
  }
 }

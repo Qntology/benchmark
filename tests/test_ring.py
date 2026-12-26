@@ -101,6 +101,17 @@ class RingTests(LoopWorld):
         loop_state.hand_over(self.tracks, world, PAGES, FIND, "x", NOW, "bench.3")
         loop_state.hand_over(self.tracks, world, PAGES, FIND, "y", NOW, "nothing")
         self.assertEqual([item["trail"] for item in self.tracks[FIND]["inbox"]], [["bench.3", PAGES], [PAGES]])
+        self.assertEqual([item["from"] for item in self.tracks[PAGES]["inbox"]], ["bench.1"], "what was passed on is no longer asked of this axis")
+
+    def test_what_is_passed_on_takes_its_own_trail_along(self):
+        """An older request from the same axis was being worked at. The new one left the inbox with the trail of the old one, and the relay that had asked for it
+        stood in nobody's trail any more."""
+        old, new = {"from": "bench.3", "trail": ["bench.3"]}, {"from": "bench.3", "what": "w", "since": NOW.isoformat(), "check": None, "trail": ["bench.1", "bench.3"]}
+        self.tracks[PAGES]["round"]["for"], self.tracks[PAGES]["inbox"] = [old], [new]
+        loop_state.hand_over(self.tracks, self.world(), PAGES, FIND, "x", NOW, "bench.3")
+        self.assertEqual(([item["trail"] for item in self.tracks[FIND]["inbox"]], self.tracks[PAGES]["inbox"], self.tracks[PAGES]["round"]["for"]), ([["bench.1", "bench.3", PAGES]], [], [old]))
+        loop_state.hand_over(self.tracks, self.world(), PAGES, FIND, "y", NOW, "bench.3")
+        self.assertEqual((self.tracks[FIND]["inbox"][1]["trail"], self.tracks[PAGES]["round"]["for"]), (["bench.3", PAGES], []))
 
     def test_what_was_handed_down_is_remembered_after_the_scenario_took_it_in(self):
         self.tracks[PAGES]["inbox"] = [{"from": "bench.3", "what": "w", "since": NOW.isoformat(), "check": "read", "trail": ["bench.3"]}]
@@ -114,8 +125,40 @@ class RingTests(LoopWorld):
         for number in range(1, ring.AROUND + 2):
             self.tracks[JUDGE]["history"] = [{"round": f"R{number:03d}", "decision": "fix", "loop_id": f"IL-{number}", "stage": "gain", "new_answers": True}]
             self.assertNotIn("parked", self.tracks[FIND], f"after {number - 1} looks")
+            self.tracks[FIND]["recheck"] = []  # it has looked since
             loop_state.spread(self.tracks, self.world(), JUDGE, later(days=number))
         self.assertIn("the ring turns in place", self.tracks[FIND]["parked"]["why"])
+
+    def test_calls_without_a_look_in_between_are_one_look(self):
+        """Three repairs below called a relay that had not been run since. The next one would have stopped it for turning in place."""
+        for number in range(1, 2 * ring.AROUND + 2):
+            self.tracks[JUDGE]["history"] = [{"round": f"R{number:03d}", "decision": "fix", "loop_id": f"IL-{number}", "stage": "gain", "new_answers": True}]
+            loop_state.spread(self.tracks, self.world(), JUDGE, later(days=number))
+        self.assertNotIn("parked", self.tracks[FIND])
+        self.assertEqual((self.tracks[FIND]["around"], len(self.tracks[FIND]["recheck"])), (["IL-1"], 2 * ring.AROUND + 1), "every cause is kept, one look is asked for")
+
+    def test_an_axis_that_turns_in_place_stays_stopped(self):
+        """The next repair below set it free again, and two repairs that undo each other could go on."""
+        for number in range(1, ring.AROUND + 3):
+            self.tracks[JUDGE]["history"] = [{"round": f"R{number:03d}", "decision": "fix", "loop_id": f"IL-{number}", "stage": "gain", "new_answers": True}]
+            loop_state.spread(self.tracks, self.world(), JUDGE, later(days=number))
+            self.assertEqual("parked" in self.tracks[FIND], number > ring.AROUND, number)
+            if number <= ring.AROUND:
+                self.tracks[FIND]["recheck"] = []  # it looked
+
+    def test_two_requests_from_one_place_are_two(self):
+        """One was passed on, and the other was in no loop any more."""
+        self.tracks[PAGES]["inbox"] = [{"from": "bench.3", "what": what, "since": NOW.isoformat(), "check": None, "trail": ["bench.3"]} for what in ("frames", "lists")]
+        world = self.world()
+        with self.assertRaisesRegex(loop_state.Blocked, "bench.3 asked for 2 things: frames; lists"):
+            loop_state.hand_over(self.tracks, world, PAGES, FIND, "the lists come from below", NOW, "bench.3")
+        self.assertEqual((len(self.tracks[PAGES]["inbox"]), self.tracks[FIND]["inbox"]), (2, []), "nothing moves before it is clear which")
+        self.tracks[PAGES]["inbox"][0]["check"] = "test_frames"
+        loop_state.hand_over(self.tracks, world, PAGES, FIND, "the lists come from below", NOW, "bench.3")
+        self.assertEqual([row["what"] for row in self.tracks[PAGES]["inbox"]], ["frames"], "the one with a check of its own stays")
+        self.tracks[PAGES]["round"]["for"] = [{"from": "bench.5", "trail": ["bench.5"]}]
+        loop_state.hand_over(self.tracks, world, PAGES, FIND, "this one too", NOW, "bench.5")
+        self.assertEqual((self.tracks[PAGES]["round"]["for"], self.tracks[FIND]["inbox"][-1]["trail"]), ([], ["bench.5", PAGES]), "also what the scenario had taken in")
 
     def decided(self, loop_id, when):
         row = {"schema": "improvement_loop_v1", "loop_id": loop_id, "decision": "fix", "created_at": when.isoformat(), "probe": "nn:x", "project": "logis-center"}

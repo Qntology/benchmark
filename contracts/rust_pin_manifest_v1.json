@@ -1,37 +1,37 @@
 {
   "schema": "benchmark_rust_pin_manifest_v1",
-  "reviewed_at": "2026-12-25",
+  "reviewed_at": "2026-12-26",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "342cb8e4aaeeb29da5e3696d5f55e563edc9a0e6",
-    "logis-center": "aa0b96d93b8e51311dcd6242711e4a77626fc3f7",
-    "louis-vision": "dbb3ee4c2d9caaa645312629558218802a1c05af"
+    "premium-discount": "8cd874567fc4a96808c2c8030e3cd1d759ca699f",
+    "logis-center": "cfe6a46d6a9ab7bcf07d2e889be206009a2d0e96",
+    "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6"
   },
   "effective_crate_pins": {
     "logis-center": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
-      "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
+      "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6",
       "drift_commits": {
-        "premium-discount": 6,
-        "louis-vision": 4
+        "premium-discount": 8,
+        "louis-vision": 0
       }
     },
     "louis-vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 6
+        "premium-discount": 8
       }
     },
     "louis-vision/apps/vision": {
       "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
       "drift_commits": {
-        "premium-discount": 6
+        "premium-discount": 8
       }
     },
     "premium-discount/apps": {
       "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f",
       "drift_commits": {
-        "louis-vision": 4
+        "louis-vision": 17
       }
     }
   },
@@ -66,10 +66,10 @@
     ]
   },
   "pin_resolution_notes": {
-    "logis-center": "Direct git revs are premium-discount d8b84a52 and louis-vision 38929b19, which itself pins d8b84a52. No local patch is needed; the overlay block in Cargo.toml is commented out.",
+    "logis-center": "Direct git revs are premium-discount d8b84a52 and louis-vision 84b65a0e, which itself pins d8b84a52. No local patch is needed; the overlay block in Cargo.toml is commented out.",
     "louis-vision": "Root, apps/louis and apps/vision pin premium-discount d8b84a52.",
     "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 38929b19."
   },
   "local_overlays": [],
-  "post_commit_note": "The heads are ahead of the crate pins: premium-discount by its apps and HARNESS.md, louis-vision by HARNESS.md. No crate changed after the pins. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "Some heads are ahead of the pins with changed crates: the apps of premium-discount still name louis-vision 38929b19, from before lv-doc and lv-domain changed; logis-center and louis-vision name premium-discount d8b84a52, from before premium-discount-filter and premium-discount-distill changed. loop.py ring says which axes have to look again. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }
