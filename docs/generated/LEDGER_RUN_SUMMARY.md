@@ -1,6 +1,6 @@
 # LEDGER RUN SUMMARY (generated)
 
-Generated at: `2026-12-26T10:57:06.758477+00:00`.
+Generated at: `2026-12-26T12:42:54.530112+00:00`.
 source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115
 
 이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.
@@ -15,7 +15,7 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | `dataset_reviews.jsonl` | 1 | datasetreview-20261221T221400 | - |
 | `difficulty_calibration.jsonl` | 1 | difficulty-20261221T214611 | - |
 | `holdout_used.jsonl` | 3 | - | - |
-| `improvement_loops.jsonl` | 64 | - | - |
+| `improvement_loops.jsonl` | 66 | - | - |
 | `leaderboard_loops.jsonl` | 4 | - | - |
 | `leaderboard_rechecks.jsonl` | 2 | lbrecheck-20261222-minecraft-correction | - |
 | `local_benchmark_runs.jsonl` | 1 | mw2local-20261221T223320 | - |
@@ -23,7 +23,7 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | `local_qualifications.jsonl` | 8 | localqual-20261222T180039 | - |
 | `loop_cards.jsonl` | 1 | - | - |
 | `minecraft_local_runs.jsonl` | 2 | mclike-local-20261222T005216 | - |
-| `nn_test_runs.jsonl` | 84 | - | FAIL |
+| `nn_test_runs.jsonl` | 86 | - | FAIL |
 | `online_mind2web_local_runs.jsonl` | 3 | omwlocal-20261222T120812 | - |
 | `osworld_v21_local_runs.jsonl` | 2 | osw21local-20261223T072436 | - |
 | `procedure_runs.jsonl` | 14 | benchproc-20261222T194413 | - |

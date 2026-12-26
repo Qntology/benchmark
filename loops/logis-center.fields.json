@@ -1,13 +1,13 @@
 {
  "axis": "logis-center.fields",
- "step": "compare",
- "turn": "2026-12-25T19:05:06.952813+00:00",
+ "step": "scenario",
+ "turn": "2026-12-26T12:42:53.969116+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "파일 읽기": [
-    2008,
-    2008
+    2060,
+    2060
    ],
    "틀 벗기기": [
     1035,
@@ -15,23 +15,23 @@
    ],
    "쌍 만들기": [
     512,
-    520
+    513
    ],
    "필드에 배정": [
-    2692,
-    2807
+    3614,
+    3744
    ],
    "모델로 채우기": [
-    882,
-    903
+    19060,
+    19128
    ],
    "저장과 색인": [
     2589,
     2607
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R006_fields_before.log",
-  "at": "2026-12-25T20:08:06.658681+00:00"
+  "log": "C:/Users/lp/bench/nn/R006_fields_after.log",
+  "at": "2026-12-26T12:42:53.969116+00:00"
  },
  "history": [
   {
@@ -78,6 +78,20 @@
    "new_answers": false,
    "changed": [
     "저장과 색인",
+    "파일 읽기",
+    "필드에 배정"
+   ]
+  },
+  {
+   "round": "R006",
+   "decision": "fix",
+   "loop_id": "IL-065",
+   "layer": "rule",
+   "stage": "필드에 배정",
+   "broken": "쌍 만들기",
+   "new_answers": false,
+   "changed": [
+    "모델로 채우기",
     "파일 읽기",
     "필드에 배정"
    ]
@@ -137,19 +151,14 @@
   }
  ],
  "round": {
-  "id": "R006",
-  "card": "rounds/logis-center.fields-R006.json",
+  "id": "R007",
+  "card": "rounds/logis-center.fields-R007.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
+  "sharpened": 0
  },
  "around": [
   "IL-060",
   "IL-064"
- ],
- "broken": [
-  "쌍 만들기",
-  "8 of 520 checks fail"
  ]
 }

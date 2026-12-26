@@ -4,7 +4,7 @@
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
     "premium-discount": "177fdc4c5e1b2770cd5760fb2d2b75647cc78ff5",
-    "logis-center": "cfe6a46d6a9ab7bcf07d2e889be206009a2d0e96",
+    "logis-center": "4643f6d86fe25a0fcd0190fa50bd495c60512836",
     "louis-vision": "59a0069cb34e02b60eceae8795f7ce22f8462b20"
   },
   "effective_crate_pins": {
@@ -71,5 +71,5 @@
     "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 84b65a0e."
   },
   "local_overlays": [],
-  "post_commit_note": "premium-discount 177fdc4c (its apps name louis-vision 84b65a0e) and louis-vision 59a0069c (one example more) are commits of this machine and not pushed. logis-center and louis-vision name premium-discount d8b84a52, from before premium-discount-filter and premium-discount-distill changed: louis-vision has to be pushed with the new pin before logis-center can name both. loop.py ring says which axes have to look again. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "premium-discount 177fdc4c (its apps name louis-vision 84b65a0e) louis-vision 59a0069c (one example more) and logis-center 4643f6d8 (trade papers, fields R006) are commits of this machine and not pushed. logis-center and louis-vision name premium-discount d8b84a52, from before premium-discount-filter and premium-discount-distill changed: louis-vision has to be pushed with the new pin before logis-center can name both. loop.py ring says which axes have to look again. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }

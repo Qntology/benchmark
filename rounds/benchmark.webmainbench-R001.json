@@ -6,7 +6,7 @@
  "nn": {
   "scenario": "개발용 1,664쪽을 방법마다 풀고, 쪽마다 가장 나은 방법과 견주어 고르기의 몫과 방법의 몫을 가른다",
   "command": "crates/logis-pug/examples/main_html.rs로 답하고 공식 채점기로 쪽마다 점수를 낸 뒤 scripts/weigh_ways.py main=… whole=… --chosen main",
-  "log": "C:/Users/lp/bench/nn/webmainbench-R001.log",
+  "log": "C:/Users/lp/bench/nn/webmainbench-R001b.log",
   "models": [],
   "stages": {
    "조합 고르기": {

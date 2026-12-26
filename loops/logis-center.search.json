@@ -1,7 +1,7 @@
 {
  "axis": "logis-center.search",
- "step": "compare",
- "turn": "2026-12-25T18:44:05.839796+00:00",
+ "step": "scenario",
+ "turn": "2026-12-26T12:42:54.283029+00:00",
  "seen": {
   "level": 1,
   "stages": {
@@ -10,15 +10,15 @@
     108
    ],
    "질의 나누기": [
-    92,
-    96
+    173,
+    174
    ],
    "후보 모으기": [
     436,
     436
    ],
    "순위 합치기": [
-    129,
+    130,
     136
    ],
    "건너가기": [
@@ -26,8 +26,8 @@
     436
    ]
   },
-  "log": "C:/Users/lp/bench/nn/search_R004_nn.log",
-  "at": "2026-12-25T21:52:23.538783+00:00"
+  "log": "C:/Users/lp/bench/nn/search_R004_after.log",
+  "at": "2026-12-26T12:42:54.283029+00:00"
  },
  "history": [
   {
@@ -66,9 +66,26 @@
     "질의 나누기",
     "후보 모으기"
    ]
+  },
+  {
+   "round": "R004",
+   "decision": "fix",
+   "loop_id": "IL-066",
+   "layer": "rule",
+   "stage": "질의 나누기",
+   "new_answers": false,
+   "changed": [
+    "순위 합치기",
+    "질의 나누기"
+   ]
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-065 in logis-center.fields",
+   "since": "2026-12-26T12:42:53.969116+00:00"
+  }
+ ],
  "inbox": [],
  "uncommitted": [
   {
@@ -80,19 +97,15 @@
   }
  ],
  "round": {
-  "id": "R004",
-  "card": "rounds/logis-center.search-R004.json",
+  "id": "R005",
+  "card": "rounds/logis-center.search-R005.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
+  "sharpened": 0
  },
  "around": [
   "IL-059",
-  "IL-063"
- ],
- "broken": [
-  "질의 나누기",
-  "4 of 96 checks fail"
+  "IL-063",
+  "IL-065"
  ]
 }
