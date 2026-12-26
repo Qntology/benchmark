@@ -87,5 +87,13 @@ class EvidenceTests(unittest.TestCase):
             measure({**found["fields"], "fails": []}, text)
 
 
+class FiredTests(unittest.TestCase):
+    def test_how_often_the_changed_code_acted_is_counted_in_the_run(self):
+        with tempfile.TemporaryDirectory() as room:
+            run = Path(room) / "run.log"
+            run.write_text("OFFLINE RUN x\n@@EVAL BEGIN a (1/3)\n[NEW] x\n[NEW] y\n@@EVAL BEGIN b (2/3)\nold\n@@EVAL BEGIN c (3/3)\n[NEW] z\n", encoding="utf-8")
+            self.assertEqual(evidence.fired(run, ["[NEW]", "[NEVER]"]), ["FIRED [NEW]: 3 times in 2 of 3 tasks", "FIRED [NEVER]: 0 times in 0 of 3 tasks"])
+
+
 if __name__ == "__main__":
     unittest.main()

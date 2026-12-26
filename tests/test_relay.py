@@ -185,6 +185,18 @@ class RelayTests(LoopWorld):
             with self.assertRaisesRegex(ValueError, about):
                 relay.hand_down(self.tracks, self.world(), "joined.2", what, NOW)
 
+    def test_a_case_is_known_by_other_spellings_and_on_every_way_down(self):
+        """An address without https://, a number in capitals and the name of a task went down, and between two axes nobody looked at all."""
+        folder = self.base / "suites" / "shop"
+        folder.mkdir(parents=True)
+        (folder / "task_catalog.json").write_text(json.dumps({"tasks": [{"id": "buy_monitor"}, {"id": "008"}]}), encoding="utf-8")
+        for what in ("the page of shop.example.com is wrong", "4A8F9C12E03B45D1 fails", "Buy_Monitor finds no button", "https://a.b/c"):
+            with self.assertRaisesRegex(ValueError, "names a case"):
+                relay.hand_down(self.tracks, self.world(), "joined.1", what, NOW)
+            self.stops("names a case", loop_state.hand_over, self.tracks, self.world(), "logis-center.pages", "louis-vision.find", what)
+        for what in ("small signs, 1,552 of 17,424 (9%)", "see lib.rs and logic.md, webmainbench.3", "the first 008 of a number", "values like e.g. 12.5 CBM"):
+            relay.hand_down(self.tracks, self.world(), "joined.1", what, NOW)
+
     def test_the_parent_takes_its_turn_like_the_others(self):
         for number, key in enumerate(("premium-discount.judge", "louis-vision.find", "logis-center.pages", JOINED)):
             self.tracks[key]["turn"] = later(days=number).isoformat()

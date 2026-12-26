@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from benchloop import docs_ssot  # noqa: E402
 from benchloop.docs_ssot import _auto_index_paths, lint_docs, sync_indexes  # noqa: E402
 
 
@@ -119,6 +120,11 @@ class DocsSSOT(unittest.TestCase):
         report = lint_docs(self.root, strict=True)
         self.assertTrue(report["ok"], report["frontmatter_errors"])
         self.assertEqual(report["pin_errors"], [])
+
+    def test_a_list_below_its_key_is_read(self):
+        """It was read as an empty text, so a contract that is not there was never missed."""
+        meta = docs_ssot._frontmatter("---\ndoc_id: a\ncontracts_bound:\n  - contracts/one.json\n  - \"contracts/two.json\"\nauthors: [x, y]\nempty:\ntitle: T\n---\n")
+        self.assertEqual(meta, {"doc_id": "a", "contracts_bound": ["contracts/one.json", "contracts/two.json"], "authors": ["x", "y"], "empty": "", "title": "T"})
 
     def test_duplicate_auto_index_entries_are_reported(self):
         sync_indexes(self.root)

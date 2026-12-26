@@ -87,6 +87,8 @@ def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list
                 out += place(repo, stage.get("code"), f"{key} {stage.get('stage')}")
                 if is_side_code(str(stage.get("code") or "x").partition("::")[0]):
                     out.append(f"{key} {stage.get('stage')}: this is test or benchmark code, not a stage of the product")
+                if "no_app" in stage and not str(stage["no_app"] or "").strip():
+                    out.append(f"{key} {stage.get('stage')}: say in no_app where you looked and what calls it instead")
                 if not stage.get("does"):
                     out.append(f"{key} {stage.get('stage')}: say what it does")
                 out += [f"{key} {stage.get('stage')}: the old code {old} is not there any more; take it out of old_code, or say where it went"

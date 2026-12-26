@@ -155,6 +155,15 @@ class Products:
                       and self._may_call(file, door) and self._knows(file, door, name)]
         return found
 
+    def _another(self, text: str, start: int, name: str, doors: list[tuple[str, str]]) -> bool:
+        """Whether the name is written with the module of somebody else: ``value_grounding::verify`` is not the ``verify`` of ``grounding``.
+        Only a module that is a file of its own and has such a function is certainly another one; a type or a folder may pass the name on."""
+        before = re.search(r"(\w+)(?:::)?$", text[max(0, start - 80):start]) if text.startswith("::", start) else re.search(r"(\w+)::$", text[max(0, start - 80):start])
+        if not before or re.search(rf"\bas {re.escape(before.group(1))}\b", text):
+            return False
+        word = before.group(1)
+        return word not in {Path(path).stem for _, path in doors} and any(Path(path).stem == word and re.search(rf"\bfn {re.escape(name)}\b", other) for (_, path), other in self.text.items())
+
     def callers(self, name: str, home: tuple[str, str]) -> set[Place]:
         """Who uses the name that ``home`` defines."""
         if (name, home) in self._callers:
@@ -168,7 +177,7 @@ class Products:
             for found in used.finditer(text):
                 start, end = text.rfind("\n", 0, found.start()) + 1, text.find("\n", found.end())
                 line = text[start:end if end >= 0 else None]
-                if not ONLY_MENTIONS.match(line) and not itself.search(line):
+                if not ONLY_MENTIONS.match(line) and not itself.search(line) and not self._another(text, found.start(), name, doors):
                     out.add((*file, self.around(file, found.start())))
         self._callers[name, home] = out
         return out

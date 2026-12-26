@@ -16,6 +16,7 @@ What keeps a circle from running for ever, or from praising itself:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -235,19 +236,41 @@ def trail(source: str, track: Mapping[str, Any], target: str, about: str) -> lis
     return way
 
 
-def last_judge(base: Path) -> Path | None:
-    """The judge of the last closed turn, if this machine has kept it."""
+def last_judge(base: Path) -> tuple[dict[str, Any], Path | None]:
+    """The last closed turn that had a judge, and its program, if this machine has it. The programs are not in git: on another machine it is built from
+    the version that rested, and counts if it says word for word what the kept one said (``judge_says``)."""
     for row in reversed(turns(base)):
         if row.get("judge"):
             file = base / KEPT / f"{row['judge'][:12]}{Path(row['judge_name']).suffix}"
-            return file if file.is_file() and sha256(file) == row["judge"] else None
-    return None
+            same = file.is_file() and (sha256(file) == row["judge"] or bool(row.get("judge_says")) and says(file) == row["judge_says"])
+            return row, file if same else None
+    return {}, None
+
+
+def says(judge: Path) -> str:
+    """A fingerprint of what a judge answers to a few comparisons whose outcome is known: the same on every machine, unlike the program."""
+    from .judge import JudgeMissing, ask
+    cases = [f"c{number:02d}" for number in range(40)]
+    before = {case: 0.5 + (number * 7 % 10) / 100 for number, case in enumerate(cases)}
+    moved = ({case: value + step + (number * 3 % 5 - 2) / 200 for number, (case, value) in enumerate(before.items())} for step in (0.05, 0.0, -0.05))
+    groups = {case: f"g{number // 8}" for number, case in enumerate(cases)}
+    try:
+        answers = ask([{"ask": "gain", "before": before, "after": after, "slice": {}, "group": group} for after in moved for group in ({}, groups)], judge)
+    except (JudgeMissing, OSError, ValueError):
+        return ""  # not a program that can be asked
+    return hashlib.sha256(json.dumps([answer.get("verdict") for answer in answers]).encode()).hexdigest()
 
 
 def both_judges(base: Path, today: Path) -> list[Path]:
     """Who has to agree: today's judge, and yesterday's when the measure itself was changed since."""
-    old = last_judge(base)
-    return [today] + ([old] if old and sha256(old) != sha256(today) else [])
+    row, old = last_judge(base)
+    if not row or row["judge"] == sha256(today):
+        return [today]
+    if old is None:
+        made = (row.get("versions") or {}).get("premium-discount") or "the version that rested"
+        raise ValueError(f"the judge changed since turn {row['turn']} of the ring, and the judge of that turn is not on this machine. Build it from premium-discount {made[:12]} "
+                         f"and put it at {KEPT}/{row['judge'][:12]}{Path(row['judge_name']).suffix}")
+    return [today, old]
 
 
 def close(world: World, tracks: Mapping[str, dict[str, Any]], learned: str, judge: Path | None, now: datetime | None = None) -> dict[str, Any]:
@@ -274,7 +297,7 @@ def close(world: World, tracks: Mapping[str, dict[str, Any]], learned: str, judg
         keep.parent.mkdir(parents=True, exist_ok=True)
         if not keep.is_file():
             shutil.copy2(judge, keep)
-        row |= {"judge": mark, "judge_name": judge.name}
+        row |= {"judge": mark, "judge_name": judge.name, "judge_says": says(judge)}
     file = world.base / "harness" / "ring.jsonl"
     file.parent.mkdir(parents=True, exist_ok=True)
     with file.open("a", encoding="utf-8", newline="\n") as handle:

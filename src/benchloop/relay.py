@@ -12,6 +12,7 @@ A benchmark is an axis like any other, one level above the projects, and walks t
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 from collections.abc import Iterable, Mapping
@@ -33,7 +34,25 @@ LEVERS = {"rule": "문항에서 바로 보이는 상황으로 방법을 고른�
 PINNED = re.compile(r'Qntology/([\w-]+?)(?:\.git)?"\s*,\s*rev\s*=\s*"([0-9a-f]{40})"')
 VERSION = re.compile(r"(?m)^VERSION ([\w-]+) ([0-9a-f]{40})(?: with (\d+) changed files)?$")
 ROW = re.compile(r"(?m)^\| `([\w-]+\.\d+)` \| ([^|]+?) · ([^|]+?) \| ([^|]*?) \|(?: ([^|]*?) \|)?\s*$")
-CASE = re.compile(r"https?://|\b[0-9a-f]{12,}\b")  # an address or a number of a case: a kind of failure has neither
+# An address or a number of a case: a kind of failure has neither. An address is one without its https:// too, and a number in capitals
+CASE = re.compile(r"https?://\S*|\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|gov|edu|info|biz|shop|co\.[a-z]{2}|or\.[a-z]{2})\b|\b[0-9a-f]{12,}\b", re.IGNORECASE)
+
+
+def known_cases(base: Path) -> set[str]:
+    """What the benchmarks of this repository call their cases, as far as it can be told from a word: ``buy_monitor``, not ``008``."""
+    out = set()
+    for file in base.glob("suites/*/task_catalog.json"):
+        tasks = json.loads(file.read_text(encoding="utf-8")).get("tasks") or []
+        out |= {str(task.get("id") or "") for task in tasks if isinstance(task, Mapping)}
+    return {name.lower() for name in out if len(name) > 4 and re.search(r"[_-]", name)}
+
+
+def names_a_case(text: str, base: Path) -> str:
+    """What in these words names a case of a benchmark, or nothing. A failure goes down as a kind, or the world is built around one page."""
+    if found := CASE.search(text):
+        return found.group(0)
+    cases = known_cases(base)
+    return next((word for word in re.findall(r"[\w-]+", text.lower()) if word in cases), "")
 
 
 def is_parent(key: str) -> bool:
@@ -172,8 +191,8 @@ def hand_down(tracks: Mapping[str, dict[str, Any]], world: World, leg: str, what
     row = every_leg(world.benchmarks)[leg]
     if not what.strip():
         raise ValueError("say what kind of failure it is, so that a scenario can bring it back")
-    if CASE.search(what):
-        raise ValueError("this names a case of the benchmark. Say what kind of failure it is; cases stay with the parent")
+    if case := names_a_case(what, world.base):
+        raise ValueError(f"this names a case of the benchmark ({case}). Say what kind of failure it is; cases stay with the parent")
     if row["axis"] not in tracks:
         raise ValueError(f"loops/{row['axis']}.json is missing; loop.py start {row['axis']}")
     track = tracks[row["axis"]]

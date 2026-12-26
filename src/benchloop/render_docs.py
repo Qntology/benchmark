@@ -50,6 +50,8 @@ def render_status_and_wip(root: Path | str | None = None) -> str:
     lines = [
         "# STATUS AND WIP (generated)",
         "",
+        "> 2026-12-21~23의 원장만 보여 주는 기록이다. **지금의 상태는 `python scripts/loop.py next`와 `loops/*.json`이 답한다**([HARNESS.md](../../HARNESS.md) 11장).",
+        "",
         f"Generated at: `{_now()}`.",
         f"source_ledger_tip_sha256: {latest_ledger_tip_sha256(root)}",
         "",

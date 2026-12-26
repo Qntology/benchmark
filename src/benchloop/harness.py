@@ -108,6 +108,7 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "stages": sum(len(axis["flow"]) for axis in world.children.values()),
         "reached": sum(bool(way) for key in world.children for way in world.ways(key).values()),
         "measured": len(results),
+        "unseen": len(unseen(world, tracks)),
         "checks": sum(total for _, total in results),
         "failing": sum(total - passed for passed, total in results),
         "level": sum(one["level"] for one in seen),
@@ -118,6 +119,17 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         **relay.numbers(world.benchmarks, tracks),
         **ring.numbers(world),
     }
+
+
+def unseen(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """Stages that an app reaches and no scenario measures. What waits for the user is not counted: nobody here can light it."""
+    out = []
+    for key in world.children:
+        track = tracks.get(key) or {}
+        if (track.get("parked") or {}).get("waits_for") != "user":
+            seen = (track.get("seen") or {}).get("stages") or {}
+            out += [f"{key} {stage}" for stage, way in world.ways(key).items() if way and stage not in seen]
+    return out
 
 
 def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
@@ -152,6 +164,10 @@ def review(world: World, tracks: Mapping[str, Mapping[str, Any]], learned: str, 
     rose = [name for name in BETTER if before and now_[name] > before["numbers"].get(name, 0)]
     if before and not rose:
         raise Blocked("nothing about the harness got better in this cycle. Take the first of these:\n" + "\n".join(blind_spots(world, tracks)))
+    # One more check of what is seen already is better in numbers and leaves the dark as it is. It may stay for one cycle, not for two.
+    dark = [one["numbers"].get("unseen") for one in reviews(world.base)[-2:]]
+    if len(dark) == 2 and None not in dark and now_["unseen"] and now_["unseen"] >= dark[1] >= dark[0]:
+        raise Blocked(f"for two cycles no stage became visible, and an app uses {now_['unseen']} that nobody measures. Take the first of these:\n" + "\n".join(unseen(world, tracks)))
     row = {"cycle": len(reviews(world.base)) + 1, "at": (now or datetime.now(timezone.utc)).isoformat(), "numbers": now_, "rose": rose, "learned": learned}
     file = world.base / "harness" / "reviews.jsonl"
     file.parent.mkdir(parents=True, exist_ok=True)

@@ -152,7 +152,7 @@ class LoopState(LoopWorld):
     def test_a_fix_has_to_fix_something(self):
         self.look(read=(5, 5), split=(1, 2))
         self.write_card(PAGES, claim="fix", dev={"unaffected": "not in the program"},
-                        change={"stage": "split", "layer": "rule", "files": [FILE], "base_commit": "HEAD", "tests": ["keeps"]})
+                        change={"stage": "split", "layer": "rule", "files": [FILE], "base_commit": "HEAD", "tests": ["keeps"], "fires": ["keeps"]})
         self.assertEqual(self.advance(PAGES), "change")
         self.stops("is the same as in HEAD", self.advance, PAGES)
         (self.repos["logis-center"] / FILE).write_text("pub fn read() {}\n\npub fn split() {\n    keeps();\n}\n\nfn keeps() {}\n", encoding="utf-8")
@@ -182,7 +182,7 @@ class LoopState(LoopWorld):
         blind["stages"]["body"] = {"not_measured": "no app asks for it"}
         self.tracks[PAGES]["step"] = "scenario"
         self.write_card(PAGES, claim="fix", dev={"unaffected": "not in the program"}, nn=blind,
-                        change={"stage": "body", "layer": "rule", "files": [app], "base_commit": "HEAD", "tests": ["keeps"], "why_not_first_broken": "nobody can use it"})
+                        change={"stage": "body", "layer": "rule", "files": [app], "base_commit": "HEAD", "tests": ["keeps"], "silent": "only the way was made", "why_not_first_broken": "nobody can use it"})
         while self.tracks[PAGES]["step"] != "compare":
             self.advance(PAGES)
         self.write_card(PAGES, nn_after=self.log("after.log", read=(4, 5), body=(9, 10)))

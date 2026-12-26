@@ -73,7 +73,7 @@ class World:
             return relay.ways_in(self, key)
         project = key.partition(".")[0]
         products = Products(self.profiles, {project: commit}) if commit else self.products
-        return {stage["stage"]: products.way_in(project, stage["code"]) for stage in self.axes[key]["flow"]}
+        return {stage["stage"]: [] if stage.get("no_app") else products.way_in(project, stage["code"]) for stage in self.axes[key]["flow"]}
 
     def repo(self, key: str) -> Path:
         return self.base if relay.is_parent(key) else Path(self.profiles[key.partition(".")[0]]["repo"])
@@ -411,6 +411,8 @@ def hand_over(tracks: Mapping[str, dict[str, Any]], world: World, source: str, t
         raise Blocked(f"{source} is not connected with {target}; below it: {', '.join(below) or 'nothing'}, above it: {', '.join(above) or 'nothing'}")
     if not what.strip():
         raise Blocked("say what fails or what should be used, so that a check can be made of it")
+    if case := relay.names_a_case(what, world.base):
+        raise Blocked(f"this names a case of a benchmark ({case}). Say what kind of failure it is; what came down as a kind does not become a case on its way")
     try:
         way = ring.trail(source, tracks[source], target, about)
     except ValueError as error:

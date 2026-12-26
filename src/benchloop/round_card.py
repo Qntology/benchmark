@@ -219,6 +219,26 @@ def _check_tests(card: Mapping[str, Any], repo: Path, base: Path, changed: set[s
     return out
 
 
+FIRED = re.compile(r"(?m)^FIRED (.+): (\d+) times in \d+ of \d+ tasks$")
+
+
+def _check_fired(change: Mapping[str, Any], repo: Path, log: str) -> list[str]:
+    """A score can rise while the repaired branch never ran: then it was chance, and the next change is built on it (RSIBench, arXiv 2612.41450, E.2.1:
+    33 to 35 of 45 with a branch that no passing run entered, 25 to 22 on the tasks kept aside)."""
+    if str(change.get("silent") or "").strip():
+        return []
+    words = change.get("fires") or []
+    if not words:
+        return ["change.fires: name what only the changed code writes into the log of the app, or say in change.silent why it leaves no trace and what shows that it ran"]
+    sources = [(repo / file).read_text(encoding="utf-8", errors="replace") for file in change.get("files") or [] if (repo / file).is_file()]
+    times: Counter[str] = Counter()
+    for word, count in FIRED.findall(log):
+        times[word] += int(count)
+    out = [f"change.fires: {word} is not in a changed file" for word in words if not any(word in source for source in sources)]
+    return out + [f"change.fires: {word} was never written in nn_after, so this part of the change did nothing there. Take it out, or put into the scenario what it is for"
+                  for word in words if not times[word]]
+
+
 def _log_of(part: Any, base: Path) -> str:
     log = base / str((part if isinstance(part, Mapping) else {}).get("log") or "?")
     return log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
@@ -389,6 +409,7 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
     if not missing:
         problems += _check_worlds(card, base) + _newly_broken(card, base)
     problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _other_precision(card, base, axis.get("answered_by") or {}) + _too_much_left(card, base) + _tested_also(card, base, axis.get("tested_also") or {})
+    problems += _check_fired(change, repo, _log_of(card.get("nn_after"), base))
     if claim == "fix":
         problems += _check_tests(card, repo, base, changed or set())
     if claim == "gain" or axis.get("benchmarks"):

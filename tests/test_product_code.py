@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from loop_world import LoopWorld  # noqa: E402
 
+from benchloop import project_profile  # noqa: E402
 from benchloop.product_code import Products  # noqa: E402
 
 
@@ -44,6 +45,25 @@ class ProductCode(LoopWorld):
             self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"), [], text)
         self.write("logis-center", app, "pub fn run() {\n    lc_read::lonely::body();\n}\n")
         self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
+
+    def test_a_function_of_the_same_name_in_another_module_is_no_way_in(self):
+        """logis-center called its own value_grounding::verify, and the verify of louis-vision's grounding was said to be reached."""
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\npub mod very_lonely;\n\npub fn read() {}\n\npub fn split() {}\n")
+        self.write("logis-center", "crates/lc-read/src/very_lonely.rs", "pub fn body() {}\n")
+        use = "use lc_read::lonely;\npub fn run() {{\n    lc_read::{}::body();\n}}\n"
+        self.write("logis-center", "apps/desktop/src/lib.rs", use.format("very_lonely"))
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"), [])
+        self.assertTrue(self.way("logis-center", "crates/lc-read/src/very_lonely.rs::fn body"))
+        self.write("logis-center", "apps/desktop/src/lib.rs", use.format("lonely"))
+        self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
+
+    def test_what_names_cannot_tell_is_said_in_the_profile(self):
+        """``flush`` is a method of many things. Who has read the code says so, and says where."""
+        self.assertTrue(self.world().ways("logis-center.pages")["read"])
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(no_app=""))
+        self.assertTrue([text for text in project_profile.problems(self.world().profiles, {"wmb": {}}) if "say in no_app where you looked" in text])
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(no_app="run calls the read of the window, seen in lib.rs"))
+        self.assertEqual(self.world().ways("logis-center.pages")["read"], [])
 
     def test_another_way_of_the_app_may_still_go_through_old_code(self):
         """Documents on the screens were read by louis-vision, trade papers by the old reader. The stage was reached, so nobody looked."""

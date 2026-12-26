@@ -2,6 +2,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -196,6 +197,15 @@ class RingTests(LoopWorld):
         judge.write_bytes(b"today, more generous")
         today, before = ring.both_judges(self.base, judge)
         self.assertEqual((today, before.read_bytes()), (judge, b"yesterday"))
+        before.unlink()  # another machine, or a folder that was cleaned: the programs are not in git
+        with self.assertRaisesRegex(ValueError, "judge of that turn is not on this machine. Build it from premium-discount"):
+            ring.both_judges(self.base, judge)
+        rebuilt = mock.patch.object(ring, "says", lambda file: "the same answers")
+        with rebuilt:  # built again it is another file, and says the same
+            file = self.base / "harness" / "ring.jsonl"
+            file.write_text(json.dumps({**json.loads(file.read_text(encoding="utf-8")), "judge_says": "the same answers"}) + "\n", encoding="utf-8")
+            before.write_bytes(b"yesterday, built again")
+            self.assertEqual(ring.both_judges(self.base, judge), [judge, before])
         adopted = improvement_loop.agree({"decision": "adopt"}, {"verdict": "gain"}, "a")
         refused = improvement_loop.agree(adopted, {"verdict": "no_gain"}, "b", "judge_before")
         self.assertEqual((refused["decision"], refused["judge"]["verdict"], refused["judge_before"]["verdict"]), ("inconclusive", "gain", "no_gain"))

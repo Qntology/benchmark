@@ -88,6 +88,12 @@ def precisions(run: Path, words: Mapping[str, Mapping[str, str]]) -> list[str]:
     return [f"PRECISION {model}: " + ", ".join(f"{name} {times}" for name, times in ways.items()) for model, ways in counted.items() if any(ways.values())]
 
 
+def fired(run: Path, words: Iterable[str]) -> list[str]:
+    """How often the app wrote what only the changed code writes, and in how many of its tasks. A run that got better without that got better by itself."""
+    tasks = re.split(r"(?m)^@@EVAL BEGIN ", run.read_text(encoding="utf-8", errors="replace"))
+    return [f"FIRED {word}: {sum(task.count(word) for task in tasks)} times in {sum(word in task for task in tasks)} of {max(1, len(tasks) - 1)} tasks" for word in words]
+
+
 def precise(log: str) -> list[tuple[str, dict[str, dict[str, int]]]]:
     """For every run of this evidence its name and how often each precision of a model answered in it. Summed over all runs, a world that
     was answered with smaller weights is averaged away by the others."""
@@ -126,13 +132,13 @@ def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Ma
 
 
 def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = (), instead: Sequence[str] = (),
-           precision: Mapping[str, Mapping[str, str]] | None = None, axis: str = "") -> list[str]:
+           precision: Mapping[str, Mapping[str, str]] | None = None, axis: str = "", fires: Sequence[str] = ()) -> list[str]:
     """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept.
     ``precision``: what the app writes when a model answers with each of its precisions. ``axis``: whose evidence it is; the counters are told, as
-    the same values are another leg's in a relay."""
+    the same values are another leg's in a relay. ``fires``: what only the changed code writes, from the card."""
     failed, text = [], []
     for run in runs:
-        text += [f"## {run.as_posix()}", *proof(run, wanted, instead), *precisions(run, precision or {})]
+        text += [f"## {run.as_posix()}", *proof(run, wanted, instead), *precisions(run, precision or {}), *fired(run, fires)]
     for command in counts:
         parts = shlex.split(command)
         done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False, env={**os.environ, "BENCHLOOP_AXIS": axis})

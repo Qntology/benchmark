@@ -69,6 +69,21 @@ class Harness(LoopWorld):
         self.turn(2)
         self.assertEqual(harness.review(self.world(), self.tracks, "more checks", later(days=3))["rose"], ["checks"])
 
+    def test_the_dark_does_not_stay_for_two_cycles(self):
+        """One more check of what is seen already was enough for a review, while twelve stages that an app uses were measured by nobody."""
+        for cycle in range(1, 5):
+            for track in self.tracks.values():
+                track["turn"] = later(days=2 * cycle).isoformat()
+            self.tracks["logis-center.pages"]["seen"] = {"level": 1, "stages": {"read": [1, cycle + 1]}, "log": "x"}
+            if cycle < 3:
+                harness.review(self.world(), self.tracks, "one more check", later(days=2 * cycle, hours=1))
+        self.stops("for two cycles no stage became visible.*(?s:.)*logis-center.pages split", harness.review, self.world(), self.tracks, "one more check", later(days=9))
+        self.tracks["louis-vision.find"]["parked"] = {"waits_for": "user", "why": "w"}
+        self.assertNotIn("louis-vision.find look", harness.unseen(self.world(), self.tracks), "nobody here can light what waits for the user")
+        self.tracks["louis-vision.find"].pop("parked")
+        self.tracks["logis-center.pages"]["seen"]["stages"]["split"] = [1, 1]
+        self.assertIn("measured", harness.review(self.world(), self.tracks, "one stage more", later(days=9))["rose"])
+
     def test_what_cannot_be_seen_is_listed(self):
         self.tracks["logis-center.pages"]["seen"] = {"level": 1, "stages": {"read": [2, 2], "split": [2, 2]}, "log": "x"}
         spots = "\n".join(harness.blind_spots(self.world(), self.tracks))

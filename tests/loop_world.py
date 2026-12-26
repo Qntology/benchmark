@@ -98,7 +98,7 @@ class LoopWorld(unittest.TestCase):
     def log(self, name, **stages):
         """The log of a scenario run and what the card says about it."""
         lines = [f"{stage}: {passed} of {total}" for stage, (passed, total) in stages.items()]
-        (self.base / name).write_text("\n".join([*lines, "test x::keeps ... ok", ""]), encoding="utf-8")
+        (self.base / name).write_text("\n".join([*lines, "test x::keeps ... ok", "FIRED keeps: 3 times in 2 of 4 tasks", ""]), encoding="utf-8")
         return {"scenario": "world", "command": "run", "log": name, "models": [],
                 "stages": {stage: {"passed": result[0], "total": result[1], "quote": line} for (stage, result), line in zip(stages.items(), lines)}}
 

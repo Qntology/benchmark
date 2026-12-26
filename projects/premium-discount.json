@@ -103,7 +103,8 @@
     {
      "stage": "기준선 쌓기",
      "code": "crates/premium-discount-sds/src/ledger.rs::pub struct Ledger",
-     "does": "범위마다 평소 값과 혼동을 기록하고 좁은 범위가 모자라면 넓은 범위로 물러선다"
+     "does": "범위마다 평소 값과 혼동을 기록하고 좁은 범위가 모자라면 넓은 범위로 물러선다",
+     "no_app": "2026-12-26에 코드를 읽었다. 이름이 같은 flush 때문에 louis-vision의 models.rs::fetch가 부르는 것처럼 보였지만 그 안에 원장은 없다. Ledger를 여는 것은 시험 프로그램 nn_docs_eval뿐이다"
     },
     {
      "stage": "이중 중심화",
