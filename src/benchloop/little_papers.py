@@ -55,6 +55,7 @@ SIDES = {"shipper": "Shipper", "consignee": "Consignee", "notify_party": "Notify
 SIDES_OF = {"letterhead": {"shipper": "", "consignee": "Buyer"}, "total_below": {"shipper": "Verkäufer", "consignee": "Käufer"}, "scadenza": {"shipper": "Venditore", "consignee": "Acquirente"},
             "vencimento": {"shipper": "Vendedor", "consignee": "Comprador"}, "signed_later": {"shipper": "Seller", "consignee": "Buyer"},
             "column_names": {"shipper": "", "consignee": "Bill to"}, "typed": {"shipper": "", "consignee": "Buyer"}, "devise": {"shipper": "Vendeur", "consignee": "Acheteur"}, "deliver_by": {"shipper": "Supplier", "consignee": "Buyer"},
+            "head_amount": {"shipper": "", "consignee": "Bill to"}, "two_ways": {"shipper": "", "consignee": "Customer"}, "monto": {"shipper": "Vendedor", "consignee": "Facturar a"},
             "plain": {"shipper": "", "consignee": "Buyer"}, "albaran": {"shipper": "", "consignee": "Cliente"}}
 MUGS = _goods(("Pump 4100", 2, 2500.0, 5000.0), ("Seal kit", 10, 750.0, 7500.0))
 # stem, form, language, what stands on the paper (or on its pages), what is printed
@@ -141,6 +142,25 @@ PAPERS: list[tuple[str, str, str, Any, dict[str, Any]]] = [
         [(72, "Total EUR 1.250,00")]]]},
      {"metadata": {"invoice_number": "2026/311", "issue_date": "2026-06-12", "currency": "EUR", "payment_terms": "30 días", "delivery_note_number": "A-20417"},
       "parties": {"shipper": {"name": "Corcho Norte S.L.", "address": "Calle Mayor 7, 06002 Badajoz"}, "consignee": {"name": "Elm GmbH"}},
+      "line_items": _goods(("Tapones de corcho", 20, 25.0, 500.0), ("Panel de corcho", 10, 75.0, 750.0)), "summary": {"grand_total_amount": 1250.0}}),
+    # drawn after the sixth reading, before the repair: the sum in the head of the paper, two headings above one company, a number below a heading, a line for the
+    # signature with a date of its own, an address that begins like the code of a paper
+    ("head_amount", "CI", "en", {"pages": [[[(72, "Oak Ltd.")], [(72, "1 Dock Road, Felixstowe IP11 3SY")], [(200, "INVOICE")], [], [(72, "Invoice No."), (190, "Date"), (310, "Due date"), (450, "Amount (USD)")],
+        [(72, "2026-4714"), (190, "12 June 2026"), (310, "12 July 2026"), (450, "12,500.00")], [], [(72, "Bill to:")], [(72, "Elm FZE")], [(72, "PO Box 17000, Dubai")], [],
+        [(72, "Description"), (260, "Quantity"), (350, "Unit price"), (450, "Amount")], [(72, "Pump 4100"), (260, "2"), (350, "2,500.00"), (450, "5,000.00")], [(72, "Seal kit"), (260, "10"), (350, "750.00"), (450, "7,500.00")], [],
+        [(72, "Name"), (260, "Signature"), (450, "Date")], [(72, "John Smith"), (260, "J. Smith"), (450, "15 June 2026")]]]},
+     {"metadata": {"invoice_number": "2026-4714", "issue_date": "2026-06-12", "due_date": "2026-07-12", "currency": "USD", "signatory": "John Smith"},
+      "parties": {"shipper": {"name": "Oak Ltd.", "address": "1 Dock Road, Felixstowe IP11 3SY"}, "consignee": {"name": "Elm FZE", "address": "PO Box 17000, Dubai"}}, "line_items": MUGS, "summary": {"grand_total_amount": 12500.0}}),
+    ("two_ways", "CI", "en", [
+        "Oak Ltd.", "1 Dock Road, Felixstowe IP11 3SY", "# INVOICE", "Invoice No.: 2026-4715", "Invoice date: 12 June 2026", "Customer", "Customer number 10234", "Elm GmbH", "Ship to", "Birch Logistics BV",
+        [["Description", "Quantity", "Unit price", "Amount"], ["Pump 4100", "2", "2,500.00", "5,000.00"], ["Seal kit", "10", "750.00", "7,500.00"]], "Total: USD 12,500.00", "For and on behalf of Oak Ltd.", "John Smith"],
+     {"metadata": {"invoice_number": "2026-4715", "issue_date": "2026-06-12", "currency": "USD"},
+      "parties": {"shipper": {"name": "Oak Ltd.", "address": "1 Dock Road, Felixstowe IP11 3SY"}, "consignee": {"name": "Elm GmbH"}}, "line_items": MUGS, "summary": {"grand_total_amount": 12500.0, "signatory": "John Smith"}}),
+    ("monto", "CI", "es", {"pages": [[[(200, "FACTURA")], [], [(72, "Nº factura"), (190, "Fecha de factura"), (320, "Vencimiento"), (440, "Total (EUR)")], [(72, "2026/312"), (190, "12/06/2026"), (320, "12/07/2026"), (440, "1.250,00")], [],
+        [(72, "Vendedor: Corcho Norte S.L.")], [(72, "Facturar a:")], [(72, "Elm GmbH")], [(72, "Lindenallee 21, 04109 Leipzig")], [],
+        [(72, "Descripción"), (260, "Cantidad"), (350, "Precio unitario"), (460, "Importe")], [(72, "Tapones de corcho"), (260, "20"), (350, "25,00"), (460, "500,00")], [(72, "Panel de corcho"), (260, "10"), (350, "75,00"), (460, "750,00")]]]},
+     {"metadata": {"invoice_number": "2026/312", "issue_date": "2026-06-12", "due_date": "2026-07-12", "currency": "EUR"},
+      "parties": {"shipper": {"name": "Corcho Norte S.L."}, "consignee": {"name": "Elm GmbH", "address": "Lindenallee 21, 04109 Leipzig"}},
       "line_items": _goods(("Tapones de corcho", 20, 25.0, 500.0), ("Panel de corcho", 10, 75.0, 750.0)), "summary": {"grand_total_amount": 1250.0}}),
 ]
 
