@@ -37,7 +37,8 @@ class LittlePaperTests(unittest.TestCase):
                 elif isinstance(one.value, (int, float)):
                     self.assertTrue(float(one.value) in numbers or float(one.value) == 12.5, (paper["stem"], one))
                 else:
-                    self.assertIn(plain(one.value), plain(shown), (paper["stem"], one))
+                    pieces = "".join(re.findall(r"\((.*?)\) Tj", shown)) if paper["file"].suffix == ".pdf" else shown  # an address goes on in the next line
+                    self.assertIn(plain(one.value), plain(pieces), (paper["stem"], one))
 
     def test_the_shapes_that_no_drawn_paper_has_are_there(self):
         """The most ordinary invoice says what it is by its title only and prints its total below a table of goods. The drawn papers name their form on a line of

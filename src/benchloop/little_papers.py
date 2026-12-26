@@ -55,7 +55,7 @@ SIDES = {"shipper": "Shipper", "consignee": "Consignee", "notify_party": "Notify
 SIDES_OF = {"letterhead": {"shipper": "", "consignee": "Buyer"}, "total_below": {"shipper": "Verkäufer", "consignee": "Käufer"}, "scadenza": {"shipper": "Venditore", "consignee": "Acquirente"},
             "vencimento": {"shipper": "Vendedor", "consignee": "Comprador"}, "signed_later": {"shipper": "Seller", "consignee": "Buyer"},
             "column_names": {"shipper": "", "consignee": "Bill to"}, "typed": {"shipper": "", "consignee": "Buyer"}, "devise": {"shipper": "Vendeur", "consignee": "Acheteur"}, "deliver_by": {"shipper": "Supplier", "consignee": "Buyer"},
-            "head_amount": {"shipper": "", "consignee": "Bill to"}, "two_ways": {"shipper": "", "consignee": "Customer"}, "monto": {"shipper": "Vendedor", "consignee": "Facturar a"},
+            "head_amount": {"shipper": "", "consignee": "Bill to"}, "two_ways": {"shipper": "", "consignee": "Customer"}, "monto": {"shipper": "Vendedor", "consignee": "Facturar a"}, "long_head": {"shipper": "", "consignee": "Bill to"}, "signed_row": SIDES, "one_service": {"shipper": "", "consignee": "Customer"},
             "plain": {"shipper": "", "consignee": "Buyer"}, "albaran": {"shipper": "", "consignee": "Cliente"}}
 MUGS = _goods(("Pump 4100", 2, 2500.0, 5000.0), ("Seal kit", 10, 750.0, 7500.0))
 # stem, form, language, what stands on the paper (or on its pages), what is printed
@@ -162,6 +162,25 @@ PAPERS: list[tuple[str, str, str, Any, dict[str, Any]]] = [
      {"metadata": {"invoice_number": "2026/312", "issue_date": "2026-06-12", "due_date": "2026-07-12", "currency": "EUR"},
       "parties": {"shipper": {"name": "Corcho Norte S.L."}, "consignee": {"name": "Elm GmbH", "address": "Lindenallee 21, 04109 Leipzig"}},
       "line_items": _goods(("Tapones de corcho", 20, 25.0, 500.0), ("Panel de corcho", 10, 75.0, 750.0)), "summary": {"grand_total_amount": 1250.0}}),
+    # drawn after the seventh reading, before the repair of the repair: a number sign for the number, an address in several lines with a telephone and a tax number below it,
+    # the number of a house that looks like that of a customer; who signs for a carrier, and a date of issue that stands in the row of the signature; one service as the only line
+    ("long_head", "CI", "en", {"pages": [[[(72, "Oak Ltd.")], [(72, "1 Dock Road")], [(72, "Felixstowe IP11 3SY")], [(72, "Tel +44 1394 555014")], [(200, "INVOICE")], [], [(72, "Invoice #"), (190, "Date"), (310, "Payment due")],
+        [(72, "2026-4716"), (190, "12 June 2026"), (310, "12 July 2026")], [], [(72, "Bill to:")], [(72, "Aurora S.r.l.")], [(72, "Via Garibaldi n. 24")], [(72, "20121 Milano")], [],
+        [(72, "Description"), (260, "Quantity"), (350, "Unit price"), (450, "Amount")], [(72, "Pump 4100"), (260, "2"), (350, "2,500.00"), (450, "5,000.00")], [(72, "Seal kit"), (260, "10"), (350, "750.00"), (450, "7,500.00")], [],
+        [(72, "Total USD 12,500.00")], [], [(72, "For and on behalf of Oak Ltd.")], [(72, "Authorized Representative")]]]},
+     {"metadata": {"invoice_number": "2026-4716", "issue_date": "2026-06-12", "due_date": "2026-07-12", "currency": "USD"},
+      "parties": {"shipper": {"name": "Oak Ltd.", "address": "1 Dock Road, Felixstowe IP11 3SY"}, "consignee": {"name": "Aurora S.r.l.", "address": "Via Garibaldi n. 24, 20121 Milano"}}, "line_items": MUGS, "summary": {"grand_total_amount": 12500.0}}),
+    ("signed_row", "BL", "en", {"pages": [[[(200, "BILL OF LADING")], [], [(72, "B/L No.: ASHL-889125")], [(72, "Shipper: Oak Ltd.")], [(72, "Consignee: Elm GmbH")], [(72, "Carrier: Ash Lines")], [(72, "Vessel: MSC ANNA")], [(72, "Port of loading: Felixstowe")],
+        [(72, "Port of discharge: Hamburg")], [(72, "Description: Ceramic mugs")], [(72, "Gross weight: 920 kg")], [], [(72, "Place of issue"), (230, "Date of issue"), (400, "Signed by")], [(72, "Felixstowe"), (230, "16 June 2026"), (400, "John Smith")], [],
+        [(72, "Signed for the Carrier")], [(72, "Ash Lines")]]]},
+     {"metadata": {"bl_number": "ASHL-889125", "issue_date": "2026-06-16", "signatory": "John Smith"}, "parties": {"shipper": {"name": "Oak Ltd."}, "consignee": {"name": "Elm GmbH"}, "carrier": {"name": "Ash Lines"}},
+      "shipping_details": {"vessel_flight": "MSC ANNA", "port_of_loading": "Felixstowe", "port_of_discharge": "Hamburg"}, "cargo_details": [{"description_of_goods": "Ceramic mugs", "gross_weight_kg": 920.0}]}),
+    ("one_service", "CI", "en", [
+        "Birch Logistics BV", "Havenweg 12, 3089 Rotterdam", "# INVOICE", "Invoice No.: 2026-4717", "Invoice date: 12 June 2026", "Customer: Elm GmbH",
+        [["Date", "Particulars", "Amount"], ["3 June 2026", "Customs clearance", "500.00"]], "VAT 19%: 95.00", "Total: EUR 595.00"],
+     {"metadata": {"invoice_number": "2026-4717", "issue_date": "2026-06-12", "currency": "EUR"},
+      "parties": {"shipper": {"name": "Birch Logistics BV", "address": "Havenweg 12, 3089 Rotterdam"}, "consignee": {"name": "Elm GmbH"}}, "line_items": [{"description": "Customs clearance", "total_amount": 500.0}],
+      "summary": {"total_tax": 95.0, "grand_total_amount": 595.0}}),
 ]
 
 

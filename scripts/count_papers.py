@@ -3,7 +3,7 @@
 
     python SyntheticData/eval/make_plan.py trading --split ml --out PLAN.jsonl        # in logis-center
     python scripts/count_papers.py RESULTS.jsonl
-    python scripts/count_papers.py --little FOLDER --plan PLAN.jsonl                  # writes seventeen small papers with shapes that no drawn one has,
+    python scripts/count_papers.py --little FOLDER --plan PLAN.jsonl                  # writes twenty small papers with shapes that no drawn one has,
     python scripts/count_papers.py RESULTS.jsonl --little FOLDER                      # and counts what was read from them
 
 What is printed on a paper is known by the program that drew it, and the project's own ``same_value`` says when two values are one. The
