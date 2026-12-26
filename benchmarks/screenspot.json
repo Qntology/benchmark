@@ -55,5 +55,9 @@
    "헤드 없이 인코더의 조각으로 찾는 방법을 하나 더 잇는다",
    "찾는 것이 없는 화면"
   ]
+ },
+ "goal": {
+  "is": "leaderboard",
+  "because": "coralbricks 밖의 유료 API가 필요 없다"
  }
 }

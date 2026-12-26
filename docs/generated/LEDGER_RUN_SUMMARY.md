@@ -1,6 +1,6 @@
 # LEDGER RUN SUMMARY (generated)
 
-Generated at: `2026-12-26T23:20:41.709610+00:00`.
+Generated at: `2026-12-26T23:50:26.444128+00:00`.
 source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115
 
 이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.

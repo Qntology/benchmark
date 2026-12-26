@@ -16,5 +16,9 @@
   "held_out": "the same sites as in webmainbench held-out"
  },
  "resting": "본문 고르기가 오른 뒤에 표, 코드, 수식 변환을 더해 시작한다",
- "moves_together": "site of the page"
+ "moves_together": "site of the page",
+ "goal": {
+  "is": "leaderboard",
+  "because": "coralbricks 밖의 유료 API가 필요 없다"
+ }
 }

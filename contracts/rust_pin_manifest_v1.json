@@ -5,7 +5,7 @@
   "repo_heads": {
     "premium-discount": "177fdc4c5e1b2770cd5760fb2d2b75647cc78ff5",
     "logis-center": "4643f6d86fe25a0fcd0190fa50bd495c60512836",
-    "louis-vision": "f102e2918b45dd45cfb28b52ed98c9ce44bd5c67"
+    "louis-vision": "c67bb79545d2dcf3b426058e377f742bc457803b"
   },
   "effective_crate_pins": {
     "logis-center": {
@@ -13,7 +13,7 @@
       "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6",
       "drift_commits": {
         "premium-discount": 9,
-        "louis-vision": 4
+        "louis-vision": 5
       }
     },
     "louis-vision": {
@@ -31,7 +31,7 @@
     "premium-discount/apps": {
       "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6",
       "drift_commits": {
-        "louis-vision": 4
+        "louis-vision": 5
       }
     }
   },
@@ -71,5 +71,5 @@
     "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 84b65a0e."
   },
   "local_overlays": [],
-  "post_commit_note": "premium-discount 177fdc4c (its apps name louis-vision 84b65a0e) louis-vision f102e291 (two examples more) and logis-center 4643f6d8 (trade papers, fields R006) are commits of this machine and not pushed. logis-center and louis-vision name premium-discount d8b84a52, from before premium-discount-filter and premium-discount-distill changed: louis-vision has to be pushed with the new pin before logis-center can name both. loop.py ring says which axes have to look again. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "premium-discount 177fdc4c (its apps name louis-vision 84b65a0e) louis-vision c67bb795 (the locator without the head) and logis-center 4643f6d8 (trade papers, fields R006) are commits of this machine and not pushed. logis-center and louis-vision name premium-discount d8b84a52, from before premium-discount-filter and premium-discount-distill changed: louis-vision has to be pushed with the new pin before logis-center can name both. loop.py ring says which axes have to look again. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }
