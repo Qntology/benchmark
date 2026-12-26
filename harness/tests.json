@@ -1,9 +1,7 @@
 {
- "code": "eb993494ba66b928257d1f56aebcb18bf92f264c271e13c8783ae1c6332899f5",
- "at": "2026-12-25T23:48:00.671392+00:00",
- "ran": 514,
+ "code": "af1ae41a2dd68c396d7166ff9f31b967cc3b5bebb541e270b53d6c8bdaa221ef",
+ "at": "2026-12-26T06:54:22.784323+00:00",
+ "ran": 551,
  "skipped": 15,
- "failed": [
-  "test_pin_contract_schema in tests.test_rust_integration.RustIntegration.test_pin_contract_schema"
- ]
+ "failed": []
 }
