@@ -1,6 +1,6 @@
 # LEDGER RUN SUMMARY (generated)
 
-Generated at: `2026-12-26T14:59:17.442234+00:00`.
+Generated at: `2026-12-26T23:20:41.709610+00:00`.
 source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d545302d1c115
 
 이 문서는 `python -m benchloop render-docs`가 생성한다. 수동 편집하지 않는다.
@@ -23,7 +23,7 @@ source_ledger_tip_sha256: 905d02549a96679735d37d3d9bca09c84bed0c744cd7f126056d54
 | `local_qualifications.jsonl` | 8 | localqual-20261222T180039 | - |
 | `loop_cards.jsonl` | 1 | - | - |
 | `minecraft_local_runs.jsonl` | 2 | mclike-local-20261222T005216 | - |
-| `nn_test_runs.jsonl` | 90 | - | PASS |
+| `nn_test_runs.jsonl` | 91 | - | FAIL |
 | `online_mind2web_local_runs.jsonl` | 3 | omwlocal-20261222T120812 | - |
 | `osworld_v21_local_runs.jsonl` | 2 | osw21local-20261223T072436 | - |
 | `procedure_runs.jsonl` | 14 | benchproc-20261222T194413 | - |
