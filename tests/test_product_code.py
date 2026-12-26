@@ -45,6 +45,22 @@ class ProductCode(LoopWorld):
         self.write("logis-center", app, "pub fn run() {\n    lc_read::lonely::body();\n}\n")
         self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
 
+    def test_another_way_of_the_app_may_still_go_through_old_code(self):
+        """Documents on the screens were read by louis-vision, trade papers by the old reader. The stage was reached, so nobody looked."""
+        stage = {"stage": "read", "code": "crates/lc-read/src/lib.rs::fn read", "old_code": ["crates/lc-read/src/lonely.rs::fn body"]}
+        ways = lambda: Products(self.world().profiles).old_ways("logis-center", stage)  # noqa: E731
+        self.assertEqual(ways(), [], "only a measuring program calls it")
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::read();\n    papers();\n}\n\nfn papers() {\n    lc_read::lonely::body();\n}\n")
+        self.assertEqual(ways(), ["logis-center:apps/desktop/src/lib.rs::papers still calls body"])
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::read();\n}\n")
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\n\npub fn read() {\n    lonely::body();\n}\n\npub fn split() {}\n")
+        self.assertEqual(ways(), [], "the new code may fall back on the old")
+        stage["old_code"] = ["crates/lc-read/src/gone.rs::fn vanished"]
+        self.assertEqual(ways(), [], "old code that was deleted is no way, and no reason to stop")
+        stage["old_code"] = ["crates/lc-read/src/lonely_before.rs::fn body"]
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    lc_read::read();\n    papers();\n}\n\nfn papers() {\n    lc_read::lonely::body();\n}\n")
+        self.assertEqual(ways(), ["logis-center:apps/desktop/src/lib.rs::papers still calls body"], "the file moved, and the app goes there as before")
+
     def test_the_same_name_elsewhere_is_not_a_use(self):
         body = "crates/lc-read/src/lonely.rs::fn body"
         for text in ("pub fn run() {\n    lc_read::read();\n    response.body();\n}\n",  # a method of something else

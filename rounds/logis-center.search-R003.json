@@ -1,0 +1,241 @@
+{
+  "round": "R003",
+  "project": "logis-center",
+  "axis": "search",
+  "claim": "fix",
+  "weakness": "질의 분석기가 있으면 '6월에'를 기간으로 읽지 못한다. 분석기는 'in June'의 in 같은 기능어를 지우게 하고 일본어 · 중국어의 6月을 둘로 나누는데, 달 이름은 앞말이 있어야 달로 본다. 분석기 없이 공백으로 나눈 대체 방법으로 잴 때는 앞말이 남아 드러나지 않았다(기간을 읽은 질문 33 → 0). 부모의 one-world에서 달을 묻는 질문 둘이 그래서 틀렸다",
+  "nn": {
+    "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다. 이번에 처음으로 질의 분석기(Stanza)가 질문을 나눈다",
+    "command": "bash run_search5.sh NAME (scripts/run_offline.py --repo … synthetic_eval::run_plan); scripts/count_search.py",
+    "log": "C:/Users/lp/bench/nn/search_R003_nn.log",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "Loading google/embeddinggemma-2"
+      },
+      {
+        "name": "Qwen3-0.6B",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+        "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+      },
+      {
+        "name": "Stanza 질의 분석기",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/stanza",
+        "seen": "[STANZA]"
+      }
+    ],
+    "stages": {
+      "어디서 찾기": {
+        "passed": 103,
+        "total": 108,
+        "quote": "STAGE 어디서 찾기: 103 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one",
+        "fails": [
+          "X5-copper-ar",
+          "X7-kranich-es",
+          "X7-kranich-it",
+          "X7-kranich-nl",
+          "X7-kranich-cs"
+        ]
+      },
+      "질의 나누기": {
+        "passed": 76,
+        "total": 96,
+        "quote": "STAGE 질의 나누기: 76 of 96 questions to the shop were understood: as being about a kind of record on their way, and in the month they name",
+        "fails": [
+          "C10-komorebi-es: month",
+          "C10-komorebi-it: kind",
+          "C10-komorebi-it: month",
+          "C10-komorebi-nl: kind",
+          "C10-komorebi-nl: month",
+          "C10-komorebi-cs: month",
+          "C10-sorae-es: month",
+          "C10-sorae-it: kind",
+          "C10-sorae-it: month",
+          "C10-sorae-nl: kind",
+          "C10-sorae-nl: month",
+          "C10-sorae-cs: month",
+          "C4-sorae-es: month",
+          "C4-sorae-it: month",
+          "C4-sorae-nl: month",
+          "C4-sorae-cs: month",
+          "C4-komorebi-es: month",
+          "C4-komorebi-it: month",
+          "C4-komorebi-nl: month",
+          "C4-komorebi-cs: month"
+        ]
+      },
+      "후보 모으기": {
+        "passed": 414,
+        "total": 436,
+        "quote": "STAGE 후보 모으기: 414 of 436 records that answer the questions stand on the screen",
+        "fails": [
+          "X5-copper-ar #1",
+          "X5-copper-ar #2",
+          "X7-kranich-es #1",
+          "X7-kranich-es #2",
+          "X7-kranich-es #3",
+          "X7-kranich-es #4",
+          "X7-kranich-es #5",
+          "X7-kranich-it #1",
+          "X7-kranich-it #2",
+          "X7-kranich-it #3",
+          "X7-kranich-it #4",
+          "X7-kranich-it #5",
+          "X7-kranich-nl #1",
+          "X7-kranich-nl #2",
+          "X7-kranich-nl #3",
+          "X7-kranich-nl #4",
+          "X7-kranich-nl #5",
+          "X7-kranich-cs #1",
+          "X7-kranich-cs #2",
+          "X7-kranich-cs #3",
+          "X7-kranich-cs #4",
+          "X7-kranich-cs #5"
+        ]
+      },
+      "순위 합치기": {
+        "passed": 123,
+        "total": 136,
+        "quote": "STAGE 순위 합치기: 123 of 136 questions show a right record first",
+        "fails": [
+          "C10-sorae-cs",
+          "C4-komorebi-nl",
+          "R6-komorebi-de",
+          "R6-komorebi-fr",
+          "R6-komorebi-pt",
+          "X5-copper-ar",
+          "X6-komorebi-de",
+          "X6-komorebi-fr",
+          "X6-komorebi-pt",
+          "X7-kranich-es",
+          "X7-kranich-it",
+          "X7-kranich-nl",
+          "X7-kranich-cs"
+        ]
+      },
+      "건너가기": {
+        "passed": 414,
+        "total": 436,
+        "quote": "STAGE 건너가기: 414 of 436 records that lie one or two links away from what the question names were reached",
+        "fails": [
+          "X5-copper-ar #1",
+          "X5-copper-ar #2",
+          "X7-kranich-es #1",
+          "X7-kranich-es #2",
+          "X7-kranich-es #3",
+          "X7-kranich-es #4",
+          "X7-kranich-es #5",
+          "X7-kranich-it #1",
+          "X7-kranich-it #2",
+          "X7-kranich-it #3",
+          "X7-kranich-it #4",
+          "X7-kranich-it #5",
+          "X7-kranich-nl #1",
+          "X7-kranich-nl #2",
+          "X7-kranich-nl #3",
+          "X7-kranich-nl #4",
+          "X7-kranich-nl #5",
+          "X7-kranich-cs #1",
+          "X7-kranich-cs #2",
+          "X7-kranich-cs #3",
+          "X7-kranich-cs #4",
+          "X7-kranich-cs #5"
+        ]
+      }
+    }
+  },
+  "change": {
+    "stage": "어디서 찾기",
+    "layer": "rule",
+    "base_commit": "aa0b96d93b8e51311dcd6242711e4a77626fc3f7",
+    "files": [
+      "apps/core/src/query.rs",
+      "apps/core/src/stanza.rs",
+      "apps/core/src/model/query_commerce.rs",
+      "crates/logis-pug/src/utils/ai_utils.rs",
+      "crates/logis-schema/src/text.rs"
+    ],
+    "what": "(1) 가게의 기록에는 없고 무역 서류의 당사자 · 항구 · 배로만 있는 이름을 부르는 질문은, 서식의 이름을 대지 않아도 서류에서 찾는다. (2) 질의 나누기: 분석기는 \"in June\"의 in 같은 기능어를 지우게 하고 일본어 · 중국어의 6月을 둘로 나누는데, 달 이름은 앞말이 있어야 달이다. 그 말을 지우면 기간이 사라지는 기능어는 내용어로 두고, 숫자와 단위는 다시 붙인다. 뜻으로 구획을 나누기 전에 질문 전체에서 기간을 한 번 읽어 둔다. 체코어의 달은 \"v červnu\"처럼 활용한 꼴도 안다. (3) 어떤 기록을 묻는지 정하는 투표에서 기간의 낱말을 뺀다. \"in april\"이 가장 센 표를 상품에 던져, 주문이라고 말하는 \"bestellingen\"을 지웠다. (4) 분석기는 제 언어가 아닌 문자로 적힌 이름을 문장부호로 보고 버린다. 글자나 숫자가 든 낱말은 이름으로 두어, 영어 질문 속의 한국 이름도 찾는다",
+    "tests": [
+      "a_name_stands_inside_a_question_or_in_another_script",
+      "a_name_only_the_papers_know_is_looked_up_there",
+      "a_month_is_read_from_the_units_of_the_analyser_too",
+      "the_words_that_make_a_month_a_period_stay",
+      "every_month_is_read_in_every_language",
+      "a_period_of_the_question_is_found_again_in_a_part_of_it",
+      "a_month_has_no_vote_on_the_kind_of_record",
+      "a_name_in_another_script_is_no_punctuation"
+    ]
+  },
+  "nn_after": {
+    "log": "C:/Users/lp/bench/nn/search_R003_after.log",
+    "stages": {
+      "어디서 찾기": {
+        "passed": 108,
+        "total": 108,
+        "quote": "STAGE 어디서 찾기: 108 of 108 questions asked in the shop were looked up where their answer lies: among its records, or among the trade documents if they name one",
+        "fails": []
+      },
+      "질의 나누기": {
+        "passed": 92,
+        "total": 96,
+        "quote": "STAGE 질의 나누기: 92 of 96 questions to the shop were understood: as being about a kind of record on their way, and in the month they name",
+        "fails": [
+          "C10-komorebi-it: kind",
+          "C10-komorebi-nl: kind",
+          "C10-sorae-it: kind",
+          "C10-sorae-nl: kind"
+        ]
+      },
+      "후보 모으기": {
+        "passed": 436,
+        "total": 436,
+        "quote": "STAGE 후보 모으기: 436 of 436 records that answer the questions stand on the screen",
+        "fails": []
+      },
+      "순위 합치기": {
+        "passed": 129,
+        "total": 136,
+        "quote": "STAGE 순위 합치기: 129 of 136 questions show a right record first",
+        "fails": [
+          "C4-komorebi-nl",
+          "R6-komorebi-de",
+          "R6-komorebi-fr",
+          "R6-komorebi-pt",
+          "X6-komorebi-de",
+          "X6-komorebi-fr",
+          "X6-komorebi-pt"
+        ]
+      },
+      "건너가기": {
+        "passed": 436,
+        "total": 436,
+        "quote": "STAGE 건너가기: 436 of 436 records that lie one or two links away from what the question names were reached",
+        "fails": []
+      }
+    },
+    "scenario": "가게 넷과 무역 서류의 기록 461건이 서로 이어진 세계. 틀 17가지 × 12개 언어의 질문 324개에서 고르게 뽑은 108개, 그리고 무역 질문 28개를 가게 화면에서 묻는다. 정답은 세계가 안다. 이번에 처음으로 질의 분석기(Stanza)가 질문을 나눈다",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "Loading google/embeddinggemma-2"
+      },
+      {
+        "name": "Qwen3-0.6B",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+        "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+      },
+      {
+        "name": "Stanza 질의 분석기",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/stanza",
+        "seen": "[STANZA]"
+      }
+    ],
+    "command": "bash run_search6.sh it_papers.exe search_K WORKTREE (scripts/run_offline.py --repo … synthetic_eval::run_plan); scripts/count_search.py"
+  },
+  "dev": {
+    "unaffected": "Mind2Web 1의 요소 순위는 시험 프로그램이 답하고 이 코드를 지나지 않는다"
+  }
+}

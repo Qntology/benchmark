@@ -173,6 +173,21 @@ class Products:
         self._callers[name, home] = out
         return out
 
+    def old_ways(self, project: str, stage: Mapping[str, Any]) -> list[str]:
+        """Who in an app still does by ``old_code`` what the stage has new code for. That one way of the app reaches the new code
+        says nothing about its other ways: the screens were read by louis-vision while the trade papers still went the old way."""
+        out, new = [], stage["code"].partition("::")[0]
+        for old in stage.get("old_code") or []:
+            path, name = old.partition("::")[0], old.split()[-1]
+            # A file that is gone may only have moved: lonely.rs is lonely/mod.rs now, and the app calls it as before
+            crate, itself = path.partition("/src/")[0] + "/", re.compile(rf"\bfn {re.escape(name)}\b")
+            homes = [path] if (project, path) in self.text else sorted(file for owner, file in self.text if owner == project and file.startswith(crate) and file != new and itself.search(self.text[owner, file]))
+            for home in homes:
+                for caller, file, function in sorted(self.callers(name, (project, home))):
+                    if (caller, file) not in ((project, home), (project, new)) and self.way_in(caller, f"{file}::fn {function}"):
+                        out.append(f"{caller}:{file}::{function} still calls {name}")
+        return out
+
     def way_in(self, project: str, code: str) -> list[str]:
         """From the app down to ``path::symbol``, or [] when no app of any project gets there."""
         path, _, symbol = code.partition("::")

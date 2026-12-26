@@ -21,20 +21,22 @@ import math
 import re
 import subprocess
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .evidence import failed_checks
+from .evidence import failed_checks, precise
 from .manifest import REPO_ROOT
 from .project_profile import PROJECTS, layers
-from .scenario_run import sha256
+from .scenario_run import LEFT, TOO_MUCH, sha256
 
 PARENT = "benchmark"  # the level above the projects, see relay.py
 
 PHASES = ("plan", "change", "compare", "decide")
 CLAIMS = ("fix", "gain")
+OTHER = 0.1  # of the answers of a model; the same code over the same pages differs by less from run to run
+A_FEW = 3    # answers: in a run of ten, one that was given otherwise is ten percent
 HELPERS = re.compile(r"qwen-?4|deepseek|gpt|claude|gemini|coralbricks|ergo", re.IGNORECASE)
 FREEZES = REPO_ROOT / "ledger" / "round_freezes.jsonl"
 HOLDOUT_USED = REPO_ROOT / "ledger" / "holdout_used.jsonl"
@@ -270,6 +272,43 @@ def _other_models(card: Mapping[str, Any], base: Path, words: Mapping[str, str])
     return [f"nn_after: {name} answered in only one of the two runs ({word}); run both with the same models" for name, word in words.items() if (word in logs[0]) != (word in logs[1])]
 
 
+def _other_precision(card: Mapping[str, Any], base: Path, words: Mapping[str, str]) -> list[str]:
+    """An app that takes a smaller precision while the graphics card is full gives other answers, and nobody changed the code."""
+    if str((card.get("nn_after") or {}).get("other_precision") or "").strip():
+        return []
+    logs = [_log_of(card.get(run), base) for run in ("nn", "nn_after")]
+    out, runs = [], [precise(log) for log in logs]
+    told = [{model for _, said in one for model in said} for one in runs]
+    for name, log, mine, other in zip(("nn", "nn_after"), logs, told, reversed(told)):  # evidence from before the harness counted this; the runs themselves still say it
+        out += [f"{name}: {model} answered, and the evidence does not say how precisely; gather it again" for model in sorted(other - mine) if words.get(model) and words[model] in log]
+    # The runs of both evidences stand in the same order. Each is compared, as five that were answered as before hide the sixth; and all of them
+    # together, as two answers in every run are few in each and many in all
+    pairs = [(run, before, after) for (_, before), (run, after) in zip(*runs)]
+    for run, before, after in [*pairs, *([("all runs together", *(_summed(one) for one in runs))] if len(pairs) > 1 else [])]:
+        for model in (model for model in before if model in after):
+            was, now = sum(before[model].values()), sum(after[model].values())
+            for name in dict.fromkeys([*before[model], *after[model]]) if was and now else ():
+                old, new = before[model].get(name, 0) / was, after[model].get(name, 0) / now
+                if new - old > OTHER and (new - old) * now >= A_FEW:
+                    out.append(f"nn_after: {run}: {model} gave {new:.0%} of its answers with {name} and {old:.0%} before. Run it again with the card free, "
+                               "or say in nn_after.other_precision why that changes nothing")
+    return out
+
+
+def _summed(runs: Sequence[tuple[str, Mapping[str, Mapping[str, int]]]]) -> dict[str, Counter[str]]:
+    out: dict[str, Counter[str]] = {}
+    for _, said in runs:
+        for model, times in said.items():
+            out.setdefault(model, Counter()).update(times)
+    return out
+
+
+def _too_much_left(card: Mapping[str, Any], base: Path) -> list[str]:
+    """Only some of the counters looked at what the app leaves on the disk, and not those of the papers, whose runs had filled it."""
+    left = max(((int(size), name) for size, name in LEFT.findall(_log_of(card.get("nn_after"), base))), default=(0, ""))
+    return [f"nn_after: the app left {left[0]} MB in {left[1]}; find out what it does not clean up"] if left[0] > TOO_MUCH else []
+
+
 def _red_tests(card: Mapping[str, Any], base: Path) -> list[str]:
     """A test that fails in the evidence is work left undone, whoever broke it: the next one to fail would go unseen."""
     red = re.findall(r"^test (\S+) \.\.\. FAILED", _log_of(card.get("nn_after"), base), re.MULTILINE)
@@ -349,7 +388,7 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
             problems.append(f"nn_after: {stage} got worse or was not measured the same way ({passed}/{total} before)")
     if not missing:
         problems += _check_worlds(card, base) + _newly_broken(card, base)
-    problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _tested_also(card, base, axis.get("tested_also") or {})
+    problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _other_precision(card, base, axis.get("answered_by") or {}) + _too_much_left(card, base) + _tested_also(card, base, axis.get("tested_also") or {})
     if claim == "fix":
         problems += _check_tests(card, repo, base, changed or set())
     if claim == "gain" or axis.get("benchmarks"):

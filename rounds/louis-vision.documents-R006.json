@@ -1,0 +1,326 @@
+{
+  "round": "R006",
+  "project": "louis-vision",
+  "axis": "documents",
+  "claim": "fix",
+  "weakness": "PDF를 한 덩어리로 내놓아 어느 글이 몇 쪽에 있는지 알 수 없다. 한 파일에 서식 여러 장이 쪽마다 들어 있는 무역 서류를 이 판독기로 읽지 못해, logis-center의 무역 서류 길은 옛 판독기를 따로 쓰고 있었다. 같은 까닭으로 한 쪽만 스캔인 PDF에서 그 쪽이 조용히 빠졌다: 쪽마다 눈이 필요한지 판단하는 코드가 늘 전체를 한 쪽으로 보았다",
+  "nn": {
+    "scenario": "회사 4곳의 업무 문서 200건을 라벨 다섯 벌로 읽고(필수 필드 360개, 없는 필드에 넣은 값도 센다), 앱에서 200건을 열어 12개 언어로 168번 묻는다. 글 1,576개 읽기. 그리고 새로: 한 파일에 쪽마다 다른 내용이 있는 무역 서류 14장(2쪽씩)에서, 인쇄된 432줄이 제 쪽에 있는지 다른 프로그램(logis-center의 옛 판독기)과 견준다",
+    "command": "lv_pages_evidence.sh (scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan; scripts/count_fields.py; scripts/count_documents.py; scripts/one_world.py pages)",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "embedder=google/embeddinggemma-2"
+      }
+    ],
+    "log": "C:/Users/lp/bench/nn/R006_documents_before.log",
+    "stages": {
+      "형식 풀기": {
+        "parts": [
+          {
+            "passed": 1576,
+            "total": 1576,
+            "quote": "STAGE 형식 풀기: 1576 of 1576 texts of the documents were read",
+            "fails": []
+          },
+          {
+            "passed": 280,
+            "total": 432,
+            "quote": "STAGE 형식 풀기: 280 of 432 lines printed on the papers stand on the page where a second reader has them",
+            "fails_in_log": 152
+          }
+        ]
+      },
+      "서식 알기": {
+        "parts": [
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          }
+        ]
+      },
+      "라벨을 필드로": {
+        "parts": [
+          {
+            "passed": 560,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+            "fails": []
+          },
+          {
+            "passed": 556,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)",
+            "fails": [
+              "RW-ASSESSMENT-01 assessed_amount",
+              "RW-ASSESSMENT-01 policy_limit",
+              "RW-ASSESSMENT-02 assessed_amount",
+              "RW-ASSESSMENT-02 policy_limit"
+            ]
+          },
+          {
+            "passed": 560,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+            "fails": []
+          },
+          {
+            "passed": 550,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)",
+            "fails": [
+              "NG-PO-01 po_no",
+              "NG-PO-02 po_no",
+              "NG-PO-03 po_no",
+              "NG-PO-04 po_no",
+              "NG-INVOICE-04 po_no",
+              "NG-CBAM-01 batch_no",
+              "NG-CBAM-01 cbam_embedded_co2",
+              "RW-CREDITOR_LIST-01 debtor_id",
+              "NG-PO-03 says more",
+              "NG-PO-04 says more"
+            ]
+          },
+          {
+            "passed": 544,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)",
+            "fails": [
+              "NG-ASSESSMENT-01 assessed_amount",
+              "NG-ASSESSMENT-01 policy_limit",
+              "NG-ASSESSMENT-02 assessed_amount",
+              "NG-ASSESSMENT-02 policy_limit",
+              "RW-PROGRESS_CLAIM-01 claimed_amount",
+              "RW-PROGRESS_CLAIM-02 claimed_amount",
+              "RW-PROGRESS_CLAIM-03 claimed_amount",
+              "RW-PROGRESS_CLAIM-04 claimed_amount",
+              "RW-PROGRESS_CLAIM-05 claimed_amount",
+              "RW-PROGRESS_CLAIM-06 claimed_amount",
+              "RW-EXPENSE-01 grant_id",
+              "RW-EXPENSE-02 grant_id",
+              "RW-EXPENSE-03 grant_id",
+              "RW-EXPENSE-04 grant_id",
+              "RW-EXPENSE-05 grant_id",
+              "RW-EXPENSE-06 grant_id"
+            ]
+          }
+        ]
+      },
+      "값의 근거": {
+        "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+      },
+      "질의로 찾기": {
+        "passed": 167,
+        "total": 168,
+        "quote": "STAGE 질의로 찾기: 167 of 168 questions find first a document that answers them",
+        "fails": [
+          "T12-hanbit-ja"
+        ]
+      },
+      "정리와 가림": {
+        "tests": [
+          "nn_04_security_d10_reverse_cdr_and_covert"
+        ]
+      }
+    }
+  },
+  "nn_after": {
+    "scenario": "회사 4곳의 업무 문서 200건을 라벨 다섯 벌로 읽고(필수 필드 360개, 없는 필드에 넣은 값도 센다), 앱에서 200건을 열어 12개 언어로 168번 묻는다. 글 1,576개 읽기. 그리고 새로: 한 파일에 쪽마다 다른 내용이 있는 무역 서류 14장(2쪽씩)에서, 인쇄된 432줄이 제 쪽에 있는지 다른 프로그램(logis-center의 옛 판독기)과 견준다",
+    "command": "lv_pages_evidence.sh (scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan; scripts/count_fields.py; scripts/count_documents.py; scripts/one_world.py pages)",
+    "models": [
+      {
+        "name": "embeddinggemma-2",
+        "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+        "seen": "embedder=google/embeddinggemma-2"
+      }
+    ],
+    "log": "C:/Users/lp/bench/nn/R006_documents_after.log",
+    "stages": {
+      "형식 풀기": {
+        "parts": [
+          {
+            "passed": 1576,
+            "total": 1576,
+            "quote": "STAGE 형식 풀기: 1576 of 1576 texts of the documents were read",
+            "fails": []
+          },
+          {
+            "passed": 432,
+            "total": 432,
+            "quote": "STAGE 형식 풀기: 432 of 432 lines printed on the papers stand on the page where a second reader has them",
+            "fails": []
+          }
+        ]
+      },
+      "서식 알기": {
+        "parts": [
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          },
+          {
+            "passed": 200,
+            "total": 200,
+            "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+            "fails": []
+          }
+        ]
+      },
+      "라벨을 필드로": {
+        "parts": [
+          {
+            "passed": 560,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+            "fails": []
+          },
+          {
+            "passed": 556,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)",
+            "fails": [
+              "RW-ASSESSMENT-01 assessed_amount",
+              "RW-ASSESSMENT-01 policy_limit",
+              "RW-ASSESSMENT-02 assessed_amount",
+              "RW-ASSESSMENT-02 policy_limit"
+            ]
+          },
+          {
+            "passed": 560,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+            "fails": []
+          },
+          {
+            "passed": 550,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)",
+            "fails": [
+              "NG-PO-01 po_no",
+              "NG-PO-02 po_no",
+              "NG-PO-03 po_no",
+              "NG-PO-04 po_no",
+              "NG-INVOICE-04 po_no",
+              "NG-CBAM-01 batch_no",
+              "NG-CBAM-01 cbam_embedded_co2",
+              "RW-CREDITOR_LIST-01 debtor_id",
+              "NG-PO-03 says more",
+              "NG-PO-04 says more"
+            ]
+          },
+          {
+            "passed": 544,
+            "total": 560,
+            "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)",
+            "fails": [
+              "NG-ASSESSMENT-01 assessed_amount",
+              "NG-ASSESSMENT-01 policy_limit",
+              "NG-ASSESSMENT-02 assessed_amount",
+              "NG-ASSESSMENT-02 policy_limit",
+              "RW-PROGRESS_CLAIM-01 claimed_amount",
+              "RW-PROGRESS_CLAIM-02 claimed_amount",
+              "RW-PROGRESS_CLAIM-03 claimed_amount",
+              "RW-PROGRESS_CLAIM-04 claimed_amount",
+              "RW-PROGRESS_CLAIM-05 claimed_amount",
+              "RW-PROGRESS_CLAIM-06 claimed_amount",
+              "RW-EXPENSE-01 grant_id",
+              "RW-EXPENSE-02 grant_id",
+              "RW-EXPENSE-03 grant_id",
+              "RW-EXPENSE-04 grant_id",
+              "RW-EXPENSE-05 grant_id",
+              "RW-EXPENSE-06 grant_id"
+            ]
+          }
+        ]
+      },
+      "값의 근거": {
+        "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+      },
+      "질의로 찾기": {
+        "passed": 167,
+        "total": 168,
+        "quote": "STAGE 질의로 찾기: 167 of 168 questions find first a document that answers them",
+        "fails": [
+          "T12-hanbit-ja"
+        ]
+      },
+      "정리와 가림": {
+        "tests": [
+          "nn_04_security_d10_reverse_cdr_and_covert"
+        ]
+      }
+    }
+  },
+  "sharpened": {
+    "why": "모든 단계가 다 맞아서, 예전에 적어 둔 더 어려운 경우(쪽마다 다른 PDF)를 검사로 넣었다. 부탁한 곳(logis-center.fields)이 바로 그것을 필요로 한다",
+    "files": [
+      "scripts/one_world.py",
+      "tests/test_one_world.py"
+    ]
+  },
+  "change": {
+    "stage": "형식 풀기",
+    "layer": "rule",
+    "base_commit": "dbb3ee4c2d9caaa645312629558218802a1c05af",
+    "files": [
+      "crates/lv-doc/src/docs/ir.rs",
+      "crates/lv-doc/src/docs/pdf_text.rs",
+      "crates/lv-doc/src/docs/sheet_pdf.rs",
+      "crates/lv-doc/examples/doc_cells.rs"
+    ],
+    "what": "글과 표마다 몇 쪽의 것인지 지켜, 문서의 덩어리를 쪽마다 나눠 준다(DocIr::pages). 쪽이 없는 형식은 한 쪽이다. 눈이 필요한지는 이제 정말 쪽마다 판단한다: 글이 없는 쪽만 그림으로 본다",
+    "tests": [
+      "a_file_is_read_page_by_page"
+    ]
+  },
+  "dev": {
+    "unaffected": "공개 벤치마크가 없는 갈래다"
+  }
+}

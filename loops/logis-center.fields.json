@@ -1,13 +1,13 @@
 {
  "axis": "logis-center.fields",
- "step": "scenario",
- "turn": "2026-12-25T14:45:03.273292+00:00",
+ "step": "compare",
+ "turn": "2026-12-25T19:05:06.952813+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "파일 읽기": [
-    1576,
-    1576
+    2008,
+    2008
    ],
    "틀 벗기기": [
     1035,
@@ -18,20 +18,20 @@
     520
    ],
    "필드에 배정": [
-    1184,
-    1198
+    2692,
+    2807
    ],
    "모델로 채우기": [
     882,
     903
    ],
    "저장과 색인": [
-    2549,
-    2567
+    2589,
+    2607
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R004_fields_after.log",
-  "at": "2026-12-25T14:45:03.273292+00:00"
+  "log": "C:/Users/lp/bench/nn/R006_fields_before.log",
+  "at": "2026-12-25T20:08:06.658681+00:00"
  },
  "history": [
   {
@@ -68,9 +68,27 @@
    "asked_by": [
     "one-world.4"
    ]
+  },
+  {
+   "round": "R005",
+   "decision": "fix",
+   "loop_id": "IL-063",
+   "layer": "rule",
+   "stage": "필드에 배정",
+   "new_answers": false,
+   "changed": [
+    "저장과 색인",
+    "파일 읽기",
+    "필드에 배정"
+   ]
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-064 in louis-vision.documents",
+   "since": "2026-12-26T05:32:30.318251+00:00"
+  }
+ ],
  "inbox": [],
  "uncommitted": [
   {
@@ -107,13 +125,31 @@
     "apps/core/src/store.rs",
     "apps/core/src/scheduler/label_table.rs"
    ]
+  },
+  {
+   "loop_id": "IL-063",
+   "files": [
+    "apps/core/src/scheduler/trading.rs",
+    "crates/logis-bias/src/bias.json",
+    "crates/logis-bias/src/full_bias.json"
+   ],
+   "head": "4934e074a387e93eafe2e9e972ee1a1b167db4aa"
   }
  ],
  "round": {
-  "id": "R005",
-  "card": "rounds/logis-center.fields-R005.json",
+  "id": "R006",
+  "card": "rounds/logis-center.fields-R006.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "around": [
+  "IL-060",
+  "IL-064"
+ ],
+ "broken": [
+  "쌍 만들기",
+  "8 of 520 checks fail"
+ ]
 }

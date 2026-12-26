@@ -31,7 +31,7 @@ def main() -> int:
     project, _, axis = args.axis.partition(".")
     about = loop_state.World(ROOT).axes[args.axis]
     flow = about["flow"]
-    failed = evidence.gather(args.out, args.run, args.count, evidence.traces(flow), ROOT, args.tests, [*evidence.substitutes(flow), *about["answered_by"].values()])
+    failed = evidence.gather(args.out, args.run, args.count, evidence.traces(flow), ROOT, args.tests, [*evidence.substitutes(flow), *about["answered_by"].values()], about.get("precision"), args.axis)
     print(args.out.read_text(encoding="utf-8"))
     if args.card and not failed:
         card = json.loads(args.card.read_text(encoding="utf-8")) if args.card.is_file() else {"round": args.card.stem.rpartition("-")[2], "project": project, "axis": axis}

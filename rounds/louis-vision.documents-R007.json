@@ -1,0 +1,404 @@
+{
+ "round": "R007",
+ "project": "louis-vision",
+ "axis": "documents",
+ "claim": "fix",
+ "weakness": "파일이 보여 주는 것이 다르게 나가거나 사라졌다. 엑셀의 날짜는 일련번호로(\"Date | 46270\"), 워드와 한글 문서의 \"&\", \"<\", 줄바꿈은 없이(\"Johnson  Johnson, RD\"), 빈칸이 있는 품목표는 한 칸씩 밀려서, 세미콜론 CSV는 숫자 가운데가 잘려서 나갔다. \"data:\"라는 글자는 어디서든 위험한 주소로 알고 지워, 이탈리아어와 포르투갈어 서류의 날짜 라벨이 사라졌다. 거꾸로 이름에 \"&\"가 든 숨은 시트는 읽혀 나왔다. 업무 문서 200건에는 이런 모양이 하나도 없어 보이지 않았다",
+ "nn": {
+  "scenario": "회사 4곳의 업무 문서 200건을 라벨 다섯 벌로 읽고(필수 필드 360개, 없는 필드에 넣은 값도 센다), 앱에서 200건을 열어 12개 언어로 168번 묻는다. 문서 200건과 인쇄한 PDF 40건의 글 1,576개, 두 쪽짜리 무역 서류의 432줄. 그리고 새로: 200건에 없던 모양의 작은 파일 9개(진짜 날짜 · 시각 · 기간 칸이 든 엑셀, 빈칸이 든 품목표, 세미콜론 CSV와 사이즈 목록이 든 쉼표 CSV, \"&\"와 줄바꿈이 든 워드와 한글 문서, 칸 안에서 줄이 바뀌는 표)의 글 52개와, 남아야 할 줄과 지워야 할 줄 21개, 이름에 \"&\"가 든 숨은 시트",
+  "command": "lv_dates_evidence.sh (scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan; scripts/count_fields.py; scripts/count_documents.py --cleaned; scripts/one_world.py pages)",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R007_documents_before.log",
+  "stages": {
+   "형식 풀기": {
+    "parts": [
+     {
+      "passed": 1608,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1608 of 1628 texts of the documents were read",
+      "fails": [
+       "book-invoice dates in cells Date",
+       "book-invoice dates in cells Due date",
+       "book-invoice dates in cells 发票日期",
+       "book-invoice dates in cells 発行日",
+       "book-consegna dates in cells Data",
+       "book-consegna dates in cells Ritiro",
+       "book-consegna dates in cells Apertura",
+       "book-consegna dates in cells Ore di guida",
+       "book-consegna dates in cells Mezzanotte",
+       "consegna csv with semicolons Data",
+       "consegna csv with semicolons Totale",
+       "consegna csv with semicolons Peso",
+       "letter-docx signs in docx Buyer",
+       "letter-docx signs in docx Shipper",
+       "letter-docx signs in docx Pressure",
+       "goods-docx goods in docx Description of Mug, white Art. 4711",
+       "letter-hwpx signs in hwpx Buyer",
+       "letter-hwpx signs in hwpx Shipper",
+       "letter-hwpx signs in hwpx Pressure",
+       "goods-hwpx goods in hwpx Description of Mug, white Art. 4711"
+      ]
+     },
+     {
+      "passed": 1604,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1604 of 1628 texts arrive with their own label",
+      "fails": [
+       "book-invoice dates in cells Date",
+       "book-invoice dates in cells Due date",
+       "book-invoice dates in cells 发票日期",
+       "book-invoice dates in cells 発行日",
+       "book-consegna dates in cells Data",
+       "book-consegna dates in cells Ritiro",
+       "book-consegna dates in cells Apertura",
+       "book-consegna dates in cells Ore di guida",
+       "book-consegna dates in cells Mezzanotte",
+       "goods goods in a sheet Supplier of INV-1",
+       "goods goods in a sheet Quantity of INV-1",
+       "goods goods in a sheet Total of INV-1",
+       "consegna csv with semicolons Data",
+       "consegna csv with semicolons Totale",
+       "consegna csv with semicolons Articolo",
+       "consegna csv with semicolons Peso",
+       "letter-docx signs in docx Buyer",
+       "letter-docx signs in docx Shipper",
+       "letter-docx signs in docx Pressure",
+       "goods-docx goods in docx Description of Mug, white Art. 4711",
+       "letter-hwpx signs in hwpx Buyer",
+       "letter-hwpx signs in hwpx Shipper",
+       "letter-hwpx signs in hwpx Pressure",
+       "goods-hwpx goods in hwpx Description of Mug, white Art. 4711"
+      ]
+     },
+     {
+      "passed": 432,
+      "total": 432,
+      "quote": "STAGE 형식 풀기: 432 of 432 lines printed on the papers stand on the page where a second reader has them",
+      "fails": []
+     }
+    ]
+   },
+   "정리와 가림": {
+    "passed": 13,
+    "total": 22,
+    "quote": "STAGE 정리와 가림: 13 of 22 lines stay if they are harmless and go if they are an address that is not",
+    "fails": [
+     "Data: 15/09/2026",
+     "Data:16/09/2026",
+     "Luogo e data: Milano, 17/09/2026",
+     "Local e data: Lisboa/Porto, 18/09/2026",
+     "Data: gg/mm/aaaa, firma",
+     "Metadata: none",
+     "Accepted data: image/png, image/jpeg",
+     "Sensor data:",
+     "hidden sheet P&L: Our cost 70 EUR"
+    ]
+   },
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 556,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)",
+      "fails": [
+       "RW-ASSESSMENT-01 assessed_amount",
+       "RW-ASSESSMENT-01 policy_limit",
+       "RW-ASSESSMENT-02 assessed_amount",
+       "RW-ASSESSMENT-02 policy_limit"
+      ]
+     },
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 550,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)",
+      "fails": [
+       "NG-PO-01 po_no",
+       "NG-PO-02 po_no",
+       "NG-PO-03 po_no",
+       "NG-PO-04 po_no",
+       "NG-INVOICE-04 po_no",
+       "NG-CBAM-01 batch_no",
+       "NG-CBAM-01 cbam_embedded_co2",
+       "RW-CREDITOR_LIST-01 debtor_id",
+       "NG-PO-03 says more",
+       "NG-PO-04 says more"
+      ]
+     },
+     {
+      "passed": 544,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)",
+      "fails": [
+       "NG-ASSESSMENT-01 assessed_amount",
+       "NG-ASSESSMENT-01 policy_limit",
+       "NG-ASSESSMENT-02 assessed_amount",
+       "NG-ASSESSMENT-02 policy_limit",
+       "RW-PROGRESS_CLAIM-01 claimed_amount",
+       "RW-PROGRESS_CLAIM-02 claimed_amount",
+       "RW-PROGRESS_CLAIM-03 claimed_amount",
+       "RW-PROGRESS_CLAIM-04 claimed_amount",
+       "RW-PROGRESS_CLAIM-05 claimed_amount",
+       "RW-PROGRESS_CLAIM-06 claimed_amount",
+       "RW-EXPENSE-01 grant_id",
+       "RW-EXPENSE-02 grant_id",
+       "RW-EXPENSE-03 grant_id",
+       "RW-EXPENSE-04 grant_id",
+       "RW-EXPENSE-05 grant_id",
+       "RW-EXPENSE-06 grant_id"
+      ]
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE 질의로 찾기: 167 of 168 questions find first a document that answers them",
+    "fails": [
+     "T12-hanbit-ja"
+    ]
+   }
+  }
+ },
+ "change": {
+  "stage": "형식 풀기",
+  "layer": "rule",
+  "base_commit": "0430a05ad9bf200f13f097d3d30ece0a02a8d837",
+  "files": [
+   "crates/lv-doc/src/docs/sheet_pdf.rs",
+   "crates/lv-doc/src/docs/sanitize.rs",
+   "crates/lv-doc/src/docs/docx_native.rs",
+   "crates/lv-doc/src/docs/hwp_native.rs",
+   "crates/lv-doc/src/docs/ir.rs",
+   "crates/lv-doc/src/docs/mod.rs",
+   "crates/lv-domain/src/fields.rs",
+   "crates/lv-domain/src/meaning.rs"
+  ],
+  "what": "(1) 날짜 · 시각 · 날짜와 시각 · 기간으로 적힌 칸을 그 뜻대로 적는다: 2026-09-05, 14:30, 36:30. 한중일 엑셀이 번호로만 적는 날짜 서식도 날짜다. 달력 밖의 수는 수로 둔다. (2) \"data:\"는 브라우저가 읽는 대로 읽어, 문서 종류와 쉼표나 세미콜론이 이어질 때만 주소로 본다. 탭, 줄바꿈, &#47;, 역사선을 끼워 숨긴 것도 막는다. (3) 워드와 한글 문서의 기호, 줄바꿈, 탭을 지킨다. (4) 품목표의 빈칸은 제자리를 지킨다. (5) CSV의 칸을 나누는 글자를 알아본다. (6) 숨은 시트는 이름을 풀어서 찾는다. (7) 표를 줄로 바꿀 때 칸을 한 번만 훑는다(1만 6천 줄에 24초 걸렸다). (8) 근로시간 36:30은 36.5시간이다. (9) 다른 눈으로 네 번 다시 읽어 찾은 것: 문단 안의 줄바꿈은 \"라벨: 값\" 앞과 빈 줄 뒤에서만 줄이고, 그 밖에는 빈칸이다. 줄이 나뉘어도 같은 문단임을 탭으로 남겨, 머리글의 \"Tel: …\" 두 줄이 제목을 밀어내지 않는다. 품목의 한 줄은 칸 안에서 줄이 바뀌어도 한 줄이다. \"Sensor data:\" 아래의 긴 숫자 목록을 주소로 알고 지우지 않고, 형식의 자리에 무엇이 있든 base64로 적힌 것은 주소다. 쉼표 CSV의 한 칸에 \"S;M;L;XL\"이 있어도 쉼표로 나누되, 은행 거래 내역처럼 줄마다 세미콜론이 있으면 세미콜론이다. (10) 빈 칸은 뒤의 값에 자리를 내주지만 끝까지 없으면 빈 칸이다. 서명하지 않은 작업 허가서가 가스 측정의 \"Pass\"로 서명한 것이 되었다. 목록의 한 줄은 한 기록이다. 거의 빈 마지막 줄은 그 표의 합계다. 계약서 차례의 쪽 번호는 값이 아니다. 제목은 첫 세 줄에서 찾고, 없을 때만 첫 세 문단에서 찾는다. 두 줄에 걸친 일본어와 한국어 제목도 한 제목이되, 줄이 그 말로 끝나야 한다(\"비용 계산 / 서울 본사\"는 계산서가 아니다). 1.25일은 \"1 d 06:00\"이다",
+  "tests": [
+   "a_date_in_a_sheet_is_read_as_a_date",
+   "the_word_data_before_a_date_is_a_label_and_before_a_media_type_an_address",
+   "an_empty_cell_keeps_its_place_in_a_table_of_items",
+   "a_csv_of_a_country_with_decimal_commas_falls_apart_at_the_semicolons",
+   "a_hidden_sheet_stays_hidden_whatever_its_name",
+   "signs_line_breaks_and_tabs_of_a_word_file_are_read",
+   "signs_line_breaks_and_tabs_of_a_hangul_file_are_read",
+   "the_lines_of_a_table_are_what_stands_at_every_place",
+   "a_soft_break_is_a_line_only_before_a_label",
+   "a_blank_stays_blank_and_a_row_is_one_record",
+   "the_contents_and_the_letterhead_are_not_the_paper",
+   "an_empty_cell_and_a_tab_say_nothing"
+  ]
+ },
+ "dev": {
+  "unaffected": "공개 벤치마크가 없는 갈래다"
+ },
+ "nn_after": {
+  "scenario": "회사 4곳의 업무 문서 200건을 라벨 다섯 벌로 읽고(필수 필드 360개, 없는 필드에 넣은 값도 센다), 앱에서 200건을 열어 12개 언어로 168번 묻는다. 문서 200건과 인쇄한 PDF 40건의 글 1,576개, 두 쪽짜리 무역 서류의 432줄. 그리고 새로: 200건에 없던 모양의 작은 파일 9개(진짜 날짜 · 시각 · 기간 칸이 든 엑셀, 빈칸이 든 품목표, 세미콜론 CSV와 사이즈 목록이 든 쉼표 CSV, \"&\"와 줄바꿈이 든 워드와 한글 문서, 칸 안에서 줄이 바뀌는 표)의 글 52개와, 남아야 할 줄과 지워야 할 줄 21개, 이름에 \"&\"가 든 숨은 시트",
+  "command": "lv_dates_evidence.sh (scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan; scripts/count_fields.py; scripts/count_documents.py --cleaned; scripts/one_world.py pages)",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R007_documents_after.log",
+  "stages": {
+   "형식 풀기": {
+    "parts": [
+     {
+      "passed": 1628,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1628 of 1628 texts of the documents were read",
+      "fails": []
+     },
+     {
+      "passed": 1628,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1628 of 1628 texts arrive with their own label",
+      "fails": []
+     },
+     {
+      "passed": 432,
+      "total": 432,
+      "quote": "STAGE 형식 풀기: 432 of 432 lines printed on the papers stand on the page where a second reader has them",
+      "fails": []
+     }
+    ]
+   },
+   "정리와 가림": {
+    "passed": 22,
+    "total": 22,
+    "quote": "STAGE 정리와 가림: 22 of 22 lines stay if they are harmless and go if they are an address that is not",
+    "fails": []
+   },
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 556,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)",
+      "fails": [
+       "RW-ASSESSMENT-01 assessed_amount",
+       "RW-ASSESSMENT-01 policy_limit",
+       "RW-ASSESSMENT-02 assessed_amount",
+       "RW-ASSESSMENT-02 policy_limit"
+      ]
+     },
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 550,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)",
+      "fails": [
+       "NG-PO-01 po_no",
+       "NG-PO-02 po_no",
+       "NG-PO-03 po_no",
+       "NG-PO-04 po_no",
+       "NG-INVOICE-04 po_no",
+       "NG-CBAM-01 batch_no",
+       "NG-CBAM-01 cbam_embedded_co2",
+       "RW-CREDITOR_LIST-01 debtor_id",
+       "NG-PO-03 says more",
+       "NG-PO-04 says more"
+      ]
+     },
+     {
+      "passed": 544,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)",
+      "fails": [
+       "NG-ASSESSMENT-01 assessed_amount",
+       "NG-ASSESSMENT-01 policy_limit",
+       "NG-ASSESSMENT-02 assessed_amount",
+       "NG-ASSESSMENT-02 policy_limit",
+       "RW-PROGRESS_CLAIM-01 claimed_amount",
+       "RW-PROGRESS_CLAIM-02 claimed_amount",
+       "RW-PROGRESS_CLAIM-03 claimed_amount",
+       "RW-PROGRESS_CLAIM-04 claimed_amount",
+       "RW-PROGRESS_CLAIM-05 claimed_amount",
+       "RW-PROGRESS_CLAIM-06 claimed_amount",
+       "RW-EXPENSE-01 grant_id",
+       "RW-EXPENSE-02 grant_id",
+       "RW-EXPENSE-03 grant_id",
+       "RW-EXPENSE-04 grant_id",
+       "RW-EXPENSE-05 grant_id",
+       "RW-EXPENSE-06 grant_id"
+      ]
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE 질의로 찾기: 167 of 168 questions find first a document that answers them",
+    "fails": [
+     "T12-hanbit-ja"
+    ]
+   }
+  }
+ }
+}

@@ -25,9 +25,10 @@ def load(folder: Path) -> dict[str, dict[str, Any]]:
 
 def axes(profiles: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     """All axes as ``project.axis``, lower projects first. ``answered_by``: what the app writes when one of its models answers.
-    ``tested_also``: where else the tests of the project have to pass, and what the evidence says when they do."""
+    ``tested_also``: where else the tests of the project have to pass, and what the evidence says when they do.
+    ``precision``: what the app writes when a model answers with each of its precisions."""
     words = {project: {model["name"]: model["seen"] for model in profile.get("models") or [] if model.get("seen")} for project, profile in profiles.items()}
-    return {f"{project}.{name}": {**axis, "answered_by": words[project], "tested_also": profile.get("tested_also") or {}} for project, profile in profiles.items() for name, axis in (profile.get("axes") or {}).items()}
+    return {f"{project}.{name}": {**axis, "answered_by": words[project], "tested_also": profile.get("tested_also") or {}, "precision": profile.get("precision") or {}} for project, profile in profiles.items() for name, axis in (profile.get("axes") or {}).items()}
 
 
 def layers(axis: Mapping[str, Any]) -> list[str]:
@@ -88,6 +89,8 @@ def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list
                     out.append(f"{key} {stage.get('stage')}: this is test or benchmark code, not a stage of the product")
                 if not stage.get("does"):
                     out.append(f"{key} {stage.get('stage')}: say what it does")
+                out += [f"{key} {stage.get('stage')}: the old code {old} is not there any more; take it out of old_code, or say where it went"
+                        for old in stage.get("old_code") or [] if place(repo, old, "")]
             out += [f"{key}.paths: {path} does not exist" for path in axis.get("paths") or [] if not (repo / path).exists()]
             out += [f"{key}.learned: say on which day this was measured: {line[:60]}" for line in axis.get("learned") or [] if line.startswith(RECORDED) and not DAY.search(line)]
             if set(axis.get("levers") or {}) != set(LAYERS) or not layers(axis):

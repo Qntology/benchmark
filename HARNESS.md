@@ -77,7 +77,7 @@
 
 **올라올 때**
 
-1. **부모가 부탁한 고침은 반드시 부모에게 돌아온다.** 고친 갈래의 카드에 "벤치마크와 무관"이라고 적혀 있어도, 실패가 처음 드러난 이어달리기에 "다시 재기"가 붙는다.
+1. **부모가 부탁한 고침은 반드시 부모에게 돌아온다.** 고친 갈래의 카드에 "벤치마크와 무관"이라고 적혀 있어도, 실패가 처음 드러난 이어달리기에 "다시 재기"가 붙는다. 한 층에서 고치지 못하고 다음 층으로 넘어가도 누가 부탁했는지는 고쳐질 때까지 남는다.
 2. 아래 층부터 올린다. 위가 고정한 버전이 옛것이면 아래에서 고친 것이 위에서 0으로 보인다. 뒤처진 프로젝트는 `loop.py next`가 앞에 세운다.
 3. 부모가 오르지 않으면 차례로 본다: 앱이 그 길을 지나는가 → 다음 마디가 막고 있는가 → 종류를 잘못 붙였는가.
 4. 부모가 나빠지면 **그 프로젝트의 버전만** 되돌린다. 다른 프로젝트의 고침은 그대로 둔다.
@@ -102,6 +102,10 @@
 | 위 → 아래 → 위 | `logis-center`는 제 판독기로 업무 문서를 다 읽지 못해 `louis-vision`의 문서 읽기를 쓰게 이었다(IL-040). 그래도 PDF의 라벨과 값이 짝지어지지 않자 원인이 있는 아래를 고쳤다: 993 → 1,576 / 1,576(IL-041). 위로 올라와 다시 재니 1,528이었다. 남은 48은 [9장](#only-parent)에 있다 |
 | 아래 → 위 둘 | `premium-discount`가 라벨을 표 전체로 한 번에 배정하자(IL-042) `louis-vision`의 처음 보는 라벨이 117 → 1,056 / 1,080(IL-044), `logis-center` 목록의 열이 251 → 624 / 633이 되었다(IL-049) |
 | 위로 안 통한 것 | 질문에서 언어의 몫을 더는 방법은 `premium-discount`의 글 찾기에서 이득이었지만(IL-051) `logis-center`의 검색에서는 123 → 122 / 136이었다. **아래의 이득은 위에서 다시 재야 안다** |
+| 부모 → 세 자식 → 부모 | 2026-12-26, 부모의 이어달리기 여섯을 처음으로 모두 재고 깨진 마디를 세 프로젝트로 내려보냈다. 쪽을 잃는 PDF는 `louis-vision`이(IL-060), 점잖은 글을 막고 거친 글을 놓치는 거르개는 `premium-discount`가(IL-061), 달을 말한 질문과 무역 서류의 값은 `logis-center`가(IL-062, 063) 고쳤고, 서류를 읽는 눈은 `louis-vision`이 다시 고쳤다(IL-064). 올라와 다시 재는 일은 남아 있다: `logis-center`의 두 바퀴(fields R006, search R004)를 마지막 빌드로 모두 잰 뒤에 이어달리기를 돌린다 |
+| 아래에서 드러난 것 | 서류를 고친 일본어와 영어에서는 260개가 모두 맞았는데, 고칠 때 보지 않은 한국어와 독일어에서는 211개였다. 그것까지 고친 뒤 보지 않은 11개 언어로 재자 20개를 되찾고 아랍어 한 장을 통째로 잃었다. **고친 것은 고칠 때 보지 않은 것으로 재야 안다** |
+| 다시 읽는 눈과 세계 | 머지하기 전에 다른 눈으로 다섯 번 다시 읽자, 고침이 깨뜨린 것이 번번이 열 가지 안팎 나왔다. 찾은 것을 다시 의심하는 눈을 따로 두니, 제안된 고침의 절반도 다른 것을 깨뜨릴 것이 드러났다. 그런데 가장 흔한 송장(제목만 있고 품목표 아래에 합계가 있는)이 합계와 지급 기한을 잃은 것은 세 번을 읽고도 아무도 몰랐다. 읽는 눈이 찾은 모양을 작은 서류로 그려 넣자(`little_papers.py`) 첫 실행에서 나왔다. 질문도 그렇게 넣었다(`odd_questions.py`). 뜻을 적어 둔 질문 66가지를 진짜 코드에 물어 보니, 고치기 전보다 못 읽는 것이 하나씩 이름으로 나왔다. **다른 눈이 찾은 것은 고치기 전에 세계에 넣는다** |
+| 위 → 아래, 그리고 넓어지기 | 처음 보는 이탈리아어 서류를 읽던 `logis-center`가 날짜를 잃었다. 까닭은 한 층 아래였다: `louis-vision`의 판독기가 "Data:"(날짜)를 위험한 주소로 알고 지웠다. 넘겨받은 쪽이 그것을 제 세계의 검사로 만들고 같은 자리를 다른 눈으로 읽게 하자, 날짜 칸, 사라진 `&`, 밀린 표, 잘린 CSV가 함께 나왔다(IL-064). **받은 실패 하나는 대개 그 자리의 첫 신호다** |
 
 ## 4. 확장 벤치마크
 
@@ -145,7 +149,7 @@
 | [one-world](#one-world) (자체) | ○ | ○ | ● | logis-center의 앱 | 그렇다. 마디가 모두 앱이다 |
 | [webmainbench](#webmainbench) (공식 1위 목표) | ○ | ○ | ● | 부모가 부르는 함수 | 본문 고르기는 그렇다. 앱은 아직 부르지 않으므로 앱이 나아지지는 않는다 |
 | [belebele](#belebele) | ● | ○ | ○ | premium-discount의 앱 | 그렇다 |
-| [profanity-12](#profanity-12), polyguard | ● | ○ | ○ | premium-discount의 앱 | 반만. 배포본에 헤드가 없다 |
+| [profanity-12](#profanity-12), polyguard | ● | ○ | ○ | premium-discount의 앱 | 그렇다. 배포본이 저장할 벡터로 스스로 정한다 |
 | [minecraft-like](#minecraft-like) | ○ | ● | – | 시험 프로그램 | 반만. 눈은 같고 전술과 맵 크기가 다르다 |
 | [mind2web1-elements](#mind2web1-elements) | ○ | – | ● | 시험 프로그램 | 아니다. 어댑터가 따로 계산한다 |
 | [screenspot](#screenspot) | ○ | ● | – | 시험 프로그램 | 아니다. 앱에 바깥 그림을 받는 명령이 없다 |
@@ -192,10 +196,10 @@
 
 | 마디 | 맡은 갈래 · 단계 | 참값을 아는 법 | 지금 |
 |---|---|---|---|
-| `one-world.1` | louis-vision.documents · 형식 풀기 | 서류를 그린 프로그램이 라벨과 값을 안다 | 앱. 무역 길은 같은 파일을 `logis-center`의 판독기로 한 번 더 읽는다 |
+| `one-world.1` | louis-vision.documents · 형식 풀기 | 서류를 그린 프로그램이 라벨과 값을 안다 | 앱. 무역 서류의 길도 이 판독기를 쪽마다 부른다. 글이 제 쪽에 있는지는 `one_world.py pages`가 다른 판독기와 견준다 |
 | `one-world.2` | logis-center.pages · 행 나누기 | 화면마다의 기록 수와 자리 | 앱 |
 | `one-world.3` | premium-discount.relative · 하나씩 배정 | 라벨마다 제 필드 | 앱. `logis-center`의 `label_table.rs`가 부른다 |
-| `one-world.4` | logis-center.fields · 저장과 색인 | 저장된 기록을 정답 기록과 견주고, 화면이 이어 준 두 기록을 앱도 이었는지 센다 | 앱 |
+| `one-world.4` | logis-center.fields · 저장과 색인 | 저장된 기록을 정답 기록과 견주고, 화면이 이어 준 두 기록을 앱도 이었는지 센다. 서류의 값과 서류끼리 가리키는 번호는 `one_world.py papers` | 앱 |
 | `one-world.5` | logis-center.search · 후보 모으기 | 정답 기록을 넣은 검색과의 차이가 앞 마디들의 몫이다 | 앱 |
 | `one-world.6` | logis-center.search · 건너가기 | 연결로만 닿는 정답 기록 | 앱. 지금은 `one-world.5`와 같은 수로 세어 따로 보이지 않는다 |
 | `one-world.7` | logis-center.search · 순위 합치기 | 첫 줄이 정답인가 | 앱 |
@@ -233,16 +237,16 @@
 <a id="profanity-12"></a>
 #### profanity-12 — 거친 글 거르기 (polyguard도 같은 마디)
 
-판정용 두 벌을 모두 썼다. 새로 봉인한 자료가 있어야 다시 판정한다. `polyguard`는 처음 보기 전에 판정용부터 떼어 놓는다. 해로운 부탁을 가르는 헤드는 어느 프로젝트에도 없다.
+판정용 세 벌을 모두 썼다. 셋째는 2026-12-26에 새로 봉인한 실제 댓글 4,800개이고, 배포본의 방향 하나를 그것으로 채택했다(IL-061: 맞은 비율 53.6 → 56.4%, 거친 글을 막은 몫 7.3 → 13.0%, 점잖은 글이 남은 몫 99.96 → 99.88%). 다시 판정하려면 새로 봉인한 자료가 있어야 한다. `polyguard`는 처음 보기 전에 판정용부터 떼어 놓는다. 해로운 부탁을 가르는 헤드는 어느 프로젝트에도 없다.
 
 | 마디 | 맡은 갈래 · 단계 | 참값을 아는 법 | 지금 |
 |---|---|---|---|
 | `profanity-12.1` | logis-center.pages · 행 나누기 | 세계판에서만: 리뷰 목록에 담긴 글이 한 건씩 나오는가 | 후보 |
 | `profanity-12.2` | louis-vision.documents · 정리와 가림 | 세계판에서만: 숨은 글자와 닮은 글자로 꾸민 말을 문서에서 풀어 내는가 | 후보 |
 | `profanity-12.3` | premium-discount.meaning · 뜻 벡터 | 벡터를 고정하고 헤드만 바꾼다 | 앱 |
-| `profanity-12.4` | premium-discount.meaning · 욕설 점수 | 문턱 없이 잰 언어마다의 AUC | 앱. 헤드 파일이 있을 때만이고 배포본에는 없다 |
+| `profanity-12.4` | premium-discount.meaning · 욕설 점수 | 문턱 없이 잰 언어마다의 AUC | 앱. 배포본은 저장할 벡터를 방향 하나와 내적한다(`RudeDirection`). 모델 폴더에 큰 헤드가 있으면 그것이 대신한다 |
 | `profanity-12.5` | premium-discount.judge · 문턱 정하기 | 같은 헛막음 비율에서 잡아낸 몫 | 후보 |
-| `profanity-12.6` | premium-discount.meaning · 저장하고 보내기 | 막은 글이 나가지 않는가 | 앱. 데스크톱의 저장 길은 헤드에 묻지 않는다 |
+| `profanity-12.6` | premium-discount.meaning · 저장하고 보내기 | 막은 글이 나가지 않는가 | 앱. 데스크톱의 대기열과 MCP로 들어온 글도 같은 판정을 받는다 |
 
 <a id="minecraft-like"></a>
 #### minecraft-like — 본 것만으로 놀기
@@ -315,7 +319,7 @@
 ```
 
 - 말은 세계에서 되살릴 수 있을 만큼 뚜렷하게, 어느 과제인지는 알 수 없게 적는다.
-- `trail`은 지나온 자리다. 자식이 받은 실패를 다시 아래로 넘길 때 `--about webmainbench.3`이라고 적으면 이어진다: `loop.py hand logis-center.pages --to premium-discount.relative --about webmainbench.3 --why "…"`. 있던 자리로 되돌아가는 쪽지는 거부된다.
+- `trail`은 지나온 자리다. 자식이 받은 실패를 다시 아래로 넘길 때 `--about webmainbench.3`이라고 적으면 이어진다: `loop.py hand logis-center.pages --to premium-discount.relative --about webmainbench.3 --why "…"`. 넘긴 쪽지는 제 목록에서 빠지고, 고쳐지면 넘긴 갈래와 부탁한 부모가 모두 다시 잰다. 있던 자리로 되돌아가는 쪽지는 거부된다.
 - 받은 갈래는 그 실패를 **세계의 새 검사로 만든 뒤에야** `loop.py take`로 지운다.
 
 **올리는 쪽지**는 따로 쓰지 않는다. 자식의 바퀴가 닫히면 하네스가 카드와 원장에서 읽어 위에 "다시 재기"를 붙이고, 누가 부탁한 고침인지(`asked_by`) 남긴다. 다른 저장소에서 손으로 고쳤다면 이것만 알린다: 어느 단계를 고쳤나, 어느 마디의 부탁이었나, 세계의 전과 후, 답이 달라지나, 고친 커밋, 버전을 올려야 할 프로젝트, 배운 것 한 문장.
@@ -370,9 +374,11 @@
 | 고리의 층, 이음매의 주인, 멈추는 규칙 | `src/benchloop/ring.py`, 시험은 `tests/test_ring.py` |
 | 마디의 정의 | `benchmarks/*.json`의 `legs`. 갈래와 단계가 프로필에 있는지, 앱이라고 적은 마디에 앱이 정말 닿는지 확인한다. **네 문서의 표가 이것과 다르면 `loop.py next`의 맨 위에 뜬다**(`src/benchloop/relay.py`) |
 | 고른 방법의 몫 | `src/benchloop/ways.py`, `scripts/weigh_ways.py`. 방법마다 같은 문항에 모두 답했을 때만 센다 |
+| 어느 정밀도로 답했나 | 앱은 남은 그래픽 메모리를 보고 모델의 정밀도를 스스로 고른다. 프로필의 `steady`가 그것을 고정하고, 근거의 `PRECISION` 줄이 센다. 앞뒤의 몫이 10%p 넘게 다르면 견주지 않는다 |
 | 어느 조합이 답했나 | `run_offline.py --repo`가 기록에 `VERSION` 줄을 남긴다. 아래 둘의 버전은 그 커밋의 `Cargo.toml`에서 읽는다 |
 | 내려보내기와 돌아오기 | `loop.py hand`가 맡은 갈래로 넘기고, 고쳐지면 부탁한 이어달리기에 다시 재기가 붙는다 |
 | 값과 연결 | `scripts/count_*.py`, `scripts/one_world.py links`가 화면이 이어 준 두 기록을 앱도 이었는지 센다 |
+| 제 마디가 달라진 이어달리기 | 앞뒤로 수가 달라진 단계를 카드에서 읽어, 그 단계가 앱이 답하는 마디면 언제나 다시 재기를 붙인다(`relay.py::runs_over`) |
 
 아직 손으로 하는 것:
 
@@ -402,15 +408,15 @@
 | 판정 | `ledger/improvement_loops.jsonl` |
 | 그 프로젝트의 갈래와 N:N 세계, 맡은 마디 | 각 프로젝트의 `HARNESS.md` |
 
-숫자가 필요하면 위의 파일을 본다. 네 문서에 적힌 숫자는 2026-12-25의 것이다. 2026-12-21~23의 배선 문서(`contracts/project_routing_v1.json`, `docs/architecture/LOOP_HARNESS_CONTRACT_SPEC.md`, `docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md`)는 첫 방향의 기록이다. 이 문서와 다르면 이 문서를 따른다.
+숫자가 필요하면 위의 파일을 본다. 네 문서에 적힌 숫자는 2026-12-26의 것이다. 2026-12-21~23의 배선 문서(`contracts/project_routing_v1.json`, `docs/architecture/LOOP_HARNESS_CONTRACT_SPEC.md`, `docs/runbooks/NN_BENCHMARK_PROCEDURE_MAP.md`)는 첫 방향의 기록이다. 이 문서와 다르면 이 문서를 따른다.
 
 **네 문서를 함께 고치는 때:** 마디를 더하거나 빼면 이 문서의 4.5와 맡은 프로젝트의 "맡은 마디" 표를 같은 날 고친다. 갈래나 단계의 이름을 바꾸면 `projects/*.json`이 먼저고 두 표가 따라간다.
 
 ## 12. 다음 바퀴
 
-`python scripts/loop.py next`가 답한다. 2026-12-25 밤에 정해 둔 차례는 이렇다.
+`python scripts/loop.py next`가 답한다. 2026-12-26에 부모의 이어달리기 여섯을 모두 한 번씩 쟀고, 남은 것은 이렇다.
 
-1. **`one-world`를 머지한 버전으로 다시 잰다.** 두 가게에 묻지 않던 다섯 종류를 더해 80개를 묻고, 질의 분석기와 4B까지 갖춘 앱이 답한다. 서류를 더하면 `one-world.1`이 보인다.
-2. **마디마다 잰 적 없는 이어달리기를 잰다:** `belebele`(`run_passages.py count`), `profanity-12`(`run_filter_texts.py`), `minecraft-like`(`run_play_world.py`), `webmainbench`(`run_webmainbench_ways.py`, `weigh_ways.py`), `mind2web1-elements`. `screenspot`은 사용자를 기다린다.
-3. 처음 깨진 마디를 맡은 갈래로 내려보내고, 고친 것을 올려 다시 잰다. `webmainbench.3`은 앱에도 잇는다.
-4. **아무도 재지 않는 바닥을 보이게 한다:** 벡터의 세계(`louis-vision.encode`), 눈의 세계(`premium-discount.eyesight`), 찾기의 세계(`louis-vision.find`).
+1. **내려보내 둔 마디를 고친다.** `belebele.3`(같은 문단의 다른 언어 글 9%를 벡터가 멀리 둔다)과 `profanity-12.4`(일본어와 중국어의 거친 글을 거의 못 막는다)는 `premium-discount.meaning`에, `mind2web1-elements.3`은 `logis-center.search`에 있다.
+2. **담을 자리가 없는 값에 자리를 만든다.** 포장명세서가 품목마다 적은 부피를 `logis-center`가 담을 칸이 없다(11개 언어의 서류에서 22개).
+3. **시험 프로그램이 답하는 마디를 앱에 잇는다:** `webmainbench.3`(본문 고르기), `mind2web1-elements`, `screenspot`. 그 전에는 자식을 고쳐도 부모가 움직이지 않는다.
+4. **아무도 재지 않는 바닥을 보이게 한다:** 벡터의 세계(`louis-vision.encode`), 눈의 세계(`premium-discount.eyesight`), 찾기의 세계(`louis-vision.find`). `screenspot`은 사용자를 기다린다.

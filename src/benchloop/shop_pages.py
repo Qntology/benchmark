@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 STAGES = ("틀 벗기기", "쌍 만들기", "필드에 배정", "모델로 채우기", "저장과 색인")
-MEANS = ("values stay and texts of the site's frame are gone", "values arrive with a label", "values stand at their own field",
+MEANS = ("values stay and texts of the site's frame are gone", "values that the page labels arrive with a label", "values stand at their own field",
          "values are read out right and fields the page does not show stay empty", "values are right in the saved record")
 PAGE_STAGES = ("언어 알기", "유형 정하기", "목록과 상세", "행 나누기", STAGES[4])
 PAGE_MEANS = ("pages were read in their own language", "pages got the right kind", "pages were told apart as list or detail", "records of the lists were read as rows of their own and lists have no other rows", "values of the lists are right in the saved records and rows with no value at a second field")
@@ -38,6 +38,7 @@ PAIR = re.compile(r"(?m)\[DETAIL PAIR\] Line \d+ \|.*?\| Label: '(.*?)' \| Value
 MAPPED = re.compile(r"(?m)\[DETAIL PAIR COSINE MAP\] Label '.*?' → Field '([\w,]+)' .*?\| Value: \"(.*)\"\s*$")
 ASSIGNED = re.compile(r"(?m)\[EXCLUSIVE ASSIGN\] '([\w,]+)' .*? \| \"(.*)\"\s*$")
 ROW = re.compile(r"(?m)Successfully Merged Extracted Item \d+/\d+: (\{.*\})\s*$")
+PLACED = re.compile(r"(?m)\[CELL ANSWER\].*?: \"([\w,]+)\": \"(.*)\"\s*$")  # a value without a label: the name behind the number, a word that is a state
 FILLED = re.compile(r"(?m)(?:mapped without LLM|✅ Extracted): \"([\w,]+)\": \"(.*)\"\s*$")
 
 
@@ -52,6 +53,7 @@ class Page:
     rows: dict[str, dict[str, Any]] | None = None         # the records of a list by their number, None on a detail page
     number: str = ""                                      # the number of the record of a detail page
     lang: str = ""                                        # what the page says it is written in
+    bare: frozenset[str] = frozenset()                    # fields whose value stands there without a label; no program can pair them with one
 
 
 @dataclass
@@ -61,27 +63,55 @@ class Scorer:
 
 
 class _Texts(HTMLParser):
-    """The texts of a page, apart for its frame and for the rest."""
+    """The texts of a page, apart for its frame and for the rest, and for each of the rest the boxes it stands in."""
 
     def __init__(self) -> None:
         super().__init__()
         self.open: list[str] = []
+        self.inside: list[int] = []
+        self.boxes = 0
+        self.headed: set[int] = set()        # tables with a column name
         self.frame: list[str] = []
         self.rest: list[str] = []
+        self.where: list[tuple[int, ...]] = []
+
+    def add(self, text: str) -> None:
+        self.rest.append(text)
+        self.where.append(tuple(self.inside))
 
     def handle_starttag(self, tag: str, attrs: Any) -> None:
         if tag not in VOID:
+            self.boxes += 1
             self.open.append(tag)
+            self.inside.append(self.boxes)
+        if tag == "th":
+            self.headed.update(box for name, box in zip(self.open, self.inside) if name == "table")
         if tag == "input":
-            self.rest.append(str(dict(attrs).get("value") or ""))
+            self.add(str(dict(attrs).get("value") or ""))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in self.open:
-            del self.open[len(self.open) - 1 - self.open[::-1].index(tag):]
+            at = len(self.open) - 1 - self.open[::-1].index(tag)
+            del self.open[at:], self.inside[at:]
 
     def handle_data(self, data: str) -> None:
         if not {"head", "script", "style"} & set(self.open):
-            (self.frame if set(FRAME) & set(self.open) else self.rest).append(" ".join(data.split()))
+            text = " ".join(data.split())
+            if set(FRAME) & set(self.open):
+                self.frame.append(text)
+            else:
+                self.add(text)
+
+    def labels(self, at: int, is_value: Callable[[str], bool]) -> bool:
+        """Does the page say what the text at this place is? In the smallest box that holds another text too, a text before it that is no
+        value itself is its label, and so is the name of its column. In "<box>K1 / Steel kettle / Sold out</box>" there is none."""
+        if self.headed & set(self.where[at]):
+            return True
+        for depth in range(len(self.where[at]), 0, -1):
+            inside = [i for i, where in enumerate(self.where) if self.rest[i] and where[:depth] == self.where[at][:depth]]
+            if len(inside) > 1:
+                return any(i < at and not is_value(self.rest[i]) for i in inside)
+        return False
 
 
 def page_from(spec: Mapping[str, Any], html: str, known: Iterable[str], scorer: Scorer) -> Page:
@@ -98,8 +128,12 @@ def page_from(spec: Mapping[str, Any], html: str, known: Iterable[str], scorer: 
     truths = {name: value for name, value in spec["fields"].items() if value is not None}
     shows = {name: value for name, value in truths.items() if name != "id,link" and any(scorer.contains(value, text) for text in (*texts.rest, body))}
     frame = [text for text in dict.fromkeys(texts.frame) if len(text) > 1 and text not in body]
+    stands = {name: [at for at, text in enumerate(texts.rest) if text and scorer.contains(value, text)] for name, value in shows.items()}
+    values = {at for places in (*stands.values(), [at for at, text in enumerate(texts.rest) if text and scorer.contains(truths.get("id,link"), text)]) for at in places}
+    is_value = {texts.rest[at] for at in values}.__contains__
+    bare = frozenset(name for name, places in stands.items() if places and not any(texts.labels(at, is_value) for at in places))
     return Page(spec["page_id"], spec["page_type"], groups, shows,
-                [name for name in known if name not in truths and not COMPOSED.search(name)], frame, number=str(truths.get("id,link") or ""), lang=lang)
+                [name for name in known if name not in truths and not COMPOSED.search(name)], frame, number=str(truths.get("id,link") or ""), lang=lang, bare=bare)
 
 
 def text_of(line: Any) -> str:
@@ -137,13 +171,13 @@ def own_record(items: Iterable[Mapping[str, Any]], number: str, kind: str) -> Ma
 def follow(page: Page, log: str, saved: Mapping[str, Any], scorer: Scorer) -> dict[str, dict[str, bool]]:
     """For each stage: every truth of the page and whether the stage left it right."""
     lines, pairs = LINE.findall(log), [value for _, value in PAIR.findall(log)]
-    given = {**dict(ASSIGNED.findall(log)), **dict(MAPPED.findall(log))}  # what a label decided stands
+    given = {**dict(ASSIGNED.findall(log)), **dict(MAPPED.findall(log)), **dict(PLACED.findall(log))}  # what a label decided stands, and what its place did
     filled = dict(FILLED.findall(log))
     said = "\n".join(line for line in lines if not line.startswith("head"))  # the title may name the shop
     out = {
         STAGES[0]: {**{name: any(scorer.contains(value, line) for line in lines) for name, value in page.shows.items()},
                     **{f"frame: {text}": text not in said for text in page.frame}},
-        STAGES[1]: {name: any(scorer.contains(value, pair) for pair in pairs) for name, value in page.shows.items()},
+        STAGES[1]: {name: any(scorer.contains(value, pair) for pair in pairs) for name, value in page.shows.items() if name not in page.bare},
         STAGES[2]: {name: name in given and scorer.contains(value, given[name]) for name, value in page.shows.items()},
         STAGES[3]: {**{name: name in filled and scorer.contains(value, filled[name]) for name, value in page.shows.items()},
                     **{f"empty: {name}": not filled.get(name) for name in page.lacks}},
@@ -236,6 +270,8 @@ def load(repo: Path, plan: Path, scorer: Scorer) -> list[Page]:
     fields = json.loads((repo / "crates/logis-bias/src/full_bias.json").read_text(encoding="utf-8"))["en"]
     pages = []
     for row in map(json.loads, plan.read_text(encoding="utf-8").splitlines()):
+        if row.get("kind") == "document":  # a plan of the shared world holds trade papers too; one_world.py counts those
+            continue
         html = Path(row.get("drawn_from") or row["path"])  # a changed page may no longer say what its frame is
         spec = {"page_id": html.stem, **yaml.safe_load((html.parent.parent / "input_yamls" / f"{html.stem}.yaml").read_text(encoding="utf-8"))}
         pages.append(page_from(spec, html.read_text(encoding="utf-8"), fields[spec["page_type"]], scorer))

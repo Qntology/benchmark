@@ -80,14 +80,26 @@ class RelayTests(LoopWorld):
             self.assertEqual(loop_state.spread(self.tracks, self.world(), "logis-center.pages", NOW), called)
             self.assertEqual([row["because"] for row in self.tracks[JOINED]["recheck"]], ["IL-9 in logis-center.pages"] * len(called))
 
+    def test_a_repair_at_a_leg_of_the_relay_calls_it_again_whatever_the_card_says_of_benchmarks(self):
+        """ "No public benchmark is touched" was true, and nobody asked the relay again whose own leg had just got better."""
+        child = self.tracks["logis-center.pages"]
+        for before, after, called in ((9, 10, [JOINED]), (10, 10, [])):
+            self.tracks[JOINED]["recheck"], child["round"], child["history"] = [], {**loop_state.new_track("logis-center.pages", "rule")["round"], "card": "rounds/logis-center.pages-R001.json"}, []
+            runs = {part: self.log(f"{part}.log", read=(right, 10), split=(8, 8)) for part, right in (("nn", before), ("nn_after", after))}
+            self.write_card("logis-center.pages", **runs, change={"stage": "read", "files": ["crates/lc-read/src/lib.rs"]}, dev={"unaffected": "no benchmark passes this code"})
+            world = self.world()
+            world.decision = lambda track: {"decision": "fix", "loop_id": "IL-9"}
+            loop_state._close(child, world, world.card(child), NOW)
+            self.assertEqual((child["history"][-1]["new_answers"], child["history"][-1]["changed"]), (False, ["read"] if called else []))
+            self.assertEqual(loop_state.spread(self.tracks, world, "logis-center.pages", NOW), called)
+
     def test_a_repair_the_parent_asked_for_always_comes_back_to_it(self):
         """The card says that no benchmark is touched, because the axis has none. The relay that showed the failure still has to look."""
         relay.hand_down(self.tracks, self.world(), "joined.3", "rows run together", NOW)
         child = self.tracks["logis-center.pages"]
         loop_state.hand_over(self.tracks, self.world(), "logis-center.pages", "louis-vision.find", "the lines come in the wrong order", NOW, "joined.3")
         below = self.tracks["louis-vision.find"]
-        self.assertEqual(below["inbox"][0]["trail"], ["joined.3", "logis-center.pages"])
-        child["inbox"] = []
+        self.assertEqual((below["inbox"][0]["trail"], child["inbox"]), (["joined.3", "logis-center.pages"], []), "passed on, so it no longer holds up what the axis finds itself")
         self.assertEqual(relay.waits_for(self.tracks, JOINED), ["louis-vision.find"], "it waits for whoever has it now")
         below["round"]["for"], below["inbox"] = [{"from": "logis-center.pages", "trail": below["inbox"][0]["trail"]}], []
         self.write_card("louis-vision.find", change={"stage": "look", "files": ["crates/lv-see/src/lib.rs"]}, dev={"unaffected": "no benchmark"})
@@ -97,6 +109,31 @@ class RelayTests(LoopWorld):
         self.assertEqual((below["history"][-1]["new_answers"], below["history"][-1]["asked_by"]), (False, ["joined.3", "logis-center.pages"]))
         self.assertEqual(sorted(loop_state.spread(self.tracks, world, "louis-vision.find", NOW)), [JOINED, "logis-center.pages"])
         self.assertEqual([row["because"] for row in self.tracks[JOINED]["recheck"]], ["IL-9 in louis-vision.find"])
+        world.axes["logis-center.pages"]["relies_on"] = []
+        self.assertIn("logis-center.pages", loop_state.spread(self.tracks, world, "louis-vision.find", NOW), "it passed the failure on, so it looks again also when it does not stand on that axis")
+
+    def test_who_asked_is_remembered_until_there_is_a_repair(self):
+        """Two tries with one layer did not help. With the next layer nobody knew any more that a relay was waiting for the repair."""
+        below, asked = self.tracks["louis-vision.find"], [{"from": "joined.3", "trail": ["joined.3"]}]
+        first = below["round"]["layer"]
+        below["round"]["for"], below["step"] = asked, "plan"
+        for number in range(loop_state.TRIES):
+            loop_state.fail(below, self.world(), f"no gain with try {number}", NOW)
+        self.assertNotEqual(below["round"]["layer"], first)
+        self.assertEqual((below["round"]["id"], below["round"].get("for"), relay.waits_for(self.tracks, JOINED)), ("R002", asked, ["louis-vision.find"]))
+        loop_state._end(below, {"decision": "fix"}, first, NOW)
+        self.assertNotIn("for", below["round"], "what was repaired is not asked for any more")
+
+    def test_nobody_waits_for_an_axis_that_has_run_out_of_layers(self):
+        """Every layer had failed and the axis rested. It kept the request, so two relays waited without end and `next` never offered their own broken stages."""
+        below, asked = self.tracks["louis-vision.find"], [{"from": "joined.3", "trail": ["joined.3"]}]
+        below["round"]["for"] = asked
+        while not below.get("parked"):
+            below["step"] = "plan"
+            loop_state.fail(below, self.world(), "no gain", NOW)
+        self.assertEqual((below["parked"]["waits_for"], below["round"]["for"], relay.waits_for(self.tracks, JOINED)), ("new-approach", asked, []), "the request stays, and nobody waits")
+        below.pop("parked")
+        self.assertEqual(relay.waits_for(self.tracks, JOINED), ["louis-vision.find"], "a new idea came up")
 
     def test_an_answer_of_an_unknown_version_does_not_count(self):
         self.pin()

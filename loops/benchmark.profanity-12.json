@@ -1,8 +1,30 @@
 {
  "axis": "benchmark.profanity-12",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 2,
+  "stages": {
+   "조합 고르기": [
+    1199,
+    1200
+   ],
+   "욕설 점수": [
+    651,
+    1200
+   ],
+   "저장하고 보내기": [
+    1200,
+    1200
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/profanity-12-R001b.log",
+  "at": "2026-12-25T18:02:16.502006+00:00",
+  "versions": {
+   "premium-discount": "8cd874567fc4a96808c2c8030e3cd1d759ca699f",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  }
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +34,14 @@
   "card": "rounds/benchmark.profanity-12-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 1,
+  "for": []
+ },
+ "broken": [
+  "조합 고르기",
+  "1 of 1200 checks fail"
+ ],
+ "around": [
+  "IL-061"
+ ]
 }

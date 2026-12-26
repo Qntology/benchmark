@@ -152,9 +152,9 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
     if step in ("plan", "change", "compare"):
         if step == "plan" and relay.is_parent(key) and not card.get("change") and (leg := relay.leg_of(world, key, (track.get("broken") or [""])[0])):
             return [*out, f"{leg} breaks first, and a leg is repaired by the axis it belongs to: loop.py hand {leg} --why \"what kind of failure\"" ]
-        layer = (card.get("change") or {}).get("layer")
-        if layer and layer != turn["layer"]:
-            out.append(f"the card changes the layer {layer}, but {turn['layer']} is next")
+        layer, (due, _) = (card.get("change") or {}).get("layer"), _layer_due(track, project_profile.layers(axis), card)
+        if layer and layer != due:
+            out.append(f"the card changes the layer {layer}, but {due} is next")
         out += round_card.check(card, step, axis=axis, ways=world.ways(key), repo=world.repo(key), base=world.base)
         probes = [bench.get("probe", name) for name, bench in world.benchmarks.items() if bench.get("axis") == key] + [f"nn:{key}"]
         if card.get("claim") == "gain" and card.get("benchmark") and card["benchmark"] not in probes:  # a frozen card cannot be corrected any more
@@ -212,6 +212,8 @@ def advance(track: dict[str, Any], world: World, now: datetime | None = None) ->
     elif step == "plan":
         broken = round_card.first_broken(world.axes[key]["flow"], round_card.measured_stages(card["nn"], world.axes[key]["flow"], world.base, "nn")[0], world.ways(key))
         track["broken"] = list(broken or ())
+        layer, tries = _layer_due(track, project_profile.layers(world.axes[key]), card)
+        track["round"].update(layer=layer, tries=tries)
         track["step"] = "change"
     elif step == "close":
         _close(track, world, card, now)
@@ -241,16 +243,52 @@ def _look(track: dict[str, Any], world: World, card: Mapping[str, Any], now: dat
         track["broken"] = [blind[0], "nobody can see whether it works"] if blind else ["", "everything passes"]
     elif broken:
         track["step"], track["broken"] = "plan", list(broken)
+        tried = _tried(track, project_profile.layers(axis))
+        # What broke first all the while, and was explained and left for later, is no other failure. Which stage is worked at the card says (_layer_due)
+        if tried and broken[0] not in {stage for row in tried for stage in (row.get("stage"), row.get("broken"))}:
+            turn.update(layer=project_profile.layers(axis)[0], tries=0)
     else:
         _end(track, {"decision": "held", "why": f"level {level} passes"}, turn["layer"], now)
 
 
+def _tried(track: Mapping[str, Any], layers: Sequence[str]) -> list[Mapping[str, Any]]:
+    """What was tried in vain since the last repair; nothing if an old row does not say at which stage."""
+    out = []
+    for row in reversed(track["history"]):
+        if row.get("decision") in ("adopt", "fix"):
+            break
+        if row.get("layer") in layers and row.get("decision") in ("dropped in development", "the layer is at its end", "reject"):
+            out.append(row)
+    return out if all(row.get("stage") for row in out) else []
+
+
+def _layer_due(track: Mapping[str, Any], layers: Sequence[str], card: Mapping[str, Any]) -> tuple[str, int]:
+    """The layer that is next, and how often it was tried in vain. A layer is used up for a failure, not for the axis: the history says of every stage what
+    was tried there. That is the stage the card works at; what breaks first may be left for later."""
+    turn, stage, tried = track["round"], (card.get("change") or {}).get("stage"), _tried(track, layers)
+    for layer in layers if track["step"] == "plan" and stage and tried else ():
+        here = [row["decision"] for row in tried if (row["stage"], row["layer"]) == (stage, layer)]
+        if len(here) < TRIES and not {"the layer is at its end", "reject"} & {*here}:
+            return layer, len(here)
+    return turn["layer"], turn["tries"]
+
+
+def _left_for_later(track: Mapping[str, Any], stage: str | None) -> dict[str, str]:
+    """The stage that breaks first, when the card works at another one and says why."""
+    broken = (track.get("broken") or [None])[0]
+    return {"broken": broken} if broken and broken != stage else {}
+
+
 def _end(track: dict[str, Any], row: Mapping[str, Any], layer: str, now: datetime) -> None:
-    """The round is over and it is the next project's turn."""
+    """The round is over and it is the next project's turn. Who asked for a repair is not forgotten as long as there is none. An axis that passes
+    everything has none to make any more: somebody else has repaired it, and whoever asked need not wait for this one."""
     track["history"].append({"round": track["round"]["id"], **row})
     track["turn"] = now.isoformat()
     track.pop("broken", None)
+    asked = track["round"].get("for") if row.get("decision") not in ("adopt", "fix", "held") else None
     _new_round(track, layer, int(track["round"]["id"][1:]) + 1)
+    if asked:
+        track["round"]["for"] = asked
 
 
 def _next_layer(track: dict[str, Any], world: World, row: Mapping[str, Any], now: datetime) -> None:
@@ -280,14 +318,14 @@ def climb(track: dict[str, Any], world: World, why: str) -> str:
         raise Blocked("say with a number how far this layer goes")
     if turn["layer"] == layers[-1]:
         raise Blocked(f"{turn['layer']} is the last layer")
-    track["history"].append({"round": turn["id"], "decision": "the layer is at its end", "layer": turn["layer"], "stage": stage, "why": why})
+    track["history"].append({"round": turn["id"], "decision": "the layer is at its end", "layer": turn["layer"], "stage": stage, **_left_for_later(track, stage), "why": why})
     turn.update(layer=layers[layers.index(turn["layer"]) + 1], tries=0)
     return turn["layer"]
 
 
 def _close(track: dict[str, Any], world: World, card: Mapping[str, Any], now: datetime) -> None:
     decided, layers = world.decision(track), project_profile.layers(world.axes[track["axis"]])
-    row = {"decision": decided["decision"], "loop_id": decided["loop_id"], "layer": track["round"]["layer"], "stage": card["change"]["stage"],
+    row = {"decision": decided["decision"], "loop_id": decided["loop_id"], "layer": track["round"]["layer"], "stage": card["change"]["stage"], **_left_for_later(track, card["change"]["stage"]),
            "new_answers": not str((card.get("dev") or {}).get("unaffected") or "").strip()}
     if asked := sorted({name for item in track["round"].get("for") or [] for name in item["trail"]}):
         row["asked_by"] = asked  # where the failure came from, up to the leg of the relay that showed it first
@@ -299,6 +337,8 @@ def _close(track: dict[str, Any], world: World, card: Mapping[str, Any], now: da
         # The axis is now as good as the run after the change; the run before it is history.
         if after := card.get("nn_after"):
             results, _ = round_card.measured_stages(after, world.axes[track["axis"]]["flow"], world.base, "nn_after")
+            before, _ = round_card.measured_stages(card.get("nn") or {}, world.axes[track["axis"]]["flow"], world.base, "nn")
+            row["changed"] = sorted(stage for stage, result in results.items() if result != before.get(stage))
             track["seen"] = {**(track["seen"] or {"level": 1}), "stages": {stage: list(result) for stage, result in results.items()}, "log": after["log"], "at": now.isoformat()}
         _end(track, row, layers[0], now)
     else:
@@ -313,7 +353,11 @@ def fail(track: dict[str, Any], world: World, why: str, now: datetime | None = N
     if not why.strip():
         raise Blocked("say what was learned")
     track.pop("job", None)
-    row = {"decision": "dropped in development", "layer": turn["layer"], "why": why}
+    card = world.card(track) if (world.base / turn["card"]).is_file() else {}
+    layer, tries = _layer_due(track, project_profile.layers(world.axes[track["axis"]]), card)  # as when the plan is left: what was tried is the layer of
+    turn.update(layer=layer, tries=tries)  # the card, and the dearer one was not
+    stage = (card.get("change") or {}).get("stage") or (track.get("broken") or [None])[0]
+    row = {"decision": "dropped in development", "layer": turn["layer"], **({"stage": stage} if stage else {}), **_left_for_later(track, stage), "why": why}
     if track["step"] == "sharpen":
         turn["sharpened"] += 1
         track["history"].append({"round": turn["id"], **row, "layer": "scenario"})
@@ -342,21 +386,26 @@ def spread(tracks: Mapping[str, dict[str, Any]], world: World, key: str, now: da
     for name in world.axes[key].get("benchmarks") or []:
         if last.get("new_answers") and world.benchmarks[name].get("official") and not world.benchmarks[name].get("resting"):
             world.benchmarks[name]["official_due"] = True
-    # A relay is run again when the answers changed or when it was the one that asked; an axis of a project also when a defect of the ground is gone.
-    above = world.above(key)
-    touched = [name for name in tracks if (relay.asked(name, last.get("asked_by") or []) if relay.is_parent(name) else name in above) or name in above and last.get("new_answers")]
+    # A relay is run again when the answers changed, when one of its legs did, or when it was the one that asked; an axis of a project also when a
+    # defect of the ground is gone, or when it passed on what was repaired. That no public benchmark is touched says nothing of a relay over a world of our own.
+    above, asked = world.above(key), last.get("asked_by") or []
+    calls = lambda name: relay.asked(name, asked) or relay.runs_over(world.benchmarks, name, key, last.get("changed") or [])  # noqa: E731
+    touched = [name for name in tracks if (calls(name) if relay.is_parent(name) else name in (*above, *asked)) or name in above and last.get("new_answers")]
     for name in touched:
+        called_before = bool(tracks[name]["recheck"])  # and has not looked since: three calls are one look
         tracks[name]["recheck"].append({"because": f"{last['loop_id']} in {key}", "since": now.isoformat()})
         if (tracks[name].get("parked") or {}).get("waits_for") == "new-approach":
             tracks[name].pop("parked")  # the ground changed, so what failed may work now
-        ring.looked_again(tracks[name], last["loop_id"], now.date().isoformat())
+        if not called_before or len(tracks[name].get("around") or []) > ring.AROUND:  # an axis that was stopped for turning in place stays stopped
+            ring.looked_again(tracks[name], last["loop_id"], now.date().isoformat())
     return touched
 
 
 def hand_over(tracks: Mapping[str, dict[str, Any]], world: World, source: str, target: str, what: str, now: datetime | None = None, about: str = "") -> None:
     """Down: a failure whose cause lies in a lower axis becomes a scenario there. Up: an ability no app uses asks the axis above to use it.
 
-    ``about`` names what this axis was itself handed, when that is the reason. A failure remembers where it has been and does not come back."""
+    ``about`` names what this axis was itself handed, when that is the reason. Then it is passed on: the axis that has it now makes the check, and
+    this one is free for what it finds itself until the repair comes back. A failure remembers where it has been and does not return there."""
     below, above = world.axes[source].get("relies_on") or [], world.above(source)
     if target not in (*below, *above):
         raise Blocked(f"{source} is not connected with {target}; below it: {', '.join(below) or 'nothing'}, above it: {', '.join(above) or 'nothing'}")
@@ -366,7 +415,14 @@ def hand_over(tracks: Mapping[str, dict[str, Any]], world: World, source: str, t
         way = ring.trail(source, tracks[source], target, about)
     except ValueError as error:
         raise Blocked(str(error)) from None
+    open_ = [row for row in tracks[source]["inbox"] if row["from"] == about and not row.get("check")]
+    if len(open_) > 1:
+        raise Blocked(f"{about} asked for {len(open_)} things: {'; '.join(row['what'] for row in open_)}. Make a check of what stays here (loop.py take), and pass the other one on")
     tracks[target]["inbox"].append({"from": source, "what": what, "since": (now or datetime.now(timezone.utc)).isoformat(), "check": None, "trail": way})
+    # Of several requests from the same place only the one that was passed on leaves: the one whose trail went with it
+    if about and (row := ring.passed_on(tracks[source], about)) is not None:
+        for rows in (tracks[source]["inbox"], tracks[source]["round"].get("for") or []):
+            rows[:] = [other for other in rows if other is not row]
     if (tracks[target].get("parked") or {}).get("waits_for") == "new-approach":
         tracks[target].pop("parked")
 

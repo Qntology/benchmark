@@ -1,8 +1,35 @@
 {
  "axis": "benchmark.mind2web1-elements",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "조합 고르기": [
+    85,
+    151
+   ],
+   "후보 모으기": [
+    57,
+    151
+   ],
+   "허브 누르기": [
+    69,
+    151
+   ],
+   "순위 합치기": [
+    74,
+    151
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/mind2web1-elements-R001.log",
+  "at": "2026-12-25T16:05:24.867031+00:00",
+  "versions": {
+   "logis-center": "d69719165c073114b1f9441401dbe91a86885426",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  }
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +39,11 @@
   "card": "rounds/benchmark.mind2web1-elements-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "조합 고르기",
+  "66 of 151 checks fail"
+ ]
 }

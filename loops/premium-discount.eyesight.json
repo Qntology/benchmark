@@ -4,7 +4,16 @@
  "turn": null,
  "seen": null,
  "history": [],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-060 in louis-vision.documents",
+   "since": "2026-12-25T18:13:44.478050+00:00"
+  },
+  {
+   "because": "IL-064 in louis-vision.documents",
+   "since": "2026-12-26T05:32:30.318251+00:00"
+  }
+ ],
  "inbox": [],
  "uncommitted": [],
  "round": {
@@ -13,5 +22,8 @@
   "layer": "rule",
   "tries": 0,
   "sharpened": 0
- }
+ },
+ "around": [
+  "IL-060"
+ ]
 }

@@ -15,8 +15,8 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 ```
 
 - `check_round.py` — 바퀴 카드 한 장을 단계별로 확인한다. `loop.py`가 안에서 쓴다.
-- `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부한다.
-- `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 숫자를 손으로 옮기지 않는다.
+- `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부하고, 그 프로젝트의 프로필이 정한 설정(`steady`, 모델의 정밀도)으로 돌린다.
+- `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 모델이 어느 정밀도로 몇 번 답했는지도 센다(`PRECISION`). 숫자를 손으로 옮기지 않는다.
 - `test_small_dictionary.py` — `logis-center`의 라이브러리 시험을 GitHub의 디버그 빌드가 쓰는 작은 사전(한국어 · 영어)으로 한 번 더 돌린다. 다시 짓지 않는다. 결과를 `gather_run.py --tests`에 준다.
 
 앱의 기록을 세계의 정답으로 세는 프로그램. 모두 `STAGE 단계: 맞은 수 of 전체`를 낸다. 그 아래에 `FAILS 단계: 이름 | 이름`이 있으면 하네스는 전에 맞던 것이 틀렸는지 이름으로 견주고, `EACH 단계: 맞은 수/전체 …`가 있으면 세계마다 짝지어 견준다(스스로 걷는 앱은 검사 수가 달라진다):
@@ -28,16 +28,21 @@ python scripts\run_judge_world.py           # premium-discount의 판정하는 �
 | `unsaid_pages.py` | 같은 합성 화면을 상자가 저를 밝히지 않게 다시 쓴다: nav · footer · main 이 모두 div 이고 이름은 기계가 지은 것. 정답은 원래 화면에서 온다 |
 | `count_lines.py` | 화면에 그려진 글이 한 줄에 온전히 남는가 |
 | `count_labels.py` | 라벨을 필드에 배정하는 방법들(`premium-discount`의 `place_labels`) |
-| `count_documents.py` | 업무 문서 200건에서 읽은 글과 라벨 |
+| `count_documents.py` | 업무 문서 200건과 진짜 날짜 칸이 든 엑셀 두 권에서 읽은 글과 라벨. `--stage 형식_풀기`로 `louis-vision`의 단계 이름을 쓴다. `--cleaned`는 위험한 주소가 지워지고 그와 닮은 이름표("Data: 15/09/2026")는 남는지도 센다 |
 | `count_fields.py` | `louis-vision`이 라벨을 바꾼 문서에서 채운 필드(`count`)와, 문서를 말로 찾은 답(`search`). 문항의 절반(`check`)은 판정용으로 남겨 둔다 |
 | `run_meaning_world.py` | `premium-discount` 앱의 12개 언어 보관함: 거르기, 뜻 벡터, 저장하고 보내기, 찾기. 처음에는 서버가 닿지 않고, 나중에 프로젝트의 서버가 돌아오며, 다른 사람도 그 서버에서 찾는다 |
 | `run_vote_world.py` | 석 달 동안의 표를 `premium-discount`의 서버에 누르고 앱으로 평결을 읽는다. 모든 사람을 아는 판정자가 뚜렷하다고 보는 것만 견준다 |
 | `pd_server.mjs` | `premium-discount`의 서버(www, cron, D1)를 이 PC 안에서 돌린다. 벡터 저장소, 요청 제한, 욕설을 묻는 바깥 서비스만 흉내 낸다. 파이썬에서는 `benchloop/pd_server.py`로 쓴다 |
 | `run_passages.py` | Belebele를 `premium-discount` 앱이 직접 답한다: 12개 언어의 문단이 한 보관함에. 나눔은 `explore`, `confirm`, `held-out` |
 | `run_play_world.py` | `louis-vision`의 놀이꾼을 앱의 명령(`world_new`, `game_play`)으로 놀게 하고, 본 것과 오른 단을 센다 |
-| `one_world.py` | 세 프로젝트의 이어달리기: 두 가게의 화면을 읽어 저장한 기록에 말로 묻고, 화면이 이어 준 두 기록을 앱도 이었는지 세고(`links`), 정답 기록에 물은 것과의 차이(읽기의 몫)를 잰다(`share`) |
+| `one_world.py` | 세 프로젝트의 이어달리기: 두 가게의 화면을 읽어 저장한 기록에 말로 묻고, 화면이 이어 준 두 기록을 앱도 이었는지 세고(`links`), 정답 기록에 물은 것과의 차이(읽기의 몫)를 잰다(`share`). 무역 서류는 값과 서로 가리키는 번호(`papers`), 앱의 판독기가 읽은 줄(`read`), 줄마다의 쪽(`pages`)을 센다. `--shops komorebi,sorae`로 다른 두 가게를 고르고, 이어달리기에서는 `--stage 저장과_색인`으로 서류의 값을 `logis-center`의 마디로 센다 |
+| `count_papers.py` | `logis-center`가 읽은 무역 서류 55장(영어를 뺀 11개 언어, 저장소의 `SyntheticData/trading/ml`). 서식을 맞혔는지, 인쇄된 값마다 제 필드(품목의 값은 제 줄, 당사자는 제 역할)에 있는지 1,695가지, 필드마다 인쇄된 값만 있는지 13,365가지를 센다. 표(`FIELDS`)에 없는 이름이 나오면 멈춘다. 고칠 때 보지 않은 언어에서도 되는지 가리는 데 쓴다. `--little 폴더 --plan 파일`은 그 55장에 없는 모양의 작은 서류 열네 장을 그리고, `--little 폴더`는 그것을 읽은 결과를 센다 |
+| `run_filter_texts.py` | 열두 언어의 거친 글과 점잖은 글을 `premium-discount` 앱에 하나씩 저장한다. 막아야 할 것을 막았는지, 막은 글이 서버에 가지 않았는지 센다. `--ordinary`는 영어 목록의 욕설과 글자가 닮은 우리의 평범한 문장 24개 |
+| `run_webmainbench_ways.py` | WebMainBench의 개발용 쪽을 여러 방법(본문 고르기, 쪽 전체)으로 풀어 `weigh_ways.py`에 준다 |
+| `run_mind2web1_rerank.py`, `count_elements.py` | Mind2Web 1의 요소를 낱말, 뜻, 둘을 섞은 것으로 줄 세우고, 정답이 몇 번째인지 센다 |
 | `weigh_ways.py` | 같은 문항을 여러 방법으로 푼 점수에서, 잃은 것이 방법을 고른 부모의 몫인지 방법 자체의 몫인지 가른다 |
-| `count_search.py` | `logis-center` 검색: 무엇을 묻는지 안 질문, 화면에 오른 답, 첫 답 |
+| `count_search.py` | `logis-center` 검색: 무엇을 묻는지 안 질문, 질문이 말한 달을 읽었는지, 화면에 오른 답, 첫 답 |
+| `count_odd_questions.py` | 질의 틀에 없는 질문 40가지를 말한 대로 읽었는지: 뺀 달, 견준 두 달, 날짜 뒤의 앞말, 달과 이름이 같은 도시, 리뷰로 말한 상품. `--plan 파일`이 물을 것을 적고, 채워 둔 보관함에 묻는다 |
 - `run_improvement_loop.py` — 판정용 과제로 한 번 판정하고 원장에 적는다. 카드와 `premium-discount`의 `judge`가 모두 있어야 한다.
 
 ## Mind2Web 2 dev 환경

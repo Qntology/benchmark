@@ -7,6 +7,7 @@ anybody asking, and a model that arrives halfway changes the answers. On 2026-12
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -15,12 +16,15 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
 
+PROFILES = Path(__file__).resolve().parents[2] / "projects"
 NOWHERE = "http://127.0.0.1:9"  # nobody listens there
 PROXIES = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
 OWN_FOLDER = re.compile(r"(APP|DATA)_DIR$")  # where an app keeps what it learned
 SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD", re.IGNORECASE)
 HEADER = "OFFLINE RUN"
 MOVING = re.compile(r"\d\s*[KMG]i?B/s")  # a transfer that makes progress
+LEFT = re.compile(r"(?m)^LEFT (\d+) MB in (\S+)$")
+TOO_MUCH = 5000  # MB. A world of 461 records takes 130; an app that leaves more than this fills the disk of whoever uses it for a day
 
 
 def sha256(path: Path) -> str:
@@ -42,11 +46,27 @@ def changed_since(program: Path, repo: Path) -> list[str]:
                   and (repo / file).is_file() and (repo / file).stat().st_mtime > built)
 
 
+def _git(repo: Path, *command: str, check: bool = True) -> str:
+    return subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8", check=check).stdout
+
+
+def name_of(repo: Path) -> str:
+    """A second checkout may lie in a folder of any name, so the project is called as the place it comes from."""
+    place = _git(repo, "config", "--get", "remote.origin.url", check=False).strip().removesuffix(".git")
+    return re.split(r"[/:\\]", place)[-1] or repo.resolve().name
+
+
 def version(repo: Path) -> str:
     """Which version of the project answers: its commit, and how many files no commit has."""
-    commit, changed = (subprocess.run(["git", "-C", str(repo), *command], capture_output=True, encoding="utf-8", check=True).stdout for command in (["rev-parse", "HEAD"], ["status", "--porcelain"]))
-    files = [line for line in changed.splitlines() if line.endswith((".rs", ".toml", ".lock", ".json"))]
-    return f"VERSION {repo.resolve().name} {commit.strip()}" + (f" with {len(files)} changed files" if files else "")
+    files = [line for line in _git(repo, "status", "--porcelain").splitlines() if line.endswith((".rs", ".toml", ".lock", ".json"))]
+    return f"VERSION {name_of(repo)} {_git(repo, 'rev-parse', 'HEAD').strip()}" + (f" with {len(files)} changed files" if files else "")
+
+
+def steady(repo: Path, profiles: Path | None = None) -> dict[str, str]:
+    """What the profile of the project fixes for every run. An app that picks the precision of a model by the memory that happens to be
+    free answers differently as soon as another program uses the graphics card."""
+    file = (profiles or PROFILES) / f"{name_of(repo)}.json"
+    return dict(json.loads(file.read_text(encoding="utf-8")).get("steady") or {}) if file.is_file() else {}
 
 
 def remembers(env: Mapping[str, str]) -> str | None:
@@ -72,10 +92,21 @@ def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = No
     if repo and (newer := changed_since(asked, repo)):
         raise ValueError(f"{answers or command[0]} is older than {', '.join(newer[:4])}; build it again")
     log.parent.mkdir(parents=True, exist_ok=True)
+    fixed = steady(repo) if repo else {}
     with log.open("a" if resume else "w", encoding="utf-8", newline="\n") as out:
         out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(asked)[:12]} {' '.join(command)}\n" + (version(repo) + "\n" if repo else ""))
+        if fixed := {name: value for name, value in fixed.items() if name not in (env or {})}:
+            out.write("STEADY " + " ".join(f"{name}={value}" for name, value in fixed.items()) + "\n")
         out.flush()
-        return subprocess.run([program, *command[1:]], cwd=cwd, env=alone({**os.environ, **(env or {})}), stdout=out, stderr=subprocess.STDOUT).returncode
+        code = subprocess.run([program, *command[1:]], cwd=cwd, env=alone({**os.environ, **fixed, **(env or {})}), stdout=out, stderr=subprocess.STDOUT).returncode
+        out.write("".join(f"\nLEFT {size} MB in {name}\n" for name, size in left(env or {}).items()))
+        return code
+
+
+def left(env: Mapping[str, str]) -> dict[str, int]:
+    """How many MB the app left in its data folders. Nobody had counted them until the disk was full: 220 MB for every paper it read."""
+    folders = {name: Path(value) for name, value in env.items() if OWN_FOLDER.search(name) and Path(value).is_dir()}
+    return {name: sum(part.stat().st_size for part in folder.rglob("*") if part.is_file()) // 1_000_000 for name, folder in folders.items()}
 
 
 def doubt(log: str) -> str | None:
@@ -83,4 +114,6 @@ def doubt(log: str) -> str | None:
     if found := MOVING.search(log):
         line = log[log.rfind("\n", 0, found.start()) + 1:].split("\n", 1)[0]
         return f"something was being fetched while the app answered: {line.strip()[:160]}"
+    if heavy := next((found for found in LEFT.finditer(log) if int(found.group(1)) > TOO_MUCH), None):
+        return f"the app left {heavy.group(1)} MB in {heavy.group(2)}; find out what it does not clean up"
     return None if log.startswith(HEADER) else "the run was not started with scripts/run_offline.py"

@@ -49,6 +49,8 @@ class Adapter:
             raise RuntimeError(str(reply)[:300])
         if reply["result"]["backend"] != "gemma":
             raise RuntimeError("the adapter is running without its embedding model")
+        if self.count == 1:  # who answers, for the card
+            print(" ".join(f"{name}={reply['result'].get(name)}" for name in ("embedder", "backend", "embed_space_tag") if name == "backend" or name in reply["result"]).replace("backend=", "embedder="), flush=True)
         return [(row["id"], row["dense_score"], row["sparse_score"]) for row in reply["result"]["results"]]
 
 

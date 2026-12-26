@@ -2,6 +2,7 @@
 """WebMainBench as a relay: the same pages in every way the parent knows, scored with the benchmark's own ROUGE-5 F1.
 
     python scripts/run_offline.py --repo LOGIS_CENTER --answers PROGRAM --log RUN.log -- python scripts/run_webmainbench_ways.py PROGRAM OUT --root ROOT [--part dev --count 1664]
+    python scripts/run_webmainbench_ways.py count RUN.log          # what the run counted at its end, for the card
     python scripts/weigh_ways.py main=OUT/main.json whole=OUT/whole.json --chosen main
 
 PROGRAM is ``crates/logis-pug/examples/main_html.rs`` of logis-center, a caller of the function the app will use. ``main``: the box it
@@ -59,6 +60,9 @@ def score(job: tuple[str, str, dict[str, str]]) -> tuple[str, dict[str, float], 
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:2] == ["count"]:
+        print("\n".join(line for line in Path(sys.argv[2]).read_text(encoding="utf-8").split("\n") if line.startswith(("STAGE ", "FAILS ", "SCORE "))))
+        return 0
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("program", type=Path)
     parser.add_argument("out", type=Path)

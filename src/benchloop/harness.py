@@ -131,6 +131,7 @@ def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[s
         parts = ([f"no app reaches {', '.join(lost)}"] if lost else []) + ([f"not measured: {', '.join(blind)}"] if blind else [])
         if seen and not blind and all(passed == total for passed, total in seen.values()):
             parts.append("everything passes, a harder scenario is needed: " + axis["scenario"]["harder"][0])
+        parts += [f"{stage['stage']}: {old}" for stage in axis["flow"] for old in world.products.old_ways(key.partition(".")[0], stage)]
         measured = str(((tracks.get(key) or {}).get("seen") or {}).get("at") or "")[:10]
         parts += project_profile.older_than_its_model(world.profiles[key.partition(".")[0]], axis, measured)
         if not axis.get("benchmarks"):

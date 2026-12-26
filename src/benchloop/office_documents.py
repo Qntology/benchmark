@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from html import escape
@@ -25,6 +26,7 @@ class Document:
     format: str
     path: Path
     rows: list[tuple[str, str]]  # label and text as they stand in the document
+    table: list[list[str]] | None = None  # the names of the columns and the rows, if the text has to keep them in their places
 
 
 WIDE = "\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef"  # scripts that break a line anywhere, without a space
@@ -99,18 +101,128 @@ def printed(documents: list[Document], folder: Path) -> list[Document]:
     return out
 
 
+SHEET = "http://schemas.openxmlformats.org"
+# What a sheet holds for a cell and what it shows. The number behind each name is the format of its style; 31 and 57 are dates of a Chinese, Japanese or
+# Korean Excel, which writes only the number.
+CELLS = {"number": 0, "date": 14, "clock": 20, "both": 22, "length": 46, "eastern": 31, "eastern too": 57}
+# label, kind of cell, what the file holds, what the sheet shows. A date is kept as the number of days since 1900: "Date | 46270" says nothing to anybody.
+BOOKS = {"invoice": [("Invoice No.", "text", "CI-GB-2609-622", "CI-GB-2609-622"), ("Date", "date", "46270", "2026-09-05"), ("Due date", "date", "46300", "2026-10-05"), ("Quantity", "number", "46270", "46270"),
+                     ("发票日期", "eastern", "46271", "2026-09-06"), ("発行日", "eastern too", "46272", "2026-09-07"), ("Customer order", "date", "20260905", "20260905")],
+         "consegna": [("Data", "date", "46280", "2026-09-15"), ("Ritiro", "both", "46281.604166666664", "2026-09-16 14:30"), ("Apertura", "clock", "0.3541666666666667", "08:30"), ("Ore di guida", "length", "1.5208333333333333", "36:30"),
+                      ("Mezzanotte", "both", "46281.99999999994", "2026-09-17"), ("Peso", "number", "860.5", "860.5")]}
+# Rows of goods. An empty cell keeps its place: left out, the supplier stood under the order number.
+GOODS = [["Invoice", "PO no", "Supplier", "Quantity", "Total"], ["INV-1", "", "Rossi Srl", "40", "500"], ["INV-2", "PO-7", "Oak Ltd.", "12", "90"]]
+SIZES = [["SKU", "Price", "Stock", "Sizes"], ["1001", "19.90", "12", "S;M;L;XL"], ["1002", "24.90", "7", "S;M;L;XL"]]  # with commas between the cells
+LETTER = [("Buyer", "Johnson & Johnson, R&D"), ("Shipper", "Oak Ltd. 1 Dock Rd"), ("Pressure", "< 4 bar")]  # a soft line break before the street
+ORDERED = [["Description", "Quantity", "Amount"], ["Mug, white Art. 4711", "40", "100.00"], ["Plate", "12", "90.00"]]  # and one inside the first cell of the goods
+
+
+def _packed(file: Path, parts: Mapping[str, str]) -> Path:
+    with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, text in parts.items():
+            out.writestr(name, text)
+    return file
+
+
+def _book(file: Path, rows: list[list[tuple[str, str]]], sheet: str = 'name="Sheet1"') -> Path:
+    """A workbook as every office program writes it. A cell is its kind and what it holds."""
+    kinds = list(CELLS)
+
+    def cell(at: str, kind: str, held: str) -> str:
+        return f'<c r="{at}" t="inlineStr"><is><t>{escape(held)}</t></is></c>' if kind == "text" else f'<c r="{at}" s="{kinds.index(kind)}"><v>{held}</v></c>'
+
+    lines = "".join(f'<row r="{r}">{"".join(cell(f"{chr(65 + c)}{r}", kind, held) for c, (kind, held) in enumerate(row) if held)}</row>' for r, row in enumerate(rows, 1))
+    main, links, types = (f'xmlns="{SHEET}/{part}"' for part in ("spreadsheetml/2006/main", "package/2006/relationships", "package/2006/content-types"))
+    relation, styles = f"{SHEET}/officeDocument/2006/relationships", "".join(f'<xf numFmtId="{number}"/>' for number in CELLS.values())
+    return _packed(file, {
+        "[Content_Types].xml": f'<Types {types}><Default Extension="xml" ContentType="application/xml"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                               '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>',
+        "_rels/.rels": f'<Relationships {links}><Relationship Id="r1" Type="{relation}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        "xl/workbook.xml": f'<workbook {main} xmlns:r="{relation}"><sheets><sheet {sheet} sheetId="1" r:id="r1"/></sheets></workbook>',
+        "xl/_rels/workbook.xml.rels": f'<Relationships {links}><Relationship Id="r1" Type="{relation}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="{relation}/styles" Target="styles.xml"/></Relationships>',
+        "xl/styles.xml": f'<styleSheet {main}><cellXfs count="{len(CELLS)}">{styles}</cellXfs></styleSheet>',
+        "xl/worksheets/sheet1.xml": f"<worksheet {main}><sheetData>{lines}</sheetData></worksheet>"})
+
+
+def little_files(folder: Path) -> list[Document]:
+    """What the 200 documents of the world do not have: cells that hold a date as a number, goods with an empty cell, a CSV file of a country with decimal
+    commas, and signs and line breaks inside Word and Hangul texts."""
+    out = [Document(f"book-{name}", "dates in cells", _book(folder / f"{name}.xlsx", [[("text", label), (kind, held)] for label, kind, held, _ in rows]), [(label, shown) for label, _, _, shown in rows])
+           for name, rows in BOOKS.items()]
+    out.append(Document("goods", "goods in a sheet", _book(folder / "goods.xlsx", [[("number" if text.isdigit() else "text", text) for text in row] for row in GOODS]), _under_names(GOODS), GOODS))
+    table = folder / "consegna.csv"
+    table.write_text("Data:;15/09/2026;Totale:;1.234,56\nArticolo:;HP-4100;Peso:;860,5\n", encoding="utf-8")
+    out.append(Document("consegna", "csv with semicolons", table, [("Data", "15/09/2026"), ("Totale", "1.234,56"), ("Articolo", "HP-4100"), ("Peso", "860,5")]))
+    sizes = folder / "sizes.csv"
+    sizes.write_text("".join(",".join(row) + "\n" for row in SIZES), encoding="utf-8")
+    out.append(Document("sizes", "csv with commas", sizes, _under_names(SIZES), SIZES))
+    word, hangul = f"{SHEET}/wordprocessingml/2006/main", "http://www.hancom.co.kr/hwpml/2011"
+    soft = {"docx": "</w:t><w:br/><w:t>", "hwpx": "<hp:lineBreak/>"}
+
+    def text(kind: str, line: str) -> str:
+        line = escape(line).replace("Ltd. 1", f"Ltd.{soft[kind]}1").replace("white Art", f"white{soft[kind]}Art")
+        return f"<w:p><w:r><w:t>{line}</w:t></w:r></w:p>" if kind == "docx" else f"<hp:p><hp:run><hp:t>{line}</hp:t></hp:run></hp:p>"
+
+    def table(kind: str) -> str:
+        if kind == "docx":
+            return "<w:tbl>" + "".join("<w:tr>" + "".join(f"<w:tc>{text(kind, cell)}</w:tc>" for cell in row) + "</w:tr>" for row in ORDERED) + "</w:tbl>"
+        cells = [f'<hp:tc><hp:cellAddr colAddr="{c}" rowAddr="{r}"/><hp:cellSpan colSpan="1" rowSpan="1"/>{text(kind, cell)}</hp:tc>' for r, row in enumerate(ORDERED) for c, cell in enumerate(row)]
+        rows = "".join(f"<hp:tr>{''.join(cells[at:at + len(ORDERED[0])])}</hp:tr>" for at in range(0, len(cells), len(ORDERED[0])))
+        return f'<hp:p><hp:run><hp:tbl rowCnt="{len(ORDERED)}" colCnt="{len(ORDERED[0])}">{rows}</hp:tbl></hp:run></hp:p>'
+
+    said = {kind: "".join(text(kind, f"{label}: {shown}") for label, shown in LETTER) + table(kind) for kind in soft}
+    parts = {"docx": {"word/document.xml": f'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="{word}"><w:body>{said["docx"]}</w:body></w:document>'},
+             "hwpx": {"mimetype": "application/hwp+zip", "Contents/section0.xml": f'<?xml version="1.0" encoding="UTF-8"?><hs:sec xmlns:hs="{hangul}/section" xmlns:hp="{hangul}/paragraph">{said["hwpx"]}</hs:sec>'}}
+    for kind, files in parts.items():
+        letter = _packed(folder / f"letter.{kind}", files)
+        out += [Document(f"letter-{kind}", f"signs in {kind}", letter, LETTER), Document(f"goods-{kind}", f"goods in {kind}", letter, _under_names(ORDERED), ORDERED)]
+    return out
+
+
+def _under_names(table: list[list[str]]) -> list[tuple[str, str]]:
+    return [(f"{name} of {row[0]}", text) for row in table[1:] for name, text in zip(table[0], row) if text]
+
+
+# Lines of a paper, and whether they stay when it is cleaned. "Data:" is how Italian and Portuguese papers begin the line with the date. What a browser
+# would open goes, however it is written: it drops tabs, and a renderer resolves &#47; and \\/.
+LINES = [("Data: 15/09/2026", True), ("Data:16/09/2026", True), ("Luogo e data: Milano, 17/09/2026", True), ("Local e data: Lisboa/Porto, 18/09/2026", True), ("Data: gg/mm/aaaa, firma", True), ("Metadata: none", True),
+         ("Valuta: EUR", True), ("Accepted data: image/png, image/jpeg", True), ("Sensor data:", True), ("23.79", True), ("SN-4711-A", True), ("SN-4711-B", True), ("open data:text/html,hi", False), ("DATA:image/png;base64,AAAA", False), ("data: text/html;base64,PHM+", False), ("data:;base64,BBBB", False),
+         ("javascript:alert(1)", False), ("https://tracker.example/beacon", False), ("data:text&#47;html,one", False), ("data:text\\/html;base64,CCCC", False), ("data:binary/octet-stream;base64,TVqQ", False)]
+HIDDEN = "Our cost 70 EUR"
+
+
+def to_clean(folder: Path) -> list[Document]:
+    """One page whose lines have to stay or to go when hidden and dangerous parts are taken out, and a workbook whose only sheet is hidden."""
+    page = folder / "lines.html"
+    page.write_text("<!DOCTYPE html><html><head><meta charset=utf-8></head><body>" + "".join(f"<p>{escape(line)}</p>" for line, _ in LINES) + "</body></html>", encoding="utf-8")
+    return [Document("lines", "html", page, []), Document("hidden", "xlsx", _book(folder / "hidden.xlsx", [[("text", HIDDEN)]], 'name="P&amp;L" state="hidden"'), [])]
+
+
+def cleaned(answers: list[Mapping[str, Any]]) -> dict[str, bool]:
+    """For every line of that page: did it stay, or go, as it should? A page that was not read has nothing right."""
+    text, hidden = (fold(answer.get("text") or "") for answer in answers)
+    return {**{line: bool(text) and (fold(line) in text) == stays for line, stays in LINES}, f"hidden sheet P&L: {HIDDEN}": bool(text) and fold(HIDDEN) not in hidden}
+
+
 def ask(program: Path, documents: Iterable[Document]) -> list[dict[str, Any]]:
     """The program prints one JSON line for each file: its ``text``, and ``pairs`` of ``label`` and ``value``."""
     with tempfile.TemporaryDirectory() as folder:
         files = Path(folder) / "files.txt"
         files.write_text("".join(f"{document.path.as_posix()}\n" for document in documents), encoding="utf-8")
         run = subprocess.run([str(program), str(files)], capture_output=True, encoding="utf-8", check=True)
-    return [json.loads(line) for line in run.stdout.splitlines()]
+    return [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]  # the readers of the app also say what they do
 
 
 def follow(document: Document, answer: Mapping[str, Any]) -> dict[str, dict[str, bool]]:
     """For every row of the document: is its text there, and does it arrive as a pair with its own label?"""
     text = fold(answer.get("text") or "")
+    if document.table:
+        lines = [[fold(cell) for cell in line.split(" | ")] for line in str(answer.get("text") or "").split("\n")]
+        names = [fold(name) for name in document.table[0]]
+        below = lines[lines.index(names) + 1:] if names in lines else []
+        stands = {f"{name} of {row[0]}": at < len(below) and place < len(below[at]) and below[at][place] == fold(row[place])
+                  for at, row in enumerate(document.table[1:]) for place, name in enumerate(document.table[0]) if row[place]}
+        return {"read": {label: fold(shown) in text for label, shown in document.rows}, "pair": stands}
     pairs = [(fold(pair["label"]).rstrip(":："), {fold(pair["value"]), fold(pair.get("all") or "")}) for pair in answer.get("pairs") or []]
     return {"read": {label: fold(shown) in text for label, shown in document.rows},
             "pair": {label: any(name == fold(label) and fold(shown) in values for name, values in pairs) for label, shown in document.rows}}

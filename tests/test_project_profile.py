@@ -45,6 +45,12 @@ class ProjectProfile(LoopWorld):
     def test_every_axis_says_what_each_layer_can_do(self):
         self.assertIn("levers", self.problems("louis-vision", lambda profile: profile["axes"]["find"]["levers"].pop("sds")))
 
+    def test_old_code_that_is_gone_is_said_to_be(self):
+        """Its file had moved. The app went there as before, and nobody was told that the profile no longer knew where."""
+        for old, stops in (("crates/lc-read/src/lonely.rs::fn body", False), ("crates/lc-read/src/moved.rs::fn body", True)):
+            said = self.problems("logis-center", lambda profile, old=old: profile["axes"]["pages"]["flow"][0].update(old_code=[old]))
+            self.assertEqual("is not there any more; take it out of old_code" in said, stops, said)
+
     def test_the_real_profiles_name_the_three_projects_and_their_own_axes(self):
         for project in project_profile.PROJECTS:
             profile = json.loads((ROOT / "projects" / f"{project}.json").read_text(encoding="utf-8"))

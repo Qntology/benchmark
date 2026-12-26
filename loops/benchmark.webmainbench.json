@@ -1,8 +1,31 @@
 {
  "axis": "benchmark.webmainbench",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "조합 고르기": [
+    1433,
+    1664
+   ],
+   "줄로 바꾸기": [
+    1488,
+    1664
+   ],
+   "본문 고르기": [
+    804,
+    1664
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/webmainbench-R001.log",
+  "at": "2026-12-25T14:56:59.028405+00:00",
+  "versions": {
+   "logis-center": "d69719165c073114b1f9441401dbe91a86885426",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
+   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+  }
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +35,11 @@
   "card": "rounds/benchmark.webmainbench-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "조합 고르기",
+  "231 of 1664 checks fail"
+ ]
 }

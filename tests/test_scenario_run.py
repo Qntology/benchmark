@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -46,6 +47,18 @@ class ScenarioRunTests(unittest.TestCase):
             self.assertEqual(scenario_run.run(command, log, env={"MY_APP_DIR": str(place)}, resume=True), 0)
             self.assertEqual(scenario_run.run(command, log, env={"PICTURES": str(place)}), 0)
 
+    def test_what_an_app_leaves_on_the_disk_is_seen(self):
+        """220 MB of calculations stayed for every paper until the app was closed, and it was the full disk that said so."""
+        with tempfile.TemporaryDirectory() as folder:
+            place, log = Path(folder) / "app", Path(folder) / "run.log"
+            place.mkdir()
+            command = [sys.executable, "-c", f"open(r'{place / 'cache.bin'}', 'wb').write(bytes(3_100_000)); print('ran')"]
+            self.assertEqual(scenario_run.run(command, log, env={"MY_APP_DIR": str(place), "PICTURES": folder}), 0)
+            text = log.read_text(encoding="utf-8")
+            self.assertEqual(scenario_run.LEFT.findall(text), [("3", "MY_APP_DIR")])
+            self.assertIsNone(scenario_run.doubt(text))
+            self.assertIn("does not clean up", scenario_run.doubt(text.replace("LEFT 3 MB", "LEFT 12337 MB")))
+
     def test_a_program_without_the_latest_change_does_not_answer(self):
         with tempfile.TemporaryDirectory() as folder:
             repo, program = Path(folder) / "repo", Path(folder) / "app.exe"
@@ -78,6 +91,29 @@ class ScenarioRunTests(unittest.TestCase):
             said = log.read_text(encoding="utf-8")
             self.assertIn(scenario_run.sha256(program)[:12], said.splitlines()[0])
             self.assertRegex(said, r"(?m)^VERSION repo [0-9a-f]{40} with 2 changed files$")
+            for place in ("https://github.com/Somebody/logis-center.git", "git@github.com:Somebody/logis-center", r"C:\\code\\logis-center"):
+                subprocess.run(["git", "-C", str(repo), "config", "remote.origin.url", place], check=True)
+                self.assertRegex(scenario_run.version(repo), r"^VERSION logis-center [0-9a-f]{40} ", "a second checkout in a folder of another name")
+
+    def test_the_profile_fixes_what_the_app_would_choose_by_the_free_memory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, profiles, log = Path(folder) / "repo", Path(folder) / "projects", Path(folder) / "run.log"
+            (repo / "src").mkdir(parents=True)
+            profiles.mkdir()
+            (repo / "notes.md").write_text("", encoding="utf-8")
+            for command in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "start"]):
+                subprocess.run(["git", "-C", str(repo), *command], check=True, capture_output=True)
+            self.assertEqual(scenario_run.steady(repo, profiles), {}, "a project without a profile")
+            (profiles / "repo.json").write_text('{"steady": {"MY_PRECISION": "q8", "MY_CACHE": "whole"}}', encoding="utf-8")
+            self.assertEqual(scenario_run.steady(repo, profiles), {"MY_PRECISION": "q8", "MY_CACHE": "whole"})
+            tell = [sys.executable, "-c", "import os; print(os.environ.get('MY_PRECISION'), os.environ.get('MY_CACHE'))"]
+            with mock.patch.object(scenario_run, "PROFILES", profiles):
+                scenario_run.run(tell, log, repo=repo)
+                self.assertIn("STEADY MY_PRECISION=q8 MY_CACHE=whole\nq8 whole\n", log.read_text(encoding="utf-8"))
+                scenario_run.run(tell, log, repo=repo, env={"MY_PRECISION": "q4"})
+                self.assertIn("STEADY MY_CACHE=whole\nq4 whole\n", log.read_text(encoding="utf-8"), "what a run sets itself counts")
+                scenario_run.run(tell, log)
+                self.assertNotIn("STEADY", log.read_text(encoding="utf-8"))
 
     def aged(self, repo):
         """The interpreter stands for the program here, so the change has to be younger than it."""

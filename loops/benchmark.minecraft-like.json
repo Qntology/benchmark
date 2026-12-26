@@ -1,15 +1,48 @@
 {
  "axis": "benchmark.minecraft-like",
  "step": "scenario",
- "turn": null,
- "seen": null,
- "history": [],
+ "turn": "2026-12-25T14:57:52.553393+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "칸 알아보기": [
+    5824,
+    6155
+   ],
+   "몹 보기": [
+    802,
+    1215
+   ],
+   "땅 높이 읽기": [
+    81067,
+    82035
+   ],
+   "계획하고 움직이기": [
+    209,
+    209
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/minecraft-like-R001.log",
+  "at": "2026-12-25T14:56:55.080462+00:00",
+  "versions": {
+   "louis-vision": "dbb3ee4c2d9caaa645312629558218802a1c05af",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8"
+  }
+ },
+ "history": [
+  {
+   "round": "R001",
+   "decision": "handed down",
+   "stage": "칸 알아보기",
+   "to": "louis-vision.act"
+  }
+ ],
  "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/benchmark.minecraft-like-R001.json",
+  "id": "R002",
+  "card": "rounds/benchmark.minecraft-like-R002.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0

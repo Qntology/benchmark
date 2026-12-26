@@ -1,0 +1,32 @@
+{
+ "round": "R001",
+ "project": "benchmark",
+ "axis": "webmainbench",
+ "weakness": "상자 하나를 고르는 방법이 쪽의 절반에서만 본문을 0.9 넘게 되찾는다. 방법을 쪽마다 완벽히 골라도 0.804라서, 잃는 점수의 대부분(0.196)은 고르기가 아니라 본문을 고르는 마디의 몫이다. 고르기도 전에 본문이 5% 넘게 사라지는 쪽이 176장 있다",
+ "nn": {
+  "scenario": "개발용 1,664쪽을 방법마다 풀고, 쪽마다 가장 나은 방법과 견주어 고르기의 몫과 방법의 몫을 가른다",
+  "command": "crates/logis-pug/examples/main_html.rs로 답하고 공식 채점기로 쪽마다 점수를 낸 뒤 scripts/weigh_ways.py main=… whole=… --chosen main",
+  "log": "C:/Users/lp/bench/nn/webmainbench-R001.log",
+  "models": [],
+  "stages": {
+   "조합 고르기": {
+    "passed": 1433,
+    "total": 1664,
+    "quote": "STAGE 조합 고르기: 1433 of 1664 items were given to a way that is as good for them as any",
+    "fails_in_log": 231
+   },
+   "줄로 바꾸기": {
+    "passed": 1488,
+    "total": 1664,
+    "quote": "STAGE 줄로 바꾸기: 1488 of 1664 pages still hold 95% of their main text when all that can be seen is kept",
+    "fails_in_log": 176
+   },
+   "본문 고르기": {
+    "passed": 804,
+    "total": 1664,
+    "quote": "STAGE 본문 고르기: 804 of 1664 pages were read right: the box that was chosen gives F1 0.9 or more",
+    "fails_in_log": 860
+   }
+  }
+ }
+}

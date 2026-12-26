@@ -33,6 +33,23 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn("run.log was not started with scripts/run_offline.py", evidence.proof(run, ["[ROWS]"]))
 
 
+    def test_how_precisely_the_models_answered_is_counted_in_every_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            place = Path(folder)
+            for name, said in (("a.log", "layers 1461 MB\n" * 3), ("b.log", "layers 1461 MB\nlayers 843 MB\n"), ("c.log", "nothing\n")):
+                (place / name).write_text(f"{HEADER} now app.exe\n{said}", encoding="utf-8")
+            words = {"Large": {"Q8": r"layers 1\d{3} MB", "Q4": r"layers 8\d\d MB"}, "Small": {"Q8": "small"}}
+            evidence.gather(place / "out.log", [place / "a.log", place / "b.log", place / "c.log"], [], [], place, precision=words)
+            text = (place / "out.log").read_text(encoding="utf-8")
+            self.assertEqual([line for line in text.splitlines() if line.startswith("PRECISION")], ["PRECISION Large: Q8 3, Q4 0", "PRECISION Large: Q8 1, Q4 1"])
+            self.assertEqual(evidence.precise(text), [("a", {"Large": {"Q8": 3, "Q4": 0}}), ("b", {"Large": {"Q8": 1, "Q4": 1}}), ("c", {})], "run by run, not in one sum")
+
+    def test_what_an_app_left_on_the_disk_stands_in_the_evidence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder) / "run.log"
+            run.write_text(f"{HEADER} now app.exe\nnoise\n\nLEFT 12407 MB in LOGIS_APP_DIR\n", encoding="utf-8")
+            self.assertIn("LEFT 12407 MB in LOGIS_APP_DIR", evidence.proof(run, []))
+
     def test_the_counts_go_into_the_card_with_their_lines(self):
         flow = [{"stage": "rows"}, {"stage": "fields"}, {"stage": "store"}, {"stage": "kind"}]
         text = "STAGE rows: 12 of 13 records\n$ more\nSTAGE fields: 3 of 5 columns\nSTAGE fields: 7 of 9 values\nSTAGE other: 1 of 1\nSTAGE kind: 0 of 0 lists"

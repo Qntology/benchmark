@@ -52,7 +52,7 @@ def main() -> int:
                 continue
             said = subprocess.run([str(program), "--test-threads", "4"], cwd=package, env={**os.environ, "LOGIS_BIAS_OVERRIDE": str(override)},
                                   capture_output=True, encoding="utf-8", errors="replace", check=False)
-            print(f"{package.name}\n{said.stdout}")
+            print(f"{package.name}\n{said.stdout}" if said.stdout else f"{package.name}: its tests did not start ({said.returncode}); are the libraries of the graphics card on the path?")
             failed += max(len(re.findall(r"(?m)^test \S+ \.\.\. FAILED", said.stdout)), int(said.returncode != 0))
     print(f"{SAID}: {failed} failed")
     return int(bool(failed))

@@ -1,17 +1,17 @@
 {
  "axis": "louis-vision.documents",
  "step": "scenario",
- "turn": "2026-12-25T02:00:06.709578+00:00",
+ "turn": "2026-12-26T05:32:30.318251+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "형식 풀기": [
-    1576,
-    1576
+    3688,
+    3688
    ],
    "정리와 가림": [
-    1,
-    1
+    22,
+    22
    ],
    "서식 알기": [
     1000,
@@ -26,8 +26,8 @@
     168
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R005_documents_after.log",
-  "at": "2026-12-25T02:00:06.709578+00:00"
+  "log": "C:/Users/lp/bench/nn/R007_documents_after.log",
+  "at": "2026-12-26T05:32:30.318251+00:00"
  },
  "history": [
   {
@@ -76,6 +76,32 @@
    "layer": "rule",
    "stage": "질의로 찾기",
    "new_answers": false
+  },
+  {
+   "round": "R006",
+   "decision": "fix",
+   "loop_id": "IL-060",
+   "layer": "rule",
+   "stage": "형식 풀기",
+   "new_answers": false,
+   "asked_by": [
+    "logis-center.fields"
+   ]
+  },
+  {
+   "round": "R007",
+   "decision": "fix",
+   "loop_id": "IL-064",
+   "layer": "rule",
+   "stage": "형식 풀기",
+   "new_answers": false,
+   "asked_by": [
+    "logis-center.fields"
+   ],
+   "changed": [
+    "정리와 가림",
+    "형식 풀기"
+   ]
   }
  ],
  "recheck": [],
@@ -134,8 +160,8 @@
   }
  ],
  "round": {
-  "id": "R006",
-  "card": "rounds/louis-vision.documents-R006.json",
+  "id": "R008",
+  "card": "rounds/louis-vision.documents-R008.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0

@@ -6,6 +6,7 @@ nothing is copied by hand.
 """
 from __future__ import annotations
 
+import os
 import re
 import shlex
 import subprocess
@@ -14,7 +15,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from .scenario_run import HEADER
+from .scenario_run import HEADER, LEFT
 
 MODELS = ("Loading google/embeddinggemma", "Model loaded successfully", "loaded on", "embedder=", "[NN-EXTRACT]", '"ready": true', "[PLAY EYES]")
 VERSION = re.compile(r"^VERSION [\w-]+ [0-9a-f]{40}")  # the version that answered, from scripts/run_offline.py --repo
@@ -24,6 +25,7 @@ LISTED = 100  # a card holds the names of so many failed checks; a longer list s
 STAGE = re.compile(r"^STAGE (.+?): (\d+) of (\d+)\b.*$", re.MULTILINE)
 EACH = re.compile(r"\nEACH .+?: ((?:\d+/\d+ ?)+)$", re.MULTILINE)  # right behind its stage: what every world gave
 FAILS = re.compile(r"\nFAILS .+?: (.*)$", re.MULTILINE)  # and which checks failed, by name
+PRECISION = re.compile(r"^PRECISION (.+?): (.+)$", re.MULTILINE)
 TEST = re.compile(r"^(test \S+ \.\.\. |test result: |running \d+ tests?|TESTED )")
 
 
@@ -70,12 +72,30 @@ def proof(run: Path, wanted: Sequence[str], instead: Sequence[str] = ()) -> list
             line = line.rstrip()
             if number == 0:
                 out.append(line[:LONGEST] if line.startswith(HEADER) else f"{run.name} was not started with scripts/run_offline.py")
-            if VERSION.match(line) and line not in out:
+            if (VERSION.match(line) or LEFT.match(line)) and line not in out:
                 out.append(line)
             if found := [trace for trace in left if trace in line]:
                 left = [trace for trace in left if trace not in found]
                 out.append(line[:LONGEST])
     return out + [f"no line in {run.name}: {trace}" for trace in left if trace in wanted]
+
+
+def precisions(run: Path, words: Mapping[str, Mapping[str, str]]) -> list[str]:
+    """How precisely every model answered in this run: how often the app wrote the words of each precision. It may choose the precision by
+    the memory that is free at the moment, and says so nowhere else."""
+    text = run.read_text(encoding="utf-8", errors="replace")
+    counted = {model: {name: len(re.findall(word, text)) for name, word in ways.items()} for model, ways in words.items()}
+    return [f"PRECISION {model}: " + ", ".join(f"{name} {times}" for name, times in ways.items()) for model, ways in counted.items() if any(ways.values())]
+
+
+def precise(log: str) -> list[tuple[str, dict[str, dict[str, int]]]]:
+    """For every run of this evidence its name and how often each precision of a model answered in it. Summed over all runs, a world that
+    was answered with smaller weights is averaged away by the others."""
+    out = []
+    for part in re.split(r"(?m)^## ", log)[1:]:
+        said = {model: {name: int(times) for name, times in re.findall(r"([^ ,]+) (\d+)", ways)} for model, ways in PRECISION.findall(part)}
+        out.append((Path(part.split("\n", 1)[0].strip()).stem, said))
+    return out
 
 
 def results(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -105,14 +125,17 @@ def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Ma
     return [stage["stage"] for stage in flow if stage["stage"] not in part["stages"]]
 
 
-def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = (), instead: Sequence[str] = ()) -> list[str]:
-    """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept."""
+def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = (), instead: Sequence[str] = (),
+           precision: Mapping[str, Mapping[str, str]] | None = None, axis: str = "") -> list[str]:
+    """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept.
+    ``precision``: what the app writes when a model answers with each of its precisions. ``axis``: whose evidence it is; the counters are told, as
+    the same values are another leg's in a relay."""
     failed, text = [], []
     for run in runs:
-        text += [f"## {run.as_posix()}", *proof(run, wanted, instead)]
+        text += [f"## {run.as_posix()}", *proof(run, wanted, instead), *precisions(run, precision or {})]
     for command in counts:
         parts = shlex.split(command)
-        done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False)
+        done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False, env={**os.environ, "BENCHLOOP_AXIS": axis})
         text += [f"$ {command}", done.stdout.rstrip()]
         if done.returncode:
             failed.append(command)
