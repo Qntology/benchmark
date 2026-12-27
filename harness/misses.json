@@ -985,5 +985,19 @@
   "what": "이미 그 고침이 든 프로그램으로 잰 기록을, 판정보다 38초 먼저 쓰였다는 까닭으로 다시 재라고 했다",
   "found_by": "self",
   "guard": "tests/test_relay.py::test_a_run_that_holds_the_repair_has_seen_it"
+ },
+ {
+  "id": "M-142",
+  "date": "2026-12-27",
+  "what": "하네스 자신의 시험 77모듈을 네 조각으로 고정해 나누어, 가장 긴 조각이 모두를 103초 기다리게 했다. 시험은 고칠 때마다 돌리므로 하루에 여러 번이다",
+  "found_by": "self",
+  "guard": "tests/test_harness.py::test_a_slow_module_is_cut_into_its_tests_and_none_is_lost"
+ },
+ {
+  "id": "M-143",
+  "date": "2026-12-27",
+  "what": "앱의 창이 html과 mhtml 파일을 고르게 해 놓고, 그 파일의 기록이 읽히는지는 세계에 없었다. 라벨 목록이나 상자로 적은 기록은 30개 중 하나도 읽지 못했다",
+  "found_by": "self",
+  "guard": "tests/test_office_documents.py::test_a_record_outside_of_paragraphs_and_tables_is_in_the_world"
  }
 ]
