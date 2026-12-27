@@ -1,0 +1,55 @@
+{
+ "round": "R001",
+ "project": "premium-discount",
+ "axis": "eyesight",
+ "nn": {
+  "log": "C:/Users/lp/bench/nn/pdlane_eyesight_R001.log",
+  "stages": {
+   "문서 재기": {
+    "passed": 7694,
+    "total": 7722,
+    "quote": "STAGE 문서 재기: 7694 of 7722 answers about documents were judged as the world knows them: right, wrong, missed or invented",
+    "fails": [
+     "pair same de address 32",
+     "pair same es address 56",
+     "pair same fr address 80",
+     "pair same pt address 127",
+     "pair same it yes_no 223",
+     "pair same en paper_number 287",
+     "pair same en period 292",
+     "pair same de paper_number 310",
+     "pair same de period 315",
+     "pair same es paper_number 333",
+     "pair same es period 339",
+     "pair same fr period 363",
+     "pair same ja paper_number 381",
+     "pair same ja period 386",
+     "pair same pt paper_number 404",
+     "pair same pt period 410",
+     "pair same ar paper_number 428",
+     "pair same cs paper_number 452",
+     "pair same it paper_number 476",
+     "pair same it quantity 477",
+     "pair same ko paper_number 498",
+     "pair same ko quantity 500",
+     "pair same nl paper_number 522",
+     "pair same nl quantity 524",
+     "pair same zh paper_number 546",
+     "pair same en period 570",
+     "pair same fr quantity 602",
+     "pair same ko amount 714"
+    ]
+   },
+   "화면 재기": {
+    "not_measured": "아직 바깥의 답을 받는 명령이 없다. 정해 둔 숫자로 저를 시험할 뿐이다"
+   },
+   "공간 재기": {
+    "not_measured": "아직 바깥의 답을 받는 명령이 없다"
+   }
+  },
+  "scenario": "louis-vision이 문서 200건에 낸 답 1,328개, 맞는 답마다 망친 답 넷과 다르게 적은 같은 값, 열두 언어의 값 쌍 754개(보조 모델이 짓고 읽어서 고름). 정답은 문서를 그린 세계가 안다. premium-discount 7bae4db",
+  "command": "scripts/run_offline.py -- python scripts/run_eyes_world.py EVALUATOR WORLD ANSWERS",
+  "models": []
+ },
+ "weakness": "문서 재기는 코드에 박힌 같은 글자를 저와 견주어 언제나 통과했다. 바깥의 답을 재는 명령이 없어 louis-vision의 답을 잰 적이 없었다"
+}

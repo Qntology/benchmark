@@ -338,8 +338,11 @@
    "flow": [
     {
      "stage": "문서 재기",
-     "code": "crates/premium-discount-vision-eval/src/doc_eval.rs::pub fn run_doc_eval_suite",
-     "does": "문서 그림에서 읽은 글자와 표를 정답과 견준다"
+     "code": "crates/premium-discount-vision-eval/src/answers.rs::pub fn judge_answers",
+     "does": "문서에 대해 낸 답을 인쇄된 값과 견주어 맞음, 틀림, 놓침, 지어냄으로 가른다",
+     "trace": [
+      "THE EVALUATOR {\"rows\""
+     ]
     },
     {
      "stage": "화면 재기",
@@ -361,12 +364,12 @@
     "louis-vision.find"
    ],
    "scenario": {
-    "family": "눈의 세계: louis-vision이 답한 문서와 화면에 일부러 틀린 답을 섞어 주고, 맞은 것은 받고 틀린 것은 잡아내는지 센다",
-    "command": "아직 없음: 평가기가 바깥에서 준 답을 재는 명령이 있어야 한다. 지금은 정해 둔 숫자로 저를 시험할 뿐이다",
+    "family": "눈의 세계: louis-vision이 문서 200건에 낸 답, 그 맞는 답마다 일부러 망친 답 넷(한 글자 다름, 같은 문서의 다른 값, 빠뜨림, 지어냄)과 다르게 적은 같은 값, 그리고 열두 언어의 값 쌍",
+    "command": "scripts/run_offline.py -- python scripts/run_eyes_world.py EVALUATOR louis-vision/SyntheticData/diag ANSWERS.jsonl",
     "harder": [
-     "거의 맞은 답",
-     "없는 것을 봤다고 한 답",
-     "열두 언어의 문서"
+     "화면에서 찾은 자리의 답",
+     "표와 여러 줄로 된 값",
+     "주소와 이름의 다른 표기"
     ]
    },
    "benchmarks": [],
@@ -378,7 +381,9 @@
    },
    "learned": [
     "2026-12-25에 소스를 읽었다: 세 평가 모두 코드 안의 정해진 숫자로 저를 시험하며, 문서 재기만 프로그램이 부른다. louis-vision의 답을 이것으로 잰 적은 없다",
-    "눈을 빌려 눈을 재므로, louis-vision을 고친 바퀴에서는 핀을 올리기 전의 평가기로 잰다. 핀이 어제의 눈을 지켜 준다"
+    "눈을 빌려 눈을 재므로, louis-vision을 고친 바퀴에서는 핀을 올리기 전의 평가기로 잰다. 핀이 어제의 눈을 지켜 준다",
+    "2026-12-27 문서 재기가 처음으로 바깥의 답을 잰다(7bae4db, --suite answers). 첫 판과 셋째 판을 같은 7,722개로 견주면 틀린 답을 맞다고 받은 것 5 → 0, 다르게 적은 같은 값 129 → 348/376. louis-vision이 낸 답 1,328개는 louis-vision 자신의 채점기와 모두 같게 판단한다. 평가기는 앱이 아니라서 수리로 세지 않는다",
+    "2026-12-27 읽고 고친 값 쌍에서는 135/140이던 것이 처음 보는 쌍에서는 71/144였다. 자를 고칠 때도 읽기 전에 채점하는 묶음을 따로 둔다. 마지막 묶음(192개)은 읽기 전에 93/96과 96/96이다. 1.025와 1,025처럼 아무도 가릴 수 없는 것은 맞다고 하지 않는다. 남은 약점: 서류 번호 앞의 이름, 분기(Q2 2023), 주소와 상자의 줄임말"
    ]
   }
  },
