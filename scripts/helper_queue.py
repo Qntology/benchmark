@@ -1,4 +1,4 @@
-"""The line of the helper: python helper_queue.py JOBS.jsonl OUT.jsonl. A job is {"id", "ask"}. One worker for each key, since a key takes one request at a time.
+"""The line of the helper: python helper_queue.py JOBS.jsonl OUT.jsonl [KEY…]. With two sessions at work each names its own key. A job is {"id", "ask"}. One worker for each key, since a key takes one request at a time.
 What is answered already is not asked again, so a stopped line goes on. The helper sorts failures and drafts; it answers no benchmark. No key is printed."""
 import json,re,sys,time,threading,queue,urllib.request,urllib.error
 s=open(__import__('pathlib').Path(__file__).resolve().parents[1]/'env',encoding='utf8',errors='replace').read()
@@ -24,5 +24,5 @@ def work(key):
         with lock:
             if said: out.write(json.dumps({'id':j['id'],'said':said},ensure_ascii=False)+'\n'); out.flush()
             else: bad[0]+=1
-T=[threading.Thread(target=work,args=(k,)) for k in ('OPENAI_API_KEY','EXTEND_API_KEY')]; [t.start() for t in T]; [t.join() for t in T]
+T=[threading.Thread(target=work,args=(k,)) for k in (sys.argv[3:] or ['OPENAI_API_KEY','EXTEND_API_KEY'])]; [t.start() for t in T]; [t.join() for t in T]
 print(f'HELPER_END {len(jobs)} jobs, {len(done)} were there, {bad[0]} without an answer')
