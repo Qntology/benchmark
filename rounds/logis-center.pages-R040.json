@@ -33,13 +33,19 @@
     "name": "embeddinggemma-2",
     "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
     "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
    }
   ],
   "stages": {
    "줄로 바꾸기": {
     "passed": 14090,
     "total": 14090,
-    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line"
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line",
+    "fails": []
    },
    "언어 알기": {
     "parts": [
@@ -200,7 +206,14 @@
     ]
    }
   },
-  "log": "C:/Users/lp/bench/nn/R039_pages_after.log"
+  "log": "C:/Users/lp/bench/nn/R040_pages_before.log",
+  "elsewhere": {
+   "필드에 배정": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "틀 벗기기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "쌍 만들기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "모델로 채우기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "저장과 색인": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)"
+  }
  },
  "change": {
   "stage": "본문 고르기",
@@ -236,5 +249,195 @@
   ],
   "silent": "본문을 고르는 함수는 쪽만 받고 앱의 기록에 말을 남기지 않는다. 돌았다는 것은 답으로 안다: 개발용 1,664쪽의 답이 0.7654에서 0.8102로 달라졌고, 이름을 지운 화면에서는 메뉴와 바닥글의 글이 필드에 하나도 들어오지 않았다",
   "part": "crates/logis-pug/assets/main_blocks.f32"
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/R040_pages_after.log",
+  "stages": {
+   "줄로 바꾸기": {
+    "passed": 14090,
+    "total": 14090,
+    "quote": "STAGE 줄로 바꾸기: 14090 of 14090 texts drawn on 384 pages stand whole in one line",
+    "fails": []
+   },
+   "언어 알기": {
+    "parts": [
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 95,
+      "total": 96,
+      "quote": "STAGE 언어 알기: 95 of 96 lists were read in their own language",
+      "fails": [
+       "lantern-event-list-1"
+      ]
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 언어 알기: 32 of 32 pages were read in their own language",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 언어 알기: 22 of 22 pages were read in their own language",
+      "fails": []
+     }
+    ]
+   },
+   "본문 고르기": {
+    "not_measured": "가게 화면에는 본문의 정답이 없다. 앱은 틀을 밝히지 않은 쪽에서 이 단계를 부르며, 그 결과는 틀 벗기기(logis-center.fields)로 센다. 본문 자체는 WebMainBench로 잰다"
+   },
+   "잡음 빼기": {
+    "not_measured": "정답이 따로 없다. 무엇을 빼고 지켰는지는 저장된 값에서 드러나며, 그것은 logis-center.fields가 잰다"
+   },
+   "유형 정하기": {
+    "parts": [
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 90,
+      "total": 90,
+      "quote": "STAGE 유형 정하기: 90 of 90 lists were judged to be of the right kind",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 유형 정하기: 32 of 32 pages got the right kind",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 유형 정하기: 22 of 22 pages got the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "목록과 상세": {
+    "parts": [
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 36,
+      "total": 36,
+      "quote": "STAGE 목록과 상세: 36 of 36 lists were judged to be lists",
+      "fails": []
+     },
+     {
+      "passed": 32,
+      "total": 32,
+      "quote": "STAGE 목록과 상세: 32 of 32 pages were told apart as list or detail",
+      "fails": []
+     },
+     {
+      "passed": 22,
+      "total": 22,
+      "quote": "STAGE 목록과 상세: 22 of 22 pages were told apart as list or detail",
+      "fails": []
+     }
+    ]
+   },
+   "행 나누기": {
+    "parts": [
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 1120,
+      "total": 1120,
+      "quote": "STAGE 행 나누기: 1120 of 1120 records stand in a row of their own and lists have no other rows",
+      "fails": []
+     },
+     {
+      "passed": 229,
+      "total": 229,
+      "quote": "STAGE 행 나누기: 229 of 229 records of the lists were read as rows of their own and lists have no other rows",
+      "fails": []
+     }
+    ]
+   }
+  },
+  "scenario": "합성 쇼핑몰의 화면 150장(목록 96, 상세 32, 섞인 22. 12개 언어, 여섯 가지 모양)을 두 벌로: 그린 그대로, 그리고 상자가 저를 밝히지 않는 벌(nav · footer · main 이 모두 div 이고, 이름은 기계가 지은 것). 앱이 스스로 고른 행이 기록과 하나씩 맞고, 기록이 아닌 줄이 없고, 언어와 유형과 목록 · 상세가 맞고, 저장된 기록이 다 있는가",
+  "command": "scripts/unsaid_pages.py PLAN OUT --folder PAGES; scripts/run_offline.py … synthetic_eval::run_plan (목록은 LOGIS_SYNTH_STOP_ON=ID/LINK COSINE BANK); scripts/count_lists.py; scripts/count_shop_pages.py",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "Loading google/embeddinggemma-2"
+   },
+   {
+    "name": "Qwen3-0.6B",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/Qwen3-0.6B",
+    "seen": "Qwen3 (0.6B GGUF) Native Model loaded successfully!"
+   }
+  ],
+  "elsewhere": {
+   "필드에 배정": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "틀 벗기기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "쌍 만들기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "모델로 채우기": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)",
+   "저장과 색인": "logis-center.fields: 그 갈래의 바퀴 R007이 받는다. 전부터 있던 것이고 이 바퀴가 새로 만든 것은 없다(47가지 셈을 이름으로 견주었다)"
+  }
  }
 }
