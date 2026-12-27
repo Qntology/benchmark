@@ -17,6 +17,9 @@ LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" fo
 OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
 PARTS = (*SENSED, "runs", "places")
 MOST = 10  # points for the best place
+LEVELS = ("low", "middle", "high")
+# A drill asks for one skill, and so belongs to one stage.
+DRILLS = {"source": "sounds", "house": "runs", "zone": "runs", "duel": "places"}
 
 
 def matches(first: int, count: int) -> list[dict[str, Any]]:
@@ -24,14 +27,45 @@ def matches(first: int, count: int) -> list[dict[str, Any]]:
     return [{"seed": seed, "size": 32, "profile": "battleground"} for seed in range(first, first + count)]
 
 
-def play(app: App, plan: Iterable[Mapping[str, Any]], told: Iterable[str] = ()) -> Iterator[dict[str, Any]]:
+def play(app: App, plan: Iterable[Mapping[str, Any]], told: Iterable[str] = (), bots: str = "old") -> Iterator[dict[str, Any]]:
     """Every match of the plan, then the first one ``again``: what is new after the start of an app must not decide how it plays."""
     plan, told = list(plan), list(told)
     for number, world in enumerate([*plan, plan[0]]):
         started = time.monotonic()
         made = app.call("world_new", **world)
-        reply = app.call("battle_play", trace=True, **({"told": told} if told else {})) if made.get("ok") else made
+        reply = app.call("battle_play", trace=True, bots=bots, **({"told": told} if told else {})) if made.get("ok") else made
         yield {"world": dict(world), "seconds": round(time.monotonic() - started, 1), "reply": reply, **({"again": True} if number == len(plan) else {})}
+
+
+def drill(app: App, first: int, times: int, told: Iterable[str] = (), drills: Iterable[str] = DRILLS, levels: Iterable[str] = LEVELS) -> Iterator[dict[str, Any]]:
+    """Every drill at every level on the same seeds, and the very first trial once more."""
+    told = list(told)
+    app.call("world_new", **matches(first, 1)[0])
+    plan = [{"drill": name, "level": level, "seed": seed} for name in drills for level in levels for seed in range(first, first + times)]
+    for number, trial in enumerate([*plan, *plan[:1]]):
+        reply = app.call("battle_drill", **trial, **({"told": told} if told else {}))
+        yield {"trial": trial, "reply": reply, **({"again": True} if number == len(plan) else {})}
+
+
+def judge_drills(answers: Iterable[Mapping[str, Any]], failed: list[str] | None = None) -> dict[tuple[str, str], tuple[int, int]]:
+    """(drill, level) -> (passed, tried), for senses of its own only. A drill that could not be tried or was told the truth is not passed.
+    ``("again", "")`` says whether the first trial went the same way twice."""
+    answers = list(answers)
+    count: dict[tuple[str, str], tuple[int, int]] = {}
+    own = [answer for answer in answers if not answer.get("again")]
+    for answer in own:
+        trial, result = answer["trial"], answer["reply"].get("result") or {}
+        good = bool(answer["reply"].get("ok")) and not result.get("told") and bool((result.get("end") or {}).get("passed"))
+        right, tried = count.get((trial["drill"], trial["level"]), (0, 0))
+        count[trial["drill"], trial["level"]] = (right + good, tried + 1)
+        if failed is not None and not good:
+            failed.append(f"{trial['drill']} {trial['level']} {trial['seed']}")
+    if len(own) < len(answers) and own:
+        same = answers[-1]["reply"].get("result") == own[0]["reply"].get("result")
+        count["again", ""] = (int(same), 1)
+        if failed is not None and not same:
+            failed.append("the first trial goes another way")
+    return count
 
 
 def games(log: str) -> list[dict[str, Any]]:

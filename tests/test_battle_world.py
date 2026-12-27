@@ -17,6 +17,9 @@ class FakeApp:
 
     def call(self, command, **args):
         self.asked.append((command, args))
+        if command == "battle_drill":
+            passed = args["level"] != "high"
+            return {"ok": True, "result": {"told": bool(args.get("told")), "end": {"passed": passed, "how": "so"}}}
         end = {"points": 7, "kills": 1, "place": 12, "armed": True, "died_of": "shot"}
         return {"ok": True, "result": {} if command == "world_new" else {"senses": "none", "told": bool(args.get("told")), "over": True, "result": end}}
 
@@ -36,6 +39,26 @@ class BattleWorldTests(unittest.TestCase):
         games, _ = self.games()
         self.assertEqual(battle_world.judge(games, GAME * 3),
                          {"signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "runs": (6, 10), "places": (13, 21)})
+
+    def test_the_bots_play_as_well_as_it_was_asked(self):
+        app = FakeApp()
+        list(battle_world.play(app, battle_world.matches(5, 1), bots="high"))
+        self.assertEqual({args["bots"] for command, args in app.asked if command == "battle_play"}, {"high"})
+
+    def test_every_drill_is_tried_at_every_level_on_the_same_seeds(self):
+        trials = list(battle_world.drill(FakeApp(), 9, 2))
+        self.assertEqual(len(trials), len(battle_world.DRILLS) * 3 * 2 + 1)
+        failed = []
+        found = battle_world.judge_drills(trials, failed)
+        self.assertEqual((found["duel", "low"], found["duel", "high"], found["again", ""]), ((2, 2), (0, 2), (1, 1)))
+        self.assertIn("source high 9", failed)
+
+    def test_a_drill_told_the_truth_or_not_tried_is_not_passed(self):
+        told = list(battle_world.drill(FakeApp(), 9, 1, ["sounds"]))
+        self.assertEqual(battle_world.judge_drills(told)["duel", "low"], (0, 1))
+        for trial in told:
+            trial["reply"] = {"ok": False, "error": "unknown command"}
+        self.assertEqual(battle_world.judge_drills(told)["zone", "middle"], (0, 1))
 
     def test_a_first_match_that_goes_another_way_is_named(self):
         games, _ = self.games()

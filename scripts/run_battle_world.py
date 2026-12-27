@@ -3,6 +3,8 @@
 
     python scripts/run_offline.py --log RUN.log --repo LOUIS_VISION -- python scripts/run_battle_world.py run PROGRAM GAMES.jsonl --first 910001 --count 16
     python scripts/run_battle_world.py count GAMES.jsonl RUN.log
+    … run PROGRAM GAMES.jsonl --bots high              # how the bots play: old, low, middle, high, mixed
+    … drill PROGRAM TRIALS.jsonl --first 920001 --count 12; … count-drills TRIALS.jsonl RUN.log
     … run PROGRAM TOLD.jsonl --told people,sounds      # diagnosis: which sense holds how much of the score. Never a score.
 
 PROGRAM is the runtime without a window (``cargo build -p sandbox-runtime --bin lines``). It gets the commands of the app's screen.
@@ -34,22 +36,48 @@ STAGES = {"화면의 글자와 지도": ("signs", "signs of the screen (heading,
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["run", "count"])
+    parser.add_argument("what", choices=["run", "count", "drill", "count-drills"])
     parser.add_argument("files", type=Path, nargs=2, help="run: PROGRAM GAMES, count: GAMES RUN.log")
     parser.add_argument("--first", type=int, default=910001)
     parser.add_argument("--count", type=int, default=16)
+    parser.add_argument("--bots", default="old", choices=["old", *battle_world.LEVELS, "mixed"])
+    parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
     parser.add_argument("--told", default="", help="people, things, ways, sounds: senses exchanged for the truth")
     args = parser.parse_args()
     if args.what == "run":
         app = battle_world.App(args.files[0], os.environ)
         with args.files[1].open("w", encoding="utf-8") as out:
-            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(","))):
+            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots):
                 out.write(json.dumps(game, ensure_ascii=False) + "\n")
                 out.flush()
                 if not game["reply"].get("ok"):  # an app that cannot play says so itself
                     print("battle_play", json.dumps(game["reply"], ensure_ascii=False)[:300], flush=True)
         app.close()
         print("BATTLE_WORLD_END")
+        return 0
+    if args.what == "drill":
+        app = battle_world.App(args.files[0], os.environ)
+        with args.files[1].open("w", encoding="utf-8") as out:
+            for trial in battle_world.drill(app, args.first, args.count, filter(None, args.told.split(",")), args.drills.split(",")):
+                out.write(json.dumps(trial, ensure_ascii=False) + "\n")
+                out.flush()
+        app.close()
+        print("BATTLE_DRILLS_END")
+        return 0
+    if args.what == "count-drills":
+        trials = [json.loads(line) for line in args.files[0].read_text(encoding="utf-8").splitlines()]
+        failed: list[str] = []
+        found = battle_world.judge_drills(trials, failed)
+        if any((trial["reply"].get("result") or {}).get("told") for trial in trials):
+            print("TOLD: a diagnosis, not a score. Passed when told: " + ", ".join(
+                f"{name} {level} {sum((t['reply'].get('result') or {}).get('end', {}).get('passed', False) for t in trials if t['trial']['drill'] == name and t['trial']['level'] == level and not t.get('again'))}"
+                f"/{sum(t['trial']['drill'] == name and t['trial']['level'] == level and not t.get('again') for t in trials)}" for name in battle_world.DRILLS for level in battle_world.LEVELS))
+        # A line of its own for every drill and level: put together with the thousands of checks of a stage, a drill that is lost would not be seen.
+        for name in battle_world.DRILLS:
+            for level in battle_world.LEVELS:
+                if (name, level) in found:
+                    print(f"DRILL {name} {level}: {found[name, level][0]} of {found[name, level][1]} passed with its own senses")
+        print(f"The first trial went the same way again: {found.get(('again', ''), (0, 0))[0] == 1}")
         return 0
     games = [json.loads(line) for line in args.files[0].read_text(encoding="utf-8").splitlines()]
     log = args.files[1].read_text(encoding="utf-8", errors="replace")

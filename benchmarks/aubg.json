@@ -1,63 +1,63 @@
 {
- "axis": "louis-vision.battle",
- "data": "aubg",
- "probe": "aubg-synchronous",
- "cases": {
-  "development": "우리 배틀그라운드 모드의 판(씨앗 5000~5039는 이미 보았다)",
-  "held_out": "처음 보는 씨앗의 판. 공식 판은 열쇠 하나에 트랙마다 10판이고 연습 판이 없다"
- },
- "moves_together": "match",
- "note": "https://aubg.krafton.ai, 2026-12-27 확인. PUBG의 Sanhok에서 봇 99명과 한 판. 받는 것은 1024x576 그림과 32kHz 스테레오 소리, 내는 것은 한 걸음(1/30초)마다의 키와 마우스다. 점수는 첫 10판의 평균: 순위 점수(1~2위 10점 … 54위부터 0점)와 한 명에 1점. 멈춰 주는 트랙의 1위 4.30(GPT-6.2-Sol, 95% 구간 1.8~6.9), 멈추지 않는 트랙의 1위 2.40, 사람 8.25. 직접 움직이는 작은 모델의 최고는 각각 1.00(Open-P2P-150M)과 1.60(GameScaling-2B-S3). 참가하려면 사용자가 직접 신청하고 약관에 동의해야 한다. 우리 모드의 점수는 공식 점수가 아니고 서로 견줄 수 없다. 약관: 받은 화면과 소리는 우리 놀이꾼을 가르치는 데 쓸 수 있지만 밖에 내놓을 수 없고, 다른 참가자의 판은 모아 가르치는 데 쓸 수 없으며, 진짜 PUBG에서 도는 프로그램을 만드는 데 쓸 수 없다",
- "scenario": {
-  "family": "앱이 만드는 섬에서 봇 99명과 한 판(battle_play). 우리 모드의 점수이며 AUBG의 점수가 아니다",
-  "command": "scripts/run_battle_world.py run, count",
-  "harder": [
-   "그림의 빛과 색을 바꾼 판",
-   "다른 사람이 만든 소리",
-   "직접 플레이한 AUBG의 화면과 소리(승인을 받은 뒤)"
+  "axis": "louis-vision.battle",
+  "data": "aubg",
+  "probe": "aubg-synchronous",
+  "cases": {
+    "development": "우리 배틀그라운드 모드의 판(씨앗 5000~5039는 이미 보았다)",
+    "held_out": "처음 보는 씨앗의 판. 공식 판은 열쇠 하나에 트랙마다 10판이고 연습 판이 없다"
+  },
+  "moves_together": "match",
+  "note": "https://aubg.krafton.ai, 2026-12-27 확인. PUBG의 Sanhok에서 봇 99명과 한 판. 받는 것은 1024x576 그림과 32kHz 스테레오 소리, 내는 것은 한 걸음(1/30초)마다의 키와 마우스다. 점수는 첫 10판의 평균: 순위 점수(1~2위 10점 … 54위부터 0점)와 한 명에 1점. 멈춰 주는 트랙의 1위 4.30(GPT-6.2-Sol, 95% 구간 1.8~6.9), 멈추지 않는 트랙의 1위 2.40, 사람 8.25. 직접 움직이는 작은 모델의 최고는 각각 1.00(Open-P2P-150M)과 1.60(GameScaling-2B-S3). 참가하려면 사용자가 직접 신청하고 약관에 동의해야 한다. 우리 모드의 점수는 공식 점수가 아니고 서로 견줄 수 없다. 약관: 받은 화면과 소리는 우리 놀이꾼을 가르치는 데 쓸 수 있지만 밖에 내놓을 수 없고, 다른 참가자의 판은 모아 가르치는 데 쓸 수 없으며, 진짜 PUBG에서 도는 프로그램을 만드는 데 쓸 수 없다",
+  "scenario": {
+    "family": "앱이 만드는 섬에서 훈련 넷과 봇 99명과의 한 판을 하 · 중 · 상으로(battle_drill, battle_play). 우리 모드의 점수이며 AUBG의 점수가 아니다. docs/battleground_tactics.md",
+    "command": "scripts/run_battle_world.py run, count, drill, count-drills",
+    "harder": [
+      "그림의 빛과 색을 바꾼 판",
+      "다른 사람이 만든 소리",
+      "직접 플레이한 AUBG의 화면과 소리(승인을 받은 뒤)"
+    ]
+  },
+  "goal": {
+    "is": "leaderboard",
+    "because": "coralbricks 밖의 유료 API가 필요 없다. 게임 서버는 무료이고 답은 우리 PC의 모델이 낸다"
+  },
+  "name": "화면과 소리만으로 100명 중에 살아남기",
+  "legs": [
+    {
+      "axis": "louis-vision.battle",
+      "stage": "화면의 글자와 지도",
+      "truth": "화면을 그린 값과 견준다",
+      "state": "앱"
+    },
+    {
+      "axis": "louis-vision.battle",
+      "stage": "사람과 물건 보기",
+      "truth": "사람과 물건만 알려 주고 논다(told people, things)",
+      "state": "앱"
+    },
+    {
+      "axis": "louis-vision.battle",
+      "stage": "걸어갈 쪽 보기",
+      "truth": "열린 쪽만 알려 주고 논다(told ways)",
+      "state": "앱"
+    },
+    {
+      "axis": "louis-vision.battle",
+      "stage": "소리 듣기",
+      "truth": "소리만 알려 주고 논다(told sounds)",
+      "state": "앱"
+    },
+    {
+      "axis": "louis-vision.battle",
+      "stage": "길 찾아 가기",
+      "truth": "앱이 적는 [BATTLE]의 runs: 가려던 만큼 갔는가",
+      "state": "앱"
+    },
+    {
+      "axis": "louis-vision.battle",
+      "stage": "싸우고 살아남기",
+      "truth": "모두 알려 주어도 잃은 점수는 싸움과 계획의 몫이다",
+      "state": "앱"
+    }
   ]
- },
- "goal": {
-  "is": "leaderboard",
-  "because": "coralbricks 밖의 유료 API가 필요 없다. 게임 서버는 무료이고 답은 우리 PC의 모델이 낸다"
- },
- "name": "화면과 소리만으로 100명 중에 살아남기",
- "legs": [
-  {
-   "axis": "louis-vision.battle",
-   "stage": "화면의 글자와 지도",
-   "truth": "화면을 그린 값과 견준다",
-   "state": "앱"
-  },
-  {
-   "axis": "louis-vision.battle",
-   "stage": "사람과 물건 보기",
-   "truth": "사람과 물건만 알려 주고 논다(told people, things)",
-   "state": "앱"
-  },
-  {
-   "axis": "louis-vision.battle",
-   "stage": "걸어갈 쪽 보기",
-   "truth": "열린 쪽만 알려 주고 논다(told ways)",
-   "state": "앱"
-  },
-  {
-   "axis": "louis-vision.battle",
-   "stage": "소리 듣기",
-   "truth": "소리만 알려 주고 논다(told sounds)",
-   "state": "앱"
-  },
-  {
-   "axis": "louis-vision.battle",
-   "stage": "길 찾아 가기",
-   "truth": "앱이 적는 [BATTLE]의 runs: 가려던 만큼 갔는가",
-   "state": "앱"
-  },
-  {
-   "axis": "louis-vision.battle",
-   "stage": "싸우고 살아남기",
-   "truth": "모두 알려 주어도 잃은 점수는 싸움과 계획의 몫이다",
-   "state": "앱"
-  }
- ]
 }
