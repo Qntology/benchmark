@@ -116,6 +116,15 @@
    "trail": [
     "one-world.4"
    ]
+  },
+  {
+   "from": "logis-center.pages",
+   "what": "리뷰 목록이 별 다섯 개의 그림 글자로 적은 별점이 저장된 기록에 없다. 이어진 가게의 세계에서 리뷰 28건 모두 그렇고, 평소의 셈은 그 값을 묻지 않아 아무도 몰랐다",
+   "since": "2026-12-27T08:20:33.550092+00:00",
+   "check": null,
+   "trail": [
+    "logis-center.pages"
+   ]
   }
  ],
  "uncommitted": [
