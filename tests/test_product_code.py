@@ -57,6 +57,19 @@ class ProductCode(LoopWorld):
         self.write("logis-center", "apps/desktop/src/lib.rs", use.format("lonely"))
         self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
 
+    def test_a_caller_that_knows_only_the_trait_is_a_way_in_once_somebody_makes_the_type(self):
+        """The player of the battleground calls dyn Senses; its learned eyes were said to be reached by no app."""
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\n\npub fn read() {}\n\npub fn split() {}\n\npub trait Sense {\n    fn look_well(&self);\n}\n")
+        self.write("logis-center", "crates/lc-read/src/lonely.rs", "pub struct Learned;\n\nimpl crate::Sense for Learned {}\n\nimpl Sense for Learned {\n    fn look_well(&self) {\n        body();\n    }\n}\n\nfn body() {}\n")
+        play = "fn play(eyes: &dyn Sense) {\n    eyes.look_well();\n}\n\n"
+        body = "crates/lc-read/src/lonely.rs::fn body"
+        self.write("logis-center", "apps/desktop/src/lib.rs", "use prelude::Sense;\n\n" + play + "pub fn run(eyes: &dyn Sense) {\n    play(eyes);\n}\n")
+        self.assertEqual(self.way("logis-center", body), [], "nobody makes the type, so nobody looks through it")
+        self.write("logis-center", "apps/desktop/src/other.rs", "use lc_read::lonely::Learned;\n\npub fn open() -> Learned {\n    Learned\n}\n")
+        self.assertTrue(self.way("logis-center", body))
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\n\npub fn read() {}\n\npub fn split() {}\n\npub trait Sense {\n    fn other(&self);\n}\n")
+        self.assertEqual(self.way("logis-center", body), [], "the trait does not have this name")
+
     def test_what_names_cannot_tell_is_said_in_the_profile(self):
         """``flush`` is a method of many things. Who has read the code says so, and says where."""
         self.assertTrue(self.world().ways("logis-center.pages")["read"])

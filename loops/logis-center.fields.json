@@ -1,7 +1,7 @@
 {
  "axis": "logis-center.fields",
- "step": "compare",
- "turn": "2026-12-27T10:41:54.654811+00:00",
+ "step": "scenario",
+ "turn": "2026-12-27T13:32:09.099497+00:00",
  "seen": {
   "level": 1,
   "stages": {
@@ -26,12 +26,12 @@
     19128
    ],
    "저장과 색인": [
-    2593,
+    2621,
     2635
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R007_fields_after.log",
-  "at": "2026-12-27T10:41:54.654811+00:00"
+  "log": "C:/Users/lp/bench/nn/R008_fields_after.log",
+  "at": "2026-12-27T13:32:09.099497+00:00"
  },
  "history": [
   {
@@ -114,6 +114,25 @@
    "changed": [
     "저장과 색인"
    ]
+  },
+  {
+   "round": "R008",
+   "decision": "fix",
+   "loop_id": "IL-072",
+   "layer": "rule",
+   "stage": "저장과 색인",
+   "commits": [
+    "3f2ec1811a5a7fc859de608a1ded619f5180c697"
+   ],
+   "new_answers": false,
+   "asked_by": [
+    "logis-center.pages",
+    "one-world.4"
+   ],
+   "held_by": "1f8e703ad00028d7c555736fbe4c230bee43afcf",
+   "changed": [
+    "저장과 색인"
+   ]
   }
  ],
  "recheck": [],
@@ -184,32 +203,14 @@
   }
  ],
  "round": {
-  "id": "R008",
-  "card": "rounds/logis-center.fields-R008.json",
+  "id": "R009",
+  "card": "rounds/logis-center.fields-R009.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": [
-   {
-    "from": "one-world.4",
-    "trail": [
-     "one-world.4"
-    ]
-   },
-   {
-    "from": "logis-center.pages",
-    "trail": [
-     "logis-center.pages"
-    ]
-   }
-  ]
+  "sharpened": 0
  },
  "around": [
   "IL-060",
   "IL-064"
- ],
- "broken": [
-  "",
-  "changed outside every round"
  ]
 }

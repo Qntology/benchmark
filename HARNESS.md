@@ -196,6 +196,7 @@
 | [belebele](#belebele) | ● | ○ | ○ | premium-discount의 앱 | 그렇다 |
 | [profanity-12](#profanity-12), polyguard | ● | ○ | ○ | premium-discount의 앱 | 그렇다. 배포본이 저장할 벡터로 스스로 정한다 |
 | [minecraft-like](#minecraft-like) | ○ | ● | – | 시험 프로그램 | 반만. 눈은 같고 전술과 맵 크기가 다르다 |
+| [aubg](#aubg) | – | ● | – | louis-vision의 앱(우리 섬에서) | 우리 섬에서는 그렇다. 공식 판은 아직 하지 않았다 |
 | [mind2web1-elements](#mind2web1-elements) | ○ | – | ● | 시험 프로그램 | 아니다. 어댑터가 따로 계산한다 |
 | [screenspot](#screenspot) | ○ | ● | – | 시험 프로그램 | 아니다. 앱에 바깥 그림을 받는 명령이 없다 |
 
@@ -219,6 +220,7 @@
 | 1 | louis-vision.documents | 문서의 세계, 라벨을 바꾼 세계 | 찾기만 |
 | 1 | louis-vision.find | **만들 것: 찾기의 세계** | – |
 | 1 | louis-vision.act | 놀이의 세계 | 그렇다 |
+| 1 | louis-vision.battle | 겨루기의 세계 | 그렇다 |
 | 2 | premium-discount.meaning | 뜻의 세계 | 그렇다 |
 | 2 | premium-discount.promotion | 표의 세계 | 앞 두 단계만 |
 | 2 | premium-discount.eyesight | 눈의 세계: 눈이 답한 것에 일부러 틀린 답을 섞고, 맞은 것은 받고 틀린 것은 잡아내는가. 문서만 잰다 | 평가기 프로그램이 곧 이 갈래의 제품이다(프로필의 `program`) |
@@ -305,6 +307,22 @@
 | `minecraft-like.3` | louis-vision.act · 땅 높이 읽기 | 앱이 적는 `[PLAY LOOK]` | 앱 |
 | `minecraft-like.4` | premium-discount.relative · 기준선 쌓기 | 본 지 오래된 것을 덜 믿는다. 그림에 실제로 보인 것만 센 판(`in_view`)과 견준다 | 후보 |
 | `minecraft-like.5` | louis-vision.act · 계획하고 움직이기 | 모두 알려 주어도(`told`) 못 오른 단은 움직임의 몫이다 | 앱 |
+
+알려 주는 판은 진단이다. 점수로 적지 않는다.
+
+<a id="aubg"></a>
+#### aubg — 화면과 소리만으로 100명 중에 살아남기
+
+크래프톤의 AUBG. 공식 판은 열쇠 하나에 트랙마다 10판이고 연습 판이 없어, 같은 형식(그림, 소리, 키와 마우스)의 우리 섬에서 겨룬다. 우리 섬의 점수는 AUBG의 점수가 아니고 견줄 수도 없다. 틀은 `minecraft-like`에서 가져왔다.
+
+| 마디 | 맡은 갈래 · 단계 | 참값을 아는 법 | 지금 |
+|---|---|---|---|
+| `aubg.1` | louis-vision.battle · 화면의 글자와 지도 | 화면을 그린 값과 견준다 | 앱 |
+| `aubg.2` | louis-vision.battle · 사람과 물건 보기 | 사람과 물건만 알려 주고 논다(`told` people, things) | 앱 |
+| `aubg.3` | louis-vision.battle · 걸어갈 쪽 보기 | 열린 쪽만 알려 주고 논다(`told` ways) | 앱 |
+| `aubg.4` | louis-vision.battle · 소리 듣기 | 소리만 알려 주고 논다(`told` sounds) | 앱 |
+| `aubg.5` | louis-vision.battle · 길 찾아 가기 | 앱이 적는 `[BATTLE]`의 runs: 가려던 만큼 갔는가 | 앱 |
+| `aubg.6` | louis-vision.battle · 싸우고 살아남기 | 모두 알려 주어도 잃은 점수는 싸움과 계획의 몫이다 | 앱 |
 
 알려 주는 판은 진단이다. 점수로 적지 않는다.
 

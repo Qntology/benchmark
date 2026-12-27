@@ -315,8 +315,7 @@
     ]
    },
    "benchmarks": [
-    "minecraft-like",
-    "aubg"
+    "minecraft-like"
    ],
    "levers": {
     "rule": "Tactics의 규칙. 하나를 고치면 다른 맵이 막힐 수 있으니 모든 맵으로 본다",
@@ -331,6 +330,90 @@
     "두 눈의 차이로 거리를 재는 길(read_stereo)과 spot_mobs는 채택된 놀이꾼이 쓰지 않는다. 배운 눈이 칸과 높이와 몹을 그림에서 함께 읽는다",
     "IL-053: 제가 놓은 화로를 돌로 읽는 것은 눈의 문제가 아니라 기억의 문제였다. 놓은 자리를 아는 것만으로 언덕 세계 64곳 중 61곳에서 블록을 더 바르게 안다(90.5 → 93.6%). 몹은 여전히 셋 중 하나를 못 본다(대부분 보지 않은 쪽에 있다). 앱을 켠 뒤 첫 판만 켤 때마다 다르게 논다: 모델이 데워지는 몇 초가 시선마다의 생각한 시간에 섞인다",
     "IL-056: 앱을 켠 뒤 첫 판이 켤 때마다 달랐다(12번 중 5번). 모델을 처음 쓰는 몇 초가 시선마다의 생각한 시간에 평균으로 섞였기 때문이다. 놀기 전에 한 번 데우니 1번으로 줄었다. 생각한 시간이 곧 놀이의 시간이라, 기계가 바쁘면 지금도 달라질 수 있다. 견줄 때는 세계마다 짝지어야 한다"
+   ]
+  },
+  "battle": {
+   "name": "화면과 소리로 겨루기",
+   "ability": "그림과 스테레오 소리만 받고 키와 마우스로 답하며, 여럿이 겨루는 판에서 오래 살아남는다",
+   "only_here": "보고 듣고 움직이는 고리가 한 놀이꾼 안에 있고, 감각을 하나씩 정답으로 바꿔 어디서 지는지 가를 수 있는 판이 이 저장소에만 있다",
+   "flow": [
+    {
+     "stage": "화면의 글자와 지도",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/player.rs::pub fn read_signs",
+     "does": "체력, 탄약, 방향, 시계와, 펼친 지도에서 제 자리와 다음 안전구역과 집을 읽는다",
+     "trace": [
+      "[BATTLE LOOK]"
+     ]
+    },
+    {
+     "stage": "사람과 물건 보기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn people_and_things",
+     "does": "EmbeddingGemma 2의 앞 8개 층이 준 칸 벡터에서 작은 판독기가 사람과 물건의 자리를 찾는다",
+     "trace": [
+      "[BATTLE LOOK]"
+     ]
+    },
+    {
+     "stage": "걸어갈 쪽 보기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn said_and_ways",
+     "does": "같은 벡터에서 32개 방향이 몇 미터나 열렸는지 읽는다. 문을 찾아 집에서 나온다",
+     "trace": [
+      "[BATTLE LOOK]"
+     ]
+    },
+    {
+     "stage": "소리 듣기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/ears.rs::pub fn hear_piece",
+     "does": "두 귀의 세기와 늦음에서 남의 총소리와 발소리의 쪽을 안다",
+     "trace": [
+      "[BATTLE LOOK]"
+     ]
+    },
+    {
+     "stage": "길 찾아 가기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/survivor.rs::fn plan",
+     "does": "지도에서 집을 돌아가는 길을 찾고, 열린 쪽으로 달리고, 막힌 자리를 기억한다",
+     "trace": [
+      "[BATTLE]"
+     ]
+    },
+    {
+     "stage": "싸우고 살아남기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/survivor.rs::pub fn decide",
+     "does": "집에서 총을 구하고, 다음 원 안의 집에서 버티고, 본 사람을 쏘고, 늦으면 다른 일을 멈추고 원으로 간다",
+     "trace": [
+      "[BATTLE]"
+     ]
+    }
+   ],
+   "paths": [
+    "apps/vision/crates/sandbox-game/",
+    "apps/vision/crates/sandbox-runtime/src/",
+    "apps/vision/src-tauri/src/"
+   ],
+   "relies_on": [
+    "louis-vision.encode"
+   ],
+   "scenario": {
+    "family": "앱이 만드는 섬(언덕, 강과 다리, 마을, 숲)에서 봇 99명과 한 판. 화면이 쓰는 명령 둘(world_new, battle_play)만으로 끝까지 하고, 첫 판은 한 번 더 해 똑같이 가는지 본다. 느낀 것은 앱이 적은 기록에서 센다",
+    "command": "scripts/run_offline.py --repo louis-vision … -- python scripts/run_battle_world.py run lines.exe GAMES.jsonl; scripts/run_battle_world.py count GAMES.jsonl RUN.log",
+    "harder": [
+     "그림의 빛과 색을 바꾼 판",
+     "다른 사람이 만든 소리",
+     "차, 위층, 배율경, 풀, 낙하산"
+    ]
+   },
+   "benchmarks": [
+    "aubg"
+   ],
+   "levers": {
+    "rule": "놀이꾼의 규칙. 판마다 흔들림이 커서 같은 씨앗의 판 서른 개 넘게 전후를 견준다",
+    "sds": "본 지 오래된 것을 덜 믿고, 들은 쪽과 본 쪽을 합친다",
+    "distill": "우리 섬의 정답으로 눈과 귀의 작은 판독기를 가르친다",
+    "local-model": null
+   },
+   "learned": [
+    "감각을 모두 알려 준 판이 먼저였다: 천장이 6.2점일 때 눈을 고쳐도 소용이 없었다. 집에서 나오지 못하는 것(달리기의 40%가 막힘)부터 고치자 천장이 11.5점이 되었다. 사람을 알려 줘도 총이 없으면 이득이 0이었다"
    ]
   }
  },

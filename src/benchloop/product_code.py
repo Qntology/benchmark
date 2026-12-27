@@ -27,6 +27,7 @@ TEST_MODULE = re.compile(r"#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([a-z
 ONLY_MENTIONS = re.compile(r"\s*(?://|/\*|\*\s|#|(?:pub(?:\([a-z]+\))? )?(?:use|mod) |[\w\s,:{}]+,?\s*$)")
 FUNCTION = re.compile(r"^[ \t]*(?:pub(?:\([a-z: ]+\))? )?(?:const |async |unsafe |extern \"C\" )*fn (\w+)", re.MULTILINE)
 TYPE = re.compile(r"^\s*(?:pub(?:\([a-z: ]+\))? (?:struct|enum|trait|type)|impl(?:<[^>\n]*>)?(?: [\w:<>, ']+ for)?) (\w+)", re.MULTILINE)
+IMPLEMENTS = re.compile(r"^\s*impl(?:<[^>\n]*>)? (\w+)(?:<[^>\n]*>)? for (\w+)", re.MULTILINE)
 
 ORDER = ("premium-discount", "louis-vision", "logis-center")  # whose turn comes first; who uses whom is read from the crates (ring.py)
 
@@ -124,7 +125,22 @@ class Products:
         text = self.text[caller]
         if self._names[home].search(text):
             return True
+        if self._by_trait(caller, home, name):
+            return True
         return f"::{name}" in text and sum(f"fn {name}(" in other or f"fn {name}<" in other for other in self.text.values()) == 1
+
+    def _by_trait(self, caller: tuple[str, str], home: tuple[str, str], name: str) -> bool:
+        """Whether the caller knows only a trait of our own that has the name, ``home`` implements it, and somebody else makes the type that does.
+        The player of the battleground calls ``dyn Senses`` and never learns whose eyes it has."""
+        for trait, kind in IMPLEMENTS.findall(self.text[home]):
+            if not re.search(rf"\b{trait}\b", self.text[caller]):
+                continue
+            ours = re.compile(rf"\btrait {trait}\b[^{{]*\{{.*?\bfn {re.escape(name)}\b.*?^\}}", re.MULTILINE | re.DOTALL)
+            if any(f"trait {trait}" in text and ours.search(text) for text in self.text.values()):
+                made = re.compile(rf"\b{kind}\b")
+                if any(file != home and self._may_call(file, home) and made.search(text) for file, text in self.text.items()):
+                    return True
+        return False
 
     def _may_call(self, caller: tuple[str, str], home: tuple[str, str]) -> bool:
         """The same crate, or one that depends on it."""
