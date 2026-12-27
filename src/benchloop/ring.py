@@ -159,9 +159,9 @@ def _git(repo: Path, *command: str) -> str | None:
     return run.stdout if run.returncode == 0 else None
 
 
-def pins(repo: Path) -> dict[str, str]:
-    """Which version of the others the project names in its merged manifests. Two versions of one project are an error of the project's own check."""
-    text = _git(repo, "grep", "-hE", "Qntology/.*rev", "HEAD", "--", "*Cargo.toml") or ""
+def pins(repo: Path, version: str = "HEAD") -> dict[str, str]:
+    """Which version of the others the project names in its manifests. Two versions of one project are an error of the project's own check."""
+    text = _git(repo, "grep", "-hE", "Qntology/.*rev", version, "--", "*Cargo.toml") or ""
     return {project: rev for project, rev in relay.PINNED.findall(text)}
 
 
@@ -205,14 +205,22 @@ def merged(repo: Path) -> str:
     return next(iter(main_lines(repo)), "")
 
 
-def can_name(world: World, known: Crates, project: str, other: str) -> str:
-    """The version of the other project that this one can name today, if it brings anything new. A manifest names what others can fetch: a commit that was never
-    pushed cannot be named, and for two days the first line of ``next`` asked for just that (2026-12-26). Without a remote every commit will do."""
-    repo, rev = Path(world.profiles[other]["repo"]), pins(Path(world.profiles[project]["repo"])).get(other)
-    newest = merged(repo) or (_git(repo, "rev-parse", "HEAD") or "").strip()
-    if not rev or not newest or _git(repo, "merge-base", "--is-ancestor", rev, newest) is None:
-        return ""
-    return newest if _changed(world, known, project, other, rev, newest) else ""
+def can_name(world: World, known: Crates, project: str, other: str) -> tuple[str, str]:
+    """The version of the other project that this one could name, if it brings anything new, and who has to name it first.
+
+    A manifest names what others can fetch: a commit that was never pushed cannot be named, and for a day the first line of ``next`` asked for just that
+    (2026-12-26). Without a remote every commit will do. And one build holds one version of a library: logis-center hands a head of premium-discount to
+    louis-vision, so it can follow only when a version of louis-vision that can be fetched names the same premium-discount."""
+    mine, repo = pins(Path(world.profiles[project]["repo"])), Path(world.profiles[other]["repo"])
+    rev, newest = mine.get(other), merged(repo) or (_git(repo, "rev-parse", "HEAD") or "").strip()
+    if not rev or not newest or _git(repo, "merge-base", "--is-ancestor", rev, newest) is None or not _changed(world, known, project, other, rev, newest):
+        return "", ""
+    for third in mine:
+        if third in world.profiles and third not in (project, other):
+            place = Path(world.profiles[third]["repo"])
+            if pins(place, merged(place) or "HEAD").get(other, newest) != newest:
+                return newest, third
+    return newest, ""
 
 
 def turns(base: Path) -> list[dict[str, Any]]:
@@ -226,6 +234,7 @@ def state(world: World, tracks: Mapping[str, Mapping[str, Any]], known: Crates |
     from . import journey
     from .improvement_loop import read_loops
     known = known or crates(world)
+    journeys = journey.Journeys(world, tracks, known)
     changes = [row["loop_id"] for row in read_loops(world.ledger) if row.get("decision") in ("adopt", "fix") and str(row.get("created_at") or "") > since]
     waiting = {key: [row["because"] for row in track.get("recheck") or []] + [row["from"] for row in track.get("inbox") or []] for key, track in tracks.items()}
     found = {
@@ -234,10 +243,12 @@ def state(world: World, tracks: Mapping[str, Mapping[str, Any]], known: Crates |
         "behind": behind(world, known),
         "waiting": {key: why for key, why in waiting.items() if why},
         "open_rounds": [key for key, track in tracks.items() if track["step"] in ("change", "compare", "decide", "close")],
-        "outside": [str(work) for work in journey.Journeys(world, tracks, known).outside()],
+        "outside": [str(work) for work in journeys.outside()],
+        # Who was called and has run something since has looked, by the clock. With which version it was answered says whether it saw the repair.
+        "unseen": [f"{way.loop_id}: {stop.do}" for way in journeys.ways() for stop in way.missing if stop.station in ("above", "back")],
     }
     found["nameable"] = {(project, other): can_name(world, known, project, other) for project, other, _ in found["behind"]}
-    return {**found, "rests": not any(found[part] for part in ("behind", "waiting", "open_rounds", "outside"))}
+    return {**found, "rests": not any(found[part] for part in ("behind", "waiting", "open_rounds", "outside", "unseen"))}
 
 
 def took_away(base: Path, key: str) -> bool:
@@ -354,12 +365,14 @@ def close(world: World, tracks: Mapping[str, dict[str, Any]], learned: str, judg
 def describe(found: Mapping[str, Any]) -> list[str]:
     lines = [f"turn {found['turn']} of the ring: {len(found['changes'])} changes since the last rest" + (f" ({', '.join(found['changes'])})" if found["changes"] else "")]
     for project, other, changed in found["behind"]:
-        now = (found.get("nameable") or {}).get((project, other))
+        now, first = (found.get("nameable") or {}).get((project, other)) or ("", "")
         lines.append(f"  behind: {project} names an older {other}; changed since: {', '.join(changed)}"
-                     + (f" ({now[:8]} can be named now)" if now else " (the newer one is only on this machine: the user decides about push and merge)"))
+                     + (f" ({now[:8]} can be named when {first} names it)" if first else f" ({now[:8]} can be named now)" if now
+                        else " (the newer one is only on this machine: the user decides about push and merge)"))
     lines += [f"  has to look again: {key} because of {', '.join(why)}" for key, why in found["waiting"].items()]
     lines += [f"  open round: {key}" for key in found["open_rounds"]]
     lines += [f"  outside every round: {work}" for work in found.get("outside") or []]
+    lines += [f"  not seen above yet: {text}" for text in found.get("unseen") or []]
     return lines + (["  the ring rests"] if found["rests"] else [])
 
 

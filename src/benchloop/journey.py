@@ -114,7 +114,7 @@ def _parse(said: str | None) -> list[Commit]:
         sha, at, subject, body = head.split("\x1f", 3)
         undoes = re.search(r"This reverts commit ([0-9a-f]{40})", body)
         out.append(Commit(sha, datetime.fromisoformat(at), subject, undoes.group(1) if undoes else "", tuple(line for line in files.splitlines() if line)))
-    return sorted(out, key=lambda commit: commit.at)
+    return sorted(reversed(out), key=lambda commit: commit.at)  # git says the newest first, also of two that were made in the same second
 
 
 def read(repo: Path, names: Iterable[str]) -> list[Commit]:
@@ -247,6 +247,10 @@ class Journeys:
         """Every relay that was run, and the version of the project that answered then."""
         seen = {key: ((track.get("seen") or {}).get("versions") or {}).get(project) for key, track in self.tracks.items() if key in self.world.axes and relay.is_parent(key)}
         return [(key, version) for key, version in seen.items() if version]
+
+    def wanted(self, project: str, other: str) -> list[str]:
+        """The improvements of another project that this one calls, and that the version it names does not hold. A pin may be behind and nothing be lost by it."""
+        return [way.loop_id for way in self.ways() if way.axis.startswith(other + ".") and any(stop.station == "above" and stop.do.startswith(f"{project} ") for stop in way.missing)]
 
     def owed(self) -> dict[str, list[str]]:
         """Relay -> the decisions it has not seen yet, whatever was or was not said to it when they were taken."""

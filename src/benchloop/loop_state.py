@@ -153,9 +153,8 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
         if relay.is_parent(key):  # a score of the three together means nothing without knowing which three
             out += relay.who_answered(world, key, log)[1]
         if log.is_file():
-            text, at = log.read_text(encoding="utf-8", errors="replace"), datetime.fromtimestamp(log.stat().st_mtime, timezone.utc)
-            out += [f"nn.log is older than the change below this axis ({row['because']}); run the scenario again"
-                    for row in track["recheck"] if at < datetime.fromisoformat(row["since"])]
+            text = log.read_text(encoding="utf-8", errors="replace")
+            out += [f"nn.log is older than the change below this axis ({call['because']}); run the scenario again" for call in _unanswered(track, world, log)]
             out += [f"handed over by {row['from']}: {row['what']}. Add a check for it to the scenario and name it with loop.py take"
                     if not row.get("check") else f"the log has no {row['check']}" for row in track["inbox"] if not row.get("check") or row["check"] not in text]
             said = (card.get("nn") or {}).get("elsewhere") or {}
@@ -164,9 +163,7 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
         return out + (_check_sharper(card, results, track, world) if step == "sharpen" else [])
     if step == "plan":  # a change below that came after the run: what breaks first may be something else now
         log = world.base / str((card.get("nn") or {}).get("log") or "?")
-        at = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc) if log.is_file() else None
-        out += [f"nn.log is older than the change below this axis ({row['because']}); loop.py again {key}, then run the scenario again"
-                for row in track["recheck"] if at and at < datetime.fromisoformat(row["since"])]
+        out += [f"nn.log is older than the change below this axis ({call['because']}); loop.py again {key}, then run the scenario again" for call in (_unanswered(track, world, log) if log.is_file() else ())]
     if step in ("plan", "change", "compare"):
         if step == "plan" and relay.is_parent(key) and not card.get("change") and (leg := relay.leg_of(world, key, (track.get("broken") or [""])[0])):
             return [*out, f"{leg} breaks first, and a leg is repaired by the axis it belongs to: loop.py hand {leg} --why \"what kind of failure\"" ]
@@ -199,6 +196,23 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
         left = [file for file in card["change"]["files"] if differing is None or file in differing]
         out += ["rejected, but still changed: " + ", ".join(left)] if left else []
     return out
+
+
+def _unanswered(track: Mapping[str, Any], world: World, log: Path) -> list[dict[str, Any]]:
+    """The calls of others that a run came too early for. One that was answered with a version that holds the change has seen it, whatever the clock says: a search
+    was to be run again because its evidence was written 38 seconds before the decision about the very program it had asked."""
+    if not track["recheck"] or not log.is_file():
+        return list(track["recheck"])
+    at, repos = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc), {project: Path(profile["repo"]) for project, profile in world.profiles.items()}
+    try:
+        answered = relay.versions(repos, log.read_text(encoding="utf-8", errors="replace"))
+    except (ValueError, KeyError):  # it does not say, or a checkout was called by the name of its folder
+        answered = {}
+
+    def holds(call: Mapping[str, Any]) -> bool:
+        project = call["because"].rpartition(" in ")[2].partition(".")[0]
+        return bool(call.get("held_by") and answered.get(project)) and ring._git(repos[project], "merge-base", "--is-ancestor", call["held_by"], answered[project]) is not None
+    return [call for call in track["recheck"] if at < datetime.fromisoformat(call["since"]) and not holds(call)]
 
 
 def _check_sharper(card: Mapping[str, Any], results: Mapping[str, tuple[int, int]], track: Mapping[str, Any], world: World) -> list[str]:
@@ -360,9 +374,7 @@ def _close(track: dict[str, Any], world: World, card: Mapping[str, Any], now: da
             before, _ = round_card.measured_stages(card.get("nn") or {}, world.axes[track["axis"]]["flow"], world.base, "nn")
             row["changed"] = sorted(stage for stage, result in results.items() if result != before.get(stage))
             track["seen"] = {**(track["seen"] or {"level": 1}), "stages": {stage: list(result) for stage, result in results.items()}, "log": after["log"], "at": now.isoformat()}
-            if (log := world.base / str(after["log"])).is_file():  # who was called before that run has looked with it
-                at = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc)
-                track["recheck"] = [call for call in track["recheck"] if datetime.fromisoformat(call["since"]) > at]
+            track["recheck"] = _unanswered(track, world, world.base / str(after["log"]))  # who was called before that run has looked with it
             # What this change broke and left for later: the next round would take it as the way things are, and nobody would ever ask again.
             track["inbox"] += [{"from": track["axis"], "what": f"{stage}: {decided['loop_id']} broke what had been right and left it for later: {why}", "since": now.isoformat(), "check": None, "trail": [track["axis"]]}
                                for stage, why in (after.get("newly_broken") or {}).items() if str(why).strip()]
@@ -417,7 +429,7 @@ def join(tracks: Mapping[str, dict[str, Any]], world: World, key: str, names: It
     # What the same commits changed in the code of another axis is not judged here. That one looks again, with its own world.
     rest = [file for file in changed if file not in files]
     for other, about in world.children.items():
-        if other != key and other in tracks and other.startswith(project + ".") and any(stage["code"].partition("::")[0] in rest for stage in about["flow"]):
+        if other != key and other in tracks and other.startswith(project + ".") and any(file.startswith(tuple(about["paths"])) for file in rest):
             tracks[other]["recheck"].append({"because": f"{', '.join(commit.sha[:8] for commit in commits)}, which went into the round of {key}", "since": commits[-1].at.isoformat()})
     return track["step"]
 
@@ -491,14 +503,15 @@ def spread(tracks: Mapping[str, dict[str, Any]], world: World, key: str, now: da
     # defect of the ground is gone, or when it passed on what was repaired. That no public benchmark is touched says nothing of a relay over a world of our own.
     above, asked = world.above(key), last.get("asked_by") or []
     calls = lambda name: relay.asked(name, asked) or relay.runs_over(world.benchmarks, name, key, last.get("changed") or [])  # noqa: E731
-    # An axis beside this one has stages in the same files. Five repairs in the files of logis-center.pages were made by its neighbours, and nobody asked it again.
+    # An axis beside this one works with the same files. Five repairs in the files of logis-center.pages, the dictionary among them, were made by its neighbours,
+    # and nobody asked it again.
     files = next((row["round"].get("files") or [] for row in read_loops(world.ledger) if row["loop_id"] == last.get("loop_id") and row.get("round")), [])
-    beside = [name for name, axis in world.children.items() if name.partition(".")[0] == key.partition(".")[0] and any(stage["code"].partition("::")[0] in files for stage in axis["flow"])]
+    beside = [name for name, axis in world.children.items() if name.partition(".")[0] == key.partition(".")[0] and any(file.startswith(tuple(axis["paths"])) for file in files)]
     touched = [name for name in tracks if name != key and not _holds(tracks[name], world, key, last)
                and ((calls(name) if relay.is_parent(name) else name in (*above, *asked, *beside)) or name in above and last.get("new_answers"))]
     for name in touched:
         called_before = bool(tracks[name]["recheck"])  # and has not looked since: three calls are one look
-        tracks[name]["recheck"].append({"because": f"{last['loop_id']} in {key}", "since": now.isoformat()})
+        tracks[name]["recheck"].append({"because": f"{last['loop_id']} in {key}", "since": now.isoformat(), **({"held_by": last["held_by"]} if last.get("held_by") else {})})
         if (tracks[name].get("parked") or {}).get("waits_for") == "new-approach":
             tracks[name].pop("parked")  # the ground changed, so what failed may work now
         if not called_before or len(tracks[name].get("around") or []) > ring.AROUND:  # an axis that was stopped for turning in place stays stopped
@@ -608,20 +621,25 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
     journeys = journey.Journeys(world, tracks, known, now)
     act, wait, parked, owed = [{"kind": "harness", "axis": "-", "do": text} for text in harness], [], [], journeys.owed()
     theirs = [{"kind": "user", "axis": "-", "do": text} for text in journeys.for_the_user()]
-    # Nobody above can be judged while what is below has not come up; the lowest pin first, or the one above it has to be raised twice
-    for project, other, changed in sorted(ring.behind(world, known), key=lambda row: max((known.level(name) for name in row[2] if name in known.home), default=0)):
-        older = f"it still names an older {other}; since then {', '.join(changed[:4])} changed"
-        if newest := ring.can_name(world, known, project, other):
-            act.append({"kind": "ring", "axis": project, "do": f"{older}: raise its pins to {newest[:8]}, build, then run its scenarios again"})
-        elif changed[0].startswith("the version "):
-            act.append({"kind": "ring", "axis": project, "do": f"it names {other}, and {changed[0]}: fetch it"})
-        else:  # nothing to do here, and it must not hide what can be done
-            theirs.append({"kind": "user", "axis": project, "do": f"{older}, and only this machine has the newer one: it can be named after a push and a merge"})
     # Between two rounds: first what was changed without one, as every later run measures it along; then the place where a score and an app part.
-    turns = [(True, False, -1, "", number, row) for number, row in enumerate([{"kind": "join", "axis": work.axis, "do": _take_in(work)} for work in journeys.outside() if work.axis])]
+    between = [{"kind": "join", "axis": work.axis, "do": _take_in(work)} for work in journeys.outside() if work.axis]
     if loose := journeys.unconnected():
         more = f" ({len(loose) - 1} more of this kind: loop.py journey)" if len(loose) > 1 else ""
-        turns.append((True, False, -1, "", len(turns), {"kind": "connect", "axis": loose[0].axis, "do": f"{loose[0]}{more}"}))
+        between.append({"kind": "connect", "axis": loose[0].axis, "do": f"{loose[0]}{more}"})
+    # Nobody above can be judged while what is below has not come up; the lowest pin first, or the one above it has to be raised twice
+    for project, other, changed in sorted(ring.behind(world, known), key=lambda row: max((known.level(name) for name in row[2] if name in known.home), default=0)):
+        older, (newest, first), wanted = f"it still names an older {other}; since then {', '.join(changed[:4])} changed", ring.can_name(world, known, project, other), journeys.wanted(project, other)
+        if changed[0].startswith("the version "):
+            act.append({"kind": "ring", "axis": project, "do": f"it names {other}, and {changed[0]}: fetch it"})
+        elif newest and first:
+            wait.append({"kind": "waits", "axis": project, "do": f"{older}. It can follow when a version of {first} that can be fetched names {other} {newest[:8]} too, as one build holds one version"})
+        elif newest and wanted:
+            act.append({"kind": "ring", "axis": project, "do": f"{older}, among it {', '.join(wanted)}, which it calls: raise its pins to {newest[:8]}, build, then run its scenarios again"})
+        elif newest:
+            between.append({"kind": "ring", "axis": project, "do": f"{older}: raise its pins to {newest[:8]} and build. It calls none of the improvements made there, so one world with the same answers as before is enough"})
+        else:  # nothing to do here, and it must not hide what can be done
+            theirs.append({"kind": "user", "axis": project, "do": f"{older}, and only this machine has the newer one: it can be named after a push and a merge"})
+    turns = [(True, False, -1, "", number, row) for number, row in enumerate(between)]
     further = checkouts.further(world.base / "loops", tracks, STEPS)
     for project in (*world.profiles, relay.PARENT):
         mine = {key: track for key, track in tracks.items() if key.startswith(project + ".")}
@@ -635,9 +653,10 @@ def next_actions(world: World, tracks: Mapping[str, Mapping[str, Any]], harness:
             if key in further:
                 wait.append({**row, "kind": "waits", "do": f"{further[key]}: merge that before anything is done here"})
                 continue
-            if relay.is_parent(key) and state not in ("running", "silent") and (children := relay.waits_for(tracks, key)):
-                newer = _newer_run(track, world)
-                wait.append({**row, "kind": "waits", "do": f"what it handed down is still with {', '.join(children)}" + (f"; its card has a run that the loop does not know ({newer}): loop.py advance {key}" if newer else "")})
+            own = track["step"] == "plan" and (track.get("broken") or [""])[0] == relay.CHOOSE  # the choice of the way is the parent's work, whatever a child is at
+            if relay.is_parent(key) and not own and state not in ("running", "silent") and (children := relay.waits_for(tracks, key)):
+                newer, enter = _newer_run(track, world), "advance" if track["step"] == "scenario" else "again"
+                wait.append({**row, "kind": "waits", "do": f"what it handed down is still with {', '.join(children)}" + (f"; its card has a run that the loop does not know ({newer}): loop.py {enter} {key}" if newer else "")})
                 continue
             if state == "running":
                 wait.append({**row, "kind": "running", "do": f"{track['job']['what']} is running ({track['job']['log']}); do not start it again"})
@@ -673,7 +692,7 @@ def _newer_run(track: Mapping[str, Any], world: World) -> str:
     """The log of a run that stands in the card and that the loop has not taken in yet."""
     file = world.base / track["round"]["card"]
     log = str(((json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}).get("nn") or {}).get("log") or "")
-    return log if track["step"] == "scenario" and log and log != (track.get("seen") or {}).get("log") and (world.base / log).is_file() else ""
+    return log if track["step"] in ("scenario", "sharpen", "plan") and log and log != (track.get("seen") or {}).get("log") and (world.base / log).is_file() else ""
 
 
 def _take_in(work: journey.Outside) -> str:

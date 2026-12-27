@@ -230,19 +230,25 @@ class Products:
     def copies(self, project: str, code: str) -> list[str]:
         """Functions of the other projects that an app calls, that are named after this one and do not call it: the same work done a second time, so that a repair
         of one never gets to the other. logis-center centred its tables with a double_center_matrix of its own, long after the shared double_center had learned
-        to leave closed cells out. A short name says nothing."""
+        to leave closed cells out. A short name says nothing, and a function that only hands on to one of the same name is a door to it."""
         path, _, symbol = code.partition("::")
         home = (project, path)
         name = self._word(home, symbol) if home in self.text else ""
         if len(name) < 10 or "_" not in name:
             return []
-        out, itself = [], re.compile(rf"\b{re.escape(name)}\b")
-        for file, text in self.text.items():
-            if file[0] != project and name in text:
-                for start, (close, function) in zip(*self._in(file)):
-                    if name in function and not itself.search(text, text.find("{", start), close) and self.way_in(file[0], f"{file[1]}::fn {function}"):
-                        out.append(f"{file[0]}:{file[1]}::{function}")
-        return out
+        itself = re.compile(rf"\b{re.escape(name)}\b")
+
+        def named(file: tuple[str, str]) -> Iterator[tuple[str, bool]]:
+            """The functions of a file whose name has this one in it, and whether they call it."""
+            text = self.text[file]
+            for start, (close, function) in zip(*self._in(file)):
+                if name in function:
+                    yield function, bool(itself.search(text, max(text.find("{", start), start), close))
+
+        if any(function == name and calls for function, calls in named(home)):
+            return []
+        return [f"{file[0]}:{file[1]}::{function}" for file, text in self.text.items() if file[0] != project and name in text
+                for function, calls in named(file) if not calls and self.way_in(file[0], f"{file[1]}::fn {function}")]
 
     def way_in(self, project: str, code: str) -> list[str]:
         """From the app down to ``path::symbol``, or [] when no app of any project gets there."""

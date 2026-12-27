@@ -191,7 +191,7 @@ def main() -> int:
                 print("the layer is now", loop_state.climb(track, world, args.why))
             elif args.what == "join":
                 print("now:", loop_state.join(tracks, world, key, args.commits.replace(",", " ").split(), args.layer))
-                print(f"written into {track['round']['card']}. nn is the last run from before the commits; if they were lying in the checkout already then, run base_commit instead. Still needed:")
+                print(f"written into {track['round']['card']}. nn is the last run from before the commits. If they were lying in the checkout already then, or something else was changed since, run base_commit instead. Still needed:")
                 print("\n".join(loop_state.missing(track, world)) or "nothing; advance")
             elif args.what == "hand" and leg:
                 child = relay.hand_down(tracks, world, leg, args.why, now)

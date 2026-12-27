@@ -884,7 +884,7 @@
  {
   "id": "M-127",
   "date": "2026-12-27",
-  "what": "푸시하지 않은 커밋으로 버전을 올리라는 줄이 하루 가까이 맨 위에 서서, 지금 올릴 수 있는 버전 둘을 가렸다",
+  "what": "푸시하지 않은 커밋으로 버전을 올리라는 줄이 하루 가까이 맨 위에 서서, 지금 올릴 수 있는 버전(louis-vision이 부르는 premium-discount)을 가렸다",
   "found_by": "self",
   "guard": "tests/test_ring.py::test_only_a_version_that_others_can_fetch_is_asked_for"
  },
@@ -933,7 +933,7 @@
  {
   "id": "M-134",
   "date": "2026-12-27",
-  "what": "로컬 폴더로 지은 프로그램의 답을 고정한 버전의 답으로 적었다",
+  "what": "로컬 폴더로 지은 프로그램이 답했는데 근거에는 라이브러리의 버전이 한마디도 없었다. 이어달리기였다면 고정한 버전이 답했다고 적혔을 것이다",
   "found_by": "self",
   "guard": "tests/test_scenario_run.py::test_a_program_built_with_a_folder_of_this_machine_says_so"
  },
@@ -964,5 +964,26 @@
   "what": "위 프로젝트가 라이브러리의 함수를 제 복사본으로 쓰고 있어, 라이브러리를 고쳐도 앱에 닿지 않았다. 다른 길 하나가 닿아 그 단계는 닿은 것으로 세었다(logis-center의 double_center_matrix)",
   "found_by": "self",
   "guard": "tests/test_product_code.py::test_the_same_work_done_twice_is_found_by_its_name"
+ },
+ {
+  "id": "M-139",
+  "date": "2026-12-27",
+  "what": "한 빌드에는 같은 라이브러리의 한 버전만 들어간다. 가운데 프로젝트가 먼저 올리기 전에 맨 위에게 올리라고 할 뻔했다(제 고침을 반박한 눈이 찾았다)",
+  "found_by": "self",
+  "guard": "tests/test_ring.py::test_one_build_holds_one_version_of_a_library"
+ },
+ {
+  "id": "M-140",
+  "date": "2026-12-27",
+  "what": "부모가 스스로 고칠 일(조합 고르기)이 깨져 있는데, 자식이 다른 부탁을 쥐고 있다는 까닭으로 next는 기다린다고만 했다. 이어달리기 셋이 그랬다",
+  "found_by": "self",
+  "guard": "tests/test_relay.py::test_the_parent_does_its_own_work_while_a_child_is_at_another"
+ },
+ {
+  "id": "M-141",
+  "date": "2026-12-27",
+  "what": "이미 그 고침이 든 프로그램으로 잰 기록을, 판정보다 38초 먼저 쓰였다는 까닭으로 다시 재라고 했다",
+  "found_by": "self",
+  "guard": "tests/test_relay.py::test_a_run_that_holds_the_repair_has_seen_it"
  }
 ]

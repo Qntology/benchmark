@@ -123,6 +123,8 @@ class ProductCode(LoopWorld):
         for body, found in (("own_sum();", ["logis-center:apps/desktop/src/lib.rs::centre_table_here"]), ("pd_judge::centre_table(1.0);", [])):
             self.write("logis-center", "apps/desktop/src/lib.rs", app.format(body))
             self.assertEqual(Products(self.world().profiles).copies("premium-discount", shared), found, body)
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    centre_table();\n}\n\npub fn centre_table() {\n    pd_judge::centre_table(1.0);\n}\n")
+        self.assertEqual(Products(self.world().profiles).copies("logis-center", "apps/desktop/src/lib.rs::pub fn centre_table"), [], "a door to the shared one is no copy of it")
 
     def test_a_marked_place_belongs_to_the_function_around_it(self):
         self.write("logis-center", "crates/lc-read/src/lib.rs", "pub fn read() {\n    // [NOISE FILTER]\n}\n\npub fn split() {}\n")

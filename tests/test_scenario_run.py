@@ -97,7 +97,7 @@ class ScenarioRunTests(unittest.TestCase):
 
     @unittest.skipUnless(os.name == "nt", "the paths inside a program begin with a drive only here")
     def test_a_program_built_with_a_folder_of_this_machine_says_so(self):
-        """Local folders had taken the place of the versions the project names, and the evidence said that the named ones had answered."""
+        """Local folders had taken the place of the versions the project names, and the evidence did not say a word about them."""
         with tempfile.TemporaryDirectory() as folder:
             top = Path(folder).resolve()
             (top / "projects").mkdir()

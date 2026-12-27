@@ -1,6 +1,7 @@
 import json
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -243,6 +244,35 @@ class RingTests(LoopWorld):
         self.assertEqual([row[0] for row in ring.behind(self.world())], ["premium-discount", "louis-vision"])
         rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
         self.assertEqual([row["axis"] for row in rows if row["kind"] == "ring"], ["louis-vision", "premium-discount"])
+
+    def test_one_build_holds_one_version_of_a_library(self):
+        """logis-center hands a head of premium-discount to louis-vision. With two versions in one build these are two types, so it can only follow louis-vision."""
+        self.pinned()
+        heads = {project: git(self.repos[project], "rev-parse", "HEAD").strip() for project in ("premium-discount", "louis-vision")}
+        with (self.repos["logis-center"] / "apps/desktop/Cargo.toml").open("a", encoding="utf-8") as file:
+            for project, head in heads.items():
+                file.write(f'{project} = {{ git = "https://github.com/Qntology/{project}", rev = "{head}" }}\n')
+        git(self.repos["logis-center"], "commit", "-qam", "pins")
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual([row["axis"] for row in rows if row["kind"] == "ring"], ["louis-vision"])
+        self.assertTrue(any(row["axis"] == "logis-center" and "It can follow when a version of louis-vision" in row["do"] for row in rows if row["kind"] == "waits"))
+
+    def test_a_repair_that_is_called_from_above_is_carried_up_first(self):
+        """A pin can be behind and nothing be lost by it. The one that holds back a repair which somebody above calls stands before every round."""
+        self.pinned()
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        self.tracks[PAGES]["step"] = "change"
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual((rows[0]["axis"], [row["kind"] for row in rows[:2]], "It calls none of the improvements" in rows[1]["do"]), (PAGES, ["step", "ring"], True))
+        file = self.base / "ledger" / "improvement_loops.jsonl"
+        file.parent.mkdir(exist_ok=True)
+        row = {"loop_id": "IL-9", "decision": "fix", "created_at": datetime.now(timezone.utc).isoformat(), "round": {"card": f"rounds/{JUDGE}-R001.json", "stage": "gain", "files": ["crates/pd-judge/src/lib.rs"]}}
+        file.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        first = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)[0]
+        self.assertEqual((first["kind"], first["axis"], "among it IL-9, which it calls" in first["do"]), ("ring", "louis-vision", True))
+        found = ring.state(self.world(), self.tracks)
+        self.assertTrue(found["unseen"][0].startswith("IL-9: louis-vision calls it"), "the ring does not rest before it has arrived")
 
     def test_an_axis_that_only_rose_does_not_turn_in_place(self):
         """Every repair below it had made it better or left it as it was, and the next call would have stopped it: two repairs undo each other."""

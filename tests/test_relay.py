@@ -194,6 +194,24 @@ class RelayTests(LoopWorld):
         self.tracks[JOINED]["job"] = {"what": "w", "log": str(log), "done_text": "DONE", "restart": "bash run.sh", "silent_minutes": 30, "started": NOW.isoformat()}
         self.assertEqual(said()["kind"], "restart")
 
+    def test_the_parent_does_its_own_work_while_a_child_is_at_another(self):
+        """What the choice of the way loses is the parent's to repair. Three relays stood there for days and only said that they wait for a child."""
+        relay.hand_down(self.tracks, self.world(), "joined.2", "rows run together", NOW)
+        self.tracks[JOINED].update(step="plan", broken=[relay.CHOOSE, "3 of 9 checks fail"])
+        kinds = {row["axis"]: row["kind"] for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW)}
+        self.assertEqual(kinds[JOINED], "step")
+
+    def test_a_run_that_holds_the_repair_has_seen_it(self):
+        """The evidence was written 38 seconds before the decision about the very program that had been asked, and all was to be asked again."""
+        heads = self.pin()
+        self.run_it()
+        os.utime(self.base / "run.log", (NOW.timestamp(),) * 2)
+        call = {"because": "IL-9 in logis-center.pages", "since": later(days=9).isoformat()}
+        self.tracks[JOINED]["recheck"] = [{**call, "held_by": "f" * 40}]
+        self.stops("run the scenario again", self.advance, JOINED)
+        self.tracks[JOINED]["recheck"] = [{**call, "held_by": heads["logis-center"]}]
+        self.assertEqual((self.advance(JOINED), self.tracks[JOINED]["recheck"]), ("plan", []))
+
     def test_a_relay_that_was_answered_with_a_repair_is_not_called_for_it(self):
         heads, child = self.pin(), self.tracks["logis-center.pages"]
         self.tracks[JOINED]["seen"] = {"level": 1, "stages": {}, "log": "x", "versions": heads}
