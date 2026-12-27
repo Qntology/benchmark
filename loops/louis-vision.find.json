@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.find",
- "step": "scenario",
+ "step": "compare",
  "turn": null,
  "seen": null,
  "history": [],
@@ -31,6 +31,18 @@
   "card": "rounds/louis-vision.find-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "screenspot.3",
+    "trail": [
+     "screenspot.3"
+    ]
+   }
+  ]
+ },
+ "broken": [
+  "",
+  "changed outside every round"
+ ]
 }

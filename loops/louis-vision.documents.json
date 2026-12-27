@@ -1,13 +1,13 @@
 {
  "axis": "louis-vision.documents",
- "step": "compare",
- "turn": "2026-12-26T05:32:30.318251+00:00",
+ "step": "scenario",
+ "turn": "2026-12-27T09:02:07.750635+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "형식 풀기": [
-    3688,
-    3688
+    3748,
+    3748
    ],
    "정리와 가림": [
     22,
@@ -26,8 +26,8 @@
     168
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R007_documents_after.log",
-  "at": "2026-12-26T05:32:30.318251+00:00"
+  "log": "C:/Users/lp/bench/nn/R008_documents_after.log",
+  "at": "2026-12-27T09:02:07.750635+00:00"
  },
  "history": [
   {
@@ -102,9 +102,29 @@
     "정리와 가림",
     "형식 풀기"
    ]
+  },
+  {
+   "round": "R008",
+   "decision": "fix",
+   "loop_id": "IL-068",
+   "layer": "rule",
+   "stage": "형식 풀기",
+   "commits": [
+    "896d387dfe1322410a5dd80a0cff47d811c04f36"
+   ],
+   "new_answers": false,
+   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36",
+   "changed": [
+    "형식 풀기"
+   ]
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "896d387d, which went into the round of louis-vision.find",
+   "since": "2026-12-27T16:18:57+09:00"
+  }
+ ],
  "inbox": [],
  "uncommitted": [
   {
@@ -160,15 +180,10 @@
   }
  ],
  "round": {
-  "id": "R008",
-  "card": "rounds/louis-vision.documents-R008.json",
+  "id": "R009",
+  "card": "rounds/louis-vision.documents-R009.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
- },
- "broken": [
-  "",
-  "changed outside every round"
- ]
+  "sharpened": 0
+ }
 }
