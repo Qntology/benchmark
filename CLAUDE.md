@@ -367,7 +367,7 @@ HTML을 한 번에 분류하지 않는다. `apps/core/src/scheduler.rs`의 `proc
 
 | coralbricks 밖의 유료 API가 | 목표 | 지금 |
 |---|---|---|
-| 필요 없다 | `leaderboard`: 순위표 1위. 자체 벤치마크처럼 순위표가 없으면 제 점수를 끝까지 올린다 | webmainbench, webmainbench-545, belebele, profanity-12, polyguard, screenspot, minecraft-like, mind2web1-elements, one-world, osworld-local |
+| 필요 없다 | `leaderboard`: 순위표 1위. 자체 벤치마크처럼 순위표가 없으면 제 점수를 끝까지 올린다 | webmainbench, webmainbench-545, belebele, profanity-12, polyguard, screenspot, minecraft-like, mind2web1-elements, one-world, osworld-local, aubg |
 | 필요하다 | `projects`: 점수를 좇지 않고, 드러난 실패를 세 프로젝트의 갈래로 내려보내 고친다 | mind2web2(웹 검색과 지도) |
 
 **비용.** 유료 API는 coralbricks의 `OPENAI_API_KEY`, `EXTEND_API_KEY`만 쓴다. 무제한이라 보조(오류 분석, 자료 초안, 고칠 방법 제안)로는 아끼지 않는다. 답은 여전히 세 프로젝트의 코드와 로컬 모델이 낸다. 키마다 동시 요청은 하나다. Exa, Google Maps 등은 쓰지 않으며 실행 전에 환경에서 지운다. `env`의 값은 출력하지 않고 커밋하지 않는다.

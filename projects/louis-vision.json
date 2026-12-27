@@ -315,7 +315,8 @@
     ]
    },
    "benchmarks": [
-    "minecraft-like"
+    "minecraft-like",
+    "aubg"
    ],
    "levers": {
     "rule": "Tactics의 규칙. 하나를 고치면 다른 맵이 막힐 수 있으니 모든 맵으로 본다",
