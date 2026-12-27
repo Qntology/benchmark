@@ -11,6 +11,7 @@ What the register does not say, or says and is not so, is a debt of the harness 
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -52,6 +53,18 @@ def problems(world: World) -> list[str]:
     known = {(str(part.get("axis")).partition(".")[0], Path(str(part.get("file"))).name) for part in parts}
     out += [f"{project}: {path} carries {Path(file).name} inside the program, and {FILE} does not say what taught it, what it decides and what the app does without it"
             for (project, path), text in world.products.text.items() for file in dict.fromkeys(INSIDE.findall(text)) if (project, Path(file).name) not in known]
+    return out + _left_out(world)
+
+
+def _left_out(world: World) -> list[str]:
+    """Weights that a program carries and git does not: it is built on this machine, and nowhere else. The ignore list of a project may name them by their ending."""
+    out = []
+    for (project, path), text in world.products.text.items():
+        for file in dict.fromkeys(INSIDE.findall(text)):
+            repo = Path(world.profiles[project]["repo"])
+            inside = os.path.normpath(Path(path).parent / file).replace("\\", "/")
+            if not (ring._git(repo, "ls-files", "--", inside) or "").strip():
+                out.append(f"{project}: {path} carries {inside} inside the program, and it is in no commit: whoever takes the project cannot build it (git add -f)")
     return out
 
 

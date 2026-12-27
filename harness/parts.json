@@ -146,5 +146,47 @@
    "helper": 0.8102
   },
   "made_by": "C:/Users/lp/bench/nn/pages_head/rust_prep.py, rust_train.py (r2: cc_said.jsonl cc2_said.jsonl, 14바퀴, 씨앗 1). 쪽은 이 PC의 bench/data/commoncrawl_202651에만 있다"
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/battle_reader.safetensors",
+  "stage": "사람과 물건 보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::pub fn own",
+  "without": "사람도 물건도 열린 쪽도 보지 않고 지도와 화면의 글자만으로 논다. 앱은 [BATTLE] none senses라고 적는다",
+  "taught_by": "우리 섬의 그림 2,160장과 그 섬이 아는 정답(사람, 물건, 열린 쪽). EmbeddingGemma 2의 처음 8층이 낸 조각 벡터 위에서 배웠다",
+  "apart": "가르친 섬(씨앗 51, 52, 61에서 이어진 판)과 물어본 섬(54, 55, 64, 65)과 겨루는 섬(910001부터)이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/battle_reader.py, 그림은 sandbox-game examples/battle_sights.rs",
+  "sha256": "9f298c3f",
+  "tests": [
+   "of_neighbours_only_the_surest_patch_is_someone"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "후보",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "only here",
+  "scored_with": true
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/battle_ears.safetensors",
+  "stage": "소리 듣기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/ears.rs::pub fn own",
+  "without": "듣지 않는다",
+  "taught_by": "우리 섬의 소리 3,000초와 그 섬이 아는 정답(무엇이 어느 쪽에서 언제 왔나)",
+  "apart": "가르친 섬(씨앗 131, 132)과 물어본 섬(333, 434)과 겨루는 섬(910001부터)이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/battle_ears.py, 소리는 sandbox-game examples/battle_sounds.rs",
+  "sha256": "8689b2a9",
+  "tests": [
+   "shots_are_heard_on_their_side_and_the_wind_is_nothing",
+   "a_long_act_is_heard_whole_and_a_short_one_with_what_was_before",
+   "the_lag_between_the_ears_is_found"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "후보",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "only here",
+  "scored_with": true
  }
 ]

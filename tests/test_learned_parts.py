@@ -39,6 +39,14 @@ class LearnedParts(LoopWorld):
         self.assertIn(said[0], harness.wrong(self.world(), self.tracks), "it stands before every project")
         self.assertEqual(self.register(), "")
 
+    def test_what_a_program_carries_is_in_a_commit(self):
+        """The eyes and ears of the battle player lay on this machine only: the ignore list of louis-vision names every *.safetensors."""
+        repo = self.repos["logis-center"]
+        git(repo, "rm", "-q", "--cached", FILE)
+        self.assertIn(f"{LIB} carries {FILE} inside the program, and it is in no commit", self.register())
+        git(repo, "add", FILE)
+        self.assertEqual(self.register(), "")
+
     def test_what_the_register_says_has_to_be_so(self):
         for other, about in (({"taught_by": ""}, "say taught_by"), ({"apart": None}, "say apart"), ({"stage": "nowhere"}, "is not a stage of a profile"), ({"reaches": "somehow"}, "reaches is one of"),
                              ({"read_by": f"{LIB}::pub fn gone"}, "read_by: pub fn gone does not occur"), ({"role": "boss"}, "role is main or helper"),

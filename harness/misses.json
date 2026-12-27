@@ -1006,5 +1006,19 @@
   "what": "뽑은 별점이 저장 직전에 모두 버려지는데, 정답은 5이고 화면은 ★★★★★라 셈이 '화면에 없는 값'으로 여겨 묻지 않았다. 두 세계의 리뷰 28건 모두였다",
   "found_by": "harness",
   "guard": "tests/test_shop_pages.py::test_a_rating_that_is_drawn_is_a_number_that_the_page_shows"
+ },
+ {
+  "id": "M-145",
+  "date": "2026-12-27",
+  "what": "프로그램이 품은 가중치(배운 눈과 귀)가 저장소의 무시 목록 때문에 커밋에 들어가지 않았다. 이 PC에서만 지어졌고 시험도 하네스도 몰랐다",
+  "found_by": "self",
+  "guard": "tests/test_learned_parts.py::test_what_a_program_carries_is_in_a_commit"
+ },
+ {
+  "id": "M-146",
+  "date": "2026-12-27",
+  "what": "공통 약속(trait)만 알고 부르는 감각은 앱이 닿는데도 닿지 않는다고 했다. 갈아 끼우는 부품은 모두 그렇게 보인다",
+  "found_by": "harness",
+  "guard": "tests/test_product_code.py::test_a_caller_that_knows_only_the_trait_is_a_way_in_once_somebody_makes_the_type"
  }
 ]
