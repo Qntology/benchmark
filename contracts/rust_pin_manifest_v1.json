@@ -12,20 +12,20 @@
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "louis-vision": "8a2977330d3731d5a9f26b411559a236d71d0187",
       "drift_commits": {
-        "premium-discount": 1,
+        "premium-discount": 3,
         "louis-vision": 2
       }
     },
     "louis-vision": {
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "drift_commits": {
-        "premium-discount": 1
+        "premium-discount": 3
       }
     },
     "louis-vision/apps/vision": {
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "drift_commits": {
-        "premium-discount": 1
+        "premium-discount": 3
       }
     },
     "premium-discount/apps": {
