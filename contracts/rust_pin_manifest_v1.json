@@ -3,7 +3,7 @@
   "reviewed_at": "2026-12-27",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "3e414a76ee09af71ed77c577202b15e2ddd0777f",
+    "premium-discount": "81ca6afc10ac8ac607aef40552d8cfb3785104d7",
     "logis-center": "1f8e703ad00028d7c555736fbe4c230bee43afcf",
     "louis-vision": "896d387dfe1322410a5dd80a0cff47d811c04f36"
   },
@@ -71,5 +71,5 @@
     "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision f73ad95c."
   },
   "local_overlays": [],
-  "post_commit_note": "All three heads are commits of this machine, not pushed: premium-discount 3e414a78 (its apps name louis-vision f73ad95c), louis-vision 896d387d (things drawn on a screen, saved pages), logis-center 1f8e703a (the repairs of lap three with the merged main taken in). The merged mains are e153760b, f73ad95c and 2ff6c967. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "All three heads are commits of this machine, not pushed: premium-discount 81ca6afc (its apps name louis-vision f73ad95c), louis-vision 896d387d (things drawn on a screen, saved pages), logis-center 1f8e703a (the repairs of lap three with the merged main taken in). The merged mains are e153760b, f73ad95c and 2ff6c967. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }

@@ -752,3 +752,579 @@
 {"lang": "zh", "kind": "quantity", "one": "36件", "other": "360件", "same": false}
 {"lang": "zh", "kind": "percent", "one": "-15%", "other": "15%", "same": false}
 {"lang": "zh", "kind": "amount", "one": "48,020元", "other": "48,200元", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Invoice No. 4471", "other": "Invoice number: 4471", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Order 8823", "other": "Order number 8823", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Delivery Note 2210", "other": "Delivery note number: 2210", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Contract No. 7/19", "other": "Contract number 7/19", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Invoice No. 4471", "other": "Invoice number 4472", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Order 8823", "other": "Delivery note 8823", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Contract No. 7/19", "other": "Contract No. 7/91", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Invoice No. 00912", "other": "Invoice number 912", "same": false}
+{"lang": "en", "kind": "period", "one": "Q2 2023", "other": "second quarter of 2023", "same": true}
+{"lang": "en", "kind": "period", "one": "Jan–Mar 2024", "other": "January to March 2024", "same": true}
+{"lang": "en", "kind": "period", "one": "FY2022 Q4", "other": "fourth quarter of fiscal year 2022", "same": true}
+{"lang": "en", "kind": "period", "one": "1–15 April 2025", "other": "April 1 to April 15, 2025", "same": true}
+{"lang": "en", "kind": "period", "one": "Q2 2023", "other": "Q3 2023", "same": false}
+{"lang": "en", "kind": "period", "one": "Jan–Mar 2024", "other": "Jan–Mar 2025", "same": false}
+{"lang": "en", "kind": "period", "one": "1–15 April 2025", "other": "1–15 May 2025", "same": false}
+{"lang": "en", "kind": "period", "one": "FY2022 Q4", "other": "FY2022 Q1", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "17 Kestrel Lane, Bristol", "other": "17 Kestrel Lane Bristol", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "2024-06-03", "other": "June 3, 2024", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "USD 1,250.00", "other": "$1,250.00", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "€4,800", "other": "4,800 EUR", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "17 Kestrel Lane, Bristol", "other": "18 Kestrel Lane, Bristol", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "2024-06-03", "other": "2024-06-13", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "USD 1,250.00", "other": "USD 1,520.00", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "€4,800", "other": "£4,800", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Invoice No. 2024-1187", "other": "Invoice number 2024-1187", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Order No. 7731", "other": "Order number: 7731", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Delivery Note No. 5510", "other": "Delivery note 5510", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Contract No. 19/226", "other": "Contract number: 19/226", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Invoice No. 2024-1187", "other": "Invoice No. 2024-1188", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Order No. 7731", "other": "Invoice No. 7731", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Delivery Note No. 05510", "other": "Delivery Note No. 5510", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "Contract No. 19/226", "other": "Contract No. 19/266", "same": false}
+{"lang": "en", "kind": "period", "one": "Q3 2023", "other": "Third quarter of 2023", "same": true}
+{"lang": "en", "kind": "period", "one": "Jan–Mar 2022", "other": "January to March 2022", "same": true}
+{"lang": "en", "kind": "period", "one": "01/04/2024 – 30/06/2024", "other": "1 April 2024 to 30 June 2024", "same": true}
+{"lang": "en", "kind": "period", "one": "Sep 2021", "other": "September 2021", "same": true}
+{"lang": "en", "kind": "period", "one": "Q3 2023", "other": "Q4 2023", "same": false}
+{"lang": "en", "kind": "period", "one": "Jan–Mar 2022", "other": "Jan–Mar 2023", "same": false}
+{"lang": "en", "kind": "period", "one": "01/04/2024 – 30/06/2024", "other": "01/04/2024 – 30/07/2024", "same": false}
+{"lang": "en", "kind": "period", "one": "Sep 2021", "other": "Sep 2027", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "17 Kestrel Road, Bristol BS1 4TY", "other": "17 Kestrel Road Bristol BS1 4TY", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "12 March 2023", "other": "March 12, 2023", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "EUR 4,250.00", "other": "€4,250.00", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "Unit 4, Harlow Business Park, Harlow CM20 1QX", "other": "Unit 4 Harlow Business Park Harlow CM20 1QX", "same": true}
+{"lang": "en", "kind": "address_date_amount", "one": "17 Kestrel Road, Bristol BS1 4TY", "other": "17 Kestrel Road, Bristol BS1 4TZ", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "12 March 2023", "other": "12 March 2024", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "EUR 4,250.00", "other": "EUR 4,520.00", "same": false}
+{"lang": "en", "kind": "address_date_amount", "one": "Unit 4, Harlow Business Park, Harlow CM20 1QX", "other": "Unit 5, Harlow Business Park, Harlow CM20 1QX", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Rechnung Nr. 4711/2024", "other": "Rechnung 4711/2024", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Auftrag 2024-0873", "other": "Auftragsnummer 2024-0873", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Lieferschein: 55-2091", "other": "Lieferschein 55-2091", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Vertrag Nr. 77/B", "other": "Vertrag 77/B", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Rechnung Nr. 4711/2024", "other": "Auftrag 4711/2024", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Lieferschein 55-2091", "other": "Lieferschein 55-2092", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Vertrag Nr. 077/B", "other": "Vertrag Nr. 77/B", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Auftrag 2024-0873", "other": "Auftrag 2024-0837", "same": false}
+{"lang": "de", "kind": "period", "one": "Q1 2025", "other": "1. Quartal 2025", "same": true}
+{"lang": "de", "kind": "period", "one": "Januar 2024", "other": "01/2024", "same": true}
+{"lang": "de", "kind": "period", "one": "01.03.2025 – 30.06.2025", "other": "März bis Juni 2025", "same": true}
+{"lang": "de", "kind": "period", "one": "Q3/2023", "other": "drittes Quartal 2023", "same": true}
+{"lang": "de", "kind": "period", "one": "Q1 2025", "other": "Q2 2025", "same": false}
+{"lang": "de", "kind": "period", "one": "Januar 2024", "other": "Juni 2024", "same": false}
+{"lang": "de", "kind": "period", "one": "01.03.2025 – 30.06.2025", "other": "01.03.2025 – 31.05.2025", "same": false}
+{"lang": "de", "kind": "period", "one": "Q3/2023", "other": "Q3/2022", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "Müller GmbH, Industriestraße 12, 20359 Hamburg", "other": "Müller GmbH Industriestraße 12 20359 Hamburg", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "15. April 2024", "other": "15.04.2024", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "1.250,00 EUR", "other": "1250,00 Euro", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "Schmidt AG, Bahnhofstraße 7, 50667 Köln", "other": "Schmidt AG Bahnhofstraße 7 50667 Köln", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "Müller GmbH, Industriestraße 12, 20359 Hamburg", "other": "Müller GmbH, Industriestraße 13, 20359 Hamburg", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "15. April 2024", "other": "15. April 2025", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "1.250,00 EUR", "other": "1.520,00 EUR", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "Schmidt AG, Bahnhofstraße 7, 50667 Köln", "other": "Schmidt AG, Bahnhofstraße 7, 50668 Köln", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Rechnung Nr. 4711/23", "other": "Rechnungsnummer 4711/23", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Bestellnummer: 88-204/B", "other": "Bestellung Nr. 88-204/B", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Lieferschein 2024-1187", "other": "Lieferschein-Nr.: 2024-1187", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Vertrag Nr. V-77/2025", "other": "Vertragsnummer V-77/2025", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Rechnung Nr. 4711/23", "other": "Rechnung Nr. 4711/24", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Bestellnummer 88-204/B", "other": "Bestellnummer 88-204/C", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Lieferschein-Nr. 2024-1187", "other": "Lieferschein-Nr. 02024-1187", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Lieferschein-Nr. 2024-1187", "other": "Rechnungs-Nr. 2024-1187", "same": false}
+{"lang": "de", "kind": "period", "one": "Q2 2024", "other": "zweites Quartal 2024", "same": true}
+{"lang": "de", "kind": "period", "one": "03/2025", "other": "März 2025", "same": true}
+{"lang": "de", "kind": "period", "one": "01.04.–30.06.2025", "other": "1. April bis 30. Juni 2025", "same": true}
+{"lang": "de", "kind": "period", "one": "Q4/2023", "other": "4. Quartal 2023", "same": true}
+{"lang": "de", "kind": "period", "one": "Q2 2024", "other": "Q3 2024", "same": false}
+{"lang": "de", "kind": "period", "one": "Mai 2025", "other": "Juni 2025", "same": false}
+{"lang": "de", "kind": "period", "one": "01.04.–30.06.2025", "other": "01.04.–30.06.2026", "same": false}
+{"lang": "de", "kind": "period", "one": "07/2024", "other": "08/2024", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "Berliner Straße 12, 20097 Hamburg", "other": "Berliner Str. 12, 20097 Hamburg", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "15.03.2024", "other": "15. März 2024", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "128,50 EUR", "other": "128,50 €", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "Am Markt 3, 50667 Köln", "other": "Am Markt 3 50667 Köln", "same": true}
+{"lang": "de", "kind": "address_date_amount", "one": "15.03.2024", "other": "15.03.2025", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "128,50 EUR", "other": "128,60 EUR", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "Berliner Straße 12, 20097 Hamburg", "other": "Berliner Straße 14, 20097 Hamburg", "same": false}
+{"lang": "de", "kind": "address_date_amount", "one": "128,50 €", "other": "128,50 CHF", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Factura nº 4821", "other": "Factura número 4821", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "N.º de pedido: 7719", "other": "Pedido 7719", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Albarán nº 3308", "other": "Albarán 3308", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Contrato 2024/115", "other": "Contrato nº 2024/115", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Factura nº 4821", "other": "Factura nº 4812", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Pedido nº 7719", "other": "Albarán nº 7719", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Contrato nº 2024/115", "other": "Contrato nº 2024/0115", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Albarán nº 3308", "other": "Albarán nº 3380", "same": false}
+{"lang": "es", "kind": "period", "one": "1T 2023", "other": "Primer trimestre de 2023", "same": true}
+{"lang": "es", "kind": "period", "one": "enero a marzo de 2022", "other": "Ene–Mar 2022", "same": true}
+{"lang": "es", "kind": "period", "one": "del 1 al 31 de mayo de 2024", "other": "1–31/05/2024", "same": true}
+{"lang": "es", "kind": "period", "one": "II trimestre de 2025", "other": "2T 2025", "same": true}
+{"lang": "es", "kind": "period", "one": "1T 2023", "other": "1T 2024", "same": false}
+{"lang": "es", "kind": "period", "one": "II trimestre de 2025", "other": "III trimestre de 2025", "same": false}
+{"lang": "es", "kind": "period", "one": "Abr–Jun 2022", "other": "Abr–May 2022", "same": false}
+{"lang": "es", "kind": "period", "one": "1–31/05/2024", "other": "1–30/05/2024", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "Calle Alcalá 128, 3.º B, 28009 Madrid", "other": "Calle Alcalá, 128 3ºB 28009 Madrid", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "14 de septiembre de 2023", "other": "14/09/2023", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "12.480,55 euros", "other": "12.480,55 €", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "C/ Serrano 61, 28001 Madrid", "other": "Calle Serrano 61 28001 Madrid", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "Calle Alcalá 128, 3.º B, 28009 Madrid", "other": "Calle Alcalá 128, 3.º C, 28009 Madrid", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "14/09/2023", "other": "14/10/2023", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "12.480,55 €", "other": "12.480,50 €", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "31 de diciembre de 2024", "other": "31/12/2025", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Factura nº 7391-A", "other": "Factura 7391 A", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Pedido número 5520", "other": "Pedido N.º 5520", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Contrato 2024/118", "other": "Contrato número 2024/118", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Albarán: 3388", "other": "Albarán 3388", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Factura nº 7391-A", "other": "Factura nº 7391-B", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Factura 5520", "other": "Pedido 5520", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Nota de entrega nº 0412", "other": "Nota de entrega nº 412", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Contrato 2024/118", "other": "Contrato 2024/181", "same": false}
+{"lang": "es", "kind": "period", "one": "1T 2025", "other": "primer trimestre de 2025", "same": true}
+{"lang": "es", "kind": "period", "one": "enero a marzo de 2025", "other": "del 1 de enero al 31 de marzo de 2025", "same": true}
+{"lang": "es", "kind": "period", "one": "4T 2024", "other": "cuarto trimestre 2024", "same": true}
+{"lang": "es", "kind": "period", "one": "del 3 al 18 de junio de 2025", "other": "3 a 18 de junio de 2025", "same": true}
+{"lang": "es", "kind": "period", "one": "2T 2025", "other": "3T 2025", "same": false}
+{"lang": "es", "kind": "period", "one": "marzo de 2025", "other": "abril de 2025", "same": false}
+{"lang": "es", "kind": "period", "one": "3T 2024", "other": "3T 2025", "same": false}
+{"lang": "es", "kind": "period", "one": "enero a mayo de 2025", "other": "enero a junio de 2025", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "Calle Alcalá 128, 3.º B, 28009 Madrid", "other": "Calle Alcalá 128 3º B 28009 Madrid", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "14/09/2025", "other": "14 de septiembre de 2025", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "12.480,50 EUR", "other": "12.480,50 euros", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "€1.050,75", "other": "1.050,75 €", "same": true}
+{"lang": "es", "kind": "address_date_amount", "one": "Avenida de la Paz 45, 46001 Valencia", "other": "Avenida de la Paz 45, 46002 Valencia", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "05/11/2025", "other": "05/12/2025", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "8.700,00 €", "other": "8.070,00 €", "same": false}
+{"lang": "es", "kind": "address_date_amount", "one": "Calle Mayor 12, 50001 Zaragoza", "other": "Calle Mayor 21, 50001 Zaragoza", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 2024-1187", "other": "N° facture : 2024-1187", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de commande n° 45-2093", "other": "N° de commande : 45-2093", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de livraison 7712", "other": "Livraison n° 7712", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Contrat 2025/CB-0042", "other": "N° contrat : 2025/CB-0042", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 2024-1187", "other": "Facture n° 2024-1188", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de commande n° 45-2093", "other": "Bon de livraison n° 45-2093", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de livraison n° 7712", "other": "Bon de livraison n° 07712", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Contrat 2025/CB-0042", "other": "Contrat 2025/CB-42", "same": false}
+{"lang": "fr", "kind": "period", "one": "T3 2025", "other": "3e trimestre 2025", "same": true}
+{"lang": "fr", "kind": "period", "one": "janvier à mars 2025", "other": "1er trimestre 2025", "same": true}
+{"lang": "fr", "kind": "period", "one": "T4 2024", "other": "octobre-décembre 2024", "same": true}
+{"lang": "fr", "kind": "period", "one": "du 3 au 19 mai 2026", "other": "3-19 mai 2026", "same": true}
+{"lang": "fr", "kind": "period", "one": "T3 2025", "other": "T4 2025", "same": false}
+{"lang": "fr", "kind": "period", "one": "janvier à mars 2025", "other": "janvier à mai 2025", "same": false}
+{"lang": "fr", "kind": "period", "one": "T4 2024", "other": "octobre-novembre 2024", "same": false}
+{"lang": "fr", "kind": "period", "one": "du 3 au 19 mai 2026", "other": "du 3 au 29 mai 2026", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "12 rue des Lilas, 69003 Lyon", "other": "12 rue des Lilas 69003 Lyon", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "05/03/2026", "other": "5 mars 2026", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "1 250,40 €", "other": "1250,40 euros", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "Le 14 juillet 2025", "other": "14/07/2025", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "12 rue des Lilas, 69003 Lyon", "other": "12 rue des Lilas, 69004 Lyon", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "05/03/2026", "other": "03/05/2026", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "1 250,40 €", "other": "1 250,40 USD", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "Le 14 juillet 2025", "other": "14/07/2026", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "請求書 No. 7301", "other": "請求書 7301号", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "注文書番号 TR-4482", "other": "注文書 TR-4482", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "納品書 第1129号", "other": "納品書番号:1129", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "契約書番号 KC-2024-058", "other": "契約書 KC-2024-058 号", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "請求書 No. 7301", "other": "請求書 No. 7302", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "注文書 TR-4482", "other": "納品書 TR-4482", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "契約書 KC-2024-058", "other": "契約書 KC-2024-58", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "納品書 第1129号", "other": "納品書 第1128号", "same": false}
+{"lang": "ja", "kind": "period", "one": "2024年度 第2四半期", "other": "2024年4月〜6月", "same": true}
+{"lang": "ja", "kind": "period", "one": "令和6年7月から9月", "other": "令和6年第3四半期", "same": true}
+{"lang": "ja", "kind": "period", "one": "2025年4月1日〜6月30日", "other": "2025年度第1四半期", "same": true}
+{"lang": "ja", "kind": "period", "one": "二〇二三年十二月", "other": "2023年12月", "same": true}
+{"lang": "ja", "kind": "period", "one": "2024年度 第2四半期", "other": "2024年度 第3四半期", "same": false}
+{"lang": "ja", "kind": "period", "one": "2025年4月〜6月", "other": "2025年7月〜9月", "same": false}
+{"lang": "ja", "kind": "period", "one": "令和6年第3四半期", "other": "令和5年第3四半期", "same": false}
+{"lang": "ja", "kind": "period", "one": "2025年4月1日〜6月30日", "other": "2025年4月1日〜6月29日", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "東京都中央区八重洲二丁目2番1号", "other": "東京都中央区八重洲2丁目2番1号", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "〒530-0001 大阪府大阪市北区梅田一丁目1番1号", "other": "大阪府大阪市北区梅田1-1-1", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "2024年5月17日", "other": "令和6年5月17日", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "金1,250,000円", "other": "125万円", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "東京都中央区八重洲二丁目2番1号", "other": "東京都中央区八重洲二丁目2番2号", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "大阪府大阪市北区梅田一丁目1番1号", "other": "大阪府大阪市北区梅田二丁目1番1号", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "2024年5月17日", "other": "2024年5月18日", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "¥1,250,000", "other": "¥12,500,000", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 2025-0442", "other": "Numéro de facture 2025-0442", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "N° de commande : 5521", "other": "Bon de commande 5521", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de livraison n° 6612", "other": "N° bon de livraison : 6612", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Contrat de maintenance 2025-114", "other": "Contrat de maintenance n° 2025-114", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 2025-0442", "other": "Facture n° 2025-0443", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Bon de commande n° 5521", "other": "Bon de livraison n° 5521", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Contrat n° 2025-114", "other": "Contrat n° 2025-0114", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 2025-0442", "other": "Facture proforma n° 2025-0442", "same": false}
+{"lang": "fr", "kind": "period", "one": "T1 2025", "other": "1er trimestre 2025", "same": true}
+{"lang": "fr", "kind": "period", "one": "T3 2024", "other": "juillet à septembre 2024", "same": true}
+{"lang": "fr", "kind": "period", "one": "mars 2025", "other": "du 1er au 31 mars 2025", "same": true}
+{"lang": "fr", "kind": "period", "one": "15-28 février 2025", "other": "du 15 au 28 février 2025", "same": true}
+{"lang": "fr", "kind": "period", "one": "T2 2025", "other": "T3 2025", "same": false}
+{"lang": "fr", "kind": "period", "one": "avril-juin 2025", "other": "avril-juillet 2025", "same": false}
+{"lang": "fr", "kind": "period", "one": "du 1er au 15 avril 2025", "other": "du 1er au 25 avril 2025", "same": false}
+{"lang": "fr", "kind": "period", "one": "novembre 2025", "other": "novembre 2026", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "12 rue de la Burande, 69003 Lyon", "other": "12 rue de la Burande 69003 Lyon", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "14/03/2025", "other": "14 mars 2025", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "2 480,00 €", "other": "2480 euros", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "17 place Bellecour 69002 Lyon", "other": "17, place Bellecour, 69002 Lyon", "same": true}
+{"lang": "fr", "kind": "address_date_amount", "one": "8 rue des Forges, 33000 Bordeaux", "other": "18 rue des Forges, 33000 Bordeaux", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "03/04/2025", "other": "04/03/2025", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "12 500,00 €", "other": "12 050,00 €", "same": false}
+{"lang": "fr", "kind": "address_date_amount", "one": "45,00 €", "other": "450,00 €", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Fatura n.º 4471/2024", "other": "N.º da fatura: 4471/2024", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Encomenda interna 8823-B", "other": "N.º de encomenda: 8823-B", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Nota de entrega 119/2025", "other": "Nota de entrega n.º 119/2025", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Contrato 2025/CT-77", "other": "Contrato n.º 2025/CT-77", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Fatura n.º 4471/2024", "other": "Fatura n.º 4471/2025", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Encomenda 8823-B", "other": "Encomenda 8832-B", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Nota de entrega n.º 119/2025", "other": "Fatura n.º 119/2025", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Contrato n.º 2025/CT-77", "other": "Contrato n.º 2025/CT-7", "same": false}
+{"lang": "pt", "kind": "period", "one": "1.º trimestre de 2023", "other": "primeiro trimestre de 2023", "same": true}
+{"lang": "pt", "kind": "period", "one": "jan–mar de 2024", "other": "janeiro a março de 2024", "same": true}
+{"lang": "pt", "kind": "period", "one": "1 de março a 30 de junho de 2022", "other": "01/03/2022 a 30/06/2022", "same": true}
+{"lang": "pt", "kind": "period", "one": "2.º semestre de 2021", "other": "segundo semestre de 2021", "same": true}
+{"lang": "pt", "kind": "period", "one": "1.º trimestre de 2023", "other": "2.º trimestre de 2023", "same": false}
+{"lang": "pt", "kind": "period", "one": "abril–junho de 2024", "other": "abril–junho de 2025", "same": false}
+{"lang": "pt", "kind": "period", "one": "1 de março a 30 de junho de 2022", "other": "1 de março a 31 de julho de 2022", "same": false}
+{"lang": "pt", "kind": "period", "one": "jul–set de 2023", "other": "jul–set de 2024", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "Rua das Acácias, 12, 3.º, 1200-109 Lisboa", "other": "Rua das Acácias 12 3.º 1200-109 Lisboa", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "15 de setembro de 2023", "other": "15/09/2023", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "2.480,50 euros", "other": "€ 2.480,50", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "2024-01-08", "other": "08/01/2024", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "Av. da Liberdade, 245, 1250-096 Lisboa", "other": "Av. da Liberdade, 254, 1250-096 Lisboa", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "31 de outubro de 2022", "other": "31 de outubro de 2023", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "€ 2.480,50", "other": "€ 2.840,50", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "Rua do Comércio, 7, 4000-123 Porto", "other": "Rua do Comércio, 7, 4000-123 Braga", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "請求書番号：インボイス第4521号", "other": "インボイス4521番の請求書", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "受注番号 PO-3392", "other": "PO-3392（受注）", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "納品書 番 号 DN-7742", "other": "DN-7742 納品書", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "契約書番号：KT-2023-118", "other": "KT-2023-118 契約", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "請求書番号：INV-2024-0781", "other": "INV-2024-0782", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "受注番号 SO-5510", "other": "納品書番号 SO-5510", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "契約番号 KT-2023-118", "other": "KT-2023-0118", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "注文番号 第12番", "other": "注文番号 第21番", "same": false}
+{"lang": "ja", "kind": "period", "one": "2024年第2四半期", "other": "2024年4月～6月", "same": true}
+{"lang": "ja", "kind": "period", "one": "令和5年7月から9月まで", "other": "2023年7～9月", "same": true}
+{"lang": "ja", "kind": "period", "one": "2024年10月1日～12月31日", "other": "2024年第4四半期", "same": true}
+{"lang": "ja", "kind": "period", "one": "2024年11月", "other": "二〇二四年十一月", "same": true}
+{"lang": "ja", "kind": "period", "one": "2024年第2四半期", "other": "2024年第3四半期", "same": false}
+{"lang": "ja", "kind": "period", "one": "2024年4月～6月", "other": "2024年4月～7月", "same": false}
+{"lang": "ja", "kind": "period", "one": "2023年1月", "other": "2024年1月", "same": false}
+{"lang": "ja", "kind": "period", "one": "2024年5月15日～5月20日", "other": "2024年5月15日～5月30日", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "東京都新宿区西新宿二丁目3番1号", "other": "東京都新宿区西新宿2-3-1", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "令和6年5月2日", "other": "2024年5月2日", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "お支払金額 金1,250,000円", "other": "¥1,250,000", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "大阪府大阪市北区梅田一丁目1番22号", "other": "大阪府大阪市北区梅田1-1-22", "same": true}
+{"lang": "ja", "kind": "address_date_amount", "one": "2024年5月2日", "other": "2024年5月12日", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "¥3,480", "other": "¥3,408", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "東京都港区港南二丁目15番1号", "other": "東京都港区港南二丁目16番1号", "same": false}
+{"lang": "ja", "kind": "address_date_amount", "one": "令和6年4月1日", "other": "令和5年4月1日", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Fatura n.º 4471/2024", "other": "Fatura 4471/2024", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Encomenda nº 8823-B", "other": "N.º de encomenda: 8823-B", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Nota de entrega 1207", "other": "Nota de entrega: 1207", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Contrato 315/2023", "other": "Contrato número 315/2023", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Fatura n.º 4471/2024", "other": "Fatura n.º 4472/2024", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Encomenda nº 8823-B", "other": "Encomenda nº 8823-A", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Nota de entrega 1207", "other": "Fatura 1207", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "Contrato 315/2023", "other": "Contrato 0315/2023", "same": false}
+{"lang": "pt", "kind": "period", "one": "1.º trimestre de 2024", "other": "1T 2024", "same": true}
+{"lang": "pt", "kind": "period", "one": "Janeiro a Março de 2025", "other": "01/2025 – 03/2025", "same": true}
+{"lang": "pt", "kind": "period", "one": "2.º semestre de 2023", "other": "2S 2023", "same": true}
+{"lang": "pt", "kind": "period", "one": "Abril de 2024", "other": "04/2024", "same": true}
+{"lang": "pt", "kind": "period", "one": "1.º trimestre de 2024", "other": "2.º trimestre de 2024", "same": false}
+{"lang": "pt", "kind": "period", "one": "Janeiro a Março de 2025", "other": "Janeiro a Abril de 2025", "same": false}
+{"lang": "pt", "kind": "period", "one": "2.º semestre de 2023", "other": "1.º semestre de 2023", "same": false}
+{"lang": "pt", "kind": "period", "one": "1 de janeiro a 31 de março de 2025", "other": "01.01.2025 a 30.03.2025", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "Rua das Acácias, 12, 3.º, 1200-109 Lisboa", "other": "Rua das Acácias 12 3.º 1200-109 Lisboa", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "15 de setembro de 2024", "other": "15/09/2024", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "2.450,75 euros", "other": "EUR 2.450,75", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "Porto, 2 de março de 2025", "other": "Porto, 02.03.2025", "same": true}
+{"lang": "pt", "kind": "address_date_amount", "one": "Rua das Acácias, 12, 3.º, 1200-109 Lisboa", "other": "Rua das Acácias, 12, 2.º, 1200-109 Lisboa", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "15 de setembro de 2024", "other": "15 de outubro de 2024", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "€ 2.450,75", "other": "€ 2.450,57", "same": false}
+{"lang": "pt", "kind": "address_date_amount", "one": "Aveiro, 14 de outubro de 2023", "other": "Aveiro, 14 de outubro de 2024", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 4471", "other": "فاتورة: 4471", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "عقد رقم 883", "other": "عقد 883", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "سند تسليم 205", "other": "رقم سند التسليم: 205", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "أمر الشراء رقم 7719", "other": "رقم أمر الشراء 7719", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 4471", "other": "فاتورة رقم 4472", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "عقد رقم 12/ب", "other": "عقد رقم 12/أ", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 512", "other": "أمر الشراء رقم 512", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "سند تسليم رقم 0205", "other": "سند تسليم رقم 205", "same": false}
+{"lang": "ar", "kind": "period", "one": "الربع الثاني من 2023", "other": "الربع الثاني 2023", "same": true}
+{"lang": "ar", "kind": "period", "one": "يناير – مارس 2024", "other": "من يناير إلى مارس 2024", "same": true}
+{"lang": "ar", "kind": "period", "one": "1–7 مارس 2025", "other": "من 1 مارس إلى 7 مارس 2025", "same": true}
+{"lang": "ar", "kind": "period", "one": "كانون الثاني 2024", "other": "يناير 2024", "same": true}
+{"lang": "ar", "kind": "period", "one": "الربع الأول من 2023", "other": "الربع الثاني من 2023", "same": false}
+{"lang": "ar", "kind": "period", "one": "مايو 2025", "other": "مايو 2026", "same": false}
+{"lang": "ar", "kind": "period", "one": "الربع الرابع 2022", "other": "الربع الرابع 2023", "same": false}
+{"lang": "ar", "kind": "period", "one": "من 1 إلى 15 أبريل 2025", "other": "من 1 إلى 16 أبريل 2025", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "شارع الملك فهد، مبنى 21، الرياض", "other": "شارع الملك فهد مبنى 21 الرياض", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "17/5/2024", "other": "17 مايو 2024", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "12,500 ريال سعودي", "other": "12500 ر.س", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "250,000 ريال", "other": "250000 ريال سعودي", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "شارع الملك فهد، مبنى 21، الرياض", "other": "شارع الملك فهد، مبنى 22، الرياض", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "17/5/2024", "other": "17/6/2024", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "12,500 ر.س", "other": "21,500 ر.س", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "30000 ر.س", "other": "300000 ر.س", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 4471", "other": "فاتورة: 4471", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "طلب رقم 8823", "other": "رقم الطلب 8823", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "سند تسليم 1207", "other": "سند التسليم رقم: 1207", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "عقد رقم 5590", "other": "عقد: 5590", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 4471", "other": "فاتورة رقم 4472", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "طلب رقم 8823", "other": "طلب رقم 8832", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "سند تسليم 1207", "other": "فاتورة 1207", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "عقد رقم 5590", "other": "عقد رقم 05590", "same": false}
+{"lang": "ar", "kind": "period", "one": "الربع الأول من 2023", "other": "الربع 1 لعام 2023", "same": true}
+{"lang": "ar", "kind": "period", "one": "يناير 2024", "other": "شهر 1 من سنة 2024", "same": true}
+{"lang": "ar", "kind": "period", "one": "من 3 مارس إلى 17 مارس 2025", "other": "03/03/2025 - 17/03/2025", "same": true}
+{"lang": "ar", "kind": "period", "one": "الربع الرابع من عام 2022", "other": "الربع 4 - 2022", "same": true}
+{"lang": "ar", "kind": "period", "one": "الربع الأول من 2023", "other": "الربع الثاني من 2023", "same": false}
+{"lang": "ar", "kind": "period", "one": "يناير 2024", "other": "فبراير 2024", "same": false}
+{"lang": "ar", "kind": "period", "one": "من 3 مارس إلى 17 مارس 2025", "other": "من 3 مارس إلى 18 مارس 2025", "same": false}
+{"lang": "ar", "kind": "period", "one": "الربع الرابع من عام 2022", "other": "الربع الرابع من عام 2023", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "شارع الملك فهد، رقم 27، الرياض", "other": "شارع الملك فهد رقم 27 الرياض", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "12 سبتمبر 2024", "other": "2024-09-12", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "15,400 ريال سعودي", "other": "15400 ر.س", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "2,750 درهم إماراتي", "other": "2750 د.إ", "same": true}
+{"lang": "ar", "kind": "address_date_amount", "one": "شارع الملك فهد، رقم 27، الرياض", "other": "شارع الملك فهد، رقم 28، الرياض", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "12 سبتمبر 2024", "other": "12 أكتوبر 2024", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "15,400 ريال سعودي", "other": "15,040 ريال سعودي", "same": false}
+{"lang": "ar", "kind": "address_date_amount", "one": "2,750 درهم إماراتي", "other": "2750 ريال سعودي", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Faktura č. 2024/1187", "other": "Faktura číslo 2024/1187", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Č. obj. 4471-B", "other": "Objednávka 4471-B", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Dodací list 2023/0912", "other": "Dodací list číslo 2023/0912", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Smlouva č. 7/2025", "other": "Smlouva 7/2025", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Faktura č. 2024/1187", "other": "Objednávka č. 2024/1187", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Č. dodacího listu 2023/0912", "other": "Č. dodacího listu 2023/0921", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Smlouva č. 07/2025", "other": "Smlouva č. 7/2025", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Faktura číslo 2024/1187", "other": "Faktura číslo 2025/1187", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. čtvrtletí 2023", "other": "I. čtvrtletí 2023", "same": true}
+{"lang": "cs", "kind": "period", "one": "únor 2024", "other": "2/2024", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 3. – 31. 3. 2022", "other": "1. března až 31. března 2022", "same": true}
+{"lang": "cs", "kind": "period", "one": "čtvrtletí 3/2025", "other": "3. čtvrtletí 2025", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. čtvrtletí 2023", "other": "2. čtvrtletí 2023", "same": false}
+{"lang": "cs", "kind": "period", "one": "únor 2024", "other": "březen 2024", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. 3. – 31. 3. 2022", "other": "1. 3. – 30. 3. 2022", "same": false}
+{"lang": "cs", "kind": "period", "one": "4. čtvrtletí 2024", "other": "4. čtvrtletí 2023", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "Václavské náměstí 42, 110 00 Praha 1", "other": "Václavské náměstí 42, Praha 1, 110 00", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "15. 4. 2024", "other": "15. dubna 2024", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "18 200 Kč", "other": "18 200,00 Kč", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "Česká 7, 602 00 Brno", "other": "Česká 7 Brno 602 00", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "15. 4. 2024", "other": "15. 4. 2025", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "24 500 Kč", "other": "24 500 EUR", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "Václavské náměstí 42, 110 00 Praha 1", "other": "Václavská 42, 110 00 Praha 1", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "7. 9. 2023", "other": "07. 9. 2024", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Faktura č. 2024/1187", "other": "Číslo faktury: 2024/1187", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Objednávka 2025-0431", "other": "Č. obj. 2025-0431", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Dodací list 7742/B", "other": "Dodací list číslo 7742/B", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Smlouva č. S-2023-0098", "other": "Smlouva S-2023-0098", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "Faktura č. 2024/1187", "other": "Faktura č. 2024/1188", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Objednávka 2025-0431", "other": "Dodací list 2025-0431", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Dodací list 7742/B", "other": "Dodací list 7742/A", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "Objednávka 2025-0431", "other": "Objednávka 2025-431", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. čtvrtletí 2024", "other": "Q1 2024", "same": true}
+{"lang": "cs", "kind": "period", "one": "listopad 2023", "other": "11/2023", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 3. 2025 – 31. 3. 2025", "other": "březen 2025", "same": true}
+{"lang": "cs", "kind": "period", "one": "3. čtvrtletí 2022", "other": "Q3 2022", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. čtvrtletí 2024", "other": "1. čtvrtletí 2025", "same": false}
+{"lang": "cs", "kind": "period", "one": "listopad 2023", "other": "říjen 2023", "same": false}
+{"lang": "cs", "kind": "period", "one": "Q3 2022", "other": "Q4 2022", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. 3. 2025 – 31. 3. 2025", "other": "1. 3. 2025 – 30. 3. 2025", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "Jeruzalémská 19, 110 00 Praha 1", "other": "Jeruzalémská 19 110 00 Praha 1", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "7. 11. 2025", "other": "7. listopadu 2025", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "96 400 Kč", "other": "96 400 korun", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "2026-02-09", "other": "9. 2. 2026", "same": true}
+{"lang": "cs", "kind": "address_date_amount", "one": "Jeruzalémská 19, 110 00 Praha 1", "other": "Jeruzalémská 91, 110 00 Praha 1", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "7. 11. 2025", "other": "7. 12. 2025", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "96 400 Kč", "other": "96 400 EUR", "same": false}
+{"lang": "cs", "kind": "address_date_amount", "one": "2026-02-09", "other": "9. 2. 2025", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Fattura n. 472/2024", "other": "Fattura numero 472 del 2024", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Ordine n° 1187", "other": "Numero ordine: 1187", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "DDT 3092", "other": "Bolla di consegna numero 3092", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Contratto n. 77/B", "other": "Contratto numero 77/B", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Fattura n. 472/2024", "other": "Fattura n. 472/2025", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Bolla di consegna n. 03092", "other": "Bolla di consegna n. 3092", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Contratto n. 77/B", "other": "Contratto n. 77/A", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Fattura n. 472/2024", "other": "Ordine n. 472/2024", "same": false}
+{"lang": "it", "kind": "period", "one": "1° trimestre 2023", "other": "Gennaio–Marzo 2023", "same": true}
+{"lang": "it", "kind": "period", "one": "Q3 2022", "other": "Luglio–Settembre 2022", "same": true}
+{"lang": "it", "kind": "period", "one": "dal 12 al 18 marzo 2021", "other": "12–18/03/2021", "same": true}
+{"lang": "it", "kind": "period", "one": "aprile 2024", "other": "04/2024", "same": true}
+{"lang": "it", "kind": "period", "one": "1° trimestre 2023", "other": "2° trimestre 2023", "same": false}
+{"lang": "it", "kind": "period", "one": "Q3 2022", "other": "Q3 2023", "same": false}
+{"lang": "it", "kind": "period", "one": "dal 12 al 18 marzo 2021", "other": "dal 12 al 19 marzo 2021", "same": false}
+{"lang": "it", "kind": "period", "one": "gennaio 2024", "other": "febbraio 2024", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "Via Giuseppe Verdi 14, 20121 Milano", "other": "Via Giuseppe Verdi 14 20121 Milano", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "15/08/2023", "other": "15 agosto 2023", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "€ 1.250,00", "other": "1.250,00 euro", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "Corso Italia 88, 00100 Roma", "other": "Corso Italia 88 00100 Roma", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "Via Manzoni 21, 20121 Milano", "other": "Via Manzoni 22, 20121 Milano", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "31/12/2022", "other": "31/12/2023", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "€ 4.800,00", "other": "€ 4.080,00", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "Via Verdi 14, 41100 Modena", "other": "Viale Verdi 14, 41100 Modena", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Fattura n. 7742", "other": "Numero fattura: 7742", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Ordine n. 5591", "other": "Numero ordine 5591", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Bolla di consegna 318/2025", "other": "DDT n. 318/2025", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Contratto CT-2024-117", "other": "Numero contratto: CT-2024-117", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "Fattura n. 7742", "other": "Fattura n. 7743", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Ordine n. 5591", "other": "Bolla n. 5591", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Bolla di consegna 318/2025", "other": "Bolla di consegna 3180/2025", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "Contratto CT-2024-117", "other": "Contratto CT-2024-118", "same": false}
+{"lang": "it", "kind": "period", "one": "I trimestre 2025", "other": "primo trimestre 2025", "same": true}
+{"lang": "it", "kind": "period", "one": "Q3 2024", "other": "terzo trimestre 2024", "same": true}
+{"lang": "it", "kind": "period", "one": "gennaio–marzo 2025", "other": "dal 1 gennaio al 31 marzo 2025", "same": true}
+{"lang": "it", "kind": "period", "one": "1–15 aprile 2025", "other": "dal 1 al 15 aprile 2025", "same": true}
+{"lang": "it", "kind": "period", "one": "I trimestre 2025", "other": "II trimestre 2025", "same": false}
+{"lang": "it", "kind": "period", "one": "Q3 2024", "other": "Q4 2024", "same": false}
+{"lang": "it", "kind": "period", "one": "gennaio–marzo 2025", "other": "gennaio–febbraio 2025", "same": false}
+{"lang": "it", "kind": "period", "one": "1–15 aprile 2025", "other": "1–15 maggio 2025", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "Via Giuseppe Verdi 12, 20121 Milano", "other": "Via Giuseppe Verdi 12 20121 Milano", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "12.03.2025", "other": "12 marzo 2025", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "€ 1.250,50", "other": "1.250,50 EUR", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "05/06/2025", "other": "5 giugno 2025", "same": true}
+{"lang": "it", "kind": "address_date_amount", "one": "Via Giuseppe Verdi 12, 20121 Milano", "other": "Via Giuseppe Verdi 14, 20121 Milano", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "12.03.2025", "other": "12.05.2025", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "€ 1.250,50", "other": "€ 1.520,50", "same": false}
+{"lang": "it", "kind": "address_date_amount", "one": "05/06/2025", "other": "06/05/2025", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "청구서 번호: INV-2024-0387", "other": "INV-2024-0387 청구서", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "발주서 번호 PO-7742", "other": "PO-7742 발주서", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "인도증번호 2025-0114", "other": "인도증 2025-0114", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "계약서 제2023-HT-059호", "other": "계약번호 2023-HT-059", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "청구서 번호 INV-2024-0387", "other": "청구서 번호 INV-2024-0388", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "발주서 번호 PO-7742", "other": "수주서 번호 PO-7742", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "인도증번호 2025-0114", "other": "인도증번호 2025-114", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "계약서 번호 2023-HT-059", "other": "계약서 번호 2023-HT-058", "same": false}
+{"lang": "ko", "kind": "period", "one": "2024년 2분기", "other": "2024년 2/4분기", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025년 3월", "other": "2025-03", "same": true}
+{"lang": "ko", "kind": "period", "one": "2024년 1월에서 3월까지", "other": "2024년 1분기", "same": true}
+{"lang": "ko", "kind": "period", "one": "2023년 7월 1일 ~ 2023년 9월 30일", "other": "2023년 3분기", "same": true}
+{"lang": "ko", "kind": "period", "one": "2024년 2분기", "other": "2024년 4분기", "same": false}
+{"lang": "ko", "kind": "period", "one": "2025년 3월", "other": "2025년 4월", "same": false}
+{"lang": "ko", "kind": "period", "one": "2024년 1월에서 3월까지", "other": "2024년 1월에서 2월까지", "same": false}
+{"lang": "ko", "kind": "period", "one": "2023년 7월 1일 ~ 2023년 9월 30일", "other": "2023년 7월 1일 ~ 2023년 9월 15일", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "서울특별시 강남구 테헤란로 123, 7층", "other": "서울특별시 강남구 테헤란로 123 7층", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "2024년 5월 17일", "other": "2024. 5. 17.", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "오백만 원", "other": "5,000,000원", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "12,500,000원", "other": "1250만원", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "서울특별시 강남구 테헤란로 123", "other": "서울특별시 강남구 테헤란로 123, 7층", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "2024년 5월 17일", "other": "2024년 5월 7일", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "5,000,000원", "other": "500,000원", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "2024-05-17", "other": "2024-05-18", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "청구서 번호 2025-0418", "other": "청구서번호: 2025-0418", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "발주서 No. 3392", "other": "발주서 3392호", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "계약서 제2025-HR-117호", "other": "계약서번호 2025-HR-117", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "배송서 7740", "other": "배송서 번호: 7740", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "청구서번호: 2025-0418", "other": "청구서번호: 2025-0481", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "발주서 3392호", "other": "계약서 3392호", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "배송서 번호 0092", "other": "배송서 번호 92", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "계약서 제2025-HR-117호", "other": "계약서 제2025-HR-118호", "same": false}
+{"lang": "ko", "kind": "period", "one": "2025년 제2분기", "other": "2025년 2/4분기", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025년 3월부터 5월까지", "other": "2025년 3~5월", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025년 4월 2일 ~ 4월 30일", "other": "2025.04.02 ~ 2025.04.30", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025년 6월", "other": "2025년 6월 1일 ~ 6월 30일", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025년 제2분기", "other": "2025년 제3분기", "same": false}
+{"lang": "ko", "kind": "period", "one": "2025년 3~5월", "other": "2025년 3~6월", "same": false}
+{"lang": "ko", "kind": "period", "one": "2025.04.02 ~ 2025.04.30", "other": "2025.04.02 ~ 2025.04.29", "same": false}
+{"lang": "ko", "kind": "period", "one": "2025년 6월", "other": "2024년 6월", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "경기도 성남시 분당구 판교로 256, 3층", "other": "경기도 성남시 분당구 판교로256 3층", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "2026년 1월 9일", "other": "2026. 1. 9.", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "₩1,250,000", "other": "1,250,000원", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "2026-03-15", "other": "2026년 3월 15일", "same": true}
+{"lang": "ko", "kind": "address_date_amount", "one": "경기도 성남시 분당구 판교로 256, 3층", "other": "경기도 성남시 분당구 판교로 258, 3층", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "2026년 1월 9일", "other": "2026년 1월 19일", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "₩1,250,000", "other": "₩1,520,000", "same": false}
+{"lang": "ko", "kind": "address_date_amount", "one": "2026. 1. 9.", "other": "2026. 9. 1.", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Factuur 2024-B-0117", "other": "Factuurnummer: 2024-B-0117", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Ordernummer: 88421", "other": "Ordernr. 88421", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Leveringsbon LB-2025-0342", "other": "Nummer LB-2025-0342 (leveringsbon)", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Contract 77-30198", "other": "Contractnummer: 77-30198", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Factuur 2024-B-0117", "other": "Factuurnummer: 2024-B-0118", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Ordernummer: 88421", "other": "Ordernummer: 88427", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Leveringsbon LB-2025-0342", "other": "Order LB-2025-0342", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Contract 77-30198", "other": "Contractnummer: 077-30198", "same": false}
+{"lang": "nl", "kind": "period", "one": "Q2 2025", "other": "tweede kwartaal 2025", "same": true}
+{"lang": "nl", "kind": "period", "one": "maart 2025", "other": "3-2025", "same": true}
+{"lang": "nl", "kind": "period", "one": "1e kwartaal 2024", "other": "Q1 2024", "same": true}
+{"lang": "nl", "kind": "period", "one": "1-4-2025 t/m 30-4-2025", "other": "01-04-2025 tot en met 30-04-2025", "same": true}
+{"lang": "nl", "kind": "period", "one": "Q2 2025", "other": "derde kwartaal 2025", "same": false}
+{"lang": "nl", "kind": "period", "one": "maart 2025", "other": "4-2025", "same": false}
+{"lang": "nl", "kind": "period", "one": "1e kwartaal 2024", "other": "Q1 2025", "same": false}
+{"lang": "nl", "kind": "period", "one": "15-5-2025 t/m 22-5-2025", "other": "15-5-2025 t/m 25-5-2025", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "Damrak 42, 1012 LG Amsterdam", "other": "Damrak 42 1012 LG Amsterdam", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "12-03-2025", "other": "12 maart 2025", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "€ 14.250,75", "other": "14.250,75 euro", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "Postbus 118, 2600 MG Delft", "other": "Postbus 118 2600 MG Delft", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "Damrak 42, 1012 LG Amsterdam", "other": "Damrak 42, 1012 LL Amsterdam", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "12-03-2025", "other": "12-02-2025", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "€ 14.250,75", "other": "€ 14.205,75", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "Molenstraat 3, 6511 AB Nijmegen", "other": "Molenstraat 33, 6511 AB Nijmegen", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Factuur 2024-0871", "other": "Factuurnummer 2024-0871", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Opdrachtnummer OP-2025-118", "other": "Order OP-2025-118", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Afleveringsbewijs 2025-0456", "other": "Afleveringsnummer 2025-0456", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Contract 2023-C-114", "other": "Contractnummer: 2023-C-114", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Factuur 2024-0871", "other": "Factuur 2024-0872", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Factuurnummer 2024-0871", "other": "Creditfactuurnummer 2024-0871", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Opdrachtnummer OP-2025-118", "other": "Opdrachtnummer OP-2025-188", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "Bon 2025/0342", "other": "Bon 2025/342", "same": false}
+{"lang": "nl", "kind": "period", "one": "Q2 2025", "other": "tweede kwartaal 2025", "same": true}
+{"lang": "nl", "kind": "period", "one": "maart 2024", "other": "3-2024", "same": true}
+{"lang": "nl", "kind": "period", "one": "januari tot en met maart 2025", "other": "1e kwartaal 2025", "same": true}
+{"lang": "nl", "kind": "period", "one": "01-07-2024 t/m 30-09-2024", "other": "derde kwartaal 2024", "same": true}
+{"lang": "nl", "kind": "period", "one": "Q2 2025", "other": "Q3 2025", "same": false}
+{"lang": "nl", "kind": "period", "one": "maart 2024", "other": "april 2024", "same": false}
+{"lang": "nl", "kind": "period", "one": "januari tot en met maart 2025", "other": "januari tot en met april 2025", "same": false}
+{"lang": "nl", "kind": "period", "one": "12 mei 2023 t/m 18 mei 2023", "other": "12 mei 2023 t/m 19 mei 2023", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "Herengracht 412, 1017 BS Amsterdam", "other": "Herengracht 412 1017 BS Amsterdam", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "05-11-2025", "other": "5 november 2025", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "€ 12.480,50", "other": "12.480,50 euro", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "2026-01-09", "other": "9 januari 2026", "same": true}
+{"lang": "nl", "kind": "address_date_amount", "one": "Herengracht 412, 1017 BS Amsterdam", "other": "Herengracht 413, 1017 BS Amsterdam", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "05-11-2025", "other": "05-12-2025", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "€ 12.480,50", "other": "€ 12.480,05", "same": false}
+{"lang": "nl", "kind": "address_date_amount", "one": "12-08-2024", "other": "12-08-2025", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "发票编号：FP-2024-0871", "other": "发票号 FP-2024-0871", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "订单编号：SO-2025-0136", "other": "SO-2025-0136 订单号", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "送货单号：DN-3390", "other": "单号 送货单 DN-3390", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "合同号：HT-2023-118", "other": "合同编号 HT-2023-118", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "发票编号：FP-2024-0871", "other": "发票编号：FP-2024-0872", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "订单号：SO-2025-0136", "other": "订单号：SO-2025-0163", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "送货单号：DN-3390", "other": "合同号：HT-3390", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "合同编号：HT-2023-0118", "other": "合同编号：HT-2023-118", "same": false}
+{"lang": "zh", "kind": "period", "one": "2024年第二季度", "other": "2024年4月1日至6月30日", "same": true}
+{"lang": "zh", "kind": "period", "one": "2025年3月", "other": "二〇二五年三月", "same": true}
+{"lang": "zh", "kind": "period", "one": "2024年10月1日至12月20日", "other": "2024年10月1日—12月20日", "same": true}
+{"lang": "zh", "kind": "period", "one": "2023年第四季度", "other": "2023年10月至12月", "same": true}
+{"lang": "zh", "kind": "period", "one": "2024年第二季度", "other": "2024年第三季度", "same": false}
+{"lang": "zh", "kind": "period", "one": "2025年3月", "other": "2025年4月", "same": false}
+{"lang": "zh", "kind": "period", "one": "2024年10月1日至12月20日", "other": "2024年10月1日至12月30日", "same": false}
+{"lang": "zh", "kind": "period", "one": "2023年第四季度", "other": "2023年10月至11月", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "广东省,深圳市,南山区,科技园路8号", "other": "广东省深圳市南山区科技园路8号", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "2025年1月9日", "other": "二〇二五年一月九日", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "人民币12,000元", "other": "¥12000.00", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "2024年12月5日", "other": "2024/12/05", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "北京市朝阳区建国路88号", "other": "北京市朝阳区建国路98号", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "2025年1月9日", "other": "2025年9月1日", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "¥8,600.00", "other": "¥8,060.00", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "2024年12月5日", "other": "2024年12月15日", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "发票编号：SK-2024-0731", "other": "发票号 SK-2024-0731", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "送货单号：DN-2025-0119", "other": "送货单 DN-2025-0119", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "合同编号：HT-2023-456", "other": "合同号 HT-2023-456", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "发票号：CN-77-305", "other": "发票编号 CN-77-305", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "发票编号：SK-2024-0731", "other": "发票编号：SK-2024-0732", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "订单号：PO-8842", "other": "送货单号：PO-8842", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "合同编号：HT-2023-456", "other": "合同编号：HT-2023-0456", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "订单编号：PO-9107", "other": "订单号：P0-9107", "same": false}
+{"lang": "zh", "kind": "period", "one": "2024年第二季度", "other": "2024年4月—6月", "same": true}
+{"lang": "zh", "kind": "period", "one": "2025年1-3月", "other": "2025年第一季度", "same": true}
+{"lang": "zh", "kind": "period", "one": "2024年7月1日至9月30日", "other": "2024年第三季度", "same": true}
+{"lang": "zh", "kind": "period", "one": "2023年下半年", "other": "2023年7月—12月", "same": true}
+{"lang": "zh", "kind": "period", "one": "2024年第一季度", "other": "2024年第二季度", "same": false}
+{"lang": "zh", "kind": "period", "one": "2023年1-3月", "other": "2023年1-4月", "same": false}
+{"lang": "zh", "kind": "period", "one": "2025年第二季度", "other": "2025年5月—7月", "same": false}
+{"lang": "zh", "kind": "period", "one": "2024年7月1日至9月30日", "other": "2024年7月1日至10月1日", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "广东省深圳市南山区科技园南路8号，3栋502室", "other": "广东省深圳市南山区科技园南路8号3栋502室", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "2024年5月18日", "other": "二〇二四年五月十八日", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "人民币12,500.00元", "other": "¥12500.00", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "2025年3月7日", "other": "2025-03-07", "same": true}
+{"lang": "zh", "kind": "address_date_amount", "one": "北京市朝阳区建国路88号院2号楼301室", "other": "北京市朝阳区建国路88号院3号楼301室", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "2024年5月18日", "other": "2024年5月19日", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "¥12500.00", "other": "¥125000.00", "same": false}
+{"lang": "zh", "kind": "address_date_amount", "one": "2025年3月7日", "other": "2025年3月17日", "same": false}

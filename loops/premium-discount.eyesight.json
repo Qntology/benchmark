@@ -1,47 +1,44 @@
 {
  "axis": "premium-discount.eyesight",
- "step": "plan",
- "turn": null,
+ "step": "scenario",
+ "turn": "2026-12-27T11:05:56.394903+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "문서 재기": [
-    7694,
+    7710,
     7722
    ]
   },
-  "log": "C:/Users/lp/bench/nn/pdlane_eyesight_R001.log",
-  "at": "2026-12-27T02:47:36.628649+00:00"
+  "log": "C:/Users/lp/bench/nn/eyes_R001_after.log",
+  "at": "2026-12-27T11:05:56.394903+00:00"
  },
- "history": [],
- "recheck": [
+ "history": [
   {
-   "because": "IL-068 in louis-vision.documents",
-   "since": "2026-12-27T09:02:07.750635+00:00",
-   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36"
-  },
-  {
-   "because": "IL-069 in louis-vision.find",
-   "since": "2026-12-27T09:29:02.608996+00:00",
-   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36"
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-071",
+   "layer": "rule",
+   "stage": "문서 재기",
+   "new_answers": false,
+   "held_by": "81ca6afc10ac8ac607aef40552d8cfb3785104d7",
+   "changed": [
+    "문서 재기"
+   ]
   }
  ],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/premium-discount.eyesight-R001.json",
+  "id": "R002",
+  "card": "rounds/premium-discount.eyesight-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
+  "sharpened": 0
  },
  "around": [
   "IL-060",
   "IL-068"
- ],
- "broken": [
-  "문서 재기",
-  "28 of 7722 checks fail"
  ]
 }
