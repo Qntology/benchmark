@@ -133,8 +133,10 @@ class Products:
     def _shape(self, name: str, home: tuple[str, str]) -> tuple[bool, str]:
         """Whether other files can use the name, and what a use looks like: ``x.name(`` for a method, ``name(`` or ``::name`` else."""
         text, open_, method, free = self.text[home], False, False, False
-        for found in re.finditer(rf"^([ \t]*)([^\n]*)\bfn {re.escape(name)}\b[^(]*\(([^)]*)", text, re.MULTILINE):
-            indent, before, arguments = found.groups()
+        for found in re.finditer(rf"\bfn {re.escape(name)}\b[^(]*\(([^)]*)", text):
+            line = text[text.rfind("\n", 0, found.start()) + 1:found.start()]  # looked for from every line on, this took half the time of a look at the projects
+            before, arguments = line.lstrip(" \t"), found.group(1)
+            indent = line[:len(line) - len(before)]
             method |= bool(re.search(r"\bself\b", arguments))
             free |= not re.search(r"\bself\b", arguments)
             block = text.rfind("\nimpl", 0, found.start()) if indent else -1
@@ -151,7 +153,7 @@ class Products:
         passes = re.compile(rf"^[ \t]*pub use [^;]*\b{re.escape(name)}\b[^;]*;", re.MULTILINE)
         found = [home]
         for door in found:
-            found += [file for file, text in self.text.items() if file not in found and name in text and passes.search(text)
+            found += [file for file, text in self.text.items() if file not in found and name in text and "pub use" in text and passes.search(text)
                       and self._may_call(file, door) and self._knows(file, door, name)]
         return found
 
