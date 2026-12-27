@@ -1,0 +1,137 @@
+[
+ {
+  "file": "crates/premium-discount-distill/assets/gemma2_rude_direction.f32",
+  "axis": "premium-discount.meaning",
+  "stage": "욕설 점수",
+  "read_by": "crates/premium-discount-distill/src/safety.rs::pub fn gemma2",
+  "role": "main",
+  "without": "낱말 목록만으로 정한다: 어느 언어에서나 욕설인 낱말만 막는다. 벡터가 이 모델의 것이 아니어도 그렇게 한다",
+  "taught_by": "직접 지은 열두 언어의 글 5,586개로 방향을, 그때 쓰지 않은 우리 글 5,327개로 문턱을 정했다",
+  "licence": "우리 글",
+  "may_ship": true,
+  "apart": "두 목록에 종류가 real인 행은 0개다(행의 표지로 셌다, 2026-12-27)",
+  "made_by": "premium-discount scripts/rude_direction.py OUT comments train_m3 (이 차례다. 바꾸면 다른 파일이 나온다). 글은 이 PC의 bench/safety에만 있다",
+  "sha256": "33f47186",
+  "tests": [
+   "a_listed_word_needs_less_and_a_vector_of_another_model_is_not_judged",
+   "every_language_has_its_own_scale"
+  ],
+  "reaches": "program",
+  "scored_with": true,
+  "decided": "IL-061",
+  "measured": {
+   "rule": 0.5365,
+   "main": 0.5644
+  }
+ },
+ {
+  "file": "crates/premium-discount-sds/assets/gemma2_question_means.f32",
+  "axis": "premium-discount.meaning",
+  "stage": "내 글에서 찾기",
+  "read_by": "crates/premium-discount-sds/src/language.rs::pub fn gemma2",
+  "role": "main",
+  "without": "질문의 벡터를 그대로 쓴다. 다른 모델의 벡터와 아는 언어로 기울지 않은 질문도 그렇다",
+  "taught_by": "직접 지은 일상 질문 960개와 글 480개, 열두 언어",
+  "licence": "우리 글",
+  "may_ship": true,
+  "apart": "판정에 쓴 Belebele의 문단은 넣지 않았다(만든 스크립트가 우리 글만 읽는다). 겹치는 글을 따로 세지는 않았다",
+  "made_by": "premium-discount scripts/question_means.py texts, table. 글은 이 PC의 bench/data/question_drafts에만 있다",
+  "sha256": "5e465967",
+  "tests": [
+   "the_table_of_the_model_is_whole",
+   "a_vector_of_another_model_is_left_alone"
+  ],
+  "reaches": "program",
+  "scored_with": true,
+  "decided": "IL-051",
+  "measured": {
+   "rule": 0.8228,
+   "main": 0.8787
+  }
+ },
+ {
+  "file": "safety_head.safetensors",
+  "axis": "premium-discount.meaning",
+  "stage": "욕설 점수",
+  "read_by": "apps/core/src/embeddinggemma.rs::fn open_safety_head",
+  "role": "main",
+  "without": "gemma2_rude_direction.f32가 정한다. 배포본은 늘 이쪽이다",
+  "taught_by": "지은 글과 textdetox/multilingual_toxicity_dataset의 절반",
+  "licence": "OpenRAIL++가 섞였다",
+  "may_ship": false,
+  "apart": "판정용 239개를 따로 두고 배웠다(IL-028). 그 뒤 이 자료는 평가에만 쓴다",
+  "made_by": "louis-vision tools/distill/safety_texts.py, safety_head.py. 정확한 명령은 적혀 있지 않다",
+  "sha256": "2dde1e57",
+  "tests": [
+   "without_a_head_the_stored_vector_decides_on_both_ways_to_save"
+  ],
+  "reaches": "only here",
+  "scored_with": false,
+  "decided": "IL-028",
+  "measured": {
+   "rule": 0.5523,
+   "main": 0.9456
+  }
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/column_reader.safetensors",
+  "axis": "louis-vision.act",
+  "stage": "칸 알아보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/learned_view.rs::pub fn own",
+  "role": "main",
+  "without": "색 규칙으로 논다. 앱은 잘못이라고 하지 않고 [PLAY] rules eyes라고만 적는다",
+  "taught_by": "시뮬레이터가 놓은 블록과 몹. EmbeddingGemma 2의 처음 8층이 낸 조각 벡터 위에서 배웠다",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "apart": "가르친 맵은 110000~240399번대, 판정한 맵은 23001~28080번대로 겹치는 맵이 0개다(MANIFEST.json)",
+  "made_by": "louis-vision tools/distill/column_reader.py, 모습은 sandbox-game examples/export_looks.rs",
+  "sha256": "c86a92d4",
+  "tests": [
+   "the_reader_inside_the_program_is_the_one_that_was_judged",
+   "the_window_is_a_plain_convolution_with_zero_borders",
+   "gelu_matches_known_values"
+  ],
+  "reaches": "program",
+  "scored_with": true,
+  "decided": "IL-029",
+  "measured": {
+   "rule": 0.2662,
+   "main": 0.9292
+  },
+  "note": "2026-12-27에 프로그램 안에 넣었다(louis-vision feat/lv-lane). 아무도 쓰지 않은 새 맵 910001~910012에서 색 규칙 85/156단계, 프로그램 안의 눈 156/156단계(전술은 같다). 그래픽카드나 EmbeddingGemma 2가 없으면 색 규칙으로 논다. rule은 같은 전술에 옛 눈을 붙인 값이다(IL-026의 same-tactics-old-eyes)"
+ },
+ {
+  "file": "gemma_dense_patch_head.safetensors",
+  "axis": "louis-vision.find",
+  "stage": "그림의 조각",
+  "read_by": "apps/vision/src-tauri/src/state.rs::pub fn gemma_engine",
+  "role": "main",
+  "without": "앱이 모델을 켜지 않고 무엇이 없는지 말한다. c67bb79부터 자리를 찾는 일에는 쓰지 않지만 여는 데는 여전히 있어야 한다",
+  "taught_by": "모른다: 이 파일을 가르친 기록을 찾지 못했다",
+  "licence": "Apache-2.0 (models.rs)",
+  "may_ship": true,
+  "apart": "모른다: 가르친 자료의 기록이 없다",
+  "made_by": "모른다. premium-discount tools/distill/distill_gemma_dense.py가 같은 모양을 만든다",
+  "sha256": "0aca42d4",
+  "tests": [
+   "unload_text_slot_keeps_vision_slot_and_fast_dense_works"
+  ],
+  "reaches": "download",
+  "from": "Qntology/embeddinggemma-2-distill-heads@0549c8a3",
+  "scored_with": true,
+  "decided": "바퀴 앞의 일이라 원장에 없다",
+  "note": "logis-center도 같은 이름을 찾지만(crates/logis-vision-doc/src/doc_vision/mod.rs) 내려받는 곳이 없다"
+ },
+ {
+  "file": "crates/logis-pug/assets/main_blocks.f32",
+  "axis": "logis-center.pages",
+  "stage": "본문 고르기",
+  "taught_by": "Common Crawl CC-MAIN-2026-51의 쪽 1,679장. 보조 모델 qwen4-35b-a3b가 본문을 표시했고 쪽의 짜임 80가지만 배운다. 글은 담지 않는다",
+  "licence": "Common Crawl 이용 조건. 쪽은 이 PC에만 둔다",
+  "apart": "벤치마크의 사이트 5,456곳을 빼면서 671쪽을 버렸다",
+  "reaches": "only here",
+  "scored_with": false,
+  "decided": "후보",
+  "note": "272쪽으로 배운 첫 헤드는 webmainbench 개발용에서 0.7241로 규칙 0.7846에 졌다. 규칙만, 헤드만, 규칙에 헤드를 더한 것 셋을 견주어 정한다. 가중치를 내보내도 되는지(may_ship)는 정할 때 적는다"
+ }
+]

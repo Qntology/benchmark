@@ -87,6 +87,12 @@ def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list
                 out += place(repo, stage.get("code"), f"{key} {stage.get('stage')}")
                 if is_side_code(str(stage.get("code") or "x").partition("::")[0]):
                     out.append(f"{key} {stage.get('stage')}: this is test or benchmark code, not a stage of the product")
+                if str(stage.get("code") or "").startswith(tuple(profile.get("side_code") or ("\0",))) and not axis.get("program"):
+                    out.append(f"{key} {stage.get('stage')}: its code is said to be no part of the product (side_code), so no change of it could ever be taken over. "
+                               "Name in `program` the program that this axis is, or take the code out of side_code")
+                if "no_app" in stage and not str(stage["no_app"] or "").strip():
+                    out.append(f"{key} {stage.get('stage')}: say in no_app where you looked and what calls it instead")
+                out += place(repo, stage["wire_at"], f"{key} {stage.get('stage')}: wire_at") if stage.get("wire_at") else []
                 if not stage.get("does"):
                     out.append(f"{key} {stage.get('stage')}: say what it does")
                 out += [f"{key} {stage.get('stage')}: the old code {old} is not there any more; take it out of old_code, or say where it went"

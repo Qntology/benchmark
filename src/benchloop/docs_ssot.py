@@ -347,7 +347,12 @@ def _frontmatter(text: str) -> dict[str, Any] | None:
         return None
     block = text[4:end]
     data: dict[str, Any] = {}
+    last = ""
     for line in block.splitlines():
+        if item := re.match(r"\s*-\s+(.+)$", line):  # a list below its key; it was read as an empty text, so no file it names was looked for
+            if last and data[last] in ("", None) or isinstance(data.get(last), list):
+                data[last] = [*(data[last] or []), item.group(1).strip().strip("\"'")]
+            continue
         if not line.strip() or line.startswith(" "):
             continue
         if ":" not in line:
@@ -360,6 +365,7 @@ def _frontmatter(text: str) -> dict[str, Any] | None:
             ]
         else:
             data[key.strip()] = value
+        last = key.strip()
     return data
 
 

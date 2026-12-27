@@ -16,7 +16,7 @@ import subprocess
 import tarfile
 import tomllib
 from collections import deque
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -155,6 +155,15 @@ class Products:
                       and self._may_call(file, door) and self._knows(file, door, name)]
         return found
 
+    def _another(self, text: str, start: int, name: str, doors: list[tuple[str, str]]) -> bool:
+        """Whether the name is written with the module of somebody else: ``value_grounding::verify`` is not the ``verify`` of ``grounding``.
+        Only a module that is a file of its own and has such a function is certainly another one; a type or a folder may pass the name on."""
+        before = re.search(r"(\w+)(?:::)?$", text[max(0, start - 80):start]) if text.startswith("::", start) else re.search(r"(\w+)::$", text[max(0, start - 80):start])
+        if not before or re.search(rf"\bas {re.escape(before.group(1))}\b", text):
+            return False
+        word = before.group(1)
+        return word not in {Path(path).stem for _, path in doors} and any(Path(path).stem == word and re.search(rf"\bfn {re.escape(name)}\b", other) for (_, path), other in self.text.items())
+
     def callers(self, name: str, home: tuple[str, str]) -> set[Place]:
         """Who uses the name that ``home`` defines."""
         if (name, home) in self._callers:
@@ -168,7 +177,7 @@ class Products:
             for found in used.finditer(text):
                 start, end = text.rfind("\n", 0, found.start()) + 1, text.find("\n", found.end())
                 line = text[start:end if end >= 0 else None]
-                if not ONLY_MENTIONS.match(line) and not itself.search(line):
+                if not ONLY_MENTIONS.match(line) and not itself.search(line) and not self._another(text, found.start(), name, doors):
                     out.add((*file, self.around(file, found.start())))
         self._callers[name, home] = out
         return out
@@ -188,16 +197,66 @@ class Products:
                         out.append(f"{caller}:{file}::{function} still calls {name}")
         return out
 
+    def _word(self, home: tuple[str, str], symbol: str) -> str:
+        """The name that ``symbol`` gives, or the function around it when it marks a place inside a larger one."""
+        word = symbol.split()[-1] if symbol.split() else ""
+        return word if re.fullmatch(r"\w+", word) else self.around(home, self.text[home].find(symbol))
+
+    def _above(self, project: str, code: str, inside: bool) -> Iterator[Place]:
+        """Everybody from whom ``path::symbol`` is reached, the nearest first, itself included; ``inside`` only those of its own crate."""
+        path, _, symbol = code.partition("::")
+        home = (project, path)
+        if home not in self.text:
+            return
+        first = (*home, self._word(home, symbol))
+        seen, todo = {first}, deque([first])
+        while todo:
+            place = todo.popleft()
+            yield place
+            for caller in sorted(self.callers(place[2], place[:2])) if place[2] else ():
+                if caller not in seen and (not inside or self._crate_of[caller[:2]][0] == self._crate_of[home][0]):
+                    seen.add(caller)
+                    todo.append(caller)
+
+    def leads_to(self, project: str, code: str) -> set[str]:
+        """The functions of the same crate from which ``path::symbol`` is reached, itself included. A library may have several doors to one heart:
+        a benchmark goes in by one and the app by another, and a repair of the heart moves both."""
+        return {name for *_, name in self._above(project, code, inside=True) if name}
+
+    def gets_to(self, other: str, project: str, code: str) -> bool:
+        """Whether any code of the project ``other`` gets to ``path::symbol`` of ``project``."""
+        return any(place[0] == other for place in self._above(project, code, inside=False))
+
+    def copies(self, project: str, code: str) -> list[str]:
+        """Functions of the other projects that an app calls, that are named after this one and do not call it: the same work done a second time, so that a repair
+        of one never gets to the other. logis-center centred its tables with a double_center_matrix of its own, long after the shared double_center had learned
+        to leave closed cells out. A short name says nothing, and a function that only hands on to one of the same name is a door to it."""
+        path, _, symbol = code.partition("::")
+        home = (project, path)
+        name = self._word(home, symbol) if home in self.text else ""
+        if len(name) < 10 or "_" not in name:
+            return []
+        itself = re.compile(rf"\b{re.escape(name)}\b")
+
+        def named(file: tuple[str, str]) -> Iterator[tuple[str, bool]]:
+            """The functions of a file whose name has this one in it, and whether they call it."""
+            text = self.text[file]
+            for start, (close, function) in zip(*self._in(file)):
+                if name in function:
+                    yield function, bool(itself.search(text, max(text.find("{", start), start), close))
+
+        if any(function == name and calls for function, calls in named(home)):
+            return []
+        return [f"{file[0]}:{file[1]}::{function}" for file, text in self.text.items() if file[0] != project and name in text
+                for function, calls in named(file) if not calls and self.way_in(file[0], f"{file[1]}::fn {function}")]
+
     def way_in(self, project: str, code: str) -> list[str]:
         """From the app down to ``path::symbol``, or [] when no app of any project gets there."""
         path, _, symbol = code.partition("::")
         home = (project, path)
         if home not in self.text:
             return []
-        word = symbol.split()[-1] if symbol.split() else ""
-        if not re.fullmatch(r"\w+", word):  # a marked place inside a larger function
-            word = self.around(home, self.text[home].find(symbol))
-        first = (*home, word)
+        first = (*home, self._word(home, symbol))
         came_from: dict[Place, Place | None] = {first: None}
         todo = deque([first])
         while todo:

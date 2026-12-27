@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -158,6 +159,66 @@ class RelayTests(LoopWorld):
         self.assertEqual(self.world().ways(JOINED)["split"], [])
         self.assertIn("no repair of a project moves it", relay.blind_spots(self.world().benchmarks)[0])
 
+    def test_a_library_has_several_doors_to_one_heart(self):
+        """The benchmark calls main_html, the app without_frame, and one choice of the text stands behind both. The heart is the stage; by which door somebody
+        comes does not matter, as a repair of the heart moves both."""
+        heart = {"stage": "heart", "code": "crates/lc-read/src/lonely.rs::fn inner", "does": "d"}
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"].append(heart))
+        leg = {"axis": "logis-center.pages", "stage": "heart", "truth": "t", "state": "조합", "call": "crates/lc-read/examples/heart.rs"}
+        file = self.repos["logis-center"] / leg["call"]
+        file.parent.mkdir(parents=True)
+        self.bench(legs=[leg])
+        for calls, refused in (("lc_read::lonely::body();", False), ("my_own();", True)):
+            file.write_text(f"fn main() {{ {calls} }}", encoding="utf-8")
+            self.assertEqual(any("does not call inner" in text for text in relay.problems(self.world())), refused, calls)
+
+    def test_a_leg_counted_under_another_name_is_called_too(self):
+        """The assignment of premium-discount is counted as 필드에 배정 of logis-center. Three repairs at that stage called nobody, and the relay kept its old answer."""
+        self.bench(legs=[{"axis": "premium-discount.judge", "stage": "gain", "state": "앱", "truth": "t", "counted_as": "split"}])
+        benchmarks = self.world().benchmarks
+        for axis, stage, called in (("logis-center.pages", "split", True), ("premium-discount.judge", "gain", True), ("logis-center.pages", "read", False)):
+            self.assertEqual(relay.runs_over(benchmarks, JOINED, axis, [stage]), called, stage)
+
+    def test_a_waiting_relay_still_says_what_it_has(self):
+        """While it waited for a repair `next` was silent about it: not that a newer run lay in its card, and not that its job had died in the night."""
+        relay.hand_down(self.tracks, self.world(), "joined.2", "rows run together", NOW)
+
+        def said():
+            return next(row for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW) if row["axis"] == JOINED)
+        self.assertEqual((said()["kind"], "does not know" in said()["do"]), ("waits", False))
+        self.run_it("newer.log")
+        self.assertIn(f"does not know (newer.log): loop.py advance {JOINED}", said()["do"])
+        log = self.base / "job.log"
+        log.write_text("page 1", encoding="utf-8")
+        os.utime(log, (NOW.timestamp() - 3600,) * 2)
+        self.tracks[JOINED]["job"] = {"what": "w", "log": str(log), "done_text": "DONE", "restart": "bash run.sh", "silent_minutes": 30, "started": NOW.isoformat()}
+        self.assertEqual(said()["kind"], "restart")
+
+    def test_the_parent_does_its_own_work_while_a_child_is_at_another(self):
+        """What the choice of the way loses is the parent's to repair. Three relays stood there for days and only said that they wait for a child."""
+        relay.hand_down(self.tracks, self.world(), "joined.2", "rows run together", NOW)
+        self.tracks[JOINED].update(step="plan", broken=[relay.CHOOSE, "3 of 9 checks fail"])
+        kinds = {row["axis"]: row["kind"] for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW)}
+        self.assertEqual(kinds[JOINED], "step")
+
+    def test_a_run_that_holds_the_repair_has_seen_it(self):
+        """The evidence was written 38 seconds before the decision about the very program that had been asked, and all was to be asked again."""
+        heads = self.pin()
+        self.run_it()
+        os.utime(self.base / "run.log", (NOW.timestamp(),) * 2)
+        call = {"because": "IL-9 in logis-center.pages", "since": later(days=9).isoformat()}
+        self.tracks[JOINED]["recheck"] = [{**call, "held_by": "f" * 40}]
+        self.stops("run the scenario again", self.advance, JOINED)
+        self.tracks[JOINED]["recheck"] = [{**call, "held_by": heads["logis-center"]}]
+        self.assertEqual((self.advance(JOINED), self.tracks[JOINED]["recheck"]), ("plan", []))
+
+    def test_a_relay_that_was_answered_with_a_repair_is_not_called_for_it(self):
+        heads, child = self.pin(), self.tracks["logis-center.pages"]
+        self.tracks[JOINED]["seen"] = {"level": 1, "stages": {}, "log": "x", "versions": heads}
+        for held_by, called in ((heads["logis-center"], []), ("f" * 40, [JOINED])):
+            child["history"] = [{"round": "R001", "decision": "fix", "loop_id": "IL-9", "stage": "read", "new_answers": True, "held_by": held_by}]
+            self.assertEqual(loop_state.spread(self.tracks, self.world(), "logis-center.pages", NOW), called)
+
     def test_the_documents_and_the_legs_say_the_same(self):
         self.assertEqual(relay.problems(self.world()), [])
         self.write_documents(lambda rows: [(1, "louis-vision.find", "find", "앱"), (2, "logis-center.pages", "read", "시험"), *rows[2:3], (9, "logis-center.pages", "read", "앱")])
@@ -184,6 +245,18 @@ class RelayTests(LoopWorld):
         for what, about in (("page https://shop.example/1 is wrong", "names a case"), ("0123456789ab fails", "names a case"), (" ", "what kind")):
             with self.assertRaisesRegex(ValueError, about):
                 relay.hand_down(self.tracks, self.world(), "joined.2", what, NOW)
+
+    def test_a_case_is_known_by_other_spellings_and_on_every_way_down(self):
+        """An address without https://, a number in capitals and the name of a task went down, and between two axes nobody looked at all."""
+        folder = self.base / "suites" / "shop"
+        folder.mkdir(parents=True)
+        (folder / "task_catalog.json").write_text(json.dumps({"tasks": [{"id": "buy_monitor"}, {"id": "008"}]}), encoding="utf-8")
+        for what in ("the page of shop.example.com is wrong", "4A8F9C12E03B45D1 fails", "Buy_Monitor finds no button", "https://a.b/c"):
+            with self.assertRaisesRegex(ValueError, "names a case"):
+                relay.hand_down(self.tracks, self.world(), "joined.1", what, NOW)
+            self.stops("names a case", loop_state.hand_over, self.tracks, self.world(), "logis-center.pages", "louis-vision.find", what)
+        for what in ("small signs, 1,552 of 17,424 (9%)", "see lib.rs and logic.md, webmainbench.3", "the first 008 of a number", "values like e.g. 12.5 CBM"):
+            relay.hand_down(self.tracks, self.world(), "joined.1", what, NOW)
 
     def test_the_parent_takes_its_turn_like_the_others(self):
         for number, key in enumerate(("premium-discount.judge", "louis-vision.find", "logis-center.pages", JOINED)):

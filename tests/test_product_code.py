@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from loop_world import LoopWorld  # noqa: E402
 
+from benchloop import project_profile  # noqa: E402
 from benchloop.product_code import Products  # noqa: E402
 
 
@@ -44,6 +45,25 @@ class ProductCode(LoopWorld):
             self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"), [], text)
         self.write("logis-center", app, "pub fn run() {\n    lc_read::lonely::body();\n}\n")
         self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
+
+    def test_a_function_of_the_same_name_in_another_module_is_no_way_in(self):
+        """logis-center called its own value_grounding::verify, and the verify of louis-vision's grounding was said to be reached."""
+        self.write("logis-center", "crates/lc-read/src/lib.rs", "pub mod lonely;\npub mod very_lonely;\n\npub fn read() {}\n\npub fn split() {}\n")
+        self.write("logis-center", "crates/lc-read/src/very_lonely.rs", "pub fn body() {}\n")
+        use = "use lc_read::lonely;\npub fn run() {{\n    lc_read::{}::body();\n}}\n"
+        self.write("logis-center", "apps/desktop/src/lib.rs", use.format("very_lonely"))
+        self.assertEqual(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"), [])
+        self.assertTrue(self.way("logis-center", "crates/lc-read/src/very_lonely.rs::fn body"))
+        self.write("logis-center", "apps/desktop/src/lib.rs", use.format("lonely"))
+        self.assertTrue(self.way("logis-center", "crates/lc-read/src/lonely.rs::fn body"))
+
+    def test_what_names_cannot_tell_is_said_in_the_profile(self):
+        """``flush`` is a method of many things. Who has read the code says so, and says where."""
+        self.assertTrue(self.world().ways("logis-center.pages")["read"])
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(no_app=""))
+        self.assertTrue([text for text in project_profile.problems(self.world().profiles, {"wmb": {}}) if "say in no_app where you looked" in text])
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(no_app="run calls the read of the window, seen in lib.rs"))
+        self.assertEqual(self.world().ways("logis-center.pages")["read"], [])
 
     def test_another_way_of_the_app_may_still_go_through_old_code(self):
         """Documents on the screens were read by louis-vision, trade papers by the old reader. The stage was reached, so nobody looked."""
@@ -88,6 +108,23 @@ class ProductCode(LoopWorld):
         self.write("logis-center", "apps/desktop/src/lib.rs", "use lc_read::{gain, read};\npub fn run() {\n    read();\n    gain();\n}\n")
         self.assertEqual(self.way("premium-discount", gain), ["logis-center:apps/desktop/src/lib.rs::run", "premium-discount:crates/pd-judge/src/lib.rs::gain"])
         self.assertEqual(self.way("premium-discount", "crates/pd-judge/src/lib.rs::fn slices"), [], "passing on is no use")
+
+    def test_who_gets_to_a_piece_of_code(self):
+        products, judge = Products(self.world().profiles), "crates/pd-judge/src/lib.rs::fn "
+        self.assertEqual([products.gets_to(project, "premium-discount", judge + "gain") for project in ("louis-vision", "logis-center")], [True, True])
+        self.assertFalse(products.gets_to("louis-vision", "premium-discount", judge + "slices"), "only a test calls it")
+        self.assertEqual(products.leads_to("logis-center", "crates/lc-read/src/lonely.rs::fn inner"), {"inner", "body"}, "two doors of one library to the same heart")
+
+    def test_the_same_work_done_twice_is_found_by_its_name(self):
+        """logis-center had a copy of the shared double centring. The library was repaired, its stage counted as reached, and the app went on with the copy."""
+        self.write("premium-discount", "crates/pd-judge/src/lib.rs", "pub fn centre_table(x: f64) -> bool {\n    x > 0.0\n}\n")
+        shared = "crates/pd-judge/src/lib.rs::pub fn centre_table"
+        app = "pub fn run() {{\n    lc_read::read();\n    centre_table_here();\n}}\n\nfn centre_table_here() {{\n    {}\n}}\n"
+        for body, found in (("own_sum();", ["logis-center:apps/desktop/src/lib.rs::centre_table_here"]), ("pd_judge::centre_table(1.0);", [])):
+            self.write("logis-center", "apps/desktop/src/lib.rs", app.format(body))
+            self.assertEqual(Products(self.world().profiles).copies("premium-discount", shared), found, body)
+        self.write("logis-center", "apps/desktop/src/lib.rs", "pub fn run() {\n    centre_table();\n}\n\npub fn centre_table() {\n    pd_judge::centre_table(1.0);\n}\n")
+        self.assertEqual(Products(self.world().profiles).copies("logis-center", "apps/desktop/src/lib.rs::pub fn centre_table"), [], "a door to the shared one is no copy of it")
 
     def test_a_marked_place_belongs_to_the_function_around_it(self):
         self.write("logis-center", "crates/lc-read/src/lib.rs", "pub fn read() {\n    // [NOISE FILTER]\n}\n\npub fn split() {}\n")

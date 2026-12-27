@@ -70,5 +70,9 @@
    ],
    "how": "저장할 벡터를 방향 하나와 내적한다. 목록의 낱말은 어느 언어에서나 욕설인 것만 혼자 막는다"
   }
+ },
+ "goal": {
+  "is": "leaderboard",
+  "because": "coralbricks 밖의 유료 API가 필요 없다"
  }
 }

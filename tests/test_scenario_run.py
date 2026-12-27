@@ -95,6 +95,28 @@ class ScenarioRunTests(unittest.TestCase):
                 subprocess.run(["git", "-C", str(repo), "config", "remote.origin.url", place], check=True)
                 self.assertRegex(scenario_run.version(repo), r"^VERSION logis-center [0-9a-f]{40} ", "a second checkout in a folder of another name")
 
+    @unittest.skipUnless(os.name == "nt", "the paths inside a program begin with a drive only here")
+    def test_a_program_built_with_a_folder_of_this_machine_says_so(self):
+        """Local folders had taken the place of the versions the project names, and the evidence did not say a word about them."""
+        with tempfile.TemporaryDirectory() as folder:
+            top = Path(folder).resolve()
+            (top / "projects").mkdir()
+            source = {name: top / name / "crates" / "a-crate" / "src" / "lib.rs" for name in ("logis-center", "louis-vision")}
+            for name, file in source.items():
+                (top / "projects" / f"{name}.json").write_text("{}", encoding="utf-8")
+                file.parent.mkdir(parents=True)
+                file.write_text("fn old() {}", encoding="utf-8")
+                for command in (["init", "-q"], ["config", "remote.origin.url", f"https://github.com/Somebody/{name}.git"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "start"]):
+                    subprocess.run(["git", "-C", str(top / name), *command], check=True, capture_output=True)
+            program, fetched = top / "app.exe", "C:\\Users\\a\\.cargo\\git\\checkouts\\premium-discount-1f\\8cd8745\\crates\\b\\src\\lib.rs"
+            program.write_bytes(f"\0{fetched}\0{source['louis-vision']}\0crates\\own\\src\\lib.rs\0".encode())
+            built = lambda: scenario_run.built_from(program, top / "logis-center", top / "projects")  # noqa: E731
+            self.assertEqual(built(), [scenario_run.version(top / "louis-vision")])
+            source["louis-vision"].write_text("fn new() {}", encoding="utf-8")
+            self.assertRegex(built()[0], r" with 1 changed files$", "nobody could build that again")
+            program.write_bytes(fetched.encode())
+            self.assertEqual(built(), [], "what cargo fetched is what the manifest names")
+
     def test_the_profile_fixes_what_the_app_would_choose_by_the_free_memory(self):
         with tempfile.TemporaryDirectory() as folder:
             repo, profiles, log = Path(folder) / "repo", Path(folder) / "projects", Path(folder) / "run.log"

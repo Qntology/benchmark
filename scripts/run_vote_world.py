@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Three months of votes on premium-discount's own server: what the app then says about every evaluation.
 
-    python scripts/run_offline.py --log RUN.log --set PD_MODEL_DIR=… --set PD_DATA_DIR=<empty> -- python scripts/run_vote_world.py run PROGRAM VERDICTS.jsonl --seeds 1 2 3 --checkout PREMIUM_DISCOUNT --built PREMIUM_DISCOUNT --modules NODE_MODULES
+    python scripts/run_offline.py --log RUN.log --set PD_MODEL_DIR=… --set PD_DATA_DIR=<empty> -- python scripts/run_vote_world.py run PROGRAM VERDICTS.jsonl --seeds 1 2 3 [--kinds usual "mostly good" …] --checkout PREMIUM_DISCOUNT --built PREMIUM_DISCOUNT --modules NODE_MODULES
     python scripts/run_vote_world.py count VERDICTS.jsonl
     python scripts/run_vote_world.py score VERDICTS.jsonl SCORES.json --groups GROUPS.json     # for a decision: one number for every evaluation, and its world
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -33,7 +34,7 @@ from benchloop.meaning_world import App  # noqa: E402
 
 START = 1_788_000_000_000  # a moment in 2026; the clock of the server is the scenario's
 MEANS = {"근거의 무게": (("votes", "better"), "tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value"),
-         "평결": (("tier", "opposite"), "evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, and none got the opposite")}
+         "평결": (("tier", "opposite", "steady"), "evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, none got the opposite, and no verdict changed while nobody voted there")}
 
 
 def key(*of: Any) -> str:
@@ -54,8 +55,8 @@ def post(server: pd_server.Server, person: int, path: str, body: dict[str, Any],
     raise RuntimeError(f"{path}: {said[:300]}")
 
 
-def one_world(seed: int, program: Path, args: argparse.Namespace, folder: Path) -> dict[str, Any]:
-    world = vote_world.world(seed)
+def one_world(seed: int, kind: str, program: Path, args: argparse.Namespace, folder: Path) -> dict[str, Any]:
+    world = vote_world.world(seed, kind=kind)
     people = {name: (number, (key(seed, name, "hash")[:40], key(seed, name, "token"))) for number, name in enumerate(world.people, 1)}
     with pd_server.Server(args.checkout, args.built, args.modules, folder / "server") as server:
         server.do("now", at=START)
@@ -98,13 +99,35 @@ def one_world(seed: int, program: Path, args: argparse.Namespace, folder: Path) 
 
         count = iter(range(10 ** 9))
         last = START + vote_world.DAYS * vote_world.DAY
-        vote_world.play(world, write, vote, lambda day: server.leap(START + (day + 1) * vote_world.DAY, turns=len(ids) // 25 + 1 if day == vote_world.DAYS - 1 else 0))
-        names, found = {id_: name for name, id_ in ids.items()}, {}
-        for i in range(0, len(ids), 50):
-            for verdict in say("cmd_verdicts", ids=list(ids.values())[i:i + 50])["verdicts"]:
-                found[names[verdict["id"]]] = {part: verdict[part] for part in ("up", "down", "value", "evidence", "tier", "rank", "reasons")}
+        readings: dict[int, dict[str, Any]] = {}
+
+        def read() -> dict[str, Any]:
+            names, found = {id_: name for name, id_ in ids.items()}, {}
+            for i in range(0, len(ids), 50):
+                for verdict in say("cmd_verdicts", ids=list(ids.values())[i:i + 50], refresh=True)["verdicts"]:  # the app keeps a verdict for ten minutes of its own clock, in which ten days pass here
+                    found[names[verdict["id"]]] = {part: verdict[part] for part in ("up", "down", "value", "evidence", "tier", "rank", "reasons")}
+            return found
+
+        def pass_day(day: int) -> None:
+            server.leap(START + (day + 1) * vote_world.DAY, turns=len(ids) // 25 + 1 if day == vote_world.DAYS - 1 else 0)
+            if day in vote_world.READ_ON:
+                readings[day] = read()
+
+        vote_world.play(world, write, vote, pass_day)
         app.close()
-        return {"seed": seed, "days": (server.now - last) // vote_world.DAY + vote_world.DAYS, "verdicts": found}
+        found = readings[vote_world.DAYS - 1]
+        return {"seed": seed, "kind": kind, "days": (server.now - last) // vote_world.DAY + vote_world.DAYS, "verdicts": found,
+                "readings": {day: {name: {"tier": said["tier"]} for name, said in verdicts.items()} for day, verdicts in readings.items()}}
+
+
+def played_world(played: dict[str, Any]) -> vote_world.World:
+    return vote_world.world(played["seed"], kind=played.get("kind", "usual"))
+
+
+def named(played: dict[str, Any]) -> str:
+    """Runs from before there were kinds keep the names of their checks."""
+    kind = played.get("kind", "usual")
+    return str(played["seed"]) if kind == "usual" else f"{played['seed']} {kind}"
 
 
 def main() -> int:
@@ -113,6 +136,7 @@ def main() -> int:
     parser.add_argument("what", choices=["run", "count", "score"])
     parser.add_argument("files", type=Path, nargs="+", help="run: PROGRAM VERDICTS, count: VERDICTS, score: VERDICTS SCORES")
     parser.add_argument("--seeds", type=int, nargs="+", default=[20260501])
+    parser.add_argument("--kinds", nargs="+", choices=list(vote_world.KINDS), default=["usual"], help="run: every seed is played in each of these kinds of worlds")
     parser.add_argument("--groups", type=Path)
     parser.add_argument("--checkout", type=Path)
     parser.add_argument("--built", type=Path)
@@ -120,32 +144,40 @@ def main() -> int:
     args = parser.parse_args()
     if args.what == "run":
         with args.files[1].open("w", encoding="utf-8") as out:
-            for seed in args.seeds:
+            for seed, kind in itertools.product(args.seeds, args.kinds):
                 with tempfile.TemporaryDirectory(dir=os.environ["PD_DATA_DIR"], ignore_cleanup_errors=True) as folder:
-                    out.write(json.dumps(one_world(seed, args.files[0], args, Path(folder)), ensure_ascii=False) + "\n")
+                    out.write(json.dumps(one_world(seed, kind, args.files[0], args, Path(folder)), ensure_ascii=False) + "\n")
                     out.flush()
         print("VOTE_WORLD_END")
         return 0
     worlds = [json.loads(line) for line in args.files[0].read_text(encoding="utf-8").splitlines()]
     if args.what == "score":
-        found = {f"{played['seed']}/{name}": value for played in worlds for name, value in vote_world.scores(vote_world.world(played["seed"]), played["verdicts"]).items()}
+        found = {f"{named(played)}/{name}": value for played in worlds for name, value in vote_world.scores(played_world(played), played["verdicts"]).items()}
         args.files[1].write_text(json.dumps(found), encoding="utf-8")
         if args.groups:  # the votes of one world come from the same people
             args.groups.write_text(json.dumps({case: case.split("/")[0] for case in found}), encoding="utf-8")
         print(f"{sum(found.values()) / len(found):.4f} over {len(found)} evaluations of {len(worlds)} worlds")
         return 0
-    total: dict[str, list[int]] = {}
+    total: dict[str, list[int]] = {part: [0, 0] for parts, _ in MEANS.values() for part in parts}
+    by_kind: dict[str, dict[str, list[int]]] = {}
     failed: dict[str, list[str]] = {}
     for played in worlds:
         wrong: dict[str, list[str]] = {}
-        for part, (right, of) in vote_world.judge(vote_world.world(played["seed"]), played["verdicts"], wrong).items():
-            total[part] = [total.get(part, [0, 0])[0] + right, total.get(part, [0, 0])[1] + of]
-            failed.setdefault(part, []).extend(f"{part} {played['seed']} {name}" for name in wrong.get(part, []))
-    print(f"{len(worlds)} worlds of three months, {sum(len(vote_world.world(w['seed']).votes) for w in worlds)} votes for {sum(len(w['verdicts']) for w in worlds)} evaluations")
+        world = played_world(played)
+        counts = {**vote_world.judge(world, played["verdicts"], wrong), "steady": vote_world.steady(world, {int(day): said for day, said in (played.get("readings") or {}).items()}, wrong.setdefault("steady", []))}
+        own = by_kind.setdefault(played.get("kind", "usual"), {part: [0, 0] for part in total})
+        for part, count in counts.items():
+            for i in (0, 1):
+                total[part][i] += count[i]
+                own[part][i] += count[i]
+            failed.setdefault(part, []).extend(f"{part} {named(played)} {name}" for name in wrong.get(part, []))
+    print(f"{len(worlds)} worlds of three months, {sum(len(played_world(w).votes) for w in worlds)} votes for {sum(len(w['verdicts']) for w in worlds)} evaluations")
     for stage, (parts, means) in MEANS.items():
         right, of = (sum(total[part][i] for part in parts) for i in (0, 1))
         print(f"STAGE {stage}: {right} of {of} {means} ({', '.join('{} {}/{}'.format(part, *total[part]) for part in parts)})")
         print(fails(stage, [name for part in parts for name in failed[part]]))
+    for kind, own in by_kind.items() if len(by_kind) > 1 else ():
+        print(f"  {kind}: " + ", ".join(f"{part} {right}/{of}" for part, (right, of) in own.items()))
     return 0
 
 

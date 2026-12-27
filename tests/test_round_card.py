@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from loop_world import ROOT, LoopWorld, git  # noqa: E402
 
+from benchloop import loop_state  # noqa: E402
 from benchloop.round_card import by_chance, check, first_broken, freeze, frozen, mark_used, measured_stages, used_before  # noqa: E402
 
 KEY, FILE = "logis-center.pages", "crates/lc-read/src/lib.rs"
@@ -43,10 +44,21 @@ class RoundCard(LoopWorld):
         """The same round after the change was made, built and measured again."""
         self.change_code()
         self.card.update(claim=claim, answers=self.program(), nn_after=self.log("nn2.log", read=(5, 5), split=(2, 2)), dev=self.scores())
-        self.card["change"]["tests"] = ["keeps"]
+        self.card["change"].update(tests=["keeps"], fires=["keeps"])
 
     def assertStops(self, problems, about):
         self.assertTrue(any(about in p for p in problems), problems)
+
+    def test_a_change_that_never_ran_has_not_made_anything_better(self):
+        """RSIBench E.2.1: 33 to 35 of 45 with a repaired branch that no passing run entered, and 25 to 22 on the tasks kept aside."""
+        self.finished("fix")
+        self.assertEqual(self.problems("compare"), [])
+        self.assertStops(self.problems("compare", change__fires=[]), "change.fires: name what only the changed code writes")
+        self.assertStops(self.problems("compare", change__fires=["elsewhere"]), "change.fires: elsewhere is not in a changed file")
+        log = self.base / "nn2.log"
+        log.write_text(log.read_text(encoding="utf-8").replace("FIRED keeps: 3 times in 2 of 4", "FIRED keeps: 0 times in 0 of 4"), encoding="utf-8")
+        self.assertStops(self.problems("compare"), "keeps was never written in nn_after, so this part of the change did nothing there")
+        self.assertEqual(self.problems("compare", change__silent="it only leaves out a wrong value; the test keeps shows it"), [])
 
     def test_a_simpler_way_that_stepped_in_is_not_the_stage(self):
         self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"][0].update(substitute=["cut at blanks instead"]))
@@ -130,6 +142,17 @@ class RoundCard(LoopWorld):
         self.finished()
         (self.repos["logis-center"] / "apps/desktop/src/lib.rs").write_text("pub fn run() {\n    lc_read::read();\n}\n", encoding="utf-8")
         self.assertStops(self.problems("change"), "Connect it first")
+
+    def test_something_learned_that_no_user_gets_is_not_taken_over(self):
+        """A head was adopted that lies on one machine, and the app that people install went on with its list of words."""
+        self.finished("fix")
+        part, learned = {"file": "eye.f32", "tests": ["keeps"], "reaches": "only here"}, {"change__layer": "distill", "change__part": "eye.f32"}
+        loop_state.save(self.base / "harness", "parts", [part])
+        self.assertStops(self.problems("change", change__layer="distill"), "name the learned part")
+        self.assertEqual(self.problems("change", **learned), [])
+        self.assertStops(self.problems("compare", **learned), "no user gets what was measured")
+        loop_state.save(self.base / "harness", "parts", [{**part, "reaches": "program"}])
+        self.assertEqual(self.problems("compare", **learned), [])
 
     def test_a_change_stays_inside_its_axis(self):
         self.assertStops(self.problems(change__files=["../elsewhere.rs"]), "outside the project")

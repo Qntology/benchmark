@@ -20,7 +20,19 @@ from typing import Any
 from .manifest import REPO_ROOT
 
 REGISTRY_PATH = REPO_ROOT / "contracts" / "nn_scenario_registry_v1.json"
-WORKSPACE_ROOT = REPO_ROOT.parent
+
+
+def main_checkout(checkout: Path) -> Path:
+    """The checkout that a linked worktree belongs to; the other projects lie beside that one, not beside the worktree."""
+    link = checkout / ".git"
+    if not link.is_file():
+        return checkout
+    # gitdir: <main checkout>/.git/worktrees/<name>
+    folder = Path(link.read_text(encoding="utf-8").partition("gitdir:")[2].strip())
+    return folder.parents[2] if folder.parent.name == "worktrees" else checkout
+
+
+WORKSPACE_ROOT = main_checkout(REPO_ROOT).parent
 
 _OWNER_FIELDS = ("test", "planned_test")
 
@@ -32,7 +44,8 @@ def load_registry(path: Path | str | None = None) -> dict[str, Any]:
 
 def _resolve(source: str | Path) -> Path:
     """Resolve a registry path (relative to the benchmark repo root)."""
-    return (REPO_ROOT / source).resolve()
+    base = main_checkout(REPO_ROOT) if str(source).startswith("..") else REPO_ROOT
+    return (base / source).resolve()
 
 
 def expand_not_claimed(ranges: list[str], prefix: str) -> list[str]:

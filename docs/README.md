@@ -23,7 +23,8 @@
 - [Embedding & Distillation Specification](architecture/EMBEDDING_DISTILL_PYRAMID_SPEC.md)
 - [Minecraft Sandbox Specification](architecture/MINECRAFT_SANDBOX_SPEC.md)
 - [Two-Track & Colab Shard Specification](architecture/TWO_TRACK_AND_COLAB_SHARD_SPEC.md)
-- [현재 상태·WIP 자동 뷰](generated/STATUS_AND_WIP.md)
+- 지금의 상태: `python scripts/loop.py next`, 구조는 [HARNESS.md](../HARNESS.md), 일하는 법은 [CLAUDE.md](../CLAUDE.md)
+- [2026-12-21~23 원장의 자동 뷰](generated/STATUS_AND_WIP.md) (지금의 상태가 아니다)
 - [원장 실행 요약 자동 뷰](generated/LEDGER_RUN_SUMMARY.md)
 
 > 공식 점수는 업스트림 native scorer 출력만 인정한다. 로컬 시나리오·리플레이·

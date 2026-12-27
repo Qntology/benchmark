@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import checkouts
 from .manifest import REPO_ROOT
 from .stats_gate import paired_bootstrap_ci
 
@@ -167,7 +168,7 @@ def record_loop(record: dict[str, Any], *, change: str, ledger: Path | str = DEF
     path = Path(ledger)
     row = {
         **record,
-        "loop_id": f"IL-{len(read_loops(path)) + 1:03d}",
+        "loop_id": f"IL-{checkouts.next_number(path, 'IL', len(read_loops(path))):03d}",
         "change": change,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }

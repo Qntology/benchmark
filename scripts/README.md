@@ -9,14 +9,16 @@ python scripts\loop.py next                 # 지금 할 일. 하네스가 먼�
 python scripts\loop.py show logis-center.pages
 python scripts\loop.py show benchmark.one-world   # 벤치마크도 갈래처럼 같은 명령으로 걷는다
 python scripts\loop.py ring                 # 세 프로젝트의 고리: 층, 이음매, 뒤처진 버전, 다시 볼 갈래
+python scripts\loop.py journey              # 개선마다 어디까지 갔나: 커밋, 앱, 머지, 위 프로젝트, 다시 답한 벤치마크
+python scripts\loop.py join louis-vision.find --commits a1b2c3d   # 바퀴 없이 고친 것을 바퀴에 넣는다
 python scripts\loop.py health               # 하네스가 보는 범위와 안 보이는 곳
 python scripts\loop.py test                 # 하네스 자신의 시험을 네 묶음으로 나란히
 python scripts\run_judge_world.py           # premium-discount의 판정하는 자를 참 이득을 아는 세계로 시험
 ```
 
 - `check_round.py` — 바퀴 카드 한 장을 단계별로 확인한다. `loop.py`가 안에서 쓴다.
-- `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부하고, 그 프로젝트의 프로필이 정한 설정(`steady`, 모델의 정밀도)으로 돌린다.
-- `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 모델이 어느 정밀도로 몇 번 답했는지도 센다(`PRECISION`). 숫자를 손으로 옮기지 않는다.
+- `run_offline.py` — 앱을 네트워크와 열쇠 없이, 빈 자료 폴더로 돌리고 기록을 남긴다. `--repo`를 주면 고친 소스보다 오래된 프로그램을 거부하고, 그 프로젝트의 프로필이 정한 설정(`steady`, 모델의 정밀도)으로 돌린다. 다른 프로젝트의 로컬 폴더로 지은 프로그램이면 그 폴더의 버전도 `VERSION`으로 적는다.
+- `gather_run.py` — 실행 기록과 세는 프로그램의 결과를 근거 파일 하나로 모아 카드에 넣는다. 모델이 어느 정밀도로 몇 번 답했는지도 센다(`PRECISION`). 이 갈래에 없는 단계에서 틀린 것이 세어졌으면 어느 갈래의 것인지 알려 준다. 숫자를 손으로 옮기지 않는다.
 - `test_small_dictionary.py` — `logis-center`의 라이브러리 시험을 GitHub의 디버그 빌드가 쓰는 작은 사전(한국어 · 영어)으로 한 번 더 돌린다. 다시 짓지 않는다. 결과를 `gather_run.py --tests`에 준다.
 
 앱의 기록을 세계의 정답으로 세는 프로그램. 모두 `STAGE 단계: 맞은 수 of 전체`를 낸다. 그 아래에 `FAILS 단계: 이름 | 이름`이 있으면 하네스는 전에 맞던 것이 틀렸는지 이름으로 견주고, `EACH 단계: 맞은 수/전체 …`가 있으면 세계마다 짝지어 견준다(스스로 걷는 앱은 검사 수가 달라진다):

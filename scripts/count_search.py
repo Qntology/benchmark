@@ -74,6 +74,8 @@ def main() -> int:
     for (stage, (right, total)), means in zip(search_world.judge(rows, relevant, logs, months).items(), search_world.MEANS):
         print(f"STAGE {stage}: {right} of {total} {means}")
         print(fails(stage, search_world.failed(rows, relevant, logs, months)[stage]))
+    ties = [row for row in rows if "→" in row["kind"]]
+    print(f"ACROSS: for {sum(search_world.went_across(logs.get(row['id'], '')) for row in ties)} of {len(ties)} questions that ask for a record over a tie the app went over one; for the others words found it, and a broken tie would not be seen")
     far = [row for row in rows if row["lang"] != row["data_lang"]]
     print(f"ANOTHER LANGUAGE: {sum(bool(row['hit1']) for row in far)} of {len(far)} questions in another language than the records show a right record first")
     if args.by:

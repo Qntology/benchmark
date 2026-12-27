@@ -1,8 +1,30 @@
 {
  "axis": "benchmark.screenspot",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "그림의 조각": [
+    875,
+    1272
+   ],
+   "견주기": [
+    68,
+    1272
+   ],
+   "자리 정하기": [
+    30,
+    1272
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/screenspot-R001.log",
+  "at": "2026-12-26T23:13:02.587143+00:00",
+  "versions": {
+   "louis-vision": "baf40d4a9852fcd27af03e3f6ae5ce40e47548ed",
+   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8"
+  }
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +34,11 @@
   "card": "rounds/benchmark.screenspot-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "이름의 뜻",
+  "no app gets there"
+ ]
 }

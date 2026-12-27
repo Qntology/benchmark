@@ -67,5 +67,12 @@ class SearchWorldTests(unittest.TestCase):
         self.assertEqual(search_world.judge([row], {"q1": ["c"]}, search_world.by_question(LOG))["질의 나누기"], (1, 1))
 
 
+class AcrossTests(unittest.TestCase):
+    def test_a_record_found_by_words_is_no_walk_over_a_tie(self):
+        """Crossing over was counted by what stands on the screen, so it was full marks while the app had crossed in 7 of 108 questions."""
+        self.assertTrue(search_world.went_across("[AI-SEARCH] 🧭 [RELATION] 목표 'tracking' · 고정점 1건"))
+        self.assertFalse(search_world.went_across("[AI-SEARCH] ⚪ [RELATION] 목표 'order' · 고정점 1건에서 이어진 문서가 없어"))
+
+
 if __name__ == "__main__":
     unittest.main()

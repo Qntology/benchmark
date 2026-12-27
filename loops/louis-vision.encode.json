@@ -1,8 +1,26 @@
 {
  "axis": "louis-vision.encode",
- "step": "scenario",
+ "step": "sharpen",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "모델 열기": [
+    6696,
+    6696
+   ],
+   "정밀도 바꾸기": [
+    4464,
+    4464
+   ],
+   "글을 벡터로": [
+    6696,
+    6696
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/encode-R001.log",
+  "at": "2026-12-26T14:58:14.122692+00:00"
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +30,11 @@
   "card": "rounds/louis-vision.encode-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "그림을 벡터로",
+  "nobody can see whether it works"
+ ]
 }

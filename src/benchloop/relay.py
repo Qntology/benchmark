@@ -12,6 +12,7 @@ A benchmark is an axis like any other, one level above the projects, and walks t
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 from collections.abc import Iterable, Mapping
@@ -23,8 +24,8 @@ if TYPE_CHECKING:
     from .loop_state import World
 
 PARENT, CHOOSE = "benchmark", "조합 고르기"
-APP, CALLED = "앱", "조합"
-STATES = (APP, CALLED, "시험", "후보", "없음")  # an app answers so, the parent calls the library, only a test program does, not in this relay yet, to be made
+APP, CALLED, TEST = "앱", "조합", "시험"
+STATES = (APP, CALLED, TEST, "후보", "없음")  # an app answers so, the parent calls the library, only a test program does, not in this relay yet, to be made
 RUNNING = STATES[:3]
 PROFILE = {"is": "부모. 문항마다 세 라이브러리에서 알맞은 조합을 골라 벤치마크를 풀고, 어디서 처음 깨지는지 찾는다",
            "never": ["세 프로젝트의 일을 대신하지 않는다. 고치는 것은 조합뿐이다", "보조 모델이 답하게 하지 않는다", "벤치마크의 이름이나 사이트를 보고 길을 고르지 않는다"]}
@@ -33,7 +34,25 @@ LEVERS = {"rule": "문항에서 바로 보이는 상황으로 방법을 고른�
 PINNED = re.compile(r'Qntology/([\w-]+?)(?:\.git)?"\s*,\s*rev\s*=\s*"([0-9a-f]{40})"')
 VERSION = re.compile(r"(?m)^VERSION ([\w-]+) ([0-9a-f]{40})(?: with (\d+) changed files)?$")
 ROW = re.compile(r"(?m)^\| `([\w-]+\.\d+)` \| ([^|]+?) · ([^|]+?) \| ([^|]*?) \|(?: ([^|]*?) \|)?\s*$")
-CASE = re.compile(r"https?://|\b[0-9a-f]{12,}\b")  # an address or a number of a case: a kind of failure has neither
+# An address or a number of a case: a kind of failure has neither. An address is one without its https:// too, and a number in capitals
+CASE = re.compile(r"https?://\S*|\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|gov|edu|info|biz|shop|co\.[a-z]{2}|or\.[a-z]{2})\b|\b[0-9a-f]{12,}\b", re.IGNORECASE)
+
+
+def known_cases(base: Path) -> set[str]:
+    """What the benchmarks of this repository call their cases, as far as it can be told from a word: ``buy_monitor``, not ``008``."""
+    out = set()
+    for file in base.glob("suites/*/task_catalog.json"):
+        tasks = json.loads(file.read_text(encoding="utf-8")).get("tasks") or []
+        out |= {str(task.get("id") or "") for task in tasks if isinstance(task, Mapping)}
+    return {name.lower() for name in out if len(name) > 4 and re.search(r"[_-]", name)}
+
+
+def names_a_case(text: str, base: Path) -> str:
+    """What in these words names a case of a benchmark, or nothing. A failure goes down as a kind, or the world is built around one page."""
+    if found := CASE.search(text):
+        return found.group(0)
+    cases = known_cases(base)
+    return next((word for word in re.findall(r"[\w-]+", text.lower()) if word in cases), "")
 
 
 def is_parent(key: str) -> bool:
@@ -113,12 +132,15 @@ def problems(world: World) -> list[str]:
 
 
 def _not_called(world: World, leg: Mapping[str, Any], stage: Mapping[str, Any]) -> str:
-    """The parent may call a library directly, but only the function the stage is about, never a copy of it."""
-    file = Path(world.profiles[leg["axis"].partition(".")[0]]["repo"]) / str(leg.get("call") or "?")
+    """The parent may call a library directly, but only the code the stage is about, never a copy of it. It need not go in by the same door as the app: what
+    has to be the same is the heart behind the doors (main_html answers the benchmark, without_frame the app, and one choice of the text stands behind both)."""
+    project = leg["axis"].partition(".")[0]
+    file = Path(world.profiles[project]["repo"]) / str(leg.get("call") or "?")
     name = stage["code"].partition("::")[2].split()[-1]
     if not file.is_file():
         return f"call: name the file of the program that the parent calls ({leg.get('call')} is none)"
-    return "" if re.search(rf"\b{re.escape(name)}\s*\(", file.read_text(encoding="utf-8", errors="replace")) else f"{leg['call']} does not call {name}, the code of this stage"
+    text, doors = file.read_text(encoding="utf-8", errors="replace"), {name, *world.products.leads_to(project, stage["code"])}
+    return "" if any(re.search(rf"\b{re.escape(door)}\s*\(", text) for door in doors) else f"{leg['call']} does not call {name}, the code of this stage"
 
 
 def _differ(where: str, text: str, known: Mapping[str, Mapping[str, Any]], with_state: bool) -> list[str]:
@@ -172,8 +194,8 @@ def hand_down(tracks: Mapping[str, dict[str, Any]], world: World, leg: str, what
     row = every_leg(world.benchmarks)[leg]
     if not what.strip():
         raise ValueError("say what kind of failure it is, so that a scenario can bring it back")
-    if CASE.search(what):
-        raise ValueError("this names a case of the benchmark. Say what kind of failure it is; cases stay with the parent")
+    if case := names_a_case(what, world.base):
+        raise ValueError(f"this names a case of the benchmark ({case}). Say what kind of failure it is; cases stay with the parent")
     if row["axis"] not in tracks:
         raise ValueError(f"loops/{row['axis']}.json is missing; loop.py start {row['axis']}")
     track = tracks[row["axis"]]
@@ -189,8 +211,11 @@ def asked(key: str, trail: Iterable[str]) -> bool:
 
 
 def runs_over(benchmarks: Mapping[str, Mapping[str, Any]], key: str, axis: str, stages: Iterable[str]) -> bool:
-    """Whether the app answers this relay at one of these stages of the axis."""
-    return any(leg["axis"] == axis and leg["stage"] in stages and leg.get("state") == APP for leg in legs(benchmarks, key.partition(".")[2]).values())
+    """Whether the app answers this relay at one of these stages of the axis. A leg may be counted under the name of a stage above it: the assignment of
+    premium-discount is counted as 필드에 배정 of logis-center, and a repair there called nobody for three rounds (IL-057, IL-063, IL-065)."""
+    named = set(stages)
+    return any((leg["axis"] == axis and leg["stage"] in named or leg.get("counted_as") in named) and leg.get("state") == APP
+               for leg in legs(benchmarks, key.partition(".")[2]).values())
 
 
 def waits_for(tracks: Mapping[str, Mapping[str, Any]], key: str) -> list[str]:
@@ -210,10 +235,15 @@ def numbers(benchmarks: Mapping[str, Mapping[str, Any]], tracks: Mapping[str, Ma
 def blind_spots(benchmarks: Mapping[str, Mapping[str, Any]]) -> list[str]:
     out = []
     for name, bench in benchmarks.items():
-        if not bench.get("legs") or bench.get("resting"):
+        if bench.get("resting"):
+            out.append(f"{PARENT}.{name} rests: {bench['resting']}")
+            continue
+        if not bench.get("legs"):
+            over = f"it is to run over the legs of {bench['legs_as']} and was never answered" if bench.get("legs_as") else "nobody has said which stages of the projects it runs over"
+            out.append(f"{PARENT}.{name}: {over}, so no failure of it goes down to a project")
             continue
         rows = legs(benchmarks, name)
-        only_test = [f"{leg} {row['stage']}" for leg, row in rows.items() if row["state"] == "시험"]
+        only_test = [f"{leg} {row['stage']}" for leg, row in rows.items() if row["state"] == TEST]
         ideas = [f"{leg} {row['stage']} ({row['state']})" for leg, row in rows.items() if row["state"] not in RUNNING]
         parts = [f"only a test program answers {', '.join(only_test)}, so no repair of a project moves it"] if only_test else []
         parts += ["one way is known, so nobody knows what another combination would give"] if len(bench.get("ways") or {}) < 2 else []

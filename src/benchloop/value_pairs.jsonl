@@ -1,0 +1,754 @@
+{"lang": "en", "kind": "amount", "one": "$1,234.50", "other": "USD 1234.50", "same": true}
+{"lang": "en", "kind": "amount", "one": "£75", "other": "GBP 75.00", "same": true}
+{"lang": "en", "kind": "date", "one": "March 4, 2026", "other": "2026-03-04", "same": true}
+{"lang": "en", "kind": "date", "one": "4 Mar 2026", "other": "March 4th, 2026", "same": true}
+{"lang": "en", "kind": "period", "one": "January 1 to 31, 2026", "other": "2026-01-01 – 2026-01-31", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "No. 88213", "other": "No 88213", "same": true}
+{"lang": "en", "kind": "name", "one": "Jane O'Neill", "other": "Jane O’Neill", "same": true}
+{"lang": "en", "kind": "address", "one": "42 Elm Street", "other": "42 elm street", "same": true}
+{"lang": "en", "kind": "quantity", "one": "12 pcs", "other": "12 pieces", "same": true}
+{"lang": "en", "kind": "percent", "one": "15%", "other": "15 percent", "same": true}
+{"lang": "en", "kind": "yes_no", "one": "Yes", "other": "yes", "same": true}
+{"lang": "en", "kind": "quantity", "one": "2.5 kg", "other": "2.5kg", "same": true}
+{"lang": "en", "kind": "amount", "one": "$1,234.50", "other": "$1,234.05", "same": false}
+{"lang": "en", "kind": "amount", "one": "£75.00", "other": "$75.00", "same": false}
+{"lang": "en", "kind": "amount", "one": "$12.50", "other": "$125.0", "same": false}
+{"lang": "en", "kind": "date", "one": "March 4, 2026", "other": "March 14, 2026", "same": false}
+{"lang": "en", "kind": "date", "one": "2026-03-04", "other": "2026-04-03", "same": false}
+{"lang": "en", "kind": "period", "one": "January 1 to 31, 2026", "other": "January 1 to 30, 2026", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "INV-20260417", "other": "INV-2O260417", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "00417", "other": "0417", "same": false}
+{"lang": "en", "kind": "name", "one": "Jane Mercer", "other": "Jane Mercor", "same": false}
+{"lang": "en", "kind": "address", "one": "42 Elm Street", "other": "24 Elm Street", "same": false}
+{"lang": "en", "kind": "quantity", "one": "12 pcs", "other": "21 pcs", "same": false}
+{"lang": "en", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "de", "kind": "amount", "one": "1.234,50 €", "other": "1234,50 EUR", "same": true}
+{"lang": "de", "kind": "amount", "one": "€ 980,00", "other": "980,00 €", "same": true}
+{"lang": "de", "kind": "amount", "one": "EUR 75", "other": "75,00 Euro", "same": true}
+{"lang": "de", "kind": "date", "one": "4. März 2026", "other": "04.03.2026", "same": true}
+{"lang": "de", "kind": "date", "one": "4. März 2026", "other": "4.3.2026", "same": true}
+{"lang": "de", "kind": "period", "one": "1. bis 31. Januar 2026", "other": "01.01.2026 – 31.01.2026", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Nr. 88213", "other": "Nr 88213", "same": true}
+{"lang": "de", "kind": "name", "one": "Jörg Müller", "other": "JÖRG MÜLLER", "same": true}
+{"lang": "de", "kind": "address", "one": "Berliner Str. 5", "other": "Berliner Straße 5", "same": true}
+{"lang": "de", "kind": "quantity", "one": "12 Stück", "other": "12 Stk.", "same": true}
+{"lang": "de", "kind": "percent", "one": "19 %", "other": "19%", "same": true}
+{"lang": "de", "kind": "yes_no", "one": "Ja", "other": "ja", "same": true}
+{"lang": "de", "kind": "amount", "one": "1.234,50 €", "other": "1.234,05 €", "same": false}
+{"lang": "de", "kind": "amount", "one": "12,50 €", "other": "12,50 $", "same": false}
+{"lang": "de", "kind": "amount", "one": "12,50 €", "other": "1.250 €", "same": false}
+{"lang": "de", "kind": "date", "one": "4. März 2026", "other": "14. März 2026", "same": false}
+{"lang": "de", "kind": "date", "one": "04.03.2026", "other": "03.04.2026", "same": false}
+{"lang": "de", "kind": "period", "one": "1. bis 31. Januar 2026", "other": "1. bis 30. Januar 2026", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "Nr. 0417", "other": "Nr. 417", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "RE-20260417", "other": "RE-2O260417", "same": false}
+{"lang": "de", "kind": "name", "one": "Jörg Müller", "other": "Jörg Müler", "same": false}
+{"lang": "de", "kind": "address", "one": "Berliner Str. 5", "other": "Berliner Str. 15", "same": false}
+{"lang": "de", "kind": "quantity", "one": "12 Stück", "other": "21 Stück", "same": false}
+{"lang": "de", "kind": "percent", "one": "19 %", "other": "1,9 %", "same": false}
+{"lang": "es", "kind": "amount", "one": "1.234,50 €", "other": "1234,50 EUR", "same": true}
+{"lang": "es", "kind": "amount", "one": "$ 980,00", "other": "980,00 $", "same": true}
+{"lang": "es", "kind": "amount", "one": "€75", "other": "75,00 EUR", "same": true}
+{"lang": "es", "kind": "date", "one": "4 de marzo de 2026", "other": "04/03/2026", "same": true}
+{"lang": "es", "kind": "date", "one": "4 de marzo de 2026", "other": "2026-03-04", "same": true}
+{"lang": "es", "kind": "period", "one": "del 1 al 31 de enero de 2026", "other": "01/01/2026 - 31/01/2026", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Factura nº 88213", "other": "Factura n.º 88213", "same": true}
+{"lang": "es", "kind": "name", "one": "José Núñez", "other": "JOSÉ NÚÑEZ", "same": true}
+{"lang": "es", "kind": "address", "one": "Calle Mayor 12", "other": "C/ Mayor 12", "same": true}
+{"lang": "es", "kind": "quantity", "one": "12 unidades", "other": "12 uds.", "same": true}
+{"lang": "es", "kind": "percent", "one": "21 %", "other": "21%", "same": true}
+{"lang": "es", "kind": "yes_no", "one": "Sí", "other": "sí", "same": true}
+{"lang": "es", "kind": "amount", "one": "1.234,50 €", "other": "1.234,05 €", "same": false}
+{"lang": "es", "kind": "amount", "one": "12,50 €", "other": "12,50 £", "same": false}
+{"lang": "es", "kind": "amount", "one": "12,50 €", "other": "1,25 €", "same": false}
+{"lang": "es", "kind": "date", "one": "4 de marzo de 2026", "other": "14 de marzo de 2026", "same": false}
+{"lang": "es", "kind": "date", "one": "04/03/2026", "other": "03/04/2026", "same": false}
+{"lang": "es", "kind": "period", "one": "del 1 al 31 de enero de 2026", "other": "del 1 al 30 de enero de 2026", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Factura 20260417", "other": "Factura 2O260417", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "Factura 0417", "other": "Factura 417", "same": false}
+{"lang": "es", "kind": "name", "one": "Lucía Herrera", "other": "Lucía Herrero", "same": false}
+{"lang": "es", "kind": "address", "one": "Calle Mayor 12", "other": "Calle Mayor 21", "same": false}
+{"lang": "es", "kind": "quantity", "one": "12 unidades", "other": "21 unidades", "same": false}
+{"lang": "es", "kind": "percent", "one": "21 %", "other": "2,1 %", "same": false}
+{"lang": "fr", "kind": "amount", "one": "1 234,50 €", "other": "1234,50 EUR", "same": true}
+{"lang": "fr", "kind": "amount", "one": "980,00€", "other": "980,00 €", "same": true}
+{"lang": "fr", "kind": "amount", "one": "75 €", "other": "75,00 EUR", "same": true}
+{"lang": "fr", "kind": "date", "one": "4 mars 2026", "other": "04/03/2026", "same": true}
+{"lang": "fr", "kind": "date", "one": "4 mars 2026", "other": "2026-03-04", "same": true}
+{"lang": "fr", "kind": "period", "one": "du 1er au 31 janvier 2026", "other": "01/01/2026 au 31/01/2026", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "N° 88213", "other": "No 88213", "same": true}
+{"lang": "fr", "kind": "name", "one": "Émilie Dupont", "other": "émilie dupont", "same": true}
+{"lang": "fr", "kind": "address", "one": "12, rue de la Paix", "other": "12 rue de la Paix", "same": true}
+{"lang": "fr", "kind": "quantity", "one": "12 pièces", "other": "12 p.", "same": true}
+{"lang": "fr", "kind": "percent", "one": "20 %", "other": "20%", "same": true}
+{"lang": "fr", "kind": "yes_no", "one": "Oui", "other": "oui", "same": true}
+{"lang": "fr", "kind": "amount", "one": "1 234,50 €", "other": "1 234,05 €", "same": false}
+{"lang": "fr", "kind": "amount", "one": "12,50 €", "other": "12,50 $", "same": false}
+{"lang": "fr", "kind": "amount", "one": "12,50 €", "other": "1,25 €", "same": false}
+{"lang": "fr", "kind": "date", "one": "4 mars 2026", "other": "14 mars 2026", "same": false}
+{"lang": "fr", "kind": "date", "one": "04/03/2026", "other": "03/04/2026", "same": false}
+{"lang": "fr", "kind": "period", "one": "du 1er au 31 janvier 2026", "other": "du 1er au 30 janvier 2026", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "FA-20260417", "other": "FA-2O260417", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "0417", "other": "417", "same": false}
+{"lang": "fr", "kind": "name", "one": "Hélène Martin", "other": "Hélène Marlin", "same": false}
+{"lang": "fr", "kind": "address", "one": "12 rue de la Paix", "other": "21 rue de la Paix", "same": false}
+{"lang": "fr", "kind": "quantity", "one": "12 pièces", "other": "21 pièces", "same": false}
+{"lang": "fr", "kind": "percent", "one": "20 %", "other": "2 %", "same": false}
+{"lang": "ja", "kind": "amount", "one": "¥1,234", "other": "1,234円", "same": true}
+{"lang": "ja", "kind": "amount", "one": "１，２３４円", "other": "1,234円", "same": true}
+{"lang": "ja", "kind": "amount", "one": "$1,234.50", "other": "1,234.50ドル", "same": true}
+{"lang": "ja", "kind": "date", "one": "2026年3月4日", "other": "2026/03/04", "same": true}
+{"lang": "ja", "kind": "date", "one": "令和8年3月4日", "other": "2026-03-04", "same": true}
+{"lang": "ja", "kind": "period", "one": "2026年1月1日から2026年1月31日まで", "other": "2026/01/01～2026/01/31", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "第88213号", "other": "第 88213 号", "same": true}
+{"lang": "ja", "kind": "name", "one": "山田 太郎", "other": "山田太郎", "same": true}
+{"lang": "ja", "kind": "address", "one": "東京都千代田区1-2-3", "other": "東京都千代田区１－２－３", "same": true}
+{"lang": "ja", "kind": "quantity", "one": "12個", "other": "１２個", "same": true}
+{"lang": "ja", "kind": "percent", "one": "10％", "other": "10%", "same": true}
+{"lang": "ja", "kind": "amount", "one": "1,234円", "other": "1,243円", "same": false}
+{"lang": "ja", "kind": "amount", "one": "1,234円", "other": "1,234元", "same": false}
+{"lang": "ja", "kind": "amount", "one": "12.50ドル", "other": "1.250ドル", "same": false}
+{"lang": "ja", "kind": "date", "one": "2026年3月4日", "other": "2026年3月14日", "same": false}
+{"lang": "ja", "kind": "date", "one": "2026/03/04", "other": "2026/04/03", "same": false}
+{"lang": "ja", "kind": "period", "one": "2026年1月1日から1月31日まで", "other": "2026年1月1日から1月30日まで", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "第20260417号", "other": "第2O260417号", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "第0417号", "other": "第417号", "same": false}
+{"lang": "ja", "kind": "name", "one": "山田太郎", "other": "山田大郎", "same": false}
+{"lang": "ja", "kind": "address", "one": "東京都千代田区1-2-3", "other": "東京都千代田区1-3-2", "same": false}
+{"lang": "ja", "kind": "quantity", "one": "12個", "other": "21個", "same": false}
+{"lang": "ja", "kind": "percent", "one": "10%", "other": "1%", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.234,50", "other": "BRL 1.234,50", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 980,00", "other": "980,00 reais", "same": true}
+{"lang": "pt", "kind": "amount", "one": "€75", "other": "75,00 EUR", "same": true}
+{"lang": "pt", "kind": "date", "one": "4 de março de 2026", "other": "04/03/2026", "same": true}
+{"lang": "pt", "kind": "date", "one": "4 de março de 2026", "other": "2026-03-04", "same": true}
+{"lang": "pt", "kind": "period", "one": "de 1º a 31 de janeiro de 2026", "other": "01/01/2026 a 31/01/2026", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Nº 88213", "other": "nº 88213", "same": true}
+{"lang": "pt", "kind": "name", "one": "João da Silva", "other": "JOÃO DA SILVA", "same": true}
+{"lang": "pt", "kind": "address", "one": "Rua das Flores, 12", "other": "R. das Flores, 12", "same": true}
+{"lang": "pt", "kind": "quantity", "one": "12 unidades", "other": "12 un.", "same": true}
+{"lang": "pt", "kind": "percent", "one": "15%", "other": "15 por cento", "same": true}
+{"lang": "pt", "kind": "yes_no", "one": "Sim", "other": "sim", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.234,50", "other": "R$ 1.234,05", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 12,50", "other": "US$ 12,50", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 12,50", "other": "R$ 1,25", "same": false}
+{"lang": "pt", "kind": "date", "one": "4 de março de 2026", "other": "14 de março de 2026", "same": false}
+{"lang": "pt", "kind": "date", "one": "04/03/2026", "other": "03/04/2026", "same": false}
+{"lang": "pt", "kind": "period", "one": "de 1º a 31 de janeiro de 2026", "other": "de 1º a 30 de janeiro de 2026", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "NF 20260417", "other": "NF 2O260417", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "NF 0417", "other": "NF 417", "same": false}
+{"lang": "pt", "kind": "name", "one": "Joana Ribeiro", "other": "Joana Ribeira", "same": false}
+{"lang": "pt", "kind": "address", "one": "Rua das Flores, 12", "other": "Rua das Flores, 21", "same": false}
+{"lang": "pt", "kind": "quantity", "one": "12 unidades", "other": "21 unidades", "same": false}
+{"lang": "pt", "kind": "percent", "one": "15%", "other": "1,5%", "same": false}
+{"lang": "ko", "kind": "amount", "one": "1,234,500원", "other": "₩1,234,500", "same": true}
+{"lang": "ko", "kind": "amount", "one": "1234500원", "other": "1,234,500원", "same": true}
+{"lang": "ko", "kind": "date", "one": "2026년 3월 4일", "other": "2026. 3. 4.", "same": true}
+{"lang": "ko", "kind": "date", "one": "2026년 12월 5일", "other": "2026.12.05.", "same": true}
+{"lang": "ko", "kind": "period", "one": "2026.01.01 ~ 2026.03.31", "other": "2026년 1월 1일 ~ 2026년 3월 31일", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "KR-2026-0457", "other": "kr-2026-0457", "same": true}
+{"lang": "ko", "kind": "name", "one": "김민수", "other": "김민수 ", "same": true}
+{"lang": "ko", "kind": "address", "one": "서울특별시 강남구 테헤란로 123", "other": "서울특별시  강남구 테헤란로 123", "same": true}
+{"lang": "ko", "kind": "quantity", "one": "12개", "other": "12 개", "same": true}
+{"lang": "ko", "kind": "percent", "one": "12.5%", "other": "12.5 %", "same": true}
+{"lang": "ko", "kind": "quantity", "one": "3,000개", "other": "3000개", "same": true}
+{"lang": "ko", "kind": "amount", "one": "1,234,500원", "other": "1,243,500원", "same": false}
+{"lang": "ko", "kind": "amount", "one": "12,500원", "other": "12,800원", "same": false}
+{"lang": "ko", "kind": "amount", "one": "5,000원", "other": "5,000엔", "same": false}
+{"lang": "ko", "kind": "date", "one": "2026년 3월 4일", "other": "2026년 3월 5일", "same": false}
+{"lang": "ko", "kind": "date", "one": "2026.03.04.", "other": "2026.03.14.", "same": false}
+{"lang": "ko", "kind": "period", "one": "2026.01.01 ~ 2026.03.31", "other": "2026.01.01", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "제2026-0457호", "other": "제2026-0475호", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "KR-2026-0457", "other": "KR-2026-O457", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "제0457호", "other": "제457호", "same": false}
+{"lang": "ko", "kind": "name", "one": "김민수", "other": "김민서", "same": false}
+{"lang": "ko", "kind": "quantity", "one": "12개", "other": "21개", "same": false}
+{"lang": "ko", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "zh", "kind": "amount", "one": "￥1,234,500.00", "other": "1,234,500.00", "same": true}
+{"lang": "zh", "kind": "amount", "one": "1,234,500.00元", "other": "1234500.00元", "same": true}
+{"lang": "zh", "kind": "amount", "one": "人民币 1,200元", "other": "1,200元", "same": true}
+{"lang": "zh", "kind": "date", "one": "2026年3月4日", "other": "2026-03-04", "same": true}
+{"lang": "zh", "kind": "date", "one": "二〇二六年三月四日", "other": "2026年3月4日", "same": true}
+{"lang": "zh", "kind": "period", "one": "2026年1月1日至2026年3月31日", "other": "2026-01-01～2026-03-31", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "HT-2026-0457", "other": "ＨＴ－２０２６－０４５７", "same": true}
+{"lang": "zh", "kind": "name", "one": "王小明", "other": "王 小明", "same": true}
+{"lang": "zh", "kind": "address", "one": "北京市朝阳区建国路88号", "other": "北京市朝阳区建国路８８号", "same": true}
+{"lang": "zh", "kind": "quantity", "one": "12 件", "other": "12件", "same": true}
+{"lang": "zh", "kind": "percent", "one": "15%", "other": "１５％", "same": true}
+{"lang": "zh", "kind": "amount", "one": "1,234,500.00元", "other": "1,234,050.00元", "same": false}
+{"lang": "zh", "kind": "amount", "one": "￥12,800", "other": "￥12,600", "same": false}
+{"lang": "zh", "kind": "amount", "one": "12.50元", "other": "125.0元", "same": false}
+{"lang": "zh", "kind": "amount", "one": "500元", "other": "500美元", "same": false}
+{"lang": "zh", "kind": "amount", "one": "-3,400元", "other": "3,400元", "same": false}
+{"lang": "zh", "kind": "date", "one": "2026年3月4日", "other": "2026年3月5日", "same": false}
+{"lang": "zh", "kind": "period", "one": "2026年1月1日至2026年3月31日", "other": "2026年1月1日", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "HT-2026-0457", "other": "HT-2026-O457", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "HT-2026-0457", "other": "HT-2026-0475", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "编号 0457", "other": "编号 457", "same": false}
+{"lang": "zh", "kind": "name", "one": "王小明", "other": "王小鸣", "same": false}
+{"lang": "zh", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "ar", "kind": "amount", "one": "١٬٢٣٤٬٥٠٠ ريال", "other": "1,234,500 ريال", "same": true}
+{"lang": "ar", "kind": "amount", "one": "١٢٣٤٥٠٠ ر.س", "other": "1,234,500 ر.س", "same": true}
+{"lang": "ar", "kind": "amount", "one": "SAR 1,234,500.00", "other": "1,234,500.00 ر.س", "same": true}
+{"lang": "ar", "kind": "date", "one": "٤ مارس ٢٠٢٦", "other": "4 مارس 2026", "same": true}
+{"lang": "ar", "kind": "date", "one": "٢٠٢٦-٠٣-٠٤", "other": "2026-03-04", "same": true}
+{"lang": "ar", "kind": "period", "one": "من 2026-01-01 إلى 2026-03-31", "other": "من ١ يناير ٢٠٢٦ إلى ٣١ مارس ٢٠٢٦", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "ع-٢٠٢٦-٠٤٥٧", "other": "ع-2026-0457", "same": true}
+{"lang": "ar", "kind": "name", "one": "محمد علي", "other": " محمد  علي ", "same": true}
+{"lang": "ar", "kind": "address", "one": "شارع الملك فهد ١٢٣", "other": "شارع الملك فهد 123", "same": true}
+{"lang": "ar", "kind": "quantity", "one": "١٢ قطعة", "other": "12 قطعة", "same": true}
+{"lang": "ar", "kind": "percent", "one": "١٥٪", "other": "15%", "same": true}
+{"lang": "ar", "kind": "amount", "one": "١٬٢٣٤٬٥٠٠ ريال", "other": "١٬٢٣٤٬٥٨٠ ريال", "same": false}
+{"lang": "ar", "kind": "amount", "one": "250 ر.س", "other": "250 د.إ", "same": false}
+{"lang": "ar", "kind": "amount", "one": "-450 ر.س", "other": "450 ر.س", "same": false}
+{"lang": "ar", "kind": "amount", "one": "12.50 ر.س", "other": "125.0 ر.س", "same": false}
+{"lang": "ar", "kind": "date", "one": "٤ مارس ٢٠٢٦", "other": "٥ مارس ٢٠٢٦", "same": false}
+{"lang": "ar", "kind": "date", "one": "2026-03-04", "other": "2026-04-03", "same": false}
+{"lang": "ar", "kind": "period", "one": "من 2026-01-01 إلى 2026-03-31", "other": "من 2026-01-01", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "ع-2026-0457", "other": "ع-2026-O457", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "ع-2026-0457", "other": "ع-2026-0475", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "ع-0457", "other": "ع-457", "same": false}
+{"lang": "ar", "kind": "name", "one": "سارة الحربي", "other": "سارة الحرمي", "same": false}
+{"lang": "ar", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "it", "kind": "amount", "one": "1.234.500,00 €", "other": "€ 1.234.500,00", "same": true}
+{"lang": "it", "kind": "amount", "one": "1.234.500,00 EUR", "other": "1234500,00 €", "same": true}
+{"lang": "it", "kind": "amount", "one": "€1.234.500", "other": "1.234.500 euro", "same": true}
+{"lang": "it", "kind": "date", "one": "4 marzo 2026", "other": "4.3.2026", "same": true}
+{"lang": "it", "kind": "date", "one": "2026-03-04", "other": "4 marzo 2026", "same": true}
+{"lang": "it", "kind": "period", "one": "dal 1 gennaio 2026 al 31 marzo 2026", "other": "01/01/2026 - 31/03/2026", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "N. 2026/0457", "other": "n. 2026/0457", "same": true}
+{"lang": "it", "kind": "name", "one": "Maria Rossi", "other": "MARIA ROSSI", "same": true}
+{"lang": "it", "kind": "address", "one": "Via Roma 12", "other": "via  Roma 12", "same": true}
+{"lang": "it", "kind": "quantity", "one": "12 pz", "other": "12 PZ", "same": true}
+{"lang": "it", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "it", "kind": "yes_no", "one": "Sì", "other": "si", "same": true}
+{"lang": "it", "kind": "amount", "one": "1.234.500,00 €", "other": "1.234.050,00 €", "same": false}
+{"lang": "it", "kind": "amount", "one": "12,50 €", "other": "125,00 €", "same": false}
+{"lang": "it", "kind": "amount", "one": "800 €", "other": "800 £", "same": false}
+{"lang": "it", "kind": "amount", "one": "-800,00 €", "other": "800,00 €", "same": false}
+{"lang": "it", "kind": "date", "one": "4 marzo 2026", "other": "5 marzo 2026", "same": false}
+{"lang": "it", "kind": "date", "one": "04/03/2026", "other": "04/03/2062", "same": false}
+{"lang": "it", "kind": "period", "one": "dal 1 gennaio 2026 al 31 marzo 2026", "other": "dal 1 gennaio 2026", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "N. 2026/0457", "other": "N. 2026/O457", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "N. 2026/0457", "other": "N. 2026/0475", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "N. 0457", "other": "N. 457", "same": false}
+{"lang": "it", "kind": "name", "one": "Maria Rossi", "other": "Maria Rossa", "same": false}
+{"lang": "it", "kind": "percent", "one": "15%", "other": "1,5%", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 1.234.500,00", "other": "EUR 1.234.500,00", "same": true}
+{"lang": "nl", "kind": "amount", "one": "€1234500,00", "other": "€ 1.234.500,00", "same": true}
+{"lang": "nl", "kind": "amount", "one": "1.234.500,00 euro", "other": "€ 1.234.500,00", "same": true}
+{"lang": "nl", "kind": "date", "one": "4 maart 2026", "other": "04-03-2026", "same": true}
+{"lang": "nl", "kind": "date", "one": "2026-03-04", "other": "4 maart 2026", "same": true}
+{"lang": "nl", "kind": "period", "one": "1 januari 2026 t/m 31 maart 2026", "other": "01-01-2026 - 31-03-2026", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "Factuurnr. 2026-0457", "other": "factuurnr. 2026-0457", "same": true}
+{"lang": "nl", "kind": "name", "one": "Jan de Vries", "other": "JAN DE VRIES", "same": true}
+{"lang": "nl", "kind": "address", "one": "Keizersgracht 12", "other": "Keizersgracht  12", "same": true}
+{"lang": "nl", "kind": "quantity", "one": "12 stuks", "other": "12stuks", "same": true}
+{"lang": "nl", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "nl", "kind": "yes_no", "one": "Ja", "other": "ja", "same": true}
+{"lang": "nl", "kind": "amount", "one": "€ 1.234.500,00", "other": "€ 1.234.050,00", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 12,50", "other": "€ 125,00", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 800", "other": "$ 800", "same": false}
+{"lang": "nl", "kind": "amount", "one": "-€ 800,00", "other": "€ 800,00", "same": false}
+{"lang": "nl", "kind": "date", "one": "4 maart 2026", "other": "5 maart 2026", "same": false}
+{"lang": "nl", "kind": "date", "one": "04-03-2026", "other": "04-03-2062", "same": false}
+{"lang": "nl", "kind": "period", "one": "1 januari 2026 t/m 31 maart 2026", "other": "1 januari 2026", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "2026-0457", "other": "2026-O457", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "2026-0457", "other": "2026-0475", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "0457", "other": "457", "same": false}
+{"lang": "nl", "kind": "name", "one": "Sanne Bakker", "other": "Sanne Bakkor", "same": false}
+{"lang": "nl", "kind": "percent", "one": "15%", "other": "1,5%", "same": false}
+{"lang": "cs", "kind": "amount", "one": "1 234 500,00 Kč", "other": "1 234 500,00 Kč", "same": true}
+{"lang": "cs", "kind": "amount", "one": "1234500,00 Kč", "other": "1 234 500 Kč", "same": true}
+{"lang": "cs", "kind": "amount", "one": "Kč 1 234 500,00", "other": "1 234 500,00 Kč", "same": true}
+{"lang": "cs", "kind": "date", "one": "4. 3. 2026", "other": "4.3.2026", "same": true}
+{"lang": "cs", "kind": "date", "one": "4. března 2026", "other": "2026-03-04", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 1. 2026 – 31. 3. 2026", "other": "1.1.2026–31.3.2026", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "MF-2026/0457", "other": "mf-2026/0457", "same": true}
+{"lang": "cs", "kind": "name", "one": "Jan Novák", "other": "JAN NOVÁK", "same": true}
+{"lang": "cs", "kind": "address", "one": "Vodičkova 12", "other": "Vodičkova  12", "same": true}
+{"lang": "cs", "kind": "quantity", "one": "12 ks", "other": "12ks", "same": true}
+{"lang": "cs", "kind": "percent", "one": "15 %", "other": "15%", "same": true}
+{"lang": "cs", "kind": "yes_no", "one": "ano", "other": "Ano", "same": true}
+{"lang": "cs", "kind": "amount", "one": "1 234 500,00 Kč", "other": "1 234 050,00 Kč", "same": false}
+{"lang": "cs", "kind": "amount", "one": "12,50 Kč", "other": "125,00 Kč", "same": false}
+{"lang": "cs", "kind": "amount", "one": "800 Kč", "other": "800 EUR", "same": false}
+{"lang": "cs", "kind": "amount", "one": "-800 Kč", "other": "800 Kč", "same": false}
+{"lang": "cs", "kind": "date", "one": "4. 3. 2026", "other": "5. 3. 2026", "same": false}
+{"lang": "cs", "kind": "date", "one": "4. 3. 2026", "other": "4. 3. 2062", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. 1. 2026 – 31. 3. 2026", "other": "1. 1. 2026", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "MF-2026/0457", "other": "MF-2026/O457", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "MF-2026/0457", "other": "MF-2026/0475", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "MF-2026/0457", "other": "MF-2026/457", "same": false}
+{"lang": "cs", "kind": "name", "one": "Jan Novák", "other": "Jan Novát", "same": false}
+{"lang": "cs", "kind": "percent", "one": "15 %", "other": "1,5 %", "same": false}
+{"lang": "en", "kind": "amount", "one": "USD 1,250.00", "other": "1250 USD", "same": true}
+{"lang": "en", "kind": "date", "one": "March 5, 2019", "other": "2019-03-05", "same": true}
+{"lang": "en", "kind": "period", "one": "Jan 1 to Mar 31, 2025", "other": "2025-01-01 to 2025-03-31", "same": true}
+{"lang": "en", "kind": "paper_number", "one": "Invoice 88213", "other": "invoice no. 88213", "same": true}
+{"lang": "en", "kind": "quantity", "one": "240 litres", "other": "240 liters", "same": true}
+{"lang": "en", "kind": "percent", "one": "12.5%", "other": "12.5 percent", "same": true}
+{"lang": "en", "kind": "amount", "one": "0.05 kg", "other": "0.050 kg", "same": true}
+{"lang": "en", "kind": "date", "one": "7 Oct 2027", "other": "October 7, 2027", "same": true}
+{"lang": "en", "kind": "period", "one": "Q2 2023", "other": "April to June 2023", "same": true}
+{"lang": "en", "kind": "quantity", "one": "3,400 hours", "other": "3400 hours", "same": true}
+{"lang": "en", "kind": "amount", "one": "EUR 2.7 billion", "other": "EUR 2,700,000,000", "same": true}
+{"lang": "en", "kind": "amount", "one": "1,025.50 USD", "other": "1.025,50 USD", "same": true}
+{"lang": "en", "kind": "date", "one": "2029-04-12", "other": "2029-12-04", "same": false}
+{"lang": "en", "kind": "date", "one": "June 15, 2021", "other": "July 15, 2021", "same": false}
+{"lang": "en", "kind": "period", "one": "Jan 1 to Mar 31, 2025", "other": "Jan 1 to Mar 30, 2025", "same": false}
+{"lang": "en", "kind": "amount", "one": "-4.20 USD", "other": "4.20 USD", "same": false}
+{"lang": "en", "kind": "amount", "one": "USD 125.00", "other": "CAD 125.00", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "en", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213-A", "same": false}
+{"lang": "en", "kind": "name", "one": "Lars Berg", "other": "Lars Berk", "same": false}
+{"lang": "en", "kind": "quantity", "one": "240 litres", "other": "240 kg", "same": false}
+{"lang": "en", "kind": "percent", "one": "12.5%", "other": "1.25%", "same": false}
+{"lang": "de", "kind": "amount", "one": "1.250,00 EUR", "other": "1250,00 €", "same": true}
+{"lang": "de", "kind": "date", "one": "5. März 2019", "other": "05.03.2019", "same": true}
+{"lang": "de", "kind": "period", "one": "01.01.–31.03.2025", "other": "1. Januar bis 31. März 2025", "same": true}
+{"lang": "de", "kind": "paper_number", "one": "Rechnung Nr. 88213", "other": "Re.-Nr. 88213", "same": true}
+{"lang": "de", "kind": "quantity", "one": "240 Liter", "other": "240 l", "same": true}
+{"lang": "de", "kind": "percent", "one": "12,5 %", "other": "12,50 %", "same": true}
+{"lang": "de", "kind": "amount", "one": "0,05 kg", "other": "0,050 kg", "same": true}
+{"lang": "de", "kind": "date", "one": "7. Oktober 2027", "other": "07.10.2027", "same": true}
+{"lang": "de", "kind": "period", "one": "Q2 2023", "other": "April bis Juni 2023", "same": true}
+{"lang": "de", "kind": "quantity", "one": "3.400 Stunden", "other": "3400 Stunden", "same": true}
+{"lang": "de", "kind": "amount", "one": "2,7 Mrd. EUR", "other": "2.700.000.000 EUR", "same": true}
+{"lang": "de", "kind": "amount", "one": "1.025 EUR", "other": "1,025 EUR", "same": false}
+{"lang": "de", "kind": "date", "one": "04.12.2030", "other": "12.04.2030", "same": false}
+{"lang": "de", "kind": "date", "one": "15. Juni 2022", "other": "15. Juli 2022", "same": false}
+{"lang": "de", "kind": "period", "one": "01.01.–31.03.2025", "other": "01.01.–31.12.2025", "same": false}
+{"lang": "de", "kind": "amount", "one": "-4,20 EUR", "other": "4,20 EUR", "same": false}
+{"lang": "de", "kind": "amount", "one": "250,00 EUR", "other": "250,00 CHF", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "de", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213/2", "same": false}
+{"lang": "de", "kind": "name", "one": "Anna Müller", "other": "Anna Müler", "same": false}
+{"lang": "de", "kind": "quantity", "one": "240 Liter", "other": "240 kg", "same": false}
+{"lang": "de", "kind": "percent", "one": "12,5 %", "other": "1,25 %", "same": false}
+{"lang": "es", "kind": "amount", "one": "1.250,00 €", "other": "1250,00 EUR", "same": true}
+{"lang": "es", "kind": "date", "one": "5 de marzo de 2019", "other": "05/03/2019", "same": true}
+{"lang": "es", "kind": "period", "one": "1 de enero al 31 de marzo de 2025", "other": "01/01/2025 - 31/03/2025", "same": true}
+{"lang": "es", "kind": "paper_number", "one": "Factura 88213", "other": "Fact. n.º 88213", "same": true}
+{"lang": "es", "kind": "name", "one": "Marta Ortiz", "other": "MARTA ORTIZ", "same": true}
+{"lang": "es", "kind": "quantity", "one": "240 litros", "other": "240 l", "same": true}
+{"lang": "es", "kind": "percent", "one": "12,5 %", "other": "12,50 %", "same": true}
+{"lang": "es", "kind": "amount", "one": "0,05 kg", "other": "0,050 kg", "same": true}
+{"lang": "es", "kind": "date", "one": "7 de octubre de 2027", "other": "07.10.2027", "same": true}
+{"lang": "es", "kind": "period", "one": "T2 2023", "other": "abril a junio de 2023", "same": true}
+{"lang": "es", "kind": "quantity", "one": "3.400 horas", "other": "3400 horas", "same": true}
+{"lang": "es", "kind": "amount", "one": "2,7 mil millones €", "other": "2.700.000.000 €", "same": true}
+{"lang": "es", "kind": "amount", "one": "1.025 €", "other": "1,025 €", "same": false}
+{"lang": "es", "kind": "date", "one": "2031-04-12", "other": "2031-12-04", "same": false}
+{"lang": "es", "kind": "date", "one": "15 de junio de 2022", "other": "15 de julio de 2022", "same": false}
+{"lang": "es", "kind": "period", "one": "1 de enero al 31 de marzo de 2025", "other": "1 de enero al 30 de marzo de 2025", "same": false}
+{"lang": "es", "kind": "amount", "one": "-4,20 €", "other": "4,20 €", "same": false}
+{"lang": "es", "kind": "amount", "one": "250,00 €", "other": "250,00 USD", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "es", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213-A", "same": false}
+{"lang": "es", "kind": "name", "one": "Marta Ortiz", "other": "Marta Ortis", "same": false}
+{"lang": "es", "kind": "quantity", "one": "240 litros", "other": "240 kg", "same": false}
+{"lang": "es", "kind": "percent", "one": "12,5 %", "other": "1,25 %", "same": false}
+{"lang": "fr", "kind": "amount", "one": "1 250,00 €", "other": "1250,00 EUR", "same": true}
+{"lang": "fr", "kind": "date", "one": "5 mars 2019", "other": "05/03/2019", "same": true}
+{"lang": "fr", "kind": "period", "one": "du 1er janvier au 31 mars 2025", "other": "01/01/2025 - 31/03/2025", "same": true}
+{"lang": "fr", "kind": "paper_number", "one": "Facture n° 88213", "other": "Facture no 88213", "same": true}
+{"lang": "fr", "kind": "name", "one": "Claire Morel", "other": "CLAIRE MOREL", "same": true}
+{"lang": "fr", "kind": "quantity", "one": "240 litres", "other": "240 l", "same": true}
+{"lang": "fr", "kind": "percent", "one": "12,5 %", "other": "12,50 %", "same": true}
+{"lang": "fr", "kind": "amount", "one": "0,05 kg", "other": "0,050 kg", "same": true}
+{"lang": "fr", "kind": "date", "one": "7 octobre 2027", "other": "07.10.2027", "same": true}
+{"lang": "fr", "kind": "period", "one": "T2 2023", "other": "avril à juin 2023", "same": true}
+{"lang": "fr", "kind": "quantity", "one": "3 400 heures", "other": "3400 heures", "same": true}
+{"lang": "fr", "kind": "amount", "one": "2,7 milliards d'EUR", "other": "2 700 000 000 EUR", "same": true}
+{"lang": "fr", "kind": "amount", "one": "1.025 €", "other": "1,025 €", "same": false}
+{"lang": "fr", "kind": "date", "one": "2026-04-12", "other": "2026-12-04", "same": false}
+{"lang": "fr", "kind": "date", "one": "15 juin 2022", "other": "15 juillet 2022", "same": false}
+{"lang": "fr", "kind": "period", "one": "du 1er janvier au 31 mars 2025", "other": "du 1er janvier au 30 mars 2025", "same": false}
+{"lang": "fr", "kind": "amount", "one": "-4,20 €", "other": "4,20 €", "same": false}
+{"lang": "fr", "kind": "amount", "one": "250,00 €", "other": "250,00 CHF", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "fr", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213-A", "same": false}
+{"lang": "fr", "kind": "name", "one": "Claire Morel", "other": "Claire Morey", "same": false}
+{"lang": "fr", "kind": "quantity", "one": "240 litres", "other": "240 kg", "same": false}
+{"lang": "fr", "kind": "percent", "one": "12,5 %", "other": "1,25 %", "same": false}
+{"lang": "ja", "kind": "amount", "one": "1,250円", "other": "1250円", "same": true}
+{"lang": "ja", "kind": "date", "one": "2019年3月5日", "other": "2019/03/05", "same": true}
+{"lang": "ja", "kind": "period", "one": "2025年1月1日から2025年3月31日まで", "other": "2025-01-01～2025-03-31", "same": true}
+{"lang": "ja", "kind": "paper_number", "one": "請求書番号 88213", "other": "請求書 No. 88213", "same": true}
+{"lang": "ja", "kind": "quantity", "one": "240リットル", "other": "240L", "same": true}
+{"lang": "ja", "kind": "percent", "one": "12.5%", "other": "12.5％", "same": true}
+{"lang": "ja", "kind": "amount", "one": "0.05kg", "other": "0.050kg", "same": true}
+{"lang": "ja", "kind": "date", "one": "2027年10月7日", "other": "2027.10.07", "same": true}
+{"lang": "ja", "kind": "period", "one": "2023年第2四半期", "other": "2023年4月～2023年6月", "same": true}
+{"lang": "ja", "kind": "quantity", "one": "3,400時間", "other": "3400時間", "same": true}
+{"lang": "ja", "kind": "amount", "one": "27億円", "other": "2,700,000,000円", "same": true}
+{"lang": "ja", "kind": "amount", "one": "1.025円", "other": "1,025円", "same": false}
+{"lang": "ja", "kind": "date", "one": "2026-04-12", "other": "2026-12-04", "same": false}
+{"lang": "ja", "kind": "date", "one": "2022年6月15日", "other": "2022年7月15日", "same": false}
+{"lang": "ja", "kind": "period", "one": "2025年1月1日から2025年3月31日まで", "other": "2025年1月1日から2025年3月30日まで", "same": false}
+{"lang": "ja", "kind": "amount", "one": "-420円", "other": "420円", "same": false}
+{"lang": "ja", "kind": "amount", "one": "250円", "other": "250ドル", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "ja", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213-A", "same": false}
+{"lang": "ja", "kind": "name", "one": "田中健一", "other": "田中健二", "same": false}
+{"lang": "ja", "kind": "quantity", "one": "240リットル", "other": "240kg", "same": false}
+{"lang": "ja", "kind": "percent", "one": "12.5%", "other": "1.25%", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.250,00", "other": "R$ 1250,00", "same": true}
+{"lang": "pt", "kind": "date", "one": "5 de março de 2019", "other": "05/03/2019", "same": true}
+{"lang": "pt", "kind": "period", "one": "1º de janeiro a 31 de março de 2025", "other": "01/01/2025 - 31/03/2025", "same": true}
+{"lang": "pt", "kind": "paper_number", "one": "Nota fiscal 88213", "other": "NF 88213", "same": true}
+{"lang": "pt", "kind": "name", "one": "Clara Mendes", "other": "CLARA MENDES", "same": true}
+{"lang": "pt", "kind": "quantity", "one": "240 litros", "other": "240 L", "same": true}
+{"lang": "pt", "kind": "percent", "one": "12,5%", "other": "12,50%", "same": true}
+{"lang": "pt", "kind": "amount", "one": "0,05 kg", "other": "0,050 kg", "same": true}
+{"lang": "pt", "kind": "date", "one": "7 de outubro de 2027", "other": "07/10/2027", "same": true}
+{"lang": "pt", "kind": "period", "one": "2º trimestre de 2023", "other": "abril a junho de 2023", "same": true}
+{"lang": "pt", "kind": "quantity", "one": "3.400 horas", "other": "3400 horas", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 2,7 bilhões", "other": "R$ 2.700.000.000", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.025", "other": "R$ 1,025", "same": false}
+{"lang": "pt", "kind": "date", "one": "2026-04-12", "other": "2026-12-04", "same": false}
+{"lang": "pt", "kind": "date", "one": "15 de junho de 2022", "other": "15 de julho de 2022", "same": false}
+{"lang": "pt", "kind": "period", "one": "1º de janeiro a 31 de março de 2025", "other": "1º de janeiro a 30 de março de 2025", "same": false}
+{"lang": "pt", "kind": "amount", "one": "-R$ 4,20", "other": "R$ 4,20", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 250,00", "other": "US$ 250,00", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "PO-7741K", "other": "PO-7741X", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "0047-B", "other": "47-B", "same": false}
+{"lang": "pt", "kind": "paper_number", "one": "RN-88213", "other": "RN-88213-A", "same": false}
+{"lang": "pt", "kind": "name", "one": "Clara Mendes", "other": "Clara Mendas", "same": false}
+{"lang": "pt", "kind": "quantity", "one": "240 litros", "other": "240 kg", "same": false}
+{"lang": "pt", "kind": "percent", "one": "12,5%", "other": "1,25%", "same": false}
+{"lang": "ar", "kind": "amount", "one": "1,250.50 د.إ", "other": "1250.50 درهم", "same": true}
+{"lang": "ar", "kind": "date", "one": "2021-03-05", "other": "5 مارس 2021", "same": true}
+{"lang": "ar", "kind": "period", "one": "من 1 يناير 2027 إلى 31 ديسمبر 2027", "other": "01/01/2027 - 31/12/2027", "same": true}
+{"lang": "ar", "kind": "paper_number", "one": "فاتورة رقم 0457/2024", "other": "رقم الفاتورة: 0457/2024", "same": true}
+{"lang": "ar", "kind": "name", "one": "مؤسسة النور للتجارة العامة", "other": "مؤسسة النور للتجارة العامة", "same": true}
+{"lang": "ar", "kind": "quantity", "one": "240 صندوق", "other": "240 صندوقاً", "same": true}
+{"lang": "ar", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "ar", "kind": "amount", "one": "2.5 مليار ريال", "other": "2,500,000,000 ريال", "same": true}
+{"lang": "ar", "kind": "quantity", "one": "12.5 طن", "other": "12500 كغ", "same": true}
+{"lang": "ar", "kind": "date", "one": "14 أكتوبر 2029", "other": "2029/10/14", "same": true}
+{"lang": "ar", "kind": "period", "one": "من 2025-07-01 إلى 2025-09-30", "other": "1 يوليو - 30 سبتمبر 2025", "same": true}
+{"lang": "ar", "kind": "amount", "one": "0.05 دينار", "other": "0.050 دينار", "same": true}
+{"lang": "ar", "kind": "date", "one": "3 يونيو 2020", "other": "3 يوليو 2020", "same": false}
+{"lang": "ar", "kind": "date", "one": "2023-03-12", "other": "2023-12-03", "same": false}
+{"lang": "ar", "kind": "period", "one": "من 1 يناير 2026 إلى 30 يونيو 2026", "other": "من 1 يناير 2026 إلى 30 نوفمبر 2026", "same": false}
+{"lang": "ar", "kind": "amount", "one": "-3,450.00 د.إ", "other": "3,450.00 د.إ", "same": false}
+{"lang": "ar", "kind": "amount", "one": "2.5 مليار ريال", "other": "2.5 مليون ريال", "same": false}
+{"lang": "ar", "kind": "quantity", "one": "240 صندوق", "other": "240 كغ", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "رقم 2024-0457", "other": "رقم 2024-457", "same": false}
+{"lang": "ar", "kind": "paper_number", "one": "BL-77A-2025", "other": "BL-77B-2025", "same": false}
+{"lang": "ar", "kind": "name", "one": "علي الحسن", "other": "علا الحسن", "same": false}
+{"lang": "ar", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "ar", "kind": "amount", "one": "1500 دينار", "other": "150 دينار", "same": false}
+{"lang": "ar", "kind": "percent", "one": "12%", "other": "-12%", "same": false}
+{"lang": "cs", "kind": "amount", "one": "1 250,50 Kč", "other": "1250,50 Kč", "same": true}
+{"lang": "cs", "kind": "date", "one": "5. 3. 2019", "other": "2019-03-05", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 1. 2027 – 31. 12. 2027", "other": "od 1. ledna 2027 do 31. prosince 2027", "same": true}
+{"lang": "cs", "kind": "paper_number", "one": "faktura č. 0457/2024", "other": "č. faktury 0457/2024", "same": true}
+{"lang": "cs", "kind": "name", "one": "Jan Novák", "other": "Jan Novák", "same": true}
+{"lang": "cs", "kind": "quantity", "one": "240 ks", "other": "240 kusů", "same": true}
+{"lang": "cs", "kind": "percent", "one": "15 %", "other": "15%", "same": true}
+{"lang": "cs", "kind": "amount", "one": "2,5 mld. Kč", "other": "2 500 000 000 Kč", "same": true}
+{"lang": "cs", "kind": "quantity", "one": "12,5 t", "other": "12 500 kg", "same": true}
+{"lang": "cs", "kind": "date", "one": "14. října 2029", "other": "14. 10. 2029", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 7. – 30. 9. 2025", "other": "od 1. července do 30. září 2025", "same": true}
+{"lang": "cs", "kind": "amount", "one": "0,05 Kč", "other": "0,050 Kč", "same": true}
+{"lang": "cs", "kind": "date", "one": "3. června 2020", "other": "3. července 2020", "same": false}
+{"lang": "cs", "kind": "date", "one": "2023-03-12", "other": "2023-12-03", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. 1. 2026 – 30. 6. 2026", "other": "1. 1. 2026 – 30. 11. 2026", "same": false}
+{"lang": "cs", "kind": "amount", "one": "-3 450,00 Kč", "other": "3 450,00 Kč", "same": false}
+{"lang": "cs", "kind": "amount", "one": "2,5 mld. Kč", "other": "2,5 mil. Kč", "same": false}
+{"lang": "cs", "kind": "quantity", "one": "240 ks", "other": "240 l", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "č. 0457/2024", "other": "č. 457/2024", "same": false}
+{"lang": "cs", "kind": "paper_number", "one": "OBJ-77A-2025", "other": "OBJ-77B-2025", "same": false}
+{"lang": "cs", "kind": "name", "one": "Petr Dvořák", "other": "Petra Dvořák", "same": false}
+{"lang": "cs", "kind": "percent", "one": "15 %", "other": "1,5 %", "same": false}
+{"lang": "cs", "kind": "amount", "one": "1 500 Kč", "other": "150 Kč", "same": false}
+{"lang": "cs", "kind": "percent", "one": "12 %", "other": "-12 %", "same": false}
+{"lang": "it", "kind": "amount", "one": "1.250,50 €", "other": "1250,50 €", "same": true}
+{"lang": "it", "kind": "date", "one": "5 marzo 2022", "other": "2022-03-05", "same": true}
+{"lang": "it", "kind": "period", "one": "dal 1 gennaio 2027 al 31 dicembre 2027", "other": "01/01/2027 - 31/12/2027", "same": true}
+{"lang": "it", "kind": "paper_number", "one": "fattura n. 0457/2024", "other": "n. fattura 0457/2024", "same": true}
+{"lang": "it", "kind": "quantity", "one": "240 scatole", "other": "240 sc.", "same": true}
+{"lang": "it", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "it", "kind": "amount", "one": "2,5 miliardi di euro", "other": "2.500.000.000 €", "same": true}
+{"lang": "it", "kind": "quantity", "one": "12,5 t", "other": "12.500 kg", "same": true}
+{"lang": "it", "kind": "date", "one": "14 ottobre 2029", "other": "2029/10/14", "same": true}
+{"lang": "it", "kind": "period", "one": "1/7/2025 – 30/9/2025", "other": "dal 1 luglio al 30 settembre 2025", "same": true}
+{"lang": "it", "kind": "amount", "one": "0,05 €", "other": "0,050 €", "same": true}
+{"lang": "it", "kind": "date", "one": "3 giugno 2020", "other": "3 luglio 2020", "same": false}
+{"lang": "it", "kind": "date", "one": "2023-03-12", "other": "2023-12-03", "same": false}
+{"lang": "it", "kind": "period", "one": "dal 1 gennaio 2026 al 30 giugno 2026", "other": "dal 1 gennaio 2026 al 30 novembre 2026", "same": false}
+{"lang": "it", "kind": "amount", "one": "-3.450,00 €", "other": "3.450,00 €", "same": false}
+{"lang": "it", "kind": "quantity", "one": "240 litri", "other": "240 kg", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "n. 0457/2024", "other": "n. 457/2024", "same": false}
+{"lang": "it", "kind": "paper_number", "one": "DDT-77A-2025", "other": "DDT-77B-2025", "same": false}
+{"lang": "it", "kind": "name", "one": "Mario Rossi", "other": "Maria Rossi", "same": false}
+{"lang": "it", "kind": "percent", "one": "15%", "other": "1,5%", "same": false}
+{"lang": "it", "kind": "amount", "one": "1500 €", "other": "150 €", "same": false}
+{"lang": "it", "kind": "percent", "one": "12%", "other": "-12%", "same": false}
+{"lang": "ko", "kind": "amount", "one": "1,250,000원", "other": "125만 원", "same": true}
+{"lang": "ko", "kind": "date", "one": "2024년 3월 5일", "other": "2024. 3. 5.", "same": true}
+{"lang": "ko", "kind": "period", "one": "2030년 1월 1일 ~ 2030년 12월 31일", "other": "2030.01.01 - 2030.12.31", "same": true}
+{"lang": "ko", "kind": "paper_number", "one": "문서번호 2024-0457", "other": "문서번호: 2024-0457", "same": true}
+{"lang": "ko", "kind": "name", "one": "김민수", "other": "김 민수", "same": true}
+{"lang": "ko", "kind": "quantity", "one": "240 상자", "other": "240박스", "same": true}
+{"lang": "ko", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "ko", "kind": "amount", "one": "2.5억 원", "other": "250,000,000원", "same": true}
+{"lang": "ko", "kind": "quantity", "one": "12.5톤", "other": "12,500킬로그램", "same": true}
+{"lang": "ko", "kind": "date", "one": "2029년 10월 14일", "other": "2029/10/14", "same": true}
+{"lang": "ko", "kind": "period", "one": "2025.07.01 ~ 2025.09.30", "other": "2025년 7월 1일부터 9월 30일까지", "same": true}
+{"lang": "ko", "kind": "amount", "one": "0.05달러", "other": "0.050달러", "same": true}
+{"lang": "ko", "kind": "date", "one": "2020년 11월 3일", "other": "2020년 1월 3일", "same": false}
+{"lang": "ko", "kind": "date", "one": "2023년 3월 12일", "other": "2023년 12월 3일", "same": false}
+{"lang": "ko", "kind": "period", "one": "2026.01.01 ~ 2026.06.30", "other": "2026.01.01 ~ 2026.11.30", "same": false}
+{"lang": "ko", "kind": "amount", "one": "-3,450,000원", "other": "3,450,000원", "same": false}
+{"lang": "ko", "kind": "amount", "one": "2.5억 원", "other": "25억 원", "same": false}
+{"lang": "ko", "kind": "quantity", "one": "240 상자", "other": "240 리터", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "2024-0457", "other": "2024-457", "same": false}
+{"lang": "ko", "kind": "paper_number", "one": "발주서 77A-2025", "other": "발주서 77B-2025", "same": false}
+{"lang": "ko", "kind": "name", "one": "김민수", "other": "김민서", "same": false}
+{"lang": "ko", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "ko", "kind": "amount", "one": "1,500원", "other": "150원", "same": false}
+{"lang": "ko", "kind": "percent", "one": "12%", "other": "-12%", "same": false}
+{"lang": "nl", "kind": "amount", "one": "1.250,50 euro", "other": "1250,50 EUR", "same": true}
+{"lang": "nl", "kind": "date", "one": "5 maart 2031", "other": "2031-03-05", "same": true}
+{"lang": "nl", "kind": "period", "one": "1 januari 2027 t/m 31 december 2027", "other": "01-01-2027 - 31-12-2027", "same": true}
+{"lang": "nl", "kind": "paper_number", "one": "factuurnummer 0457/2024", "other": "factuur 0457/2024", "same": true}
+{"lang": "nl", "kind": "name", "one": "Sanne de Vries", "other": "Sanne de Vries", "same": true}
+{"lang": "nl", "kind": "quantity", "one": "240 kratten", "other": "240 krt.", "same": true}
+{"lang": "nl", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "nl", "kind": "amount", "one": "2,5 miljard euro", "other": "2.500.000.000 euro", "same": true}
+{"lang": "nl", "kind": "quantity", "one": "12,5 ton", "other": "12.500 kg", "same": true}
+{"lang": "nl", "kind": "date", "one": "14 oktober 2029", "other": "2029-10-14", "same": true}
+{"lang": "nl", "kind": "period", "one": "1-7-2025 t/m 30-9-2025", "other": "1 juli tot en met 30 september 2025", "same": true}
+{"lang": "nl", "kind": "amount", "one": "0,05 euro", "other": "0,050 euro", "same": true}
+{"lang": "nl", "kind": "date", "one": "3 juni 2024", "other": "3 juli 2024", "same": false}
+{"lang": "nl", "kind": "date", "one": "2023-03-12", "other": "2023-12-03", "same": false}
+{"lang": "nl", "kind": "period", "one": "1 januari 2026 t/m 30 juni 2026", "other": "1 januari 2026 t/m 30 november 2026", "same": false}
+{"lang": "nl", "kind": "amount", "one": "-3.450,00 euro", "other": "3.450,00 euro", "same": false}
+{"lang": "nl", "kind": "amount", "one": "2,5 miljard euro", "other": "2,5 miljoen euro", "same": false}
+{"lang": "nl", "kind": "quantity", "one": "240 liter", "other": "240 kg", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "0457/2024", "other": "457/2024", "same": false}
+{"lang": "nl", "kind": "paper_number", "one": "BON-77A-2025", "other": "BON-77B-2025", "same": false}
+{"lang": "nl", "kind": "name", "one": "Jan Bakker", "other": "Jan Bakkar", "same": false}
+{"lang": "nl", "kind": "percent", "one": "15%", "other": "1,5%", "same": false}
+{"lang": "nl", "kind": "amount", "one": "1.500 euro", "other": "150 euro", "same": false}
+{"lang": "nl", "kind": "percent", "one": "12%", "other": "-12%", "same": false}
+{"lang": "zh", "kind": "amount", "one": "1,250.50元", "other": "1250.50元", "same": true}
+{"lang": "zh", "kind": "date", "one": "2025年7月3日", "other": "2025-07-03", "same": true}
+{"lang": "zh", "kind": "period", "one": "2027年1月1日至2027年12月31日", "other": "2027/01/01-2027/12/31", "same": true}
+{"lang": "zh", "kind": "paper_number", "one": "发票号 0457/2024", "other": "发票编号：0457/2024", "same": true}
+{"lang": "zh", "kind": "name", "one": "王小明", "other": "王小明", "same": true}
+{"lang": "zh", "kind": "quantity", "one": "240箱", "other": "240 箱", "same": true}
+{"lang": "zh", "kind": "percent", "one": "15%", "other": "15 %", "same": true}
+{"lang": "zh", "kind": "amount", "one": "1.25亿元", "other": "125,000,000元", "same": true}
+{"lang": "zh", "kind": "quantity", "one": "12.5吨", "other": "12500千克", "same": true}
+{"lang": "zh", "kind": "date", "one": "2029年10月14日", "other": "2029/10/14", "same": true}
+{"lang": "zh", "kind": "period", "one": "2025年7月1日至9月30日", "other": "2025-07-01 ~ 2025-09-30", "same": true}
+{"lang": "zh", "kind": "amount", "one": "0.05元", "other": "0.050元", "same": true}
+{"lang": "zh", "kind": "date", "one": "2020年10月3日", "other": "2020年11月3日", "same": false}
+{"lang": "zh", "kind": "date", "one": "2023年3月12日", "other": "2023年12月3日", "same": false}
+{"lang": "zh", "kind": "period", "one": "2026年1月1日至6月30日", "other": "2026年1月1日至11月30日", "same": false}
+{"lang": "zh", "kind": "amount", "one": "-3,450.00元", "other": "3,450.00元", "same": false}
+{"lang": "zh", "kind": "amount", "one": "1.25亿元", "other": "1.25万元", "same": false}
+{"lang": "zh", "kind": "quantity", "one": "240箱", "other": "240升", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "0457/2024", "other": "457/2024", "same": false}
+{"lang": "zh", "kind": "paper_number", "one": "合同号 HT-77A-2025", "other": "合同号 HT-77B-2025", "same": false}
+{"lang": "zh", "kind": "name", "one": "王小明", "other": "王小名", "same": false}
+{"lang": "zh", "kind": "percent", "one": "15%", "other": "1.5%", "same": false}
+{"lang": "zh", "kind": "amount", "one": "1,500元", "other": "150元", "same": false}
+{"lang": "zh", "kind": "percent", "one": "12%", "other": "-12%", "same": false}
+{"lang": "en", "kind": "amount", "one": "$1,025.50", "other": "USD 1025.50", "same": true}
+{"lang": "en", "kind": "amount", "one": "€2,300", "other": "EUR 2,300.00", "same": true}
+{"lang": "en", "kind": "date", "one": "2026-03-03", "other": "March 3, 2026", "same": true}
+{"lang": "en", "kind": "period", "one": "Jan 1 to Mar 31, 2026", "other": "01/01/2026 – 03/31/2026", "same": true}
+{"lang": "en", "kind": "percent", "one": "7.5%", "other": "7.50 percent", "same": true}
+{"lang": "en", "kind": "amount", "one": "£840.00", "other": "GBP 840", "same": true}
+{"lang": "en", "kind": "date", "one": "Dec 9, 2026", "other": "9 Dec 2026", "same": true}
+{"lang": "en", "kind": "amount", "one": "$1,025.50", "other": "$10,255.00", "same": false}
+{"lang": "en", "kind": "amount", "one": "$1,025.50", "other": "$1,052.50", "same": false}
+{"lang": "en", "kind": "date", "one": "June 3, 2026", "other": "July 3, 2026", "same": false}
+{"lang": "en", "kind": "period", "one": "Jan 1 to Mar 31, 2026", "other": "Jan 1 to Mar 30, 2026", "same": false}
+{"lang": "en", "kind": "quantity", "one": "12 pcs", "other": "120 pcs", "same": false}
+{"lang": "en", "kind": "percent", "one": "-7.5%", "other": "7.5%", "same": false}
+{"lang": "en", "kind": "amount", "one": "EUR 2,300.00", "other": "USD 2,300.00", "same": false}
+{"lang": "en", "kind": "percent", "one": "7.5%", "other": "0.75%", "same": false}
+{"lang": "de", "kind": "amount", "one": "1.025,50 €", "other": "EUR 1025,50", "same": true}
+{"lang": "de", "kind": "amount", "one": "4.800,00 EUR", "other": "4800,00 €", "same": true}
+{"lang": "de", "kind": "date", "one": "14.07.2026", "other": "14. Juli 2026", "same": true}
+{"lang": "de", "kind": "period", "one": "01.04.2026 – 30.06.2026", "other": "1. April bis 30. Juni 2026", "same": true}
+{"lang": "de", "kind": "quantity", "one": "36 Stück", "other": "36 Stk.", "same": true}
+{"lang": "de", "kind": "percent", "one": "19,5 %", "other": "19,50 %", "same": true}
+{"lang": "de", "kind": "amount", "one": "312,40 CHF", "other": "CHF 312,4", "same": true}
+{"lang": "de", "kind": "date", "one": "2.11.2026", "other": "02.11.2026", "same": true}
+{"lang": "de", "kind": "amount", "one": "1.025,50 €", "other": "10.255,00 €", "same": false}
+{"lang": "de", "kind": "amount", "one": "1.025,50 €", "other": "1.025,50 $", "same": false}
+{"lang": "de", "kind": "amount", "one": "1.025,50", "other": "1.052,50", "same": false}
+{"lang": "de", "kind": "date", "one": "14.07.2026", "other": "17.07.2026", "same": false}
+{"lang": "de", "kind": "period", "one": "01.03.2026 – 31.03.2026", "other": "01.03.2026 – 30.03.2026", "same": false}
+{"lang": "de", "kind": "quantity", "one": "36 Stück", "other": "360 Stück", "same": false}
+{"lang": "de", "kind": "percent", "one": "-4,5 %", "other": "4,5 %", "same": false}
+{"lang": "de", "kind": "percent", "one": "19,5 %", "other": "1,95 %", "same": false}
+{"lang": "fr", "kind": "amount", "one": "1 025,50 €", "other": "EUR 1025,50", "same": true}
+{"lang": "fr", "kind": "amount", "one": "7 200 €", "other": "7200,00 €", "same": true}
+{"lang": "fr", "kind": "date", "one": "5 mars 2026", "other": "05/03/2026", "same": true}
+{"lang": "fr", "kind": "period", "one": "du 1er au 31 juillet 2026", "other": "01/07/2026 – 31/07/2026", "same": true}
+{"lang": "fr", "kind": "quantity", "one": "48 unités", "other": "48 u.", "same": true}
+{"lang": "fr", "kind": "percent", "one": "20 %", "other": "20,0 %", "same": true}
+{"lang": "fr", "kind": "amount", "one": "315,90 CHF", "other": "CHF 315,9", "same": true}
+{"lang": "fr", "kind": "date", "one": "22 octobre 2026", "other": "22/10/2026", "same": true}
+{"lang": "fr", "kind": "amount", "one": "1 025,50 €", "other": "10 255,00 €", "same": false}
+{"lang": "fr", "kind": "amount", "one": "1 025,50 €", "other": "1 025,50 $", "same": false}
+{"lang": "fr", "kind": "date", "one": "5 mars 2026", "other": "5 mai 2026", "same": false}
+{"lang": "fr", "kind": "period", "one": "du 1er au 31 juillet 2026", "other": "du 1er au 30 juillet 2026", "same": false}
+{"lang": "fr", "kind": "quantity", "one": "48 unités", "other": "480 unités", "same": false}
+{"lang": "fr", "kind": "percent", "one": "-3,2 %", "other": "3,2 %", "same": false}
+{"lang": "fr", "kind": "amount", "one": "7 200 €", "other": "7 020 €", "same": false}
+{"lang": "es", "kind": "amount", "one": "1.025,50 €", "other": "1025,50 EUR", "same": true}
+{"lang": "es", "kind": "amount", "one": "3.450 €", "other": "3450,00 €", "same": true}
+{"lang": "es", "kind": "date", "one": "9 de abril de 2026", "other": "09/04/2026", "same": true}
+{"lang": "es", "kind": "period", "one": "del 1 al 30 de junio de 2026", "other": "01/06/2026 – 30/06/2026", "same": true}
+{"lang": "es", "kind": "quantity", "one": "24 unidades", "other": "24 uds.", "same": true}
+{"lang": "es", "kind": "percent", "one": "12 %", "other": "12,00 %", "same": true}
+{"lang": "es", "kind": "amount", "one": "860,75 €", "other": "EUR 860,75", "same": true}
+{"lang": "es", "kind": "date", "one": "18 de noviembre de 2026", "other": "18/11/2026", "same": true}
+{"lang": "es", "kind": "amount", "one": "1.025,50 €", "other": "10.255,00 €", "same": false}
+{"lang": "es", "kind": "amount", "one": "1.025,50 €", "other": "1.025,50 £", "same": false}
+{"lang": "es", "kind": "date", "one": "5 de marzo de 2026", "other": "5 de mayo de 2026", "same": false}
+{"lang": "es", "kind": "period", "one": "del 1 al 30 de junio de 2026", "other": "del 1 al 3 de junio de 2026", "same": false}
+{"lang": "es", "kind": "quantity", "one": "24 unidades", "other": "240 unidades", "same": false}
+{"lang": "es", "kind": "percent", "one": "-2,5 %", "other": "2,5 %", "same": false}
+{"lang": "es", "kind": "amount", "one": "3.450 €", "other": "3.054 €", "same": false}
+{"lang": "es", "kind": "percent", "one": "12 %", "other": "1,2 %", "same": false}
+{"lang": "ja", "kind": "amount", "one": "¥1,025,000", "other": "1025000円", "same": true}
+{"lang": "ja", "kind": "amount", "one": "￥48,600", "other": "48,600円", "same": true}
+{"lang": "ja", "kind": "date", "one": "2026年3月5日", "other": "2026/03/05", "same": true}
+{"lang": "ja", "kind": "period", "one": "2026年4月1日～2026年6月30日", "other": "2026/04/01 - 2026/06/30", "same": true}
+{"lang": "ja", "kind": "quantity", "one": "36個", "other": "36 個", "same": true}
+{"lang": "ja", "kind": "percent", "one": "8%", "other": "8.0%", "same": true}
+{"lang": "ja", "kind": "amount", "one": "1,025.50 USD", "other": "1025.5ドル", "same": true}
+{"lang": "ja", "kind": "date", "one": "2026年11月18日", "other": "2026/11/18", "same": true}
+{"lang": "ja", "kind": "amount", "one": "¥1,025,000", "other": "¥10,250,000", "same": false}
+{"lang": "ja", "kind": "amount", "one": "1,025円", "other": "1,025,000円", "same": false}
+{"lang": "ja", "kind": "date", "one": "2026年3月5日", "other": "2026年5月3日", "same": false}
+{"lang": "ja", "kind": "period", "one": "2026年4月1日～2026年6月30日", "other": "2026年4月1日～2026年6月3日", "same": false}
+{"lang": "ja", "kind": "quantity", "one": "36個", "other": "360個", "same": false}
+{"lang": "ja", "kind": "percent", "one": "-8%", "other": "8%", "same": false}
+{"lang": "ja", "kind": "amount", "one": "48,600円", "other": "48,060円", "same": false}
+{"lang": "ja", "kind": "percent", "one": "8%", "other": "0.8%", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.025,50", "other": "1025,50 BRL", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 9.700,00", "other": "9700 reais", "same": true}
+{"lang": "pt", "kind": "date", "one": "15 de agosto de 2026", "other": "15/08/2026", "same": true}
+{"lang": "pt", "kind": "period", "one": "01/09/2026 a 30/09/2026", "other": "de 1º a 30 de setembro de 2026", "same": true}
+{"lang": "pt", "kind": "quantity", "one": "60 unidades", "other": "60 un.", "same": true}
+{"lang": "pt", "kind": "percent", "one": "15%", "other": "15,00%", "same": true}
+{"lang": "pt", "kind": "amount", "one": "€ 540,20", "other": "540,2 EUR", "same": true}
+{"lang": "pt", "kind": "date", "one": "7 de janeiro de 2027", "other": "07/01/2027", "same": true}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.025,50", "other": "R$ 10.255,00", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 1.025,50", "other": "US$ 1.025,50", "same": false}
+{"lang": "pt", "kind": "date", "one": "15 de junho de 2026", "other": "15 de julho de 2026", "same": false}
+{"lang": "pt", "kind": "period", "one": "01/09/2026 a 30/09/2026", "other": "01/09/2026 a 03/09/2026", "same": false}
+{"lang": "pt", "kind": "quantity", "one": "60 unidades", "other": "6 unidades", "same": false}
+{"lang": "pt", "kind": "percent", "one": "-15%", "other": "15%", "same": false}
+{"lang": "pt", "kind": "amount", "one": "R$ 9.700,00", "other": "R$ 9.070,00", "same": false}
+{"lang": "ar", "kind": "amount", "one": "1,025.50 ر.س", "other": "ر.س 1025.50", "same": true}
+{"lang": "ar", "kind": "amount", "one": "4,800 د.إ", "other": "4800 AED", "same": true}
+{"lang": "ar", "kind": "date", "one": "15 مارس 2026", "other": "15/03/2026", "same": true}
+{"lang": "ar", "kind": "period", "one": "من 1 أبريل إلى 30 يونيو 2026", "other": "01/04/2026 - 30/06/2026", "same": true}
+{"lang": "ar", "kind": "quantity", "one": "24 قطعة", "other": "٢٤ قطعة", "same": true}
+{"lang": "ar", "kind": "percent", "one": "12%", "other": "12.0%", "same": true}
+{"lang": "ar", "kind": "amount", "one": "850.75 ر.س", "other": "SAR 850.75", "same": true}
+{"lang": "ar", "kind": "date", "one": "18 نوفمبر 2026", "other": "18/11/2026", "same": true}
+{"lang": "ar", "kind": "amount", "one": "1,025.50 ر.س", "other": "10,255.00 ر.س", "same": false}
+{"lang": "ar", "kind": "amount", "one": "1,025.50 ر.س", "other": "1,025.50 د.إ", "same": false}
+{"lang": "ar", "kind": "date", "one": "5 مارس 2026", "other": "5 مايو 2026", "same": false}
+{"lang": "ar", "kind": "period", "one": "من 1 أبريل إلى 30 يونيو 2026", "other": "من 1 أبريل إلى 30 يوليو 2026", "same": false}
+{"lang": "ar", "kind": "quantity", "one": "24 قطعة", "other": "240 قطعة", "same": false}
+{"lang": "ar", "kind": "percent", "one": "-2.5%", "other": "2.5%", "same": false}
+{"lang": "ar", "kind": "amount", "one": "4,800 د.إ", "other": "4,080 د.إ", "same": false}
+{"lang": "ar", "kind": "percent", "one": "12%", "other": "1.2%", "same": false}
+{"lang": "cs", "kind": "amount", "one": "1025,50 Kč", "other": "CZK 1 025,50", "same": true}
+{"lang": "cs", "kind": "amount", "one": "48 000 Kč", "other": "48000,00 Kč", "same": true}
+{"lang": "cs", "kind": "date", "one": "15. 8. 2026", "other": "15.8.2026", "same": true}
+{"lang": "cs", "kind": "period", "one": "1. 4. 2026 – 30. 6. 2026", "other": "od 1. dubna do 30. června 2026", "same": true}
+{"lang": "cs", "kind": "quantity", "one": "36 ks", "other": "36 kusů", "same": true}
+{"lang": "cs", "kind": "percent", "one": "18 %", "other": "18,0 %", "same": true}
+{"lang": "cs", "kind": "amount", "one": "640,20 EUR", "other": "EUR 640,2", "same": true}
+{"lang": "cs", "kind": "date", "one": "9. 11. 2026", "other": "09.11.2026", "same": true}
+{"lang": "cs", "kind": "amount", "one": "1 025,50 Kč", "other": "10 255,00 Kč", "same": false}
+{"lang": "cs", "kind": "amount", "one": "1 025,50 Kč", "other": "1 025,50 €", "same": false}
+{"lang": "cs", "kind": "date", "one": "15. 6. 2026", "other": "15. 7. 2026", "same": false}
+{"lang": "cs", "kind": "period", "one": "1. 4. 2026 – 30. 6. 2026", "other": "1. 4. 2026 – 3. 6. 2026", "same": false}
+{"lang": "cs", "kind": "quantity", "one": "36 ks", "other": "360 ks", "same": false}
+{"lang": "cs", "kind": "percent", "one": "-18 %", "other": "18 %", "same": false}
+{"lang": "cs", "kind": "amount", "one": "48 020 Kč", "other": "48 200 Kč", "same": false}
+{"lang": "cs", "kind": "percent", "one": "18 %", "other": "1,8 %", "same": false}
+{"lang": "it", "kind": "amount", "one": "1.025,50 €", "other": "1025,50 EUR", "same": true}
+{"lang": "it", "kind": "amount", "one": "6.300,00 €", "other": "6300 €", "same": true}
+{"lang": "it", "kind": "date", "one": "3 maggio 2026", "other": "03/05/2026", "same": true}
+{"lang": "it", "kind": "period", "one": "dal 1° luglio al 30 settembre 2026", "other": "01/07/2026 – 30/09/2026", "same": true}
+{"lang": "it", "kind": "quantity", "one": "12 pezzi", "other": "12 pz.", "same": true}
+{"lang": "it", "kind": "percent", "one": "22%", "other": "22,0%", "same": true}
+{"lang": "it", "kind": "amount", "one": "415,30 CHF", "other": "CHF 415,3", "same": true}
+{"lang": "it", "kind": "date", "one": "20 dicembre 2026", "other": "20/12/2026", "same": true}
+{"lang": "it", "kind": "amount", "one": "1.025,50 €", "other": "10.255,00 €", "same": false}
+{"lang": "it", "kind": "amount", "one": "1.025,50 €", "other": "1.025,50 $", "same": false}
+{"lang": "it", "kind": "date", "one": "3 maggio 2026", "other": "3 giugno 2026", "same": false}
+{"lang": "it", "kind": "period", "one": "dal 1° luglio al 30 settembre 2026", "other": "dal 1° luglio al 3 settembre 2026", "same": false}
+{"lang": "it", "kind": "quantity", "one": "12 pezzi", "other": "112 pezzi", "same": false}
+{"lang": "it", "kind": "percent", "one": "-22%", "other": "22%", "same": false}
+{"lang": "it", "kind": "amount", "one": "6.300,00 €", "other": "6.030,00 €", "same": false}
+{"lang": "it", "kind": "percent", "one": "22%", "other": "2,2%", "same": false}
+{"lang": "ko", "kind": "amount", "one": "1,025.50 USD", "other": "1025.5달러", "same": true}
+{"lang": "ko", "kind": "amount", "one": "₩4,800,000", "other": "4800000원", "same": true}
+{"lang": "ko", "kind": "date", "one": "2026년 3월 5일", "other": "2026-03-05", "same": true}
+{"lang": "ko", "kind": "period", "one": "2026년 4월 1일 ~ 2026년 6월 30일", "other": "2026.04.01 ~ 2026.06.30", "same": true}
+{"lang": "ko", "kind": "quantity", "one": "36개", "other": "36 개", "same": true}
+{"lang": "ko", "kind": "percent", "one": "15%", "other": "15.0%", "same": true}
+{"lang": "ko", "kind": "amount", "one": "EUR 640.2", "other": "640.20 유로", "same": true}
+{"lang": "ko", "kind": "date", "one": "2026년 11월 18일", "other": "2026/11/18", "same": true}
+{"lang": "ko", "kind": "amount", "one": "1,025원", "other": "1,025,000원", "same": false}
+{"lang": "ko", "kind": "amount", "one": "1,025.50 USD", "other": "1,025.50 엔", "same": false}
+{"lang": "ko", "kind": "date", "one": "2026년 3월 5일", "other": "2026년 3월 15일", "same": false}
+{"lang": "ko", "kind": "period", "one": "2026년 4월 1일 ~ 2026년 6월 30일", "other": "2026년 4월 1일 ~ 2026년 6월 3일", "same": false}
+{"lang": "ko", "kind": "quantity", "one": "36개", "other": "360개", "same": false}
+{"lang": "ko", "kind": "percent", "one": "-15%", "other": "15%", "same": false}
+{"lang": "ko", "kind": "amount", "one": "4,800,000원", "other": "4,080,000원", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 1.025,50", "other": "EUR 1025,50", "same": true}
+{"lang": "nl", "kind": "amount", "one": "€ 7.450", "other": "€ 7450,00", "same": true}
+{"lang": "nl", "kind": "date", "one": "3 mei 2026", "other": "03-05-2026", "same": true}
+{"lang": "nl", "kind": "period", "one": "1 juli t/m 30 september 2026", "other": "01-07-2026 t/m 30-09-2026", "same": true}
+{"lang": "nl", "kind": "quantity", "one": "18 stuks", "other": "18 st.", "same": true}
+{"lang": "nl", "kind": "percent", "one": "9%", "other": "9,00%", "same": true}
+{"lang": "nl", "kind": "amount", "one": "CHF 275,80", "other": "275,80 CHF", "same": true}
+{"lang": "nl", "kind": "date", "one": "24 december 2026", "other": "24-12-2026", "same": true}
+{"lang": "nl", "kind": "amount", "one": "€ 1.025,50", "other": "€ 10.255,00", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 1.025,50", "other": "$ 1.025,50", "same": false}
+{"lang": "nl", "kind": "date", "one": "3 juni 2026", "other": "3 juli 2026", "same": false}
+{"lang": "nl", "kind": "period", "one": "1 juli t/m 30 september 2026", "other": "1 juli t/m 3 september 2026", "same": false}
+{"lang": "nl", "kind": "quantity", "one": "18 stuks", "other": "181 stuks", "same": false}
+{"lang": "nl", "kind": "percent", "one": "-9%", "other": "9%", "same": false}
+{"lang": "nl", "kind": "amount", "one": "€ 7.450", "other": "€ 7.540", "same": false}
+{"lang": "nl", "kind": "percent", "one": "9%", "other": "0,9%", "same": false}
+{"lang": "zh", "kind": "amount", "one": "1,025.50元", "other": "人民币1025.5元", "same": true}
+{"lang": "zh", "kind": "amount", "one": "¥48,000", "other": "48000元", "same": true}
+{"lang": "zh", "kind": "date", "one": "2026年3月5日", "other": "2026-03-05", "same": true}
+{"lang": "zh", "kind": "period", "one": "2026年4月1日至2026年6月30日", "other": "2026/4/1-2026/6/30", "same": true}
+{"lang": "zh", "kind": "quantity", "one": "36件", "other": "36 件", "same": true}
+{"lang": "zh", "kind": "percent", "one": "15%", "other": "15.0%", "same": true}
+{"lang": "zh", "kind": "amount", "one": "US$1,025.50", "other": "1025.5美元", "same": true}
+{"lang": "zh", "kind": "date", "one": "2026年11月18日", "other": "2026/11/18", "same": true}
+{"lang": "zh", "kind": "amount", "one": "1,025.50元", "other": "10,255.00元", "same": false}
+{"lang": "zh", "kind": "amount", "one": "1,025.50元", "other": "1,025.50美元", "same": false}
+{"lang": "zh", "kind": "date", "one": "2026年3月5日", "other": "2026年3月15日", "same": false}
+{"lang": "zh", "kind": "period", "one": "2026年4月1日至2026年6月30日", "other": "2026年4月1日至2026年6月3日", "same": false}
+{"lang": "zh", "kind": "quantity", "one": "36件", "other": "360件", "same": false}
+{"lang": "zh", "kind": "percent", "one": "-15%", "other": "15%", "same": false}
+{"lang": "zh", "kind": "amount", "one": "48,020元", "other": "48,200元", "same": false}

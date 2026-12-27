@@ -1,19 +1,20 @@
 {
  "axis": "premium-discount.eyesight",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
- "history": [],
- "recheck": [
-  {
-   "because": "IL-060 in louis-vision.documents",
-   "since": "2026-12-25T18:13:44.478050+00:00"
+ "seen": {
+  "level": 1,
+  "stages": {
+   "문서 재기": [
+    7694,
+    7722
+   ]
   },
-  {
-   "because": "IL-064 in louis-vision.documents",
-   "since": "2026-12-26T05:32:30.318251+00:00"
-  }
- ],
+  "log": "C:/Users/lp/bench/nn/pdlane_eyesight_R001.log",
+  "at": "2026-12-27T02:47:36.628649+00:00"
+ },
+ "history": [],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
@@ -21,9 +22,14 @@
   "card": "rounds/premium-discount.eyesight-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
+  "sharpened": 0,
+  "for": []
  },
  "around": [
   "IL-060"
+ ],
+ "broken": [
+  "문서 재기",
+  "28 of 7722 checks fail"
  ]
 }

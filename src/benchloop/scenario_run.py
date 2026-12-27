@@ -24,6 +24,7 @@ SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD", re.IGNORECASE)
 HEADER = "OFFLINE RUN"
 MOVING = re.compile(r"\d\s*[KMG]i?B/s")  # a transfer that makes progress
 LEFT = re.compile(r"(?m)^LEFT (\d+) MB in (\S+)$")
+FOLDER = re.compile(rb"([A-Za-z]:[\\/](?:[\w. -]+[\\/])*?[\w. -]+)[\\/](?:crates|apps)[\\/][\w-]+[\\/]src[\\/]")  # where the sources inside a program lay
 TOO_MUCH = 5000  # MB. A world of 461 records takes 130; an app that leaves more than this fills the disk of whoever uses it for a day
 
 
@@ -62,6 +63,25 @@ def version(repo: Path) -> str:
     return f"VERSION {name_of(repo)} {_git(repo, 'rev-parse', 'HEAD').strip()}" + (f" with {len(files)} changed files" if files else "")
 
 
+def other_folders(program: Path, repo: Path, profiles: Path | None = None) -> list[Path]:
+    """Checkouts of other projects from which parts of a program were built. A build may put local folders in the place of the versions a project names; the
+    program tells it, as it holds the paths of its sources. What cargo fetched itself is what the manifests name."""
+    named = {Path(os.fsdecode(folder)) for folder in set(FOLDER.findall(program.read_bytes()))}
+    tops = (next((place for place in (folder, *folder.parents) if (place / ".git").exists()), None) for folder in named if ".cargo" not in folder.parts)
+    places, mine = {top.resolve() for top in tops if top} - {repo.resolve()}, name_of(repo)
+    return sorted(place for place in places if (name := name_of(place)) != mine and ((profiles or PROFILES) / f"{name}.json").is_file())
+
+
+def built_from(program: Path, repo: Path, profiles: Path | None = None) -> list[str]:
+    """The versions of those folders, in the words of ``version``; also what was changed there after the program was built is in no commit it could hold."""
+    out = []
+    for folder in other_folders(program, repo, profiles):
+        said = version(folder)
+        newer = [] if " with " in said else changed_since(program, folder)
+        out.append(said + (f" with {len(newer)} changed files" if newer else ""))
+    return out
+
+
 def steady(repo: Path, profiles: Path | None = None) -> dict[str, str]:
     """What the profile of the project fixes for every run. An app that picks the precision of a model by the memory that happens to be
     free answers differently as soon as another program uses the graphics card."""
@@ -94,7 +114,7 @@ def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = No
     log.parent.mkdir(parents=True, exist_ok=True)
     fixed = steady(repo) if repo else {}
     with log.open("a" if resume else "w", encoding="utf-8", newline="\n") as out:
-        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(asked)[:12]} {' '.join(command)}\n" + (version(repo) + "\n" if repo else ""))
+        out.write(f"{HEADER} {datetime.now():%Y-%m-%d %H:%M:%S} {sha256(asked)[:12]} {' '.join(command)}\n" + "".join(line + "\n" for line in ([version(repo), *built_from(asked, repo)] if repo else [])))
         if fixed := {name: value for name, value in fixed.items() if name not in (env or {})}:
             out.write("STEADY " + " ".join(f"{name}={value}" for name, value in fixed.items()) + "\n")
         out.flush()

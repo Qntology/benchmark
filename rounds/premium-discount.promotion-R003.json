@@ -10,14 +10,43 @@
   "models": [],
   "stages": {
    "근거의 무게": {
-    "passed": 2365,
-    "total": 2371,
-    "quote": "STAGE 근거의 무게: 2365 of 2371 tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value (votes 720/720, better 1645/1651)"
+    "passed": 4597,
+    "total": 4623,
+    "quote": "STAGE 근거의 무게: 4597 of 4623 tallies hold the last vote of everybody with a name who has not written it, and of two evaluations of a place the clearly better one got the higher value (votes 1440/1440, better 3157/3183)",
+    "fails": [
+     "better 20260502 tools02 over tools16",
+     "better 20260502 repair17 over repair08",
+     "better 20260505 books00 over books14",
+     "better 20260505 repair01 over repair17",
+     "better 20260505 repair09 over repair17",
+     "better 20260506 garden15 over garden00",
+     "better 20260501 few ordinary tickets08 over tickets07",
+     "better 20260501 few ordinary tickets08 over tickets13",
+     "better 20260502 few ordinary tools02 over tools12",
+     "better 20260502 few ordinary tools11 over tools06",
+     "better 20260502 few ordinary tools11 over tools12",
+     "better 20260502 few ordinary repair03 over repair08",
+     "better 20260502 few ordinary repair09 over repair08",
+     "better 20260502 few ordinary repair11 over repair08",
+     "better 20260502 few ordinary repair11 over repair18",
+     "better 20260502 few ordinary repair17 over repair08",
+     "better 20260502 few ordinary repair19 over repair08",
+     "better 20260502 few ordinary tickets06 over tickets16",
+     "better 20260502 few ordinary tickets11 over tickets16",
+     "better 20260502 few ordinary tickets15 over tickets16",
+     "better 20260502 few ordinary tickets18 over tickets16",
+     "better 20260501 mostly good tickets08 over tickets10",
+     "better 20260502 mostly good repair09 over repair08",
+     "better 20260502 mostly good repair17 over repair08",
+     "better 20260502 mostly good repair19 over repair08",
+     "better 20260502 mostly good tickets01 over tickets17"
+    ]
    },
    "평결": {
-    "passed": 260,
-    "total": 277,
-    "quote": "STAGE 평결: 260 of 277 evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, and none got the opposite (tier 159/176, opposite 101/101)"
+    "passed": 2271,
+    "total": 2506,
+    "quote": "STAGE 평결: 2271 of 2506 evaluations whose votes speak clearly got the verdict that a judge gives who knows every person and place, none got the opposite, and no verdict changed while nobody voted there (tier 413/516, opposite 263/263, steady 1595/1727)",
+    "fails_in_log": 235
    },
    "배울 자료 고르기": {
     "not_measured": "어느 앱도 이 함수를 부르지 않는다. 이어야 잴 수 있다"
@@ -29,6 +58,6 @@
     "not_measured": "쉬는 동안 배우기가 시작되지 않아 올릴 것이 없다"
    }
   },
-  "log": "C:/Users/lp/bench/nn/promotion_R003_before.log"
+  "log": "C:/Users/lp/bench/nn/pdlane_promotion_R003.log"
  }
 }

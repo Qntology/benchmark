@@ -114,6 +114,15 @@ class LoopState(LoopWorld):
         self.advance(PAGES)
         self.assertEqual(self.tracks[PAGES]["recheck"], [])
 
+    def test_nothing_is_planned_on_a_run_from_before_a_change_below(self):
+        self.look(read=(5, 5), split=(1, 2))
+        self.assertEqual(self.tracks[PAGES]["step"], "plan")
+        os.utime(self.base / "nn.log", (NOW.timestamp(),) * 2)
+        self.tracks[PAGES]["recheck"] = [{"because": "IL-040 in " + FIND, "since": later(days=1).isoformat()}]
+        self.assertIn("loop.py again", "\n".join(loop.missing(self.tracks[PAGES], self.world())))
+        os.utime(self.base / "nn.log", (later(days=2).timestamp(),) * 2)
+        self.assertNotIn("loop.py again", "\n".join(loop.missing(self.tracks[PAGES], self.world())))
+
     def test_a_failure_from_below_is_handed_down_and_becomes_a_check(self):
         with self.assertRaisesRegex(loop.Blocked, "is not connected with"):
             loop.hand_over(self.tracks, self.world(), PAGES, JUDGE, "x")
@@ -152,7 +161,7 @@ class LoopState(LoopWorld):
     def test_a_fix_has_to_fix_something(self):
         self.look(read=(5, 5), split=(1, 2))
         self.write_card(PAGES, claim="fix", dev={"unaffected": "not in the program"},
-                        change={"stage": "split", "layer": "rule", "files": [FILE], "base_commit": "HEAD", "tests": ["keeps"]})
+                        change={"stage": "split", "layer": "rule", "files": [FILE], "base_commit": "HEAD", "tests": ["keeps"], "fires": ["keeps"]})
         self.assertEqual(self.advance(PAGES), "change")
         self.stops("is the same as in HEAD", self.advance, PAGES)
         (self.repos["logis-center"] / FILE).write_text("pub fn read() {}\n\npub fn split() {\n    keeps();\n}\n\nfn keeps() {}\n", encoding="utf-8")
@@ -182,7 +191,7 @@ class LoopState(LoopWorld):
         blind["stages"]["body"] = {"not_measured": "no app asks for it"}
         self.tracks[PAGES]["step"] = "scenario"
         self.write_card(PAGES, claim="fix", dev={"unaffected": "not in the program"}, nn=blind,
-                        change={"stage": "body", "layer": "rule", "files": [app], "base_commit": "HEAD", "tests": ["keeps"], "why_not_first_broken": "nobody can use it"})
+                        change={"stage": "body", "layer": "rule", "files": [app], "base_commit": "HEAD", "tests": ["keeps"], "silent": "only the way was made", "why_not_first_broken": "nobody can use it"})
         while self.tracks[PAGES]["step"] != "compare":
             self.advance(PAGES)
         self.write_card(PAGES, nn_after=self.log("after.log", read=(4, 5), body=(9, 10)))
@@ -340,6 +349,50 @@ class LoopState(LoopWorld):
             self.look(name=f"all{number}.log", read=(6 + number, 6 + number), split=(2, 2))
         self.assertEqual(self.tracks[PAGES]["history"][-1]["decision"], "held")
         self.assertNotIn("for", self.tracks[PAGES]["round"])
+
+    def test_failures_of_another_axis_are_not_dropped(self):
+        """The run of one axis counted 453 failures at a stage of another one, which went on saying that everything passes."""
+        run = self.log("nn.log", read=(5, 5), split=(1, 2))
+        with (self.base / "nn.log").open("a", encoding="utf-8") as log:
+            log.write("STAGE frames: 1 of 5 boxes\nSTAGE kinds: 3 of 3 pages\n")
+        self.write_card(PAGES, nn=run)
+        self.stops("4 of 5 checks wrong at frames, and that is no stage of this axis", self.advance, PAGES)
+        self.write_card(PAGES, nn={**run, "elsewhere": {"frames": "handed to logis-center.fields"}})
+        self.assertEqual(self.advance(PAGES), "plan")
+
+    def test_what_was_left_broken_comes_back_in_the_next_round(self):
+        """A card left nine cells to the next round. That one did not know them, and its first run took them as the way things are."""
+        self.decided("fix")
+        after = self.log("after.log", read=(4, 5), split=(2, 2))
+        os.utime(self.base / "after.log", (NOW.timestamp(),) * 2)
+        self.write_card(PAGES, nn=self.log("before.log", read=(5, 5), split=(1, 2)), nn_after={**after, "newly_broken": {"read": "the wide tables"}})
+        self.tracks[PAGES]["recheck"] = [{"because": because, "since": since.isoformat()} for because, since in (("IL-030", later(days=-9)), ("IL-035", later(days=9)))]
+        self.assertEqual(self.advance(PAGES), "scenario")
+        track = self.tracks[PAGES]
+        self.assertEqual([call["because"] for call in track["recheck"]], ["IL-035"], "the run after the change was a look at what came before it")
+        self.assertEqual((track["inbox"][0]["from"], track["inbox"][0]["what"].startswith("read: IL-036 broke what had been right")), (PAGES, True))
+        self.assertIn("the wide tables", next(row for row in loop.next_actions(self.world(), self.tracks, [], now=NOW) if row["axis"] == PAGES)["do"])
+
+    def test_a_neighbour_whose_files_were_changed_looks_again(self):
+        """Five repairs in the files of one axis were made by the axes beside it, and nobody asked it whether its old numbers still held."""
+        twin = "logis-center.twin"
+        self.edit_profile("logis-center", lambda profile: profile["axes"].update(twin={**profile["axes"]["pages"], "relies_on": [], "benchmarks": []}))
+        self.tracks[twin] = loop.new_track(twin, "rule")
+        self.decided("fix")
+        row = {"loop_id": "IL-036", "decision": "fix", "round": {"card": self.tracks[PAGES]["round"]["card"], "stage": "split", "files": [FILE]}}
+        (self.base / "ledger/improvement_loops.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        self.assertEqual(self.advance(PAGES), "scenario")
+        self.assertEqual(loop.spread(self.tracks, self.world(), PAGES, NOW), [twin])
+        self.assertEqual(self.tracks[twin]["recheck"][0]["because"], "IL-036 in " + PAGES)
+
+    def test_what_waits_behind_an_open_round_is_said(self):
+        """An open round nobody had asked for stood before two requests of the benchmarks, and nobody could see that they waited."""
+        twin = "logis-center.twin"
+        self.edit_profile("logis-center", lambda profile: profile["axes"].update(twin={**profile["axes"]["pages"], "relies_on": [], "benchmarks": []}))
+        self.tracks[twin] = loop.new_track(twin, "rule")
+        self.tracks[PAGES]["step"] = "change"
+        self.tracks[twin]["inbox"] = [{"from": "bench.3", "what": "w", "since": NOW.isoformat(), "check": None, "trail": ["bench.3"]}]
+        self.assertIn(f"Behind this round waits {twin}, asked by bench.3", loop.next_actions(self.world(), self.tracks, [], now=NOW)[0]["do"])
 
     def test_there_is_always_something_to_do(self):
         for waits_for in ("user", "new-approach"):

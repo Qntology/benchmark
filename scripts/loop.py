@@ -19,6 +19,8 @@
     python scripts/loop.py hand one-world.4 --why "what kind of failure"      # a leg that broke goes to the axis it belongs to
     python scripts/loop.py ring                                   # who uses whom, what is behind, who has to look again, does the ring rest
     python scripts/loop.py ring --learned "..."                   # close the turn once it rests; its judge is kept for the next one
+    python scripts/loop.py journey                                # how far every improvement got: commit, app, main, the projects above, the benchmark again
+    python scripts/loop.py join logis-center.pages --commits a1b2c3d,e4f5a6b [--layer rule]      # what was changed without a round goes through one
 
     python scripts/loop.py test                                   # the harness's own tests; needed after every change of it
     python scripts/loop.py health                                 # how much the harness sees, and its blind spots
@@ -37,12 +39,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import harness, judge, known_bugs, loop_state, project_profile, relay, ring, round_card  # noqa: E402
+from benchloop import checkouts, harness, journey, judge, known_bugs, loop_state, project_profile, relay, ring, round_card  # noqa: E402
 from benchloop.improvement_loop import fixed, record_loop  # noqa: E402
 from benchloop.loop_state import Blocked  # noqa: E402
 
 LOOPS = ROOT / "loops"
-ON_AXIS = ("show", "start", "missing", "advance", "again", "fail", "climb", "fix", "freeze", "hand", "take", "job", "park", "unpark")
+ON_AXIS = ("show", "start", "missing", "advance", "again", "fail", "climb", "fix", "freeze", "hand", "take", "job", "join", "park", "unpark")
 
 
 def say(world: loop_state.World, tracks: dict) -> None:
@@ -53,7 +55,7 @@ def say(world: loop_state.World, tracks: dict) -> None:
         if bench.get("official"):
             print(f"   official {name}: {loop_state.official_state(bench, date.today())}")
     for key, loop_id, files in loop_state.uncommitted(world, tracks):
-        print(f"   not committed yet, the user decides: {key} {loop_id}: {', '.join(files)}")
+        print(f"   not committed yet, commit it here (push and merge are the user's): {key} {loop_id}: {', '.join(files)}")
 
 
 def show(world: loop_state.World, key: str, track: dict | None) -> None:
@@ -106,9 +108,9 @@ def keep_run(key: str, seen: dict) -> None:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", "ring", *ON_AXIS])
+    parser.add_argument("what", choices=["next", "test", "health", "miss", "guard", "review", "ring", "journey", *ON_AXIS])
     parser.add_argument("name", nargs="?", default="")
-    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart", "--about"):
+    for name in ("--why", "--check", "--to", "--learned", "--log", "--done-text", "--restart", "--about", "--commits", "--layer"):
         parser.add_argument(name, default="")
     parser.add_argument("--found-by", choices=harness.FOUND_BY)
     parser.add_argument("--waits-for", choices=loop_state.WAITS_FOR)
@@ -138,7 +140,7 @@ def main() -> int:
             if args.what == "miss":
                 if not (args.why and args.found_by):
                     raise Blocked("--why and --found-by are needed")
-                known.append({"id": f"M-{len(known) + 1:02d}", "date": date.today().isoformat(), "what": args.why, "found_by": args.found_by, "guard": args.check or None})
+                known.append({"id": f"M-{checkouts.next_number(ROOT / 'harness' / 'misses.json', 'M', len(known)):02d}", "date": date.today().isoformat(), "what": args.why, "found_by": args.found_by, "guard": args.check or None})
             else:
                 miss = next((m for m in known if m["id"] == args.name), None)
                 if miss is None or not harness.guarded({"guard": args.check}, ROOT):
@@ -157,6 +159,8 @@ def main() -> int:
                     loop_state.save(LOOPS, name, one)
             else:
                 print("\n".join(ring.show(world, tracks)))
+        elif args.what == "journey":
+            print("\n".join(journey.Journeys(world, tracks, now=now).report()))
         elif args.what == "show":
             show(world, key, track)
         elif args.what == "missing":
@@ -185,6 +189,10 @@ def main() -> int:
                 print("now:", loop_state.fail(track, world, args.why, now), track["round"])
             elif args.what == "climb":
                 print("the layer is now", loop_state.climb(track, world, args.why))
+            elif args.what == "join":
+                print("now:", loop_state.join(tracks, world, key, args.commits.replace(",", " ").split(), args.layer))
+                print(f"written into {track['round']['card']}. nn is the last run from before the commits. If they were lying in the checkout already then, or something else was changed since, run base_commit instead. Still needed:")
+                print("\n".join(loop_state.missing(track, world)) or "nothing; advance")
             elif args.what == "hand" and leg:
                 child = relay.hand_down(tracks, world, leg, args.why, now)
                 print("handed to", child)

@@ -88,6 +88,12 @@ def precisions(run: Path, words: Mapping[str, Mapping[str, str]]) -> list[str]:
     return [f"PRECISION {model}: " + ", ".join(f"{name} {times}" for name, times in ways.items()) for model, ways in counted.items() if any(ways.values())]
 
 
+def fired(run: Path, words: Iterable[str]) -> list[str]:
+    """How often the app wrote what only the changed code writes, and in how many of its tasks. A run that got better without that got better by itself."""
+    tasks = re.split(r"(?m)^@@EVAL BEGIN ", run.read_text(encoding="utf-8", errors="replace"))
+    return [f"FIRED {word}: {sum(task.count(word) for task in tasks)} times in {sum(word in task for task in tasks)} of {max(1, len(tasks) - 1)} tasks" for word in words]
+
+
 def precise(log: str) -> list[tuple[str, dict[str, dict[str, int]]]]:
     """For every run of this evidence its name and how often each precision of a model answered in it. Summed over all runs, a world that
     was answered with smaller weights is averaged away by the others."""
@@ -112,6 +118,18 @@ def results(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, dict[str,
     return {name: rows[0] if len(rows) == 1 else {"parts": rows} for name, rows in parts.items()}
 
 
+def elsewhere(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, tuple[int, int]]:
+    """Right and all of every stage with failures that is no stage of this axis. The counters see more than the axis they were called for: 453 checks that failed at
+    틀 벗기기 stood in the log of another axis for two days, and the axis they belong to said that everything passes (R039, 2026-12-25)."""
+    names, out = {stage["stage"] for stage in flow}, {}
+    for found in STAGE.finditer(text):
+        name, passed, total = found.group(1), int(found.group(2)), int(found.group(3))
+        if name not in names:
+            before = out.get(name, (0, 0))
+            out[name] = (before[0] + passed, before[1] + total)
+    return {name: (passed, total) for name, (passed, total) in out.items() if passed < total}
+
+
 def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Mapping[str, Any]]) -> list[str]:
     """Writes the results into ``nn`` or ``nn_after`` of a card and names the stages that still need a word why they were not measured."""
     part = card.setdefault(run, {})
@@ -126,13 +144,13 @@ def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Ma
 
 
 def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Sequence[str], cwd: Path, tests: Sequence[Path] = (), instead: Sequence[str] = (),
-           precision: Mapping[str, Mapping[str, str]] | None = None, axis: str = "") -> list[str]:
+           precision: Mapping[str, Mapping[str, str]] | None = None, axis: str = "", fires: Sequence[str] = ()) -> list[str]:
     """Writes the evidence and gives the counters that failed. ``tests`` are logs of cargo test; every verdict in them is kept.
     ``precision``: what the app writes when a model answers with each of its precisions. ``axis``: whose evidence it is; the counters are told, as
-    the same values are another leg's in a relay."""
+    the same values are another leg's in a relay. ``fires``: what only the changed code writes, from the card."""
     failed, text = [], []
     for run in runs:
-        text += [f"## {run.as_posix()}", *proof(run, wanted, instead), *precisions(run, precision or {})]
+        text += [f"## {run.as_posix()}", *proof(run, wanted, instead), *precisions(run, precision or {}), *fired(run, fires)]
     for command in counts:
         parts = shlex.split(command)
         done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False, env={**os.environ, "BENCHLOOP_AXIS": axis})

@@ -16,11 +16,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import known_bugs, project_profile, relay, ring
+from . import journey, known_bugs, learned_parts, project_profile, relay, ring
 from .loop_state import Blocked, World, save
 
 FOUND_BY = ("user", "self", "harness")
-BETTER = ("measured", "checks", "level", "guards", "legs_in_app", "legs_called", "relays_counted", "ways", "seams_owned", "ring_turns")  # of the numbers, those that say how well the harness sees
+# Of the numbers, those that say how well the harness sees, and how far what it found gets
+BETTER = ("measured", "app_spoke", "checks", "level", "guards", "legs_in_app", "legs_called", "relays_counted", "ways", "seams_owned", "ring_turns", "arrived", "parts_with_users")
 
 
 def misses(base: Path) -> list[dict[str, Any]]:
@@ -87,6 +88,7 @@ def wrong(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
     out += project_profile.problems(world.profiles, world.benchmarks)
     out += ring.problems(world)
     out += relay.problems(world)
+    out += learned_parts.problems(world)
     out += [f"loops/{key}.json is missing; loop.py start {key}" for key in world.axes if key not in tracks]
     if not out and review_due(world, tracks):
         out.append("every project had its turn: loop.py review --learned \"...\", then the next cycle")
@@ -108,6 +110,8 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "stages": sum(len(axis["flow"]) for axis in world.children.values()),
         "reached": sum(bool(way) for key in world.children for way in world.ways(key).values()),
         "measured": len(results),
+        "app_spoke": sum(bool(stage.get("trace")) for key, axis in world.children.items() for stage in axis["flow"] if stage["stage"] in (((tracks.get(key) or {}).get("seen") or {}).get("stages") or {})),
+        "unseen": len(unseen(world, tracks)),
         "checks": sum(total for _, total in results),
         "failing": sum(total - passed for passed, total in results),
         "level": sum(one["level"] for one in seen),
@@ -117,7 +121,20 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "asleep": sum(map(len, known_bugs.known(world).values())),
         **relay.numbers(world.benchmarks, tracks),
         **ring.numbers(world),
+        **learned_parts.numbers(world),
+        **journey.Journeys(world, tracks).numbers(),
     }
+
+
+def unseen(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """Stages that an app reaches and no scenario measures. What waits for the user is not counted: nobody here can light it."""
+    out = []
+    for key in world.children:
+        track = tracks.get(key) or {}
+        if (track.get("parked") or {}).get("waits_for") != "user":
+            seen = (track.get("seen") or {}).get("stages") or {}
+            out += [f"{key} {stage}" for stage, way in world.ways(key).items() if way and stage not in seen]
+    return out
 
 
 def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
@@ -136,9 +153,12 @@ def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[s
         parts += project_profile.older_than_its_model(world.profiles[key.partition(".")[0]], axis, measured)
         if not axis.get("benchmarks"):
             parts.append("no public benchmark, so only unseen scenario seeds can prove a gain")
+        if silent := [stage["stage"] for stage in axis["flow"] if stage["stage"] in seen and ways[stage["stage"]] and not stage.get("trace")]:
+            parts.append(f"counted without a word of the app itself: {', '.join(silent)}")
         if parts:
             out.append(f"{key}: " + "; ".join(parts))
-    return out + known_bugs.blind_spots(known_bugs.known(world)) + relay.blind_spots(world.benchmarks)
+    return [*out, *known_bugs.blind_spots(known_bugs.known(world)), *relay.blind_spots(world.benchmarks), *learned_parts.blind_spots(world),
+            *map(str, journey.Journeys(world, tracks).unconnected())]
 
 
 def review(world: World, tracks: Mapping[str, Mapping[str, Any]], learned: str, now: datetime | None = None) -> dict[str, Any]:
@@ -152,6 +172,10 @@ def review(world: World, tracks: Mapping[str, Mapping[str, Any]], learned: str, 
     rose = [name for name in BETTER if before and now_[name] > before["numbers"].get(name, 0)]
     if before and not rose:
         raise Blocked("nothing about the harness got better in this cycle. Take the first of these:\n" + "\n".join(blind_spots(world, tracks)))
+    # One more check of what is seen already is better in numbers and leaves the dark as it is. It may stay for one cycle, not for two.
+    dark = [one["numbers"].get("unseen") for one in reviews(world.base)[-2:]]
+    if len(dark) == 2 and None not in dark and now_["unseen"] and now_["unseen"] >= dark[1] >= dark[0]:
+        raise Blocked(f"for two cycles no stage became visible, and an app uses {now_['unseen']} that nobody measures. Take the first of these:\n" + "\n".join(unseen(world, tracks)))
     row = {"cycle": len(reviews(world.base)) + 1, "at": (now or datetime.now(timezone.utc)).isoformat(), "numbers": now_, "rose": rose, "learned": learned}
     file = world.base / "harness" / "reviews.jsonl"
     file.parent.mkdir(parents=True, exist_ok=True)

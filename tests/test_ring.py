@@ -1,7 +1,9 @@
 import json
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -196,10 +198,102 @@ class RingTests(LoopWorld):
         judge.write_bytes(b"today, more generous")
         today, before = ring.both_judges(self.base, judge)
         self.assertEqual((today, before.read_bytes()), (judge, b"yesterday"))
+        before.unlink()  # another machine, or a folder that was cleaned: the programs are not in git
+        with self.assertRaisesRegex(ValueError, "judge of that turn is not on this machine. Build it from premium-discount"):
+            ring.both_judges(self.base, judge)
+        rebuilt = mock.patch.object(ring, "says", lambda file: "the same answers")
+        with rebuilt:  # built again it is another file, and says the same
+            file = self.base / "harness" / "ring.jsonl"
+            file.write_text(json.dumps({**json.loads(file.read_text(encoding="utf-8")), "judge_says": "the same answers"}) + "\n", encoding="utf-8")
+            before.write_bytes(b"yesterday, built again")
+            self.assertEqual(ring.both_judges(self.base, judge), [judge, before])
         adopted = improvement_loop.agree({"decision": "adopt"}, {"verdict": "gain"}, "a")
         refused = improvement_loop.agree(adopted, {"verdict": "no_gain"}, "b", "judge_before")
         self.assertEqual((refused["decision"], refused["judge"]["verdict"], refused["judge_before"]["verdict"]), ("inconclusive", "gain", "no_gain"))
         self.assertIn("the judge of the last turn", refused["next"])
+
+    CHANGED = "pub fn gain(x: f64) -> bool {\n    x > 0.1\n}\n\npub fn slices(x: f64) -> bool {\n    gain(x)\n}\n"
+
+    def test_only_a_version_that_others_can_fetch_is_asked_for(self):
+        """The first line of `next` asked for a day to name a commit that had never been pushed, and hid two versions that could have been named."""
+        self.pinned()
+        repo = self.repos["premium-discount"]
+        git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertNotIn("ring", [row["kind"] for row in rows])
+        self.assertTrue(any("only this machine has the newer one" in row["do"] for row in rows if row["kind"] == "user"), "it is said, and stands before nothing that can be done")
+        git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        head = git(repo, "rev-parse", "HEAD").strip()
+        first = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)[0]
+        self.assertEqual((first["kind"], first["axis"], f"raise its pins to {head[:8]}" in first["do"]), ("ring", "louis-vision", True))
+        git(repo, "update-ref", "refs/remotes/upstream/main", "HEAD~1")
+        self.assertEqual(ring.merged(repo), git(repo, "rev-parse", "HEAD~1").strip(), "the manifests name the project itself, not a fork of it")
+
+    def test_the_lowest_pin_is_raised_first(self):
+        """Raised from the top, the upper one names a version that still names the old one below it, and has to be raised again."""
+        self.close_the_circle()
+        self.pinned()
+        eye = self.repos["louis-vision"]
+        with (self.repos["premium-discount"] / "apps/desktop/Cargo.toml").open("a", encoding="utf-8") as file:
+            file.write(f'lv-pin = {{ git = "https://github.com/Qntology/louis-vision", rev = "{git(eye, "rev-parse", "HEAD").strip()}" }}\n')
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        with (eye / "crates/lv-see/src/lib.rs").open("a", encoding="utf-8") as file:
+            file.write("\npub fn more() {}\n")
+        git(eye, "commit", "-qam", "sees more")
+        self.assertEqual([row[0] for row in ring.behind(self.world())], ["premium-discount", "louis-vision"])
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual([row["axis"] for row in rows if row["kind"] == "ring"], ["louis-vision", "premium-discount"])
+
+    def test_one_build_holds_one_version_of_a_library(self):
+        """logis-center hands a head of premium-discount to louis-vision. With two versions in one build these are two types, so it can only follow louis-vision."""
+        self.pinned()
+        heads = {project: git(self.repos[project], "rev-parse", "HEAD").strip() for project in ("premium-discount", "louis-vision")}
+        with (self.repos["logis-center"] / "apps/desktop/Cargo.toml").open("a", encoding="utf-8") as file:
+            for project, head in heads.items():
+                file.write(f'{project} = {{ git = "https://github.com/Qntology/{project}", rev = "{head}" }}\n')
+        git(self.repos["logis-center"], "commit", "-qam", "pins")
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual([row["axis"] for row in rows if row["kind"] == "ring"], ["louis-vision"])
+        self.assertTrue(any(row["axis"] == "logis-center" and "It can follow when a version of louis-vision" in row["do"] for row in rows if row["kind"] == "waits"))
+
+    def test_a_repair_that_is_called_from_above_is_carried_up_first(self):
+        """A pin can be behind and nothing be lost by it. The one that holds back a repair which somebody above calls stands before every round."""
+        self.pinned()
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        self.tracks[PAGES]["step"] = "change"
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual((rows[0]["axis"], [row["kind"] for row in rows[:2]], "It calls none of the improvements" in rows[1]["do"]), (PAGES, ["step", "ring"], True))
+        file = self.base / "ledger" / "improvement_loops.jsonl"
+        file.parent.mkdir(exist_ok=True)
+        row = {"loop_id": "IL-9", "decision": "fix", "created_at": datetime.now(timezone.utc).isoformat(), "round": {"card": f"rounds/{JUDGE}-R001.json", "stage": "gain", "files": ["crates/pd-judge/src/lib.rs"]}}
+        file.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        first = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)[0]
+        self.assertEqual((first["kind"], first["axis"], "among it IL-9, which it calls" in first["do"]), ("ring", "louis-vision", True))
+        found = ring.state(self.world(), self.tracks)
+        self.assertTrue(found["unseen"][0].startswith("IL-9: louis-vision calls it"), "the ring does not rest before it has arrived")
+
+    def test_an_axis_that_only_rose_does_not_turn_in_place(self):
+        """Every repair below it had made it better or left it as it was, and the next call would have stopped it: two repairs undo each other."""
+        file = self.base / "ledger" / "nn_test_runs.jsonl"
+        file.parent.mkdir(exist_ok=True)
+
+        def runs(*right):
+            rows = [{"family": FIND, "recorded_at": later(days=day).isoformat(), "stages": {"look": [passed, 10]}} for day, passed in enumerate(right)]
+            file.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+        def call(number):
+            self.tracks[JUDGE]["history"] = [{"round": f"R{number:03d}", "decision": "fix", "loop_id": f"IL-{number}", "stage": "gain", "new_answers": True}]
+            self.tracks[FIND]["recheck"] = []  # it has looked since
+            loop_state.spread(self.tracks, self.world(), JUDGE, later(days=number))
+        runs(5, 6, 7)
+        for number in range(1, 2 * ring.AROUND + 2):
+            call(number)
+        self.assertNotIn("parked", self.tracks[FIND])
+        runs(5, 7, 6)
+        call(9)
+        self.assertIn("the ring turns in place", self.tracks[FIND]["parked"]["why"])
 
     def test_the_ring_of_the_real_projects_has_no_loose_end(self):
         world = loop_state.World(Path(__file__).resolve().parents[1])

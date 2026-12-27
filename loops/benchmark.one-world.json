@@ -1,10 +1,14 @@
 {
  "axis": "benchmark.one-world",
- "step": "sharpen",
- "turn": null,
+ "step": "scenario",
+ "turn": "2026-12-26T14:58:50.798485+00:00",
  "seen": {
-  "level": 1,
+  "level": 2,
   "stages": {
+   "형식 풀기": [
+    432,
+    432
+   ],
    "행 나누기": [
     229,
     229
@@ -14,63 +18,48 @@
     60
    ],
    "저장과 색인": [
-    1797,
-    1798
+    2378,
+    2387
    ],
    "후보 모으기": [
-    156,
-    156
+    356,
+    356
    ],
    "건너가기": [
-    156,
-    156
+    356,
+    356
    ],
    "순위 합치기": [
-    32,
-    40
+    106,
+    108
    ]
   },
-  "log": "C:/Users/lp/bench/nn/one_P001.log",
-  "at": "2026-12-25T13:07:42.798332+00:00",
+  "log": "C:/Users/lp/bench/nn/one_S1_evidence.log",
+  "at": "2026-12-26T14:58:01.437351+00:00",
   "versions": {
-   "logis-center": "70fd62f189a492f0bd51464ce394123129993c04",
+   "logis-center": "4643f6d86fe25a0fcd0190fa50bd495c60512836",
    "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
-   "louis-vision": "38929b192f5d57787cecdc5f15b3996c68bf4e5f"
+   "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6"
   }
  },
- "history": [],
- "recheck": [
+ "history": [
   {
-   "because": "IL-059 in logis-center.fields",
-   "since": "2026-12-25T14:45:03.273292+00:00"
-  },
-  {
-   "because": "IL-062 in logis-center.search",
-   "since": "2026-12-25T18:45:47.844611+00:00"
-  },
-  {
-   "because": "IL-063 in logis-center.fields",
-   "since": "2026-12-25T19:05:06.952813+00:00"
-  },
-  {
-   "because": "IL-064 in louis-vision.documents",
-   "since": "2026-12-26T05:32:30.318251+00:00"
+   "round": "R001",
+   "decision": "handed down",
+   "stage": "저장과 색인",
+   "to": "logis-center.fields"
   }
  ],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/benchmark.one-world-R001.json",
+  "id": "R002",
+  "card": "rounds/benchmark.one-world-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
+  "sharpened": 0
  },
- "broken": [
-  "형식 풀기",
-  "nobody can see whether it works"
- ],
  "around": [
   "IL-059"
  ]

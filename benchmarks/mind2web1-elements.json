@@ -73,5 +73,12 @@
    "요소를 앱의 줄 바꾸기로 옮긴다(mind2web1-elements.1)",
    "후보를 50개에서 100개로 늘린다"
   ]
+ },
+ "learned": [
+  "2026-12-26 커밋된 버전(logis-center 4643f6d8)으로 다시: words 0.1658, meaning 0.1931, both 0.1862로 같다. 행동마다 나은 방법을 고르면 0.2634라 고르기의 몫은 많아야 0.0771, 나머지 0.7366은 방법 자신의 몫이다"
+ ],
+ "goal": {
+  "is": "leaderboard",
+  "because": "coralbricks 밖의 유료 API가 필요 없다"
  }
 }

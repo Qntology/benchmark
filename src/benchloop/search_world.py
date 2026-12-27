@@ -36,6 +36,11 @@ def understood(log: str) -> list[str]:
     return re.findall(r'"([^"]+)"', found.group(1)) if found else []
 
 
+def went_across(log: str) -> bool:
+    """The app says itself when it followed the ties of a record to the kind that was asked for."""
+    return "🧭 [RELATION" in log
+
+
 def month_read(log: str) -> int | None:
     """The one whole month the app took the question to be about."""
     found = PERIOD.search(log)

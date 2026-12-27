@@ -2,5 +2,9 @@
  "axis": null,
  "data": "osworld-local",
  "probe": "osworld-local",
- "resting": "이미 다 맞힌다(IL-003). 더 어려운 과제가 있어야 다시 쓴다"
+ "resting": "이미 다 맞힌다(IL-003). 더 어려운 과제가 있어야 다시 쓴다",
+ "goal": {
+  "is": "leaderboard",
+  "because": "coralbricks 밖의 유료 API가 필요 없다"
+ }
 }
