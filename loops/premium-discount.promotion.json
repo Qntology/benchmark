@@ -1,21 +1,21 @@
 {
  "axis": "premium-discount.promotion",
- "step": "plan",
- "turn": "2026-12-25T00:47:26.422395+00:00",
+ "step": "scenario",
+ "turn": "2026-12-27T01:51:33.438380+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "근거의 무게": [
-    2365,
-    2371
+    4597,
+    4623
    ],
    "평결": [
-    260,
-    277
+    2271,
+    2506
    ]
   },
-  "log": "C:/Users/lp/bench/nn/promotion_R003_before.log",
-  "at": "2026-12-25T02:32:30.900754+00:00"
+  "log": "C:/Users/lp/bench/nn/pdlane_promotion_R003.log",
+  "at": "2026-12-27T01:51:32.279209+00:00"
  },
  "history": [
   {
@@ -37,14 +37,23 @@
    "layer": "sds",
    "stage": "근거의 무게",
    "new_answers": true
-  }
- ],
- "recheck": [
+  },
   {
-   "because": "IL-061 in premium-discount.meaning",
-   "since": "2026-12-25T17:22:59.477668+00:00"
+   "round": "R003",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "stage": "근거의 무게",
+   "why": "규칙: 장소의 퍼짐에 바닥 두기(0.25~0.5). 처음 보는 12판씩 네 세계에서 대부분 보통인 곳은 612 → 839/1009로 오르지만 보통이 적은 곳은 497 → 430/556, 좋은 글이 많은 곳은 396 → 308/466으로 잃는다. 문턱을 옮기는 것과 같은 맞바꾸기다"
+  },
+  {
+   "round": "R003",
+   "decision": "dropped in development",
+   "layer": "rule",
+   "stage": "근거의 무게",
+   "why": "규칙: 모든 장소를 모아 퍼짐에서 우연의 몫을 뺀 진짜 차이를 추정해 순위에 곱하기. 방향은 맞지만(보통이 적은 곳 .15, 대부분 보통 -.09) 흔들림이 .10~.15라 세계를 가리지 못하고, 가장 나은 설정도 보통이 적은 곳 -.023, 좋은 글이 많은 곳 -.033을 잃는다"
   }
  ],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [
   {
@@ -57,16 +66,12 @@
   }
  ],
  "round": {
-  "id": "R003",
-  "card": "rounds/premium-discount.promotion-R003.json",
-  "layer": "rule",
+  "id": "R004",
+  "card": "rounds/premium-discount.promotion-R004.json",
+  "layer": "sds",
   "tries": 0,
   "sharpened": 0
  },
- "broken": [
-  "근거의 무게",
-  "6 of 2371 checks fail"
- ],
  "around": [
   "IL-061"
  ]

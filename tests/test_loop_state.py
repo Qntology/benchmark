@@ -114,6 +114,15 @@ class LoopState(LoopWorld):
         self.advance(PAGES)
         self.assertEqual(self.tracks[PAGES]["recheck"], [])
 
+    def test_nothing_is_planned_on_a_run_from_before_a_change_below(self):
+        self.look(read=(5, 5), split=(1, 2))
+        self.assertEqual(self.tracks[PAGES]["step"], "plan")
+        os.utime(self.base / "nn.log", (NOW.timestamp(),) * 2)
+        self.tracks[PAGES]["recheck"] = [{"because": "IL-040 in " + FIND, "since": later(days=1).isoformat()}]
+        self.assertIn("loop.py again", "\n".join(loop.missing(self.tracks[PAGES], self.world())))
+        os.utime(self.base / "nn.log", (later(days=2).timestamp(),) * 2)
+        self.assertNotIn("loop.py again", "\n".join(loop.missing(self.tracks[PAGES], self.world())))
+
     def test_a_failure_from_below_is_handed_down_and_becomes_a_check(self):
         with self.assertRaisesRegex(loop.Blocked, "is not connected with"):
             loop.hand_over(self.tracks, self.world(), PAGES, JUDGE, "x")

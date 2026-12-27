@@ -64,6 +64,28 @@ class VoteWorldTests(unittest.TestCase):
         self.assertLess(sum(neutral.values()), sum(best.values()))
         self.assertEqual(set(world_of.scores(self.world, {}).values()), {0.0}, "no verdict is worth nothing")
 
+    def test_the_judge_knows_how_many_are_ordinary_in_each_kind_of_world(self):
+        self.assertEqual(world_of.world(3).votes, world_of.world(3, kind="usual").votes, "the worlds from before are still the same")
+        for kind, shares in world_of.KINDS.items():
+            self.world = world_of.world(3, kind=kind)
+            kinds = Counter((e.place, e.worth) for e in self.world.evaluations)
+            self.assertEqual({(place, worth): kinds[place, worth] for place in world_of.MOODS for worth in shares}, {(place, worth): round(share * 20) for place in world_of.MOODS for worth, share in shares.items()})
+            found = world_of.judge(self.world, self.told())
+            self.assertTrue(all(right == total > 0 for right, total in found.values()), (kind, found))
+        few, usual = world_of.world(3, kind="few ordinary"), world_of.world(3, kind="few ordinary")
+        usual.shares = world_of.SHARES
+        name = few.evaluations[0].name
+        self.assertLess(world_of.knowing(few)[name]["ordinary"], world_of.knowing(usual)[name]["ordinary"], "the same votes, but ordinary things are rarer")
+
+    def test_a_verdict_that_changes_while_nobody_votes_is_found(self):
+        votes = [world_of.Vote(day, voter, "e", 1) for day, voter in enumerate("bcdf", 1)]
+        world = world_of.World({name: "fair" for name in "abcdf"}, [world_of.Evaluation("e", "tools.example", "a", 0, "good", "good", 0)], [*votes, world_of.Vote(35, "", "e", -1), world_of.Vote(55, "b", "e", -1)])
+        said = lambda *tiers: {day: {"e": {"tier": tier}} for day, tier in zip((30, 40, 50, 60), tiers)}
+        failed = []
+        self.assertEqual(world_of.steady(world, said("premium", "premium", "neutral", "discount"), failed), (1, 2), "the guest does not count; after the last vote anything may be said")
+        self.assertEqual(failed, ["e day 50: premium to neutral"])
+        self.assertEqual(world_of.steady(world, {}), (0, 0))
+
     def test_the_days_are_played_in_order(self):
         seen = []
         world_of.play(self.world, lambda e: seen.append(("write", e.name)), lambda v: seen.append(("vote", v.evaluation)), lambda day: seen.append(("day", day)))

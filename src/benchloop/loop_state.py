@@ -149,6 +149,11 @@ def missing(track: Mapping[str, Any], world: World) -> list[str]:
             out += [f"handed over by {row['from']}: {row['what']}. Add a check for it to the scenario and name it with loop.py take"
                     if not row.get("check") else f"the log has no {row['check']}" for row in track["inbox"] if not row.get("check") or row["check"] not in text]
         return out + (_check_sharper(card, results, track, world) if step == "sharpen" else [])
+    if step == "plan":  # a change below that came after the run: what breaks first may be something else now
+        log = world.base / str((card.get("nn") or {}).get("log") or "?")
+        at = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc) if log.is_file() else None
+        out += [f"nn.log is older than the change below this axis ({row['because']}); loop.py again {key}, then run the scenario again"
+                for row in track["recheck"] if at and at < datetime.fromisoformat(row["since"])]
     if step in ("plan", "change", "compare"):
         if step == "plan" and relay.is_parent(key) and not card.get("change") and (leg := relay.leg_of(world, key, (track.get("broken") or [""])[0])):
             return [*out, f"{leg} breaks first, and a leg is repaired by the axis it belongs to: loop.py hand {leg} --why \"what kind of failure\"" ]
