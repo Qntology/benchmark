@@ -170,5 +170,11 @@ class ShopPagesTests(unittest.TestCase):
         self.assertEqual(checks["필드에 배정"], {"title": False, "status": True, "price": False, "color": False}, "its place put the state at its field")
 
 
+class Stars(unittest.TestCase):
+    def test_a_rating_that_is_drawn_is_a_number_that_the_page_shows(self):
+        from benchloop import shop_pages
+        self.assertEqual([shop_pages.stars(text) for text in ("★★★★☆", "★ ★ ★ ½", "☆☆☆☆☆", "4", "", "★ new")], [4, 3.5, 0, None, None, None])
+
+
 if __name__ == "__main__":
     unittest.main()

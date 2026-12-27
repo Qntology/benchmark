@@ -999,5 +999,12 @@
   "what": "앱의 창이 html과 mhtml 파일을 고르게 해 놓고, 그 파일의 기록이 읽히는지는 세계에 없었다. 라벨 목록이나 상자로 적은 기록은 30개 중 하나도 읽지 못했다",
   "found_by": "self",
   "guard": "tests/test_office_documents.py::test_a_record_outside_of_paragraphs_and_tables_is_in_the_world"
+ },
+ {
+  "id": "M-144",
+  "date": "2026-12-27",
+  "what": "뽑은 별점이 저장 직전에 모두 버려지는데, 정답은 5이고 화면은 ★★★★★라 셈이 '화면에 없는 값'으로 여겨 묻지 않았다. 두 세계의 리뷰 28건 모두였다",
+  "found_by": "harness",
+  "guard": "tests/test_shop_pages.py::test_a_rating_that_is_drawn_is_a_number_that_the_page_shows"
  }
 ]
