@@ -118,6 +118,18 @@ def results(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, dict[str,
     return {name: rows[0] if len(rows) == 1 else {"parts": rows} for name, rows in parts.items()}
 
 
+def elsewhere(text: str, flow: Iterable[Mapping[str, Any]]) -> dict[str, tuple[int, int]]:
+    """Right and all of every stage with failures that is no stage of this axis. The counters see more than the axis they were called for: 453 checks that failed at
+    틀 벗기기 stood in the log of another axis for two days, and the axis they belong to said that everything passes (R039, 2026-12-25)."""
+    names, out = {stage["stage"] for stage in flow}, {}
+    for found in STAGE.finditer(text):
+        name, passed, total = found.group(1), int(found.group(2)), int(found.group(3))
+        if name not in names:
+            before = out.get(name, (0, 0))
+            out[name] = (before[0] + passed, before[1] + total)
+    return {name: (passed, total) for name, (passed, total) in out.items() if passed < total}
+
+
 def enter(card: dict[str, Any], run: str, log: str, text: str, flow: Sequence[Mapping[str, Any]]) -> list[str]:
     """Writes the results into ``nn`` or ``nn_after`` of a card and names the stages that still need a word why they were not measured."""
     part = card.setdefault(run, {})

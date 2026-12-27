@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -157,6 +158,48 @@ class RelayTests(LoopWorld):
         self.bench(legs=[{**leg, "state": "시험"}])
         self.assertEqual(self.world().ways(JOINED)["split"], [])
         self.assertIn("no repair of a project moves it", relay.blind_spots(self.world().benchmarks)[0])
+
+    def test_a_library_has_several_doors_to_one_heart(self):
+        """The benchmark calls main_html, the app without_frame, and one choice of the text stands behind both. The heart is the stage; by which door somebody
+        comes does not matter, as a repair of the heart moves both."""
+        heart = {"stage": "heart", "code": "crates/lc-read/src/lonely.rs::fn inner", "does": "d"}
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"]["flow"].append(heart))
+        leg = {"axis": "logis-center.pages", "stage": "heart", "truth": "t", "state": "조합", "call": "crates/lc-read/examples/heart.rs"}
+        file = self.repos["logis-center"] / leg["call"]
+        file.parent.mkdir(parents=True)
+        self.bench(legs=[leg])
+        for calls, refused in (("lc_read::lonely::body();", False), ("my_own();", True)):
+            file.write_text(f"fn main() {{ {calls} }}", encoding="utf-8")
+            self.assertEqual(any("does not call inner" in text for text in relay.problems(self.world())), refused, calls)
+
+    def test_a_leg_counted_under_another_name_is_called_too(self):
+        """The assignment of premium-discount is counted as 필드에 배정 of logis-center. Three repairs at that stage called nobody, and the relay kept its old answer."""
+        self.bench(legs=[{"axis": "premium-discount.judge", "stage": "gain", "state": "앱", "truth": "t", "counted_as": "split"}])
+        benchmarks = self.world().benchmarks
+        for axis, stage, called in (("logis-center.pages", "split", True), ("premium-discount.judge", "gain", True), ("logis-center.pages", "read", False)):
+            self.assertEqual(relay.runs_over(benchmarks, JOINED, axis, [stage]), called, stage)
+
+    def test_a_waiting_relay_still_says_what_it_has(self):
+        """While it waited for a repair `next` was silent about it: not that a newer run lay in its card, and not that its job had died in the night."""
+        relay.hand_down(self.tracks, self.world(), "joined.2", "rows run together", NOW)
+
+        def said():
+            return next(row for row in loop_state.next_actions(self.world(), self.tracks, [], now=NOW) if row["axis"] == JOINED)
+        self.assertEqual((said()["kind"], "does not know" in said()["do"]), ("waits", False))
+        self.run_it("newer.log")
+        self.assertIn(f"does not know (newer.log): loop.py advance {JOINED}", said()["do"])
+        log = self.base / "job.log"
+        log.write_text("page 1", encoding="utf-8")
+        os.utime(log, (NOW.timestamp() - 3600,) * 2)
+        self.tracks[JOINED]["job"] = {"what": "w", "log": str(log), "done_text": "DONE", "restart": "bash run.sh", "silent_minutes": 30, "started": NOW.isoformat()}
+        self.assertEqual(said()["kind"], "restart")
+
+    def test_a_relay_that_was_answered_with_a_repair_is_not_called_for_it(self):
+        heads, child = self.pin(), self.tracks["logis-center.pages"]
+        self.tracks[JOINED]["seen"] = {"level": 1, "stages": {}, "log": "x", "versions": heads}
+        for held_by, called in ((heads["logis-center"], []), ("f" * 40, [JOINED])):
+            child["history"] = [{"round": "R001", "decision": "fix", "loop_id": "IL-9", "stage": "read", "new_answers": True, "held_by": held_by}]
+            self.assertEqual(loop_state.spread(self.tracks, self.world(), "logis-center.pages", NOW), called)
 
     def test_the_documents_and_the_legs_say_the_same(self):
         self.assertEqual(relay.problems(self.world()), [])

@@ -33,6 +33,15 @@ class ProjectProfile(LoopWorld):
             profile["axes"]["pages"]["flow"][1]["code"] = "apps/bench-adapter/src/main.rs::fn main"
         self.assertIn("not a stage of the product", self.problems("logis-center", change))
 
+    def test_an_axis_may_be_a_program_that_measures(self):
+        """All that the evaluator consists of is no part of the product for the profile, so no change of it could ever be taken over, and `next` asked for one."""
+        flow = [{"stage": "look", "code": "crates/lv-see/src/lib.rs::fn rank", "does": "d"}, {"stage": "find", "code": "crates/lv-see/src/eval_nn.rs::pub fn measure", "does": "d"}]
+        said = self.problems("louis-vision", lambda profile: profile["axes"]["find"].update(flow=flow))
+        self.assertIn("find: its code is said to be no part of the product", said)
+        self.assertEqual(self.world().ways("louis-vision.find")["look"], [], "only programs that measure get there")
+        self.assertEqual(self.problems("louis-vision", lambda profile: profile["axes"]["find"].update(program="crates/lv-see/src/")), "")
+        self.assertTrue(self.world().ways("louis-vision.find")["look"], "what the program of the axis gets to is reached")
+
     def test_a_recorded_level_says_when_it_was_measured(self):
         def learned(line):
             return lambda profile: profile["axes"]["pages"].update(learned=[line])

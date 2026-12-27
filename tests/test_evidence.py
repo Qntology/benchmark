@@ -86,6 +86,10 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "name as many checks"):
             measure({**found["fields"], "fails": []}, text)
 
+    def test_failures_of_a_stage_that_is_not_ones_own_are_named(self):
+        text = "STAGE rows: 3 of 5\nSTAGE frames: 1 of 5 boxes\nSTAGE frames: 2 of 2 lists\nSTAGE kinds: 4 of 4\n"
+        self.assertEqual(evidence.elsewhere(text, [{"stage": "rows"}]), {"frames": (3, 7)})
+
 
 class FiredTests(unittest.TestCase):
     def test_how_often_the_changed_code_acted_is_counted_in_the_run(self):

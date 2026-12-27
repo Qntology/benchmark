@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from loop_world import ROOT, LoopWorld, git  # noqa: E402
 
+from benchloop import loop_state  # noqa: E402
 from benchloop.round_card import by_chance, check, first_broken, freeze, frozen, mark_used, measured_stages, used_before  # noqa: E402
 
 KEY, FILE = "logis-center.pages", "crates/lc-read/src/lib.rs"
@@ -141,6 +142,17 @@ class RoundCard(LoopWorld):
         self.finished()
         (self.repos["logis-center"] / "apps/desktop/src/lib.rs").write_text("pub fn run() {\n    lc_read::read();\n}\n", encoding="utf-8")
         self.assertStops(self.problems("change"), "Connect it first")
+
+    def test_something_learned_that_no_user_gets_is_not_taken_over(self):
+        """A head was adopted that lies on one machine, and the app that people install went on with its list of words."""
+        self.finished("fix")
+        part, learned = {"file": "eye.f32", "tests": ["keeps"], "reaches": "only here"}, {"change__layer": "distill", "change__part": "eye.f32"}
+        loop_state.save(self.base / "harness", "parts", [part])
+        self.assertStops(self.problems("change", change__layer="distill"), "name the learned part")
+        self.assertEqual(self.problems("change", **learned), [])
+        self.assertStops(self.problems("compare", **learned), "no user gets what was measured")
+        loop_state.save(self.base / "harness", "parts", [{**part, "reaches": "program"}])
+        self.assertEqual(self.problems("compare", **learned), [])
 
     def test_a_change_stays_inside_its_axis(self):
         self.assertStops(self.problems(change__files=["../elsewhere.rs"]), "outside the project")

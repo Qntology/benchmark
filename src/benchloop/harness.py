@@ -16,11 +16,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import known_bugs, project_profile, relay, ring
+from . import journey, known_bugs, learned_parts, project_profile, relay, ring
 from .loop_state import Blocked, World, save
 
 FOUND_BY = ("user", "self", "harness")
-BETTER = ("measured", "checks", "level", "guards", "legs_in_app", "legs_called", "relays_counted", "ways", "seams_owned", "ring_turns")  # of the numbers, those that say how well the harness sees
+# Of the numbers, those that say how well the harness sees, and how far what it found gets
+BETTER = ("measured", "app_spoke", "checks", "level", "guards", "legs_in_app", "legs_called", "relays_counted", "ways", "seams_owned", "ring_turns", "arrived", "parts_with_users")
 
 
 def misses(base: Path) -> list[dict[str, Any]]:
@@ -87,6 +88,7 @@ def wrong(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[str]:
     out += project_profile.problems(world.profiles, world.benchmarks)
     out += ring.problems(world)
     out += relay.problems(world)
+    out += learned_parts.problems(world)
     out += [f"loops/{key}.json is missing; loop.py start {key}" for key in world.axes if key not in tracks]
     if not out and review_due(world, tracks):
         out.append("every project had its turn: loop.py review --learned \"...\", then the next cycle")
@@ -108,6 +110,7 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "stages": sum(len(axis["flow"]) for axis in world.children.values()),
         "reached": sum(bool(way) for key in world.children for way in world.ways(key).values()),
         "measured": len(results),
+        "app_spoke": sum(bool(stage.get("trace")) for key, axis in world.children.items() for stage in axis["flow"] if stage["stage"] in (((tracks.get(key) or {}).get("seen") or {}).get("stages") or {})),
         "unseen": len(unseen(world, tracks)),
         "checks": sum(total for _, total in results),
         "failing": sum(total - passed for passed, total in results),
@@ -118,6 +121,8 @@ def numbers(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> dict[str, 
         "asleep": sum(map(len, known_bugs.known(world).values())),
         **relay.numbers(world.benchmarks, tracks),
         **ring.numbers(world),
+        **learned_parts.numbers(world),
+        **journey.Journeys(world, tracks).numbers(),
     }
 
 
@@ -148,9 +153,12 @@ def blind_spots(world: World, tracks: Mapping[str, Mapping[str, Any]]) -> list[s
         parts += project_profile.older_than_its_model(world.profiles[key.partition(".")[0]], axis, measured)
         if not axis.get("benchmarks"):
             parts.append("no public benchmark, so only unseen scenario seeds can prove a gain")
+        if silent := [stage["stage"] for stage in axis["flow"] if stage["stage"] in seen and ways[stage["stage"]] and not stage.get("trace")]:
+            parts.append(f"counted without a word of the app itself: {', '.join(silent)}")
         if parts:
             out.append(f"{key}: " + "; ".join(parts))
-    return out + known_bugs.blind_spots(known_bugs.known(world)) + relay.blind_spots(world.benchmarks)
+    return [*out, *known_bugs.blind_spots(known_bugs.known(world)), *relay.blind_spots(world.benchmarks), *learned_parts.blind_spots(world),
+            *map(str, journey.Journeys(world, tracks).unconnected())]
 
 
 def review(world: World, tracks: Mapping[str, Mapping[str, Any]], learned: str, now: datetime | None = None) -> dict[str, Any]:

@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import learned_parts
 from .evidence import failed_checks, precise
 from .manifest import REPO_ROOT
 from .project_profile import PROJECTS, layers
@@ -389,6 +390,8 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
         problems += [f"change.files: {file} is the same as in {base_commit}" for file in files if file not in changed]
     if not ways.get(change["stage"]):
         problems.append(f"no app gets to {change['stage']}: only tests or a benchmark would improve. Connect it first")
+    if change["layer"] == "distill":
+        problems += learned_parts.check(change, base)
     if claim == "gain":
         problems += _check_program(card.get("answers") or {}, repo, base, files)
     if phase == "change" or problems:
@@ -410,6 +413,8 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
         problems += _check_worlds(card, base) + _newly_broken(card, base)
     problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _other_precision(card, base, axis.get("answered_by") or {}) + _too_much_left(card, base) + _tested_also(card, base, axis.get("tested_also") or {})
     problems += _check_fired(change, repo, _log_of(card.get("nn_after"), base))
+    if change["layer"] == "distill":
+        problems += learned_parts.check(change, base, _log_of(card.get("nn_after"), base))
     if claim == "fix":
         problems += _check_tests(card, repo, base, changed or set())
     if claim == "gain" or axis.get("benchmarks"):

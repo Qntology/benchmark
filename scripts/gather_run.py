@@ -29,7 +29,8 @@ def main() -> int:
     parser.add_argument("--as", dest="part", choices=["nn", "nn_after"], default="nn")
     args = parser.parse_args()
     project, _, axis = args.axis.partition(".")
-    about = loop_state.World(ROOT).axes[args.axis]
+    world = loop_state.World(ROOT)
+    about = world.axes[args.axis]
     flow = about["flow"]
     changed = (json.loads(args.card.read_text(encoding="utf-8")).get("change") or {}) if args.card and args.card.is_file() else {}
     failed = evidence.gather(args.out, args.run, args.count, evidence.traces(flow), ROOT, args.tests, [*evidence.substitutes(flow), *about["answered_by"].values()], about.get("precision"), args.axis, changed.get("fires") or [])
@@ -39,6 +40,10 @@ def main() -> int:
         blind = evidence.enter(card, args.part, args.out.as_posix(), args.out.read_text(encoding="utf-8"), flow)
         args.card.write_text(json.dumps(card, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"entered in {args.card}" + (f"; say in not_measured why nothing is known about {', '.join(blind)}" if blind else ""))
+        for stage, (passed, total) in evidence.elsewhere(args.out.read_text(encoding="utf-8"), flow).items():
+            whose = [key for key, one in world.children.items() if stage in [row["stage"] for row in one["flow"]]]
+            print(f"{total - passed} of {total} checks fail at {stage}, which is no stage of {args.axis}: it belongs to {' or '.join(whose) or 'no axis'}. "
+                  f"Hand them over, and say to whom in {args.part}.elsewhere of the card")
     for command in failed:
         print(f"STOP: {command} failed")
     return 1 if failed else 0

@@ -211,6 +211,60 @@ class RingTests(LoopWorld):
         self.assertEqual((refused["decision"], refused["judge"]["verdict"], refused["judge_before"]["verdict"]), ("inconclusive", "gain", "no_gain"))
         self.assertIn("the judge of the last turn", refused["next"])
 
+    CHANGED = "pub fn gain(x: f64) -> bool {\n    x > 0.1\n}\n\npub fn slices(x: f64) -> bool {\n    gain(x)\n}\n"
+
+    def test_only_a_version_that_others_can_fetch_is_asked_for(self):
+        """The first line of `next` asked for a day to name a commit that had never been pushed, and hid two versions that could have been named."""
+        self.pinned()
+        repo = self.repos["premium-discount"]
+        git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertNotIn("ring", [row["kind"] for row in rows])
+        self.assertTrue(any("only this machine has the newer one" in row["do"] for row in rows if row["kind"] == "user"), "it is said, and stands before nothing that can be done")
+        git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        head = git(repo, "rev-parse", "HEAD").strip()
+        first = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)[0]
+        self.assertEqual((first["kind"], first["axis"], f"raise its pins to {head[:8]}" in first["do"]), ("ring", "louis-vision", True))
+        git(repo, "update-ref", "refs/remotes/upstream/main", "HEAD~1")
+        self.assertEqual(ring.merged(repo), git(repo, "rev-parse", "HEAD~1").strip(), "the manifests name the project itself, not a fork of it")
+
+    def test_the_lowest_pin_is_raised_first(self):
+        """Raised from the top, the upper one names a version that still names the old one below it, and has to be raised again."""
+        self.close_the_circle()
+        self.pinned()
+        eye = self.repos["louis-vision"]
+        with (self.repos["premium-discount"] / "apps/desktop/Cargo.toml").open("a", encoding="utf-8") as file:
+            file.write(f'lv-pin = {{ git = "https://github.com/Qntology/louis-vision", rev = "{git(eye, "rev-parse", "HEAD").strip()}" }}\n')
+        self.merge("crates/pd-judge/src/lib.rs", self.CHANGED)
+        with (eye / "crates/lv-see/src/lib.rs").open("a", encoding="utf-8") as file:
+            file.write("\npub fn more() {}\n")
+        git(eye, "commit", "-qam", "sees more")
+        self.assertEqual([row[0] for row in ring.behind(self.world())], ["premium-discount", "louis-vision"])
+        rows = loop_state.next_actions(self.world(), self.tracks, [], now=NOW)
+        self.assertEqual([row["axis"] for row in rows if row["kind"] == "ring"], ["louis-vision", "premium-discount"])
+
+    def test_an_axis_that_only_rose_does_not_turn_in_place(self):
+        """Every repair below it had made it better or left it as it was, and the next call would have stopped it: two repairs undo each other."""
+        file = self.base / "ledger" / "nn_test_runs.jsonl"
+        file.parent.mkdir(exist_ok=True)
+
+        def runs(*right):
+            rows = [{"family": FIND, "recorded_at": later(days=day).isoformat(), "stages": {"look": [passed, 10]}} for day, passed in enumerate(right)]
+            file.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+        def call(number):
+            self.tracks[JUDGE]["history"] = [{"round": f"R{number:03d}", "decision": "fix", "loop_id": f"IL-{number}", "stage": "gain", "new_answers": True}]
+            self.tracks[FIND]["recheck"] = []  # it has looked since
+            loop_state.spread(self.tracks, self.world(), JUDGE, later(days=number))
+        runs(5, 6, 7)
+        for number in range(1, 2 * ring.AROUND + 2):
+            call(number)
+        self.assertNotIn("parked", self.tracks[FIND])
+        runs(5, 7, 6)
+        call(9)
+        self.assertIn("the ring turns in place", self.tracks[FIND]["parked"]["why"])
+
     def test_the_ring_of_the_real_projects_has_no_loose_end(self):
         world = loop_state.World(Path(__file__).resolve().parents[1])
         if not all(Path(profile["repo"]).is_dir() for profile in world.profiles.values()):

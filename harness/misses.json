@@ -831,5 +831,138 @@
   "what": "건너가기는 화면에 뜬 수로만 세어 늘 만점이었다. 앱이 정말 건너간 것은 질문 108개 중 7개였다",
   "found_by": "self",
   "guard": "tests/test_search_world.py::test_a_record_found_by_words_is_no_walk_over_a_tie"
+ },
+ {
+  "id": "M-120",
+  "date": "2026-12-27",
+  "what": "아래에서 고친 뒤에 돌리지 않은 옛 기록으로 계획을 세울 수 있었다. scenario에서만 막고 plan에서는 보지 않았다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_nothing_is_planned_on_a_run_from_before_a_change_below"
+ },
+ {
+  "id": "M-121",
+  "date": "2026-12-27",
+  "what": "하네스를 다른 작업 폴더에서 열면 시나리오 목록이 엉뚱한 곳을 보았다",
+  "found_by": "self",
+  "guard": "tests/test_nn_registry_place.py::test_a_linked_worktree_looks_beside_the_checkout_it_belongs_to"
+ },
+ {
+  "id": "M-122",
+  "date": "2026-12-27",
+  "what": "바퀴 밖에서 고친 코드를 아무도 재지 않았다. 하룻밤에 넷이 커밋되었고 그중 하나는 바위 95개 중 40개를 더 잃었는데, next는 다른 일을 말했다",
+  "found_by": "user",
+  "guard": "tests/test_journey.py::test_work_that_no_round_has_measured_is_named"
+ },
+ {
+  "id": "M-123",
+  "date": "2026-12-27",
+  "what": "벤치마크의 점수는 오르는데 앱은 그대로인 것을 아무 줄도 말하지 않았다. 부모가 예제로 부르는 함수를 나흘 동안 고쳤다",
+  "found_by": "user",
+  "guard": "tests/test_journey.py::test_a_score_that_rises_without_an_app_is_a_loose_end"
+ },
+ {
+  "id": "M-124",
+  "date": "2026-12-27",
+  "what": "같은 함수라도 벤치마크와 앱이 다른 것을 넘긴다. 앱이 제 손질을 거친 쪽을 넘기면 본문 고르기는 0.774가 아니라 0.695다. 재는 길이 앱의 길인지 묻지 않았다",
+  "found_by": "self",
+  "guard": "tests/test_journey.py::test_the_way_of_the_app_is_measured_beside_the_one_of_the_benchmark"
+ },
+ {
+  "id": "M-125",
+  "date": "2026-12-27",
+  "what": "배운 부품이 이 PC에만 있는데 앱의 능력으로 세었다. 칸 판독기가 없는 사용자의 눈은 같은 전술로도 92.9%가 아니라 26.6%다(IL-026의 guards)",
+  "found_by": "self",
+  "guard": "tests/test_journey.py::test_a_score_made_with_what_no_user_has_is_a_loose_end"
+ },
+ {
+  "id": "M-126",
+  "date": "2026-12-27",
+  "what": "프로그램에 넣은 배운 표가 무엇으로 배웠고, 없으면 앱이 무엇을 하고, 내보내도 되는지 적는 곳이 없었다",
+  "found_by": "self",
+  "guard": "tests/test_learned_parts.py::test_nothing_learned_is_built_into_a_program_without_a_word"
+ },
+ {
+  "id": "M-127",
+  "date": "2026-12-27",
+  "what": "푸시하지 않은 커밋으로 버전을 올리라는 줄이 하루 가까이 맨 위에 서서, 지금 올릴 수 있는 버전 둘을 가렸다",
+  "found_by": "self",
+  "guard": "tests/test_ring.py::test_only_a_version_that_others_can_fetch_is_asked_for"
+ },
+ {
+  "id": "M-128",
+  "date": "2026-12-27",
+  "what": "앞 단계가 언제나 조금 틀리면 앱이 부르지 않는 뒤 단계는 한 번도 이름이 나오지 않았다. 쉬는 동안 배우기 세 단계가 그랬다",
+  "found_by": "self",
+  "guard": "tests/test_journey.py::test_a_stage_no_app_calls_is_named_whatever_fails_before_it"
+ },
+ {
+  "id": "M-129",
+  "date": "2026-12-27",
+  "what": "다른 이름으로 세는 마디의 고침은 부모를 부르지 않았다. 필드에 배정을 세 번 고치는 동안 one-world가 모르고 있었다",
+  "found_by": "self",
+  "guard": "tests/test_relay.py::test_a_leg_counted_under_another_name_is_called_too"
+ },
+ {
+  "id": "M-130",
+  "date": "2026-12-27",
+  "what": "세는 프로그램이 찾은 남의 단계의 실패를 버렸다. 틀 벗기기에서 틀린 453개가 이틀 동안 기록에만 있었고, 그 갈래는 모두 통과한다고 말했다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_failures_of_another_axis_are_not_dropped"
+ },
+ {
+  "id": "M-131",
+  "date": "2026-12-27",
+  "what": "같은 파일에 단계를 가진 옆 갈래를 다시 부르지 않았다. logis-center.pages의 파일을 이웃이 다섯 번 고쳤다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_a_neighbour_whose_files_were_changed_looks_again"
+ },
+ {
+  "id": "M-132",
+  "date": "2026-12-27",
+  "what": "다음 바퀴로 넘긴다고 적은 손실을 다음 바퀴가 몰랐다. 첫 기록이 그것을 원래 그런 것으로 삼았다",
+  "found_by": "self",
+  "guard": "tests/test_loop_state.py::test_what_was_left_broken_comes_back_in_the_next_round"
+ },
+ {
+  "id": "M-133",
+  "date": "2026-12-27",
+  "what": "아래를 고칠 때마다 나아지기만 한 갈래를 제자리에서 돈다고 멈출 뻔했다",
+  "found_by": "self",
+  "guard": "tests/test_ring.py::test_an_axis_that_only_rose_does_not_turn_in_place"
+ },
+ {
+  "id": "M-134",
+  "date": "2026-12-27",
+  "what": "로컬 폴더로 지은 프로그램의 답을 고정한 버전의 답으로 적었다",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_program_built_with_a_folder_of_this_machine_says_so"
+ },
+ {
+  "id": "M-135",
+  "date": "2026-12-27",
+  "what": "기다리는 이어달리기는 새로 잰 기록이 있는 것도, 밤사이 일이 멈춘 것도 말하지 않았다",
+  "found_by": "self",
+  "guard": "tests/test_relay.py::test_a_waiting_relay_still_says_what_it_has"
+ },
+ {
+  "id": "M-136",
+  "date": "2026-12-27",
+  "what": "두 세션이 두 작업 폴더에서 같은 첫 줄을 받았고, 다음 판정에 같은 번호를 줄 뻔했다",
+  "found_by": "self",
+  "guard": "tests/test_checkouts.py::test_who_is_further_with_an_axis_is_known_in_both"
+ },
+ {
+  "id": "M-137",
+  "date": "2026-12-27",
+  "what": "눈 평가기처럼 제품이 곧 재는 프로그램인 갈래는 무엇을 고쳐도 change를 나갈 수 없는데, next는 그 바퀴를 시켰다",
+  "found_by": "self",
+  "guard": "tests/test_project_profile.py::test_an_axis_may_be_a_program_that_measures"
+ },
+ {
+  "id": "M-138",
+  "date": "2026-12-27",
+  "what": "위 프로젝트가 라이브러리의 함수를 제 복사본으로 쓰고 있어, 라이브러리를 고쳐도 앱에 닿지 않았다. 다른 길 하나가 닿아 그 단계는 닿은 것으로 세었다(logis-center의 double_center_matrix)",
+  "found_by": "self",
+  "guard": "tests/test_product_code.py::test_the_same_work_done_twice_is_found_by_its_name"
  }
 ]
