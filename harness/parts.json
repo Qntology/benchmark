@@ -74,12 +74,12 @@
   }
  },
  {
-  "file": "column_reader.safetensors",
+  "file": "apps/vision/crates/sandbox-game/assets/column_reader.safetensors",
   "axis": "louis-vision.act",
   "stage": "칸 알아보기",
-  "read_by": "apps/vision/crates/sandbox-game/src/learned_view.rs::pub fn load",
+  "read_by": "apps/vision/crates/sandbox-game/src/learned_view.rs::pub fn own",
   "role": "main",
-  "without": "색 규칙과 첫 전술로 논다. 앱은 잘못이라고 하지 않고 [PLAY] rules eyes라고만 적는다",
+  "without": "색 규칙으로 논다. 앱은 잘못이라고 하지 않고 [PLAY] rules eyes라고만 적는다",
   "taught_by": "시뮬레이터가 놓은 블록과 몹. EmbeddingGemma 2의 처음 8층이 낸 조각 벡터 위에서 배웠다",
   "licence": "우리 세계",
   "may_ship": true,
@@ -87,17 +87,18 @@
   "made_by": "louis-vision tools/distill/column_reader.py, 모습은 sandbox-game examples/export_looks.rs",
   "sha256": "c86a92d4",
   "tests": [
+   "the_reader_inside_the_program_is_the_one_that_was_judged",
    "the_window_is_a_plain_convolution_with_zero_borders",
    "gelu_matches_known_values"
   ],
-  "reaches": "only here",
+  "reaches": "program",
   "scored_with": true,
   "decided": "IL-029",
   "measured": {
    "rule": 0.2662,
    "main": 0.9292
   },
-  "note": "앱의 내려받을 목록(apps/vision/src-tauri/src/models.rs)에 없다. rule은 같은 전술에 옛 눈을 붙인 값이다(IL-026의 same-tactics-old-eyes). 7.9MB라 프로그램에 넣거나 목록에 넣을 수 있고, 공개는 사용자가 정한다"
+  "note": "2026-12-27에 프로그램 안에 넣었다(louis-vision feat/lv-lane). 아무도 쓰지 않은 새 맵 910001~910012에서 색 규칙 85/156단계, 프로그램 안의 눈 156/156단계(전술은 같다). 그래픽카드나 EmbeddingGemma 2가 없으면 색 규칙으로 논다. rule은 같은 전술에 옛 눈을 붙인 값이다(IL-026의 same-tactics-old-eyes)"
  },
  {
   "file": "gemma_dense_patch_head.safetensors",
