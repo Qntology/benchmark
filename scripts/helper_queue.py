@@ -11,7 +11,7 @@ def work(key):
     while True:
         try: j=Q.get_nowait()
         except queue.Empty: return
-        body={'model':v('CORALBRICKS_MODEL'),'temperature':0,'max_tokens':j.get('most',3000),'messages':[{'role':'user','content':j['ask']}]}; said=''
+        body={'model':j.get('model') or v('CORALBRICKS_MODEL'),**j.get('more',{}),'temperature':0,'max_tokens':j.get('most',3000),'messages':[{'role':'user','content':j['ask']}]}; said=''
         for n in range(5):
             try:
                 r=urllib.request.Request(v('OPENAI_BASE_URL').rstrip('/')+'/chat/completions',json.dumps(body).encode(),{'Authorization':'Bearer '+v(key),'Content-Type':'application/json','User-Agent':'python-client'})
