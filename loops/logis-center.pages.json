@@ -1,6 +1,6 @@
 {
  "axis": "logis-center.pages",
- "step": "scenario",
+ "step": "compare",
  "turn": "2026-12-25T05:14:29.387598+00:00",
  "seen": {
   "level": 3,
@@ -136,8 +136,28 @@
  "round": {
   "id": "R040",
   "card": "rounds/logis-center.pages-R040.json",
-  "layer": "rule",
+  "layer": "distill",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "webmainbench.3",
+    "trail": [
+     "webmainbench.3"
+    ]
+   },
+   {
+    "from": "logis-center.fields",
+    "trail": [
+     "mind2web1-elements.3",
+     "logis-center.search",
+     "logis-center.fields"
+    ]
+   }
+  ]
+ },
+ "broken": [
+  "",
+  "changed outside every round"
+ ]
 }

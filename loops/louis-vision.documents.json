@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.documents",
- "step": "scenario",
+ "step": "compare",
  "turn": "2026-12-26T05:32:30.318251+00:00",
  "seen": {
   "level": 1,
@@ -164,6 +164,11 @@
   "card": "rounds/louis-vision.documents-R008.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "",
+  "changed outside every round"
+ ]
 }

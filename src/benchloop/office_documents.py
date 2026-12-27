@@ -5,8 +5,10 @@ about units, months or short names: what the document shows either arrives or it
 """
 from __future__ import annotations
 
+import base64
 import importlib
 import json
+import quopri
 import re
 import shutil
 import subprocess
@@ -144,6 +146,27 @@ def _book(file: Path, rows: list[list[tuple[str, str]]], sheet: str = 'name="She
         "xl/worksheets/sheet1.xml": f"<worksheet {main}><sheetData>{lines}</sheetData></worksheet>"})
 
 
+# A record as shops lay it out, saved from a browser. Only headings, paragraphs and tables of such a file were read (2026-12-27).
+SAVED = [("Order number", "20260617-300284"), ("Buyer", "Jana Dvořáková"), ("Total", "33,41 €"), ("주문 상태", "배송 준비 중"), ("Carrier", "Pinewood Express"), ("Memo", "Leave it at the door, please")]
+
+
+def saved_pages(folder: Path) -> list[Document]:
+    """The same record as a list of labels, as boxes and as a list, and the first of them packed in the two ways in which browsers save a page as one file."""
+    shapes = {"labels": "<dl>" + "".join(f"<dt>{label}</dt><dd>{escape(shown)}</dd>" for label, shown in SAVED) + "</dl>",
+              "boxes": "".join(f"<div class='row'><div><span>{label}:</span> <b>{escape(shown)}</b></div></div>" for label, shown in SAVED),
+              "items": "<ul>" + "".join(f"<li>{label}: {escape(shown)}</li>" for label, shown in SAVED) + "</ul>"}
+    pages = {name: f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Order</title></head><body><h1>Order</h1>{body}</body></html>" for name, body in shapes.items()}
+    out = []
+    for name, page in pages.items():
+        (folder / f"{name}.html").write_text(page, encoding="utf-8", newline="")
+        out.append(Document(f"saved-{name}", "saved page", folder / f"{name}.html", SAVED))
+    for way, packed in {"quoted-printable": quopri.encodestring(pages["labels"].encode()), "base64": base64.encodebytes(pages["labels"].encode())}.items():
+        head = f'From: <Saved by Blink>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related;\r\n\ttype="text/html";\r\n\tboundary="----Page--1"\r\n\r\n\r\n------Page--1\r\nContent-Type: text/html\r\nContent-Transfer-Encoding: {way}\r\n\r\n'
+        (folder / f"{way}.mhtml").write_bytes(head.encode() + packed.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n") + b"\r\n------Page--1--\r\n")
+        out.append(Document(f"saved-{way}", "saved page in one file", folder / f"{way}.mhtml", SAVED))
+    return out
+
+
 def little_files(folder: Path) -> list[Document]:
     """What the 200 documents of the world do not have: cells that hold a date as a number, goods with an empty cell, a CSV file of a country with decimal
     commas, and signs and line breaks inside Word and Hangul texts."""
@@ -176,7 +199,7 @@ def little_files(folder: Path) -> list[Document]:
     for kind, files in parts.items():
         letter = _packed(folder / f"letter.{kind}", files)
         out += [Document(f"letter-{kind}", f"signs in {kind}", letter, LETTER), Document(f"goods-{kind}", f"goods in {kind}", letter, _under_names(ORDERED), ORDERED)]
-    return out
+    return out + saved_pages(folder)
 
 
 def _under_names(table: list[list[str]]) -> list[tuple[str, str]]:

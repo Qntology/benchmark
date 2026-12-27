@@ -1,0 +1,171 @@
+{
+ "round": "R008",
+ "project": "louis-vision",
+ "axis": "documents",
+ "nn": {
+  "scenario": "회사 4곳의 업무 문서 200건을 라벨 다섯 벌로 읽고(필수 필드 360개, 없는 필드에 넣은 값도 센다), 앱에서 200건을 열어 12개 언어로 168번 묻는다. 문서 200건과 인쇄한 PDF 40건의 글 1,576개, 두 쪽짜리 무역 서류의 432줄. 그리고 새로: 200건에 없던 모양의 작은 파일 9개(진짜 날짜 · 시각 · 기간 칸이 든 엑셀, 빈칸이 든 품목표, 세미콜론 CSV와 사이즈 목록이 든 쉼표 CSV, \"&\"와 줄바꿈이 든 워드와 한글 문서, 칸 안에서 줄이 바뀌는 표)의 글 52개와, 남아야 할 줄과 지워야 할 줄 21개, 이름에 \"&\"가 든 숨은 시트",
+  "command": "lv_dates_evidence.sh (scripts/run_offline.py … nn_docs_eval extract; louis_desktop_lib tests::answers_a_plan; scripts/count_fields.py; scripts/count_documents.py --cleaned; scripts/one_world.py pages)",
+  "models": [
+   {
+    "name": "embeddinggemma-2",
+    "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
+    "seen": "embedder=google/embeddinggemma-2"
+   }
+  ],
+  "log": "C:/Users/lp/bench/nn/R007_documents_after.log",
+  "stages": {
+   "형식 풀기": {
+    "parts": [
+     {
+      "passed": 1628,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1628 of 1628 texts of the documents were read",
+      "fails": []
+     },
+     {
+      "passed": 1628,
+      "total": 1628,
+      "quote": "STAGE 형식 풀기: 1628 of 1628 texts arrive with their own label",
+      "fails": []
+     },
+     {
+      "passed": 432,
+      "total": 432,
+      "quote": "STAGE 형식 풀기: 432 of 432 lines printed on the papers stand on the page where a second reader has them",
+      "fails": []
+     }
+    ]
+   },
+   "정리와 가림": {
+    "passed": 22,
+    "total": 22,
+    "quote": "STAGE 정리와 가림: 22 of 22 lines stay if they are harmless and go if they are an address that is not",
+    "fails": []
+   },
+   "서식 알기": {
+    "parts": [
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     },
+     {
+      "passed": 200,
+      "total": 200,
+      "quote": "STAGE 서식 알기: 200 of 200 documents were taken for the right kind",
+      "fails": []
+     }
+    ]
+   },
+   "라벨을 필드로": {
+    "parts": [
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 556,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 556 of 560 needed fields are right and documents have no field they do not show (356 of 360, 200 of 200)",
+      "fails": [
+       "RW-ASSESSMENT-01 assessed_amount",
+       "RW-ASSESSMENT-01 policy_limit",
+       "RW-ASSESSMENT-02 assessed_amount",
+       "RW-ASSESSMENT-02 policy_limit"
+      ]
+     },
+     {
+      "passed": 560,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 560 of 560 needed fields are right and documents have no field they do not show (360 of 360, 200 of 200)",
+      "fails": []
+     },
+     {
+      "passed": 550,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 550 of 560 needed fields are right and documents have no field they do not show (352 of 360, 198 of 200)",
+      "fails": [
+       "NG-PO-01 po_no",
+       "NG-PO-02 po_no",
+       "NG-PO-03 po_no",
+       "NG-PO-04 po_no",
+       "NG-INVOICE-04 po_no",
+       "NG-CBAM-01 batch_no",
+       "NG-CBAM-01 cbam_embedded_co2",
+       "RW-CREDITOR_LIST-01 debtor_id",
+       "NG-PO-03 says more",
+       "NG-PO-04 says more"
+      ]
+     },
+     {
+      "passed": 544,
+      "total": 560,
+      "quote": "STAGE 라벨을 필드로: 544 of 560 needed fields are right and documents have no field they do not show (344 of 360, 200 of 200)",
+      "fails": [
+       "NG-ASSESSMENT-01 assessed_amount",
+       "NG-ASSESSMENT-01 policy_limit",
+       "NG-ASSESSMENT-02 assessed_amount",
+       "NG-ASSESSMENT-02 policy_limit",
+       "RW-PROGRESS_CLAIM-01 claimed_amount",
+       "RW-PROGRESS_CLAIM-02 claimed_amount",
+       "RW-PROGRESS_CLAIM-03 claimed_amount",
+       "RW-PROGRESS_CLAIM-04 claimed_amount",
+       "RW-PROGRESS_CLAIM-05 claimed_amount",
+       "RW-PROGRESS_CLAIM-06 claimed_amount",
+       "RW-EXPENSE-01 grant_id",
+       "RW-EXPENSE-02 grant_id",
+       "RW-EXPENSE-03 grant_id",
+       "RW-EXPENSE-04 grant_id",
+       "RW-EXPENSE-05 grant_id",
+       "RW-EXPENSE-06 grant_id"
+      ]
+     }
+    ]
+   },
+   "값의 근거": {
+    "not_measured": "그림 문서의 근거 확인은 logis-center의 그림 읽기에서만 쓰인다. 이 세계에는 그림 문서가 없다"
+   },
+   "질의로 찾기": {
+    "passed": 167,
+    "total": 168,
+    "quote": "STAGE 질의로 찾기: 167 of 168 questions find first a document that answers them",
+    "fails": [
+     "T12-hanbit-ja"
+    ]
+   }
+  }
+ },
+ "change": {
+  "stage": "",
+  "layer": "rule",
+  "files": [
+   "crates/lv-doc/src/docs/html_native.rs"
+  ],
+  "base_commit": "f73ad95c9cf4a9bcae52d7bd396154cd898083a5",
+  "commits": [
+   "896d387dfe1322410a5dd80a0cff47d811c04f36"
+  ],
+  "what": "feat(find): on a screen the things that are drawn are the places, and a person can ask for them"
+ }
+}

@@ -43,7 +43,12 @@
    "new_answers": false
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "896d387d, which went into the round of louis-vision.documents",
+   "since": "2026-12-27T16:18:57+09:00"
+  }
+ ],
  "inbox": [
   {
    "from": "minecraft-like.1",

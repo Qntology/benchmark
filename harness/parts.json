@@ -126,12 +126,25 @@
   "file": "crates/logis-pug/assets/main_blocks.f32",
   "axis": "logis-center.pages",
   "stage": "본문 고르기",
-  "taught_by": "Common Crawl CC-MAIN-2026-51의 쪽 1,679장. 보조 모델 qwen4-35b-a3b가 본문을 표시했고 쪽의 짜임 80가지만 배운다. 글은 담지 않는다",
-  "licence": "Common Crawl 이용 조건. 쪽은 이 PC에만 둔다",
+  "taught_by": "Common Crawl CC-MAIN-2026-51의 WARC 하나에서 나온 실제 쪽 4,790장. 보조 모델 qwen4-35b-a3b가 본문을 표시했고 망은 덩어리의 짜임 80가지만 배운다. 글은 담지 않는다",
+  "licence": "쪽의 글은 Common Crawl 이용 조건에 따라 이 PC에만 둔다. 가중치에는 글이 없고 짜임의 수에서 나온 수뿐이다",
   "apart": "벤치마크의 사이트 5,456곳을 빼면서 671쪽을 버렸다",
-  "reaches": "only here",
-  "scored_with": false,
-  "decided": "후보",
-  "note": "272쪽으로 배운 첫 헤드는 webmainbench 개발용에서 0.7241로 규칙 0.7846에 졌다. 규칙만, 헤드만, 규칙에 헤드를 더한 것 셋을 견주어 정한다. 가중치를 내보내도 되는지(may_ship)는 정할 때 적는다"
+  "reaches": "program",
+  "scored_with": true,
+  "decided": "R040",
+  "read_by": "crates/logis-pug/src/utils/main_blocks.rs::pub fn own",
+  "role": "helper",
+  "without": "상자를 고르는 규칙이 그대로 정한다. 망이 아무 덩어리도 고르지 않아도 그렇다",
+  "sha256": "76d3522d",
+  "tests": [
+   "the_net_gives_the_same_scores_as_where_it_was_taught"
+  ],
+  "may_ship": true,
+  "measured": {
+   "rule": 0.7844,
+   "main": 0.787,
+   "helper": 0.8102
+  },
+  "made_by": "C:/Users/lp/bench/nn/pages_head/rust_prep.py, rust_train.py (r2: cc_said.jsonl cc2_said.jsonl, 14바퀴, 씨앗 1). 쪽은 이 PC의 bench/data/commoncrawl_202651에만 있다"
  }
 ]

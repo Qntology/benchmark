@@ -1,6 +1,6 @@
 {
  "axis": "logis-center.fields",
- "step": "scenario",
+ "step": "compare",
  "turn": "2026-12-26T12:42:53.969116+00:00",
  "seen": {
   "level": 1,
@@ -101,6 +101,10 @@
   {
    "because": "IL-064 in louis-vision.documents",
    "since": "2026-12-26T05:32:30.318251+00:00"
+  },
+  {
+   "because": "eb3cb63f, b351625e, 61efaf76, 5f87f9a8, b8d72773, 91bff226, 18cdab02, e7ad3a94, which went into the round of logis-center.pages",
+   "since": "2026-12-27T16:07:42+09:00"
   }
  ],
  "inbox": [
@@ -165,10 +169,22 @@
   "card": "rounds/logis-center.fields-R007.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "one-world.4",
+    "trail": [
+     "one-world.4"
+    ]
+   }
+  ]
  },
  "around": [
   "IL-060",
   "IL-064"
+ ],
+ "broken": [
+  "",
+  "changed outside every round"
  ]
 }
