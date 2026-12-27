@@ -12,13 +12,18 @@
   "submit": "GitHub PR, ask the user first"
  },
  "cases": {
-  "development": "the same sites as in webmainbench development",
-  "held_out": "the same sites as in webmainbench held-out"
+  "development": "114 pages of the development sites (scripts/run_webmainbench_detail.py --part dev)",
+  "held_out": "431 pages of the held-out sites; seen only as one mean over all 545"
  },
- "resting": "본문 고르기가 오른 뒤에 표, 코드, 수식 변환을 더해 시작한다",
  "moves_together": "site of the page",
  "goal": {
   "is": "leaderboard",
   "because": "coralbricks 밖의 유료 API가 필요 없다"
- }
+ },
+ "note": "채점: scripts/run_webmainbench_detail.py가 공식 지표 코드를 그대로 부른다. 공식 실행은 답의 수식에서 가격을 빼는 데 언어 모델을 쓰는데 여기서는 쓰지 않으므로, 이 점수는 공식 점수가 아니다. 채점 패키지 rapidfuzz 4.0.1과 apted 1.1.0은 2026-12-27에 사용자의 허락을 받아 채점용 venv에만 설치했다",
+ "learned": [
+  "2026-12-27 처음 쟀다. 본문을 html2text로 옮기면 개발용 114쪽에서 0.4607(글 0.77, 코드 0.31, 수식 0.23, 표 0.37, 표 구조 0.63). 제 모양대로 옮기는 코드(logis-center 5f335cd1, 가지 feat/main-markdown)로 0.7054(0.80, 0.88, 0.64, 0.50, 0.70). 545쪽 전체의 평균 0.6884. 순위표의 1위는 mineru-html 0.8256, 2위는 htmlsift mini 0.6322다",
+  "가장 크게 얻은 것: 가격의 $를 \\$로 적기(그러지 않으면 \"$5 … $9\"가 통째로 수식이 된다), pre를 울타리로 두르기, 모르는 태그를 줄 속에 두기, 한 줄이나 한 칸짜리 표를 표로 적지 않기",
+  "정답 표시로 본문을 잘라 주면 개발용에서 0.753이다(고르기를 한 번 더 지나므로 옮기기만의 끝은 아니다). 글에서 잃는 0.20 가운데 고르기의 몫이 0.10이다. 다음은 표가 든 쪽(정답 23쪽 중 여섯을 고르기가 버린다)과, 앱의 어느 단계가 이 글을 쓰는가이다"
+ ]
 }
