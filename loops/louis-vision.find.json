@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.find",
- "step": "compare",
+ "step": "close",
  "turn": null,
  "seen": null,
  "history": [],

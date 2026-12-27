@@ -362,5 +362,12 @@
  "claim": "fix",
  "weakness": "인코더는 이름이 어디쯤인지 알지만 조각 하나가 단추보다 커서, 답한 자리가 단추 밖에 떨어진다. 직접 그린 화면에서 176문항 중 55개만 제 단추 안이다. 그리고 앱에는 사람이 가져온 그림에서 찾는 길이 없었다",
  "benchmark": "screenspot-find",
- "data": "screenspot"
+ "data": "screenspot",
+ "dev": {
+  "confirm": [
+   "C:/Users/lp/bench/nn/screens_scores_before.json",
+   "C:/Users/lp/bench/nn/screens_scores_after.json"
+  ],
+  "groups": "C:/Users/lp/bench/nn/screens_groups.json"
+ }
 }
