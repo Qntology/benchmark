@@ -131,7 +131,7 @@
   "apart": "벤치마크의 사이트 5,456곳을 빼면서 671쪽을 버렸다",
   "reaches": "program",
   "scored_with": true,
-  "decided": "R040",
+  "decided": "IL-067",
   "read_by": "crates/logis-pug/src/utils/main_blocks.rs::pub fn own",
   "role": "helper",
   "without": "상자를 고르는 규칙이 그대로 정한다. 망이 아무 덩어리도 고르지 않아도 그렇다",
