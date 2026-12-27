@@ -3,6 +3,7 @@ What is answered already is not asked again, so a stopped line goes on. The help
 import json,re,sys,time,threading,queue,urllib.request,urllib.error
 s=open(__import__('pathlib').Path(__file__).resolve().parents[1]/'env',encoding='utf8',errors='replace').read()
 v=lambda n:re.search(rf"(?m)^\s*(?:export\s+|set\s+|\$env:)?{n}\s*=\s*[\"']?([^\"'\s]+)",s)[1]
+MODEL='qwen4-35b-a3b-value'  # the helper the user named (2026-12-27); a job may name another
 jobs=[json.loads(l) for l in open(sys.argv[1],encoding='utf8') if l.strip()]
 try: done={json.loads(l)['id'] for l in open(sys.argv[2],encoding='utf8') if l.strip()}
 except FileNotFoundError: done=set()
@@ -11,7 +12,7 @@ def work(key):
     while True:
         try: j=Q.get_nowait()
         except queue.Empty: return
-        body={'model':j.get('model') or v('CORALBRICKS_MODEL'),**j.get('more',{}),'temperature':0,'max_tokens':j.get('most',3000),'messages':[{'role':'user','content':j['ask']}]}; said=''
+        body={'model':j.get('model') or MODEL,**j.get('more',{}),'temperature':0,'max_tokens':j.get('most',3000),'messages':[{'role':'user','content':j['ask']}]}; said=''
         for n in range(5):
             try:
                 r=urllib.request.Request(v('OPENAI_BASE_URL').rstrip('/')+'/chat/completions',json.dumps(body).encode(),{'Authorization':'Bearer '+v(key),'Content-Type':'application/json','User-Agent':'python-client'})

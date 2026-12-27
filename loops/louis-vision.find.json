@@ -1,19 +1,47 @@
 {
  "axis": "louis-vision.find",
- "step": "close",
- "turn": null,
- "seen": null,
- "history": [],
- "recheck": [
-  {
-   "because": "IL-042 in premium-discount.relative",
-   "since": "2026-12-24T15:53:47.924397+00:00"
+ "step": "scenario",
+ "turn": "2026-12-27T09:29:02.608996+00:00",
+ "seen": {
+  "level": 1,
+  "stages": {
+   "그림의 조각": [
+    152,
+    176
+   ],
+   "견주기": [
+    91,
+    176
+   ],
+   "자리 정하기": [
+    137,
+    176
+   ]
   },
+  "log": "C:/Users/lp/bench/nn/find_R001_after.log",
+  "at": "2026-12-27T09:29:02.608996+00:00"
+ },
+ "history": [
   {
-   "because": "896d387d, which went into the round of louis-vision.documents",
-   "since": "2026-12-27T16:18:57+09:00"
+   "round": "R001",
+   "decision": "fix",
+   "loop_id": "IL-069",
+   "layer": "rule",
+   "stage": "자리 정하기",
+   "commits": [
+    "896d387dfe1322410a5dd80a0cff47d811c04f36"
+   ],
+   "new_answers": true,
+   "asked_by": [
+    "screenspot.3"
+   ],
+   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36",
+   "changed": [
+    "자리 정하기"
+   ]
   }
  ],
+ "recheck": [],
  "inbox": [
   {
    "from": "screenspot.3",
@@ -27,22 +55,10 @@
  ],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/louis-vision.find-R001.json",
+  "id": "R002",
+  "card": "rounds/louis-vision.find-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": [
-   {
-    "from": "screenspot.3",
-    "trail": [
-     "screenspot.3"
-    ]
-   }
-  ]
- },
- "broken": [
-  "",
-  "changed outside every round"
- ]
+  "sharpened": 0
+ }
 }
