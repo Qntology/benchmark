@@ -5,6 +5,7 @@
 - 공식 기준: AUBG 클라이언트 **0.1.5**(commit `34be6a5`), wire `aubg-wire/0.1`, 최신 리더보드 `generated_at=2026-12-28T08:08:19Z`, `metric_version=226`, 환경 `0.1.0.dev0` / `AUBG v0.1`
 - 문서 성격: **2차 리서치**. 공식 경기 0판, API 키 사용·코드 수정·공식 제출은 하지 않았다.
 - 입력: [1차 보고서](AUBG_LEADERBOARD_VISION_RESEARCH_2026-12-28.md), [후속 문서](AUBG_GAME_ENHANCEMENT_BENCHMARK_IMPACT_2026-12-28.md), 사용자 추가 문서 2편(`AUBG 비전 제어 1위 전략_1.md`, `_2.md`), `benchmark` PR #19, `louis-vision` PR #60, 공식 클론·최신 리더보드, 4개 OpenCode 조사 세션.
+- 개발 기획안: [AUBG 합성 증류 모델·게임 로직 개발 기획안](AUBG_SYNTHETIC_DISTILLATION_DEVELOPMENT_PLAN_2026-12-28.md)
 
 > 표기: `[확인]` 공식 문서·코드·리더보드에서 직접 확인, `[계산·해석]` 확인된 사실에서 계산·해석, `[미확인·가정]` 검증되지 않은 것, `[제안]` 설계·연구 제안. 사용자 추가 문서의 제안은 통합하되, 공식 문서·최신 스냅샷·현재 코드와 충돌하는 부분은 이 보고서에서 정정한다.
 
