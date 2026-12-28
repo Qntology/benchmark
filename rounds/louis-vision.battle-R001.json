@@ -709,5 +709,627 @@
  },
  "benchmark": "battle-island",
  "data": "battle-island",
- "why_this_benchmark": "이 갈래의 이어달리기이고, 기다리지 않는 판이 겨룰 공식 트랙과 같은 조건이다. 공식 판은 사용자만 신청할 수 있어 우리 섬의 처음 보는 씨앗으로 판정한다. AUBG의 점수가 아니다"
+ "why_this_benchmark": "이 갈래의 이어달리기이고, 기다리지 않는 판이 겨룰 공식 트랙과 같은 조건이다. 공식 판은 사용자만 신청할 수 있어 우리 섬의 처음 보는 씨앗으로 판정한다. AUBG의 점수가 아니다",
+ "nn_after": {
+  "scenario": "앱이 만드는 섬에서 봇 99명과 온전한 한 판을 제 눈과 귀로 논다. 봇의 난이도 셋마다 씨앗 950001~950008의 여덟 판이고, 첫 판은 한 번 더 놀아 똑같이 가는지 본다. 결정하는 동안 게임이 기다려 준다. 같은 판을 결정하는 동안 게임이 멈추지 않는 조건(그림 270ms, 소리 9ms, 그 밖 33ms)으로도 논다",
+  "command": "scripts/run_offline.py --repo louis-vision -- python scripts/run_battle_world.py run PROGRAM GAMES --first 950001 --count 8 --bots low|middle|high; scripts/run_battle_world.py count GAMES LOG",
+  "models": [
+   {
+    "name": "battle_eye",
+    "path": "C:/Users/lp/bench/wt/louis-vision/apps/vision/crates/sandbox-game/assets/battle_eye.safetensors",
+    "seen": "[BATTLE SEES] the quick eye inside the program on rocm:0"
+   }
+  ],
+  "stages": {
+   "시작하기": {
+    "not_measured": "이 섬의 판은 땅 위에서 시작한다. 비행기에서 시작하는 판의 첫 결과는 docs/battleground_bench.md에 따로 적었다"
+   },
+   "화면의 글자와 지도": {
+    "parts": [
+     {
+      "passed": 18958,
+      "total": 18958,
+      "quote": "STAGE 화면의 글자와 지도: 18958 of 18958 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "1768/1768 962/962 3370/3370 3234/3234 1774/1774 1946/1946 3770/3770 2134/2134"
+     },
+     {
+      "passed": 16868,
+      "total": 16868,
+      "quote": "STAGE 화면의 글자와 지도: 16868 of 16868 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "3968/3968 2302/2302 1480/1480 2982/2982 1700/1700 474/474 2542/2542 1420/1420"
+     },
+     {
+      "passed": 16620,
+      "total": 16620,
+      "quote": "STAGE 화면의 글자와 지도: 16620 of 16620 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "1590/1590 3314/3314 1704/1704 486/486 2206/2206 422/422 3202/3202 3696/3696"
+     },
+     {
+      "passed": 18330,
+      "total": 18330,
+      "quote": "STAGE 화면의 글자와 지도: 18330 of 18330 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "4778/4778 1222/1222 1518/1518 300/300 704/704 2132/2132 1622/1622 6054/6054"
+     },
+     {
+      "passed": 9350,
+      "total": 9350,
+      "quote": "STAGE 화면의 글자와 지도: 9350 of 9350 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "2114/2114 1630/1630 1608/1608 364/364 208/208 990/990 928/928 1508/1508"
+     },
+     {
+      "passed": 11678,
+      "total": 11678,
+      "quote": "STAGE 화면의 글자와 지도: 11678 of 11678 signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are",
+      "each": "3494/3494 2244/2244 1132/1132 342/342 252/252 2038/2038 906/906 1270/1270"
+     }
+    ]
+   },
+   "사람과 물건 보기": {
+    "parts": [
+     {
+      "passed": 1590,
+      "total": 2612,
+      "quote": "STAGE 사람과 물건 보기: 1590 of 2612 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "180/280 29/58 375/534 247/454 47/65 94/146 334/616 284/459"
+     },
+     {
+      "passed": 1276,
+      "total": 2142,
+      "quote": "STAGE 사람과 물건 보기: 1276 of 2142 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "411/611 141/255 176/365 203/336 109/161 26/32 99/197 111/185"
+     },
+     {
+      "passed": 1305,
+      "total": 2282,
+      "quote": "STAGE 사람과 물건 보기: 1305 of 2282 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "195/336 227/372 110/187 20/24 88/148 18/23 172/309 475/883"
+     },
+     {
+      "passed": 3864,
+      "total": 8871,
+      "quote": "STAGE 사람과 물건 보기: 3864 of 8871 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "1703/2815 145/231 125/176 16/19 53/80 177/309 199/350 1446/4891"
+     },
+     {
+      "passed": 822,
+      "total": 1350,
+      "quote": "STAGE 사람과 물건 보기: 822 of 1350 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "270/424 69/128 227/369 19/23 4/8 56/91 68/146 109/161"
+     },
+     {
+      "passed": 1024,
+      "total": 1695,
+      "quote": "STAGE 사람과 물건 보기: 1024 of 1695 people within 100 m and things within 25 m were seen in their place, none was invented",
+      "each": "546/896 105/171 90/145 18/21 2/7 135/197 48/136 80/122"
+     }
+    ]
+   },
+   "걸어갈 쪽 보기": {
+    "parts": [
+     {
+      "passed": 113806,
+      "total": 123680,
+      "quote": "STAGE 걸어갈 쪽 보기: 113806 of 123680 directions were known to be open or closed",
+      "each": "10978/12032 5068/5440 18653/19904 19854/21984 11523/12608 11414/12544 22543/24160 13773/15008"
+     },
+     {
+      "passed": 100561,
+      "total": 108544,
+      "quote": "STAGE 걸어갈 쪽 보기: 100561 of 108544 directions were known to be open or closed",
+      "each": "25151/27232 13758/14720 8488/8768 17475/18816 9994/10720 2618/2880 14333/15968 8744/9440"
+     },
+     {
+      "passed": 96609,
+      "total": 106368,
+      "quote": "STAGE 걸어갈 쪽 보기: 96609 of 106368 directions were known to be open or closed",
+      "each": "10220/10656 19730/21088 8625/9312 2370/2688 13949/14720 2364/2560 18005/20000 21346/25344"
+     },
+     {
+      "passed": 110473,
+      "total": 118752,
+      "quote": "STAGE 걸어갈 쪽 보기: 110473 of 118752 directions were known to be open or closed",
+      "each": "33015/35392 6501/6944 7859/8160 1607/1824 3237/3712 12673/13120 10235/11200 35346/38400"
+     },
+     {
+      "passed": 51750,
+      "total": 56608,
+      "quote": "STAGE 걸어갈 쪽 보기: 51750 of 56608 directions were known to be open or closed",
+      "each": "13334/14368 7942/8768 8810/9312 2013/2240 820/992 5643/6144 5235/5792 7953/8992"
+     },
+     {
+      "passed": 67309,
+      "total": 72928,
+      "quote": "STAGE 걸어갈 쪽 보기: 67309 of 72928 directions were known to be open or closed",
+      "each": "21480/24256 12416/13344 5522/5696 1887/2112 1069/1248 12181/12704 5016/5568 7738/8000"
+     }
+    ]
+   },
+   "소리 듣기": {
+    "parts": [
+     {
+      "passed": 999,
+      "total": 2929,
+      "quote": "STAGE 소리 듣기: 999 of 2929 foreign shots and steps were heard on their side, none was invented",
+      "each": "69/316 16/57 126/334 163/555 163/371 80/289 189/532 193/475"
+     },
+     {
+      "passed": 880,
+      "total": 2293,
+      "quote": "STAGE 소리 듣기: 880 of 2293 foreign shots and steps were heard on their side, none was invented",
+      "each": "328/674 128/336 80/181 95/361 75/229 12/23 93/294 69/195"
+     },
+     {
+      "passed": 621,
+      "total": 2047,
+      "quote": "STAGE 소리 듣기: 621 of 2047 foreign shots and steps were heard on their side, none was invented",
+      "each": "77/279 98/284 29/131 11/25 104/341 9/22 106/359 187/606"
+     },
+     {
+      "passed": 1055,
+      "total": 3148,
+      "quote": "STAGE 소리 듣기: 1055 of 3148 foreign shots and steps were heard on their side, none was invented",
+      "each": "415/1021 64/152 22/141 5/10 34/90 88/328 123/328 304/1078"
+     },
+     {
+      "passed": 342,
+      "total": 1176,
+      "quote": "STAGE 소리 듣기: 342 of 1176 foreign shots and steps were heard on their side, none was invented",
+      "each": "130/387 35/127 63/218 6/21 5/20 27/107 25/128 51/168"
+     },
+     {
+      "passed": 543,
+      "total": 1560,
+      "quote": "STAGE 소리 듣기: 543 of 1560 foreign shots and steps were heard on their side, none was invented",
+      "each": "217/615 107/230 22/80 9/14 4/19 103/301 22/131 59/170"
+     }
+    ]
+   },
+   "제때 답하기": {
+    "parts": [
+     {
+      "passed": 4416,
+      "total": 4448,
+      "quote": "STAGE 제때 답하기: 4416 of 4448 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "419/420 217/217 769/769 768/768 427/427 455/455 849/880 512/512"
+     },
+     {
+      "passed": 3941,
+      "total": 3942,
+      "quote": "STAGE 제때 답하기: 3941 of 3942 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "944/945 537/537 338/338 693/693 395/395 109/109 590/590 335/335"
+     },
+     {
+      "passed": 3877,
+      "total": 3878,
+      "quote": "STAGE 제때 답하기: 3877 of 3878 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "375/376 772/772 381/381 109/109 521/521 97/97 742/742 880/880"
+     },
+     {
+      "passed": 4291,
+      "total": 4292,
+      "quote": "STAGE 제때 답하기: 4291 of 4292 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "1164/1165 276/276 338/338 69/69 156/156 492/492 387/387 1409/1409"
+     },
+     {
+      "passed": 2147,
+      "total": 2148,
+      "quote": "STAGE 제때 답하기: 2147 of 2148 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "501/502 363/363 365/365 84/84 45/45 229/229 215/215 345/345"
+     },
+     {
+      "passed": 2705,
+      "total": 2706,
+      "quote": "STAGE 제때 답하기: 2705 of 2706 decisions took no more than three steps of the game (100 ms) on this machine",
+      "each": "834/835 513/513 248/248 79/79 55/55 472/472 209/209 295/295"
+     }
+    ]
+   },
+   "길 찾아 가기": {
+    "parts": [
+     {
+      "passed": 502,
+      "total": 534,
+      "quote": "STAGE 길 찾아 가기: 502 of 534 runs came more than half as far as they were meant to",
+      "each": "42/42 45/47 141/142 61/65 27/32 40/54 114/117 32/35"
+     },
+     {
+      "passed": 478,
+      "total": 505,
+      "quote": "STAGE 길 찾아 가기: 478 of 505 runs came more than half as far as they were meant to",
+      "each": "79/81 65/72 63/64 90/94 55/59 13/15 83/87 30/33"
+     },
+     {
+      "passed": 472,
+      "total": 499,
+      "quote": "STAGE 길 찾아 가기: 472 of 499 runs came more than half as far as they were meant to",
+      "each": "41/41 89/97 92/93 23/26 48/51 12/15 107/111 60/65"
+     },
+     {
+      "passed": 461,
+      "total": 494,
+      "quote": "STAGE 길 찾아 가기: 461 of 494 runs came more than half as far as they were meant to",
+      "each": "73/73 55/59 79/82 8/11 60/64 63/80 38/38 85/87"
+     },
+     {
+      "passed": 341,
+      "total": 376,
+      "quote": "STAGE 길 찾아 가기: 341 of 376 runs came more than half as far as they were meant to",
+      "each": "46/46 76/94 72/72 12/15 13/17 35/37 34/34 53/61"
+     },
+     {
+      "passed": 369,
+      "total": 419,
+      "quote": "STAGE 길 찾아 가기: 369 of 419 runs came more than half as far as they were meant to",
+      "each": "67/71 78/96 73/74 9/13 13/17 57/73 33/33 39/42"
+     }
+    ]
+   },
+   "싸우고 살아남기": {
+    "parts": [
+     {
+      "passed": 41,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 41 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 low standard: point 5 for the place",
+       "match 950001 low standard: point 6 for the place",
+       "match 950001 low standard: point 7 for the place",
+       "match 950001 low standard: point 8 for the place",
+       "match 950001 low standard: point 9 for the place",
+       "match 950001 low standard: point 10 for the place",
+       "match 950002 low standard: point 1 for the place",
+       "match 950002 low standard: point 2 for the place",
+       "match 950002 low standard: point 3 for the place",
+       "match 950002 low standard: point 4 for the place",
+       "match 950002 low standard: point 5 for the place",
+       "match 950002 low standard: point 6 for the place",
+       "match 950002 low standard: point 7 for the place",
+       "match 950002 low standard: point 8 for the place",
+       "match 950002 low standard: point 9 for the place",
+       "match 950002 low standard: point 10 for the place",
+       "match 950003 low standard: point 8 for the place",
+       "match 950003 low standard: point 9 for the place",
+       "match 950003 low standard: point 10 for the place",
+       "match 950005 low standard: point 2 for the place",
+       "match 950005 low standard: point 3 for the place",
+       "match 950005 low standard: point 4 for the place",
+       "match 950005 low standard: point 5 for the place",
+       "match 950005 low standard: point 6 for the place",
+       "match 950005 low standard: point 7 for the place",
+       "match 950005 low standard: point 8 for the place",
+       "match 950005 low standard: point 9 for the place",
+       "match 950005 low standard: point 10 for the place",
+       "match 950006 low standard: point 4 for the place",
+       "match 950006 low standard: point 5 for the place",
+       "match 950006 low standard: point 6 for the place",
+       "match 950006 low standard: point 7 for the place",
+       "match 950006 low standard: point 8 for the place",
+       "match 950006 low standard: point 9 for the place",
+       "match 950006 low standard: point 10 for the place",
+       "match 950008 low standard: point 6 for the place",
+       "match 950008 low standard: point 7 for the place",
+       "match 950008 low standard: point 8 for the place",
+       "match 950008 low standard: point 9 for the place",
+       "match 950008 low standard: point 10 for the place"
+      ]
+     },
+     {
+      "passed": 29,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 29 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 middle standard: point 10 for the place",
+       "match 950002 middle standard: point 6 for the place",
+       "match 950002 middle standard: point 7 for the place",
+       "match 950002 middle standard: point 8 for the place",
+       "match 950002 middle standard: point 9 for the place",
+       "match 950002 middle standard: point 10 for the place",
+       "match 950003 middle standard: point 3 for the place",
+       "match 950003 middle standard: point 4 for the place",
+       "match 950003 middle standard: point 5 for the place",
+       "match 950003 middle standard: point 6 for the place",
+       "match 950003 middle standard: point 7 for the place",
+       "match 950003 middle standard: point 8 for the place",
+       "match 950003 middle standard: point 9 for the place",
+       "match 950003 middle standard: point 10 for the place",
+       "match 950004 middle standard: point 7 for the place",
+       "match 950004 middle standard: point 8 for the place",
+       "match 950004 middle standard: point 9 for the place",
+       "match 950004 middle standard: point 10 for the place",
+       "match 950005 middle standard: point 1 for the place",
+       "match 950005 middle standard: point 2 for the place",
+       "match 950005 middle standard: point 3 for the place",
+       "match 950005 middle standard: point 4 for the place",
+       "match 950005 middle standard: point 5 for the place",
+       "match 950005 middle standard: point 6 for the place",
+       "match 950005 middle standard: point 7 for the place",
+       "match 950005 middle standard: point 8 for the place",
+       "match 950005 middle standard: point 9 for the place",
+       "match 950005 middle standard: point 10 for the place",
+       "match 950006 middle standard: point 1 for the place",
+       "match 950006 middle standard: point 2 for the place",
+       "match 950006 middle standard: point 3 for the place",
+       "match 950006 middle standard: point 4 for the place",
+       "match 950006 middle standard: point 5 for the place",
+       "match 950006 middle standard: point 6 for the place",
+       "match 950006 middle standard: point 7 for the place",
+       "match 950006 middle standard: point 8 for the place",
+       "match 950006 middle standard: point 9 for the place",
+       "match 950006 middle standard: point 10 for the place",
+       "match 950007 middle standard: point 7 for the place",
+       "match 950007 middle standard: point 8 for the place",
+       "match 950007 middle standard: point 9 for the place",
+       "match 950007 middle standard: point 10 for the place",
+       "match 950008 middle standard: point 1 for the place",
+       "match 950008 middle standard: point 2 for the place",
+       "match 950008 middle standard: point 3 for the place",
+       "match 950008 middle standard: point 4 for the place",
+       "match 950008 middle standard: point 5 for the place",
+       "match 950008 middle standard: point 6 for the place",
+       "match 950008 middle standard: point 7 for the place",
+       "match 950008 middle standard: point 8 for the place",
+       "match 950008 middle standard: point 9 for the place",
+       "match 950008 middle standard: point 10 for the place"
+      ]
+     },
+     {
+      "passed": 40,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 40 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 high standard: point 3 for the place",
+       "match 950001 high standard: point 4 for the place",
+       "match 950001 high standard: point 5 for the place",
+       "match 950001 high standard: point 6 for the place",
+       "match 950001 high standard: point 7 for the place",
+       "match 950001 high standard: point 8 for the place",
+       "match 950001 high standard: point 9 for the place",
+       "match 950001 high standard: point 10 for the place",
+       "match 950003 high standard: point 4 for the place",
+       "match 950003 high standard: point 5 for the place",
+       "match 950003 high standard: point 6 for the place",
+       "match 950003 high standard: point 7 for the place",
+       "match 950003 high standard: point 8 for the place",
+       "match 950003 high standard: point 9 for the place",
+       "match 950003 high standard: point 10 for the place",
+       "match 950004 high standard: point 1 for the place",
+       "match 950004 high standard: point 2 for the place",
+       "match 950004 high standard: point 3 for the place",
+       "match 950004 high standard: point 4 for the place",
+       "match 950004 high standard: point 5 for the place",
+       "match 950004 high standard: point 6 for the place",
+       "match 950004 high standard: point 7 for the place",
+       "match 950004 high standard: point 8 for the place",
+       "match 950004 high standard: point 9 for the place",
+       "match 950004 high standard: point 10 for the place",
+       "match 950005 high standard: point 7 for the place",
+       "match 950005 high standard: point 8 for the place",
+       "match 950005 high standard: point 9 for the place",
+       "match 950005 high standard: point 10 for the place",
+       "match 950006 high standard: point 1 for the place",
+       "match 950006 high standard: point 2 for the place",
+       "match 950006 high standard: point 3 for the place",
+       "match 950006 high standard: point 4 for the place",
+       "match 950006 high standard: point 5 for the place",
+       "match 950006 high standard: point 6 for the place",
+       "match 950006 high standard: point 7 for the place",
+       "match 950006 high standard: point 8 for the place",
+       "match 950006 high standard: point 9 for the place",
+       "match 950006 high standard: point 10 for the place",
+       "match 950008 high standard: point 9 for the place",
+       "match 950008 high standard: point 10 for the place"
+      ]
+     },
+     {
+      "passed": 20,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 20 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 low realtime: point 7 for the place",
+       "match 950001 low realtime: point 8 for the place",
+       "match 950001 low realtime: point 9 for the place",
+       "match 950001 low realtime: point 10 for the place",
+       "match 950002 low realtime: point 1 for the place",
+       "match 950002 low realtime: point 2 for the place",
+       "match 950002 low realtime: point 3 for the place",
+       "match 950002 low realtime: point 4 for the place",
+       "match 950002 low realtime: point 5 for the place",
+       "match 950002 low realtime: point 6 for the place",
+       "match 950002 low realtime: point 7 for the place",
+       "match 950002 low realtime: point 8 for the place",
+       "match 950002 low realtime: point 9 for the place",
+       "match 950002 low realtime: point 10 for the place",
+       "match 950003 low realtime: point 3 for the place",
+       "match 950003 low realtime: point 4 for the place",
+       "match 950003 low realtime: point 5 for the place",
+       "match 950003 low realtime: point 6 for the place",
+       "match 950003 low realtime: point 7 for the place",
+       "match 950003 low realtime: point 8 for the place",
+       "match 950003 low realtime: point 9 for the place",
+       "match 950003 low realtime: point 10 for the place",
+       "match 950004 low realtime: point 1 for the place",
+       "match 950004 low realtime: point 2 for the place",
+       "match 950004 low realtime: point 3 for the place",
+       "match 950004 low realtime: point 4 for the place",
+       "match 950004 low realtime: point 5 for the place",
+       "match 950004 low realtime: point 6 for the place",
+       "match 950004 low realtime: point 7 for the place",
+       "match 950004 low realtime: point 8 for the place",
+       "match 950004 low realtime: point 9 for the place",
+       "match 950004 low realtime: point 10 for the place",
+       "match 950005 low realtime: point 1 for the place",
+       "match 950005 low realtime: point 2 for the place",
+       "match 950005 low realtime: point 3 for the place",
+       "match 950005 low realtime: point 4 for the place",
+       "match 950005 low realtime: point 5 for the place",
+       "match 950005 low realtime: point 6 for the place",
+       "match 950005 low realtime: point 7 for the place",
+       "match 950005 low realtime: point 8 for the place",
+       "match 950005 low realtime: point 9 for the place",
+       "match 950005 low realtime: point 10 for the place",
+       "match 950006 low realtime: point 5 for the place",
+       "match 950006 low realtime: point 6 for the place",
+       "match 950006 low realtime: point 7 for the place",
+       "match 950006 low realtime: point 8 for the place",
+       "match 950006 low realtime: point 9 for the place",
+       "match 950006 low realtime: point 10 for the place",
+       "match 950007 low realtime: point 3 for the place",
+       "match 950007 low realtime: point 4 for the place",
+       "match 950007 low realtime: point 5 for the place",
+       "match 950007 low realtime: point 6 for the place",
+       "match 950007 low realtime: point 7 for the place",
+       "match 950007 low realtime: point 8 for the place",
+       "match 950007 low realtime: point 9 for the place",
+       "match 950007 low realtime: point 10 for the place",
+       "match 950008 low realtime: point 6 for the place",
+       "match 950008 low realtime: point 7 for the place",
+       "match 950008 low realtime: point 8 for the place",
+       "match 950008 low realtime: point 9 for the place",
+       "match 950008 low realtime: point 10 for the place"
+      ]
+     },
+     {
+      "passed": 14,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 14 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 middle realtime: point 6 for the place",
+       "match 950001 middle realtime: point 7 for the place",
+       "match 950001 middle realtime: point 8 for the place",
+       "match 950001 middle realtime: point 9 for the place",
+       "match 950001 middle realtime: point 10 for the place",
+       "match 950002 middle realtime: point 3 for the place",
+       "match 950002 middle realtime: point 4 for the place",
+       "match 950002 middle realtime: point 5 for the place",
+       "match 950002 middle realtime: point 6 for the place",
+       "match 950002 middle realtime: point 7 for the place",
+       "match 950002 middle realtime: point 8 for the place",
+       "match 950002 middle realtime: point 9 for the place",
+       "match 950002 middle realtime: point 10 for the place",
+       "match 950003 middle realtime: point 5 for the place",
+       "match 950003 middle realtime: point 6 for the place",
+       "match 950003 middle realtime: point 7 for the place",
+       "match 950003 middle realtime: point 8 for the place",
+       "match 950003 middle realtime: point 9 for the place",
+       "match 950003 middle realtime: point 10 for the place",
+       "match 950004 middle realtime: point 1 for the place",
+       "match 950004 middle realtime: point 2 for the place",
+       "match 950004 middle realtime: point 3 for the place",
+       "match 950004 middle realtime: point 4 for the place",
+       "match 950004 middle realtime: point 5 for the place",
+       "match 950004 middle realtime: point 6 for the place",
+       "match 950004 middle realtime: point 7 for the place",
+       "match 950004 middle realtime: point 8 for the place",
+       "match 950004 middle realtime: point 9 for the place",
+       "match 950004 middle realtime: point 10 for the place",
+       "match 950005 middle realtime: point 1 for the place",
+       "match 950005 middle realtime: point 2 for the place",
+       "match 950005 middle realtime: point 3 for the place",
+       "match 950005 middle realtime: point 4 for the place",
+       "match 950005 middle realtime: point 5 for the place",
+       "match 950005 middle realtime: point 6 for the place",
+       "match 950005 middle realtime: point 7 for the place",
+       "match 950005 middle realtime: point 8 for the place",
+       "match 950005 middle realtime: point 9 for the place",
+       "match 950005 middle realtime: point 10 for the place",
+       "match 950006 middle realtime: point 1 for the place",
+       "match 950006 middle realtime: point 2 for the place",
+       "match 950006 middle realtime: point 3 for the place",
+       "match 950006 middle realtime: point 4 for the place",
+       "match 950006 middle realtime: point 5 for the place",
+       "match 950006 middle realtime: point 6 for the place",
+       "match 950006 middle realtime: point 7 for the place",
+       "match 950006 middle realtime: point 8 for the place",
+       "match 950006 middle realtime: point 9 for the place",
+       "match 950006 middle realtime: point 10 for the place",
+       "match 950007 middle realtime: point 1 for the place",
+       "match 950007 middle realtime: point 2 for the place",
+       "match 950007 middle realtime: point 3 for the place",
+       "match 950007 middle realtime: point 4 for the place",
+       "match 950007 middle realtime: point 5 for the place",
+       "match 950007 middle realtime: point 6 for the place",
+       "match 950007 middle realtime: point 7 for the place",
+       "match 950007 middle realtime: point 8 for the place",
+       "match 950007 middle realtime: point 9 for the place",
+       "match 950007 middle realtime: point 10 for the place",
+       "match 950008 middle realtime: point 3 for the place",
+       "match 950008 middle realtime: point 4 for the place",
+       "match 950008 middle realtime: point 5 for the place",
+       "match 950008 middle realtime: point 6 for the place",
+       "match 950008 middle realtime: point 7 for the place",
+       "match 950008 middle realtime: point 8 for the place",
+       "match 950008 middle realtime: point 9 for the place",
+       "match 950008 middle realtime: point 10 for the place"
+      ]
+     },
+     {
+      "passed": 23,
+      "total": 81,
+      "quote": "STAGE 싸우고 살아남기: 23 of 81 points for the place were earned with its own senses, and the first match goes the same way again",
+      "fails": [
+       "match 950001 high realtime: point 8 for the place",
+       "match 950001 high realtime: point 9 for the place",
+       "match 950001 high realtime: point 10 for the place",
+       "match 950002 high realtime: point 6 for the place",
+       "match 950002 high realtime: point 7 for the place",
+       "match 950002 high realtime: point 8 for the place",
+       "match 950002 high realtime: point 9 for the place",
+       "match 950002 high realtime: point 10 for the place",
+       "match 950003 high realtime: point 3 for the place",
+       "match 950003 high realtime: point 4 for the place",
+       "match 950003 high realtime: point 5 for the place",
+       "match 950003 high realtime: point 6 for the place",
+       "match 950003 high realtime: point 7 for the place",
+       "match 950003 high realtime: point 8 for the place",
+       "match 950003 high realtime: point 9 for the place",
+       "match 950003 high realtime: point 10 for the place",
+       "match 950004 high realtime: point 1 for the place",
+       "match 950004 high realtime: point 2 for the place",
+       "match 950004 high realtime: point 3 for the place",
+       "match 950004 high realtime: point 4 for the place",
+       "match 950004 high realtime: point 5 for the place",
+       "match 950004 high realtime: point 6 for the place",
+       "match 950004 high realtime: point 7 for the place",
+       "match 950004 high realtime: point 8 for the place",
+       "match 950004 high realtime: point 9 for the place",
+       "match 950004 high realtime: point 10 for the place",
+       "match 950005 high realtime: point 1 for the place",
+       "match 950005 high realtime: point 2 for the place",
+       "match 950005 high realtime: point 3 for the place",
+       "match 950005 high realtime: point 4 for the place",
+       "match 950005 high realtime: point 5 for the place",
+       "match 950005 high realtime: point 6 for the place",
+       "match 950005 high realtime: point 7 for the place",
+       "match 950005 high realtime: point 8 for the place",
+       "match 950005 high realtime: point 9 for the place",
+       "match 950005 high realtime: point 10 for the place",
+       "match 950006 high realtime: point 7 for the place",
+       "match 950006 high realtime: point 8 for the place",
+       "match 950006 high realtime: point 9 for the place",
+       "match 950006 high realtime: point 10 for the place",
+       "match 950007 high realtime: point 1 for the place",
+       "match 950007 high realtime: point 2 for the place",
+       "match 950007 high realtime: point 3 for the place",
+       "match 950007 high realtime: point 4 for the place",
+       "match 950007 high realtime: point 5 for the place",
+       "match 950007 high realtime: point 6 for the place",
+       "match 950007 high realtime: point 7 for the place",
+       "match 950007 high realtime: point 8 for the place",
+       "match 950007 high realtime: point 9 for the place",
+       "match 950007 high realtime: point 10 for the place",
+       "match 950008 high realtime: point 3 for the place",
+       "match 950008 high realtime: point 4 for the place",
+       "match 950008 high realtime: point 5 for the place",
+       "match 950008 high realtime: point 6 for the place",
+       "match 950008 high realtime: point 7 for the place",
+       "match 950008 high realtime: point 8 for the place",
+       "match 950008 high realtime: point 9 for the place",
+       "match 950008 high realtime: point 10 for the place"
+      ]
+     }
+    ]
+   }
+  },
+  "log": "C:/Users/lp/bench/nn/battle_R001_after.log"
+ }
 }

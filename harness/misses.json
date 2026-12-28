@@ -1062,5 +1062,12 @@
   "what": "순위 점수를 잃은 판의 이름만 적어, 조금 딴 판이 잃은 점수는 어디에도 이름이 없었다",
   "found_by": "self",
   "guard": "tests/test_battle_world.py::test_every_point_that_was_not_earned_has_a_name"
+ },
+ {
+  "id": "M-153",
+  "date": "2026-12-28",
+  "what": "섬의 규칙을 '가정'이라고만 적고 확인하지 않았다. 영상을 한 프레임씩 보라는 사용자의 말에 재어 보니 떨어지는 속도와 낙하산이 열리는 높이가 두 배에서 네 배까지 틀려 있었고, 원의 시간표는 읽을 수 있는 것이었다",
+  "found_by": "user",
+  "guard": "tests/test_battle_frames.py::test_the_zone_of_the_island_is_the_one_that_was_read_off_a_match"
  }
 ]
