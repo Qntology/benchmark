@@ -131,7 +131,7 @@
   "apart": "벤치마크의 사이트 5,456곳을 빼면서 671쪽을 버렸다. 2026-12-28에 표시한 16,662쪽의 주소를 벤치마크 두 벌의 사이트 5,863곳과 모두 다시 견주어 0쪽이 겹쳤다",
   "reaches": "program",
   "scored_with": true,
-  "decided": "IL-067",
+  "decided": "IL-073",
   "read_by": "crates/logis-pug/src/utils/main_blocks.rs::pub fn own",
   "role": "main",
   "without": "상자를 고르는 규칙이 그대로 정한다. 망이 아무 덩어리도 고르지 않아도 그렇다. 앱이 틀을 벗길 때는 0.1만 넘어도 본문일 수 있다고 보고 남긴다",

@@ -27,7 +27,13 @@
   }
  },
  "history": [],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-073 in logis-center.pages",
+   "since": "2026-12-28T16:49:18.095838+00:00",
+   "held_by": "34141ff53d3c6a56759533c9a0f7d8f16495bf23"
+  }
+ ],
  "inbox": [],
  "uncommitted": [],
  "round": {
@@ -39,7 +45,8 @@
   "for": []
  },
  "around": [
-  "IL-067"
+  "IL-067",
+  "IL-073"
  ],
  "broken": [
   "조합 고르기",

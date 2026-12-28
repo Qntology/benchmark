@@ -298,8 +298,8 @@ HTML을 한 번에 분류하지 않는다. `apps/core/src/scheduler.rs`의 `proc
 
 | 벤치마크 | 갈래 | 상대 | 지금 |
 |---|---|---|---|
-| **WebMainBench 7,809쪽** (공식 1위 목표, GitHub PR로 제출) | lc.pages | 1위 0.9098(DeepSeek-V3.2를 끼운 Dripper). 작은 로컬 모델의 최고 0.8925(Dripper_fallback, 0.6B 모델만은 0.8779), CPU 방식 0.8510(htmlsift mini). 2026-12-25 확인, 규칙 방식 0.7138 | 개발용 1,664쪽 0.7654, 모델 없음 |
-| WebMainBench 545쪽 | lc.pages | 0.8256(mineru-html) | 본문 고르기 다음에 시작 |
+| **WebMainBench 7,809쪽** (공식 1위 목표, GitHub PR로 제출) | lc.pages | 1위 0.9098(DeepSeek-V3.2를 끼운 Dripper). 작은 로컬 모델의 최고 0.8925(Dripper_fallback, 0.6B 모델만은 0.8779), CPU 방식 0.8510(htmlsift mini). 2026-12-25 확인, 규칙 방식 0.7138 | **공식 전체 7,809쪽 0.8591**(2026-12-29, 앱에 든 작은 순환망 1.1MB, IL-073). 개발용 1,664쪽 0.8510. README의 순위표에서 CPU 방식의 최고(0.8463)를 넘은 여섯째 자리 |
+| WebMainBench 545쪽 | lc.pages | 0.8256(mineru-html). 2위 0.6322 | 0.7762(2026-12-28, 언어 모델이 가격을 거르는 단계를 뺀 채점이라 공식 점수가 아니다) |
 | ScreenSpot, ScreenSpot-Pro | lv.find | 약 79~93%(큰 시각 모델) | ScreenSpot 46.9%(앱의 코드, 2026-12-28). Pro는 아직 |
 | 욕설 감지 12개 언어 | pd.meaning | 공식 순위표 확인 못 함 | 배포되는 앱 56.4%(보지 않은 실제 댓글 4,800개, 반은 거친 글). 공개할 수 없는 자료로 배운 헤드는 94.6% |
 | Belebele 12개 언어, 같은 문단 찾기 | pd.meaning | 이 방식의 순위표는 없다 | 앱이 답해 열두 언어 87.9%, 첫 결과 92.7% |

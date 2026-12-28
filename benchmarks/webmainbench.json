@@ -13,15 +13,15 @@
  },
  "cases": {
   "development": "1,664 pages: explore 1-832, confirm 833-1664",
-  "held_out": "pages 3001-4500, 4501-6145 of the held-out part, one slice a decision; 1-2000 decided IL-031, 2001-3000 decided IL-067. The means of model answers on 2001-6145 were seen (IL-034, IL-035), nothing of the project was chosen on them"
+  "held_out": "pages 4501-6145 of the held-out part, one slice a decision; 1-2000 decided IL-031, 2001-3000 decided IL-067, 3001-4500 decided IL-073. The means of model answers on 2001-6145 were seen (IL-034, IL-035), nothing of the project was chosen on them"
  },
  "baseline": {
-  "scores": "C:/Users/lp/bench/data/lc/IL067_dev_scores.json",
-  "program": "C:/Users/lp/bench/keep/bin/main_html_lap3.exe",
-  "sha256": "68383dbce89ab88bbc0185102d7c3634e8b4090ea3f6046bb0ea5a13bc4beeaf",
+  "scores": "C:/Users/lp/bench/data/lc/IL073_dev_scores.json",
+  "program": "C:/Users/lp/bench/keep/bin/main_html_R041.exe",
+  "sha256": "680acd9cc8d4aa4ccd46c1c93c45af99f464fcc9be1576999cdcce0e3ba83a07",
   "models": [],
   "ran_without_helper_keys": true,
-  "mean": 0.8102
+  "mean": 0.851
  },
  "note": "순위표의 작은 모델 최고는 Dripper_fallback 0.8925(Dripper 0.6B만은 0.8779), CPU 방식은 htmlsift mini 0.8510. 0.9042는 GPT-5의 중간 난도 칸이지 작은 모델의 점수가 아니다. 정답 표시(cc-select, mark-selected)를 먼저 지운다",
  "moves_together": "site of the page",
@@ -90,7 +90,9 @@
   "IL-067 (2026-12-27): 처음 보는 1,000쪽에서 0.7826 → 0.8316으로 채택. 개발용은 0.7654 → 0.8102. 순위표의 CPU 방식 최고(0.8510)까지 0.02에서 0.04, 1위(0.9098)까지 0.08에서 0.10이 남았다. 공식 전체 7,809쪽은 아직 채점하지 않았다",
   "2026-12-27 공식 전체 7,809쪽을 처음으로 채점했다: 0.8224(빈 답 0, 여덟 조각으로 55초, scripts/score_webmainbench_whole.py). 2026-12-24에 받은 공식 README의 순위표에서 htmlsift mini(0.8463)와 magic-html(0.7138) 사이다. 앞의 다섯은 큰 언어 모델 셋(0.8979~0.9098)과 Dripper 둘(0.8925, 0.8779)이다. 봉인된 쪽(3001~6145)이 들어 있어 쪽별이나 종류별 점수는 남기지 않았다",
   "2026-12-28 표시해 두고 쓰지 않은 Common Crawl의 쪽 11,406장을 더해 16,196장으로 다시 가르치고(벤치마크의 사이트 0곳, 주소를 모두 다시 견주었다), 폭을 두 배로 한 작은 망(수 28만 7천 개, 1.1MB)에 모든 쪽을 묻는다(logis-center a9377ac3, 가지 feat/the-net-chooses). 개발용 0.8102 → 0.8492, 고르는 데 쓰지 않은 뒤 절반 0.8009 → 0.8415. 자료를 뺀 나머지 몫: 규칙이 자신 없는 쪽만 묻던 문을 없앤 것 0.017, 쪽마다 기대되는 F1이 가장 높은 데서 끊는 문턱 0.004~0.009, 덩어리 사이의 빈칸을 지키는 것 0.002~0.007. 재 본 방법은 서른 가지 안팎이다. 아직 판정하지 않았다",
-  "2026-12-28 앞서 규칙이 자신 없을 때만 망에 묻는 것이 낫다고 한 까닭은 파이썬으로 옮긴 셈이 앱의 답과 달랐기 때문으로 보인다. 앱의 답으로 재면 규칙이 쪽을 많이 담은 쪽에서도 망이 규칙보다 못하지 않다. 덩어리의 표시가 모두 옳으면 0.944이므로 남은 손실의 대부분은 아직 망의 표시다. 짧은 답, 게시판, 영어가 아닌 쪽에서 크다"
+  "2026-12-28 앞서 규칙이 자신 없을 때만 망에 묻는 것이 낫다고 한 까닭은 파이썬으로 옮긴 셈이 앱의 답과 달랐기 때문으로 보인다. 앱의 답으로 재면 규칙이 쪽을 많이 담은 쪽에서도 망이 규칙보다 못하지 않다. 덩어리의 표시가 모두 옳으면 0.944이므로 남은 손실의 대부분은 아직 망의 표시다. 짧은 답, 게시판, 영어가 아닌 쪽에서 크다",
+  "IL-073 (2026-12-29): 처음 보는 1,500쪽에서 0.8263 → 0.8603으로 채택. 개발용은 0.8102 → 0.8510. 1위(0.9098)까지 0.05쯤 남았다. 다음 판정에 쓸 쪽은 4501~6145의 1,645쪽뿐이다",
+  "2026-12-29 공식 전체 7,809쪽: 0.8224 → 0.8591(빈 답 0, 여덟 조각). 2026-12-24에 받은 공식 README의 순위표에서 htmlsift mini(0.8463)를 넘어 여섯째 자리다. 위에는 Dripper의 0.6B(0.8779)와 그 되돌림판(0.8925), 큰 언어 모델을 끼운 셋(0.8979~0.9098)이 있다. 봉인된 쪽(4501~6145)이 들어 있어 쪽별이나 종류별 점수는 남기지 않았다"
  ],
  "scenario": {
   "family": "개발용 1,664쪽을 방법마다 풀고, 쪽마다 가장 나은 방법과 견주어 고르기의 몫과 방법의 몫을 가른다",
@@ -106,12 +108,13 @@
   "because": "coralbricks 밖의 유료 API가 필요 없다"
  },
  "official_score": {
-  "score": 0.8224,
+  "score": 0.8591,
   "cases": 7809,
-  "at": "2026-12-27",
-  "program": "C:/Users/lp/bench/keep/bin/main_html_lap3.exe",
-  "sha256": "68383dbce89ab88bbc0185102d7c3634e8b4090ea3f6046bb0ea5a13bc4beeaf",
-  "version": "logis-center e7ad3a94",
+  "at": "2026-12-29",
+  "program": "C:/Users/lp/bench/keep/bin/main_html_R041.exe",
+  "sha256": "680acd9cc8d4aa4ccd46c1c93c45af99f464fcc9be1576999cdcce0e3ba83a07",
+  "version": "logis-center 34141ff5",
   "by": "scripts/score_webmainbench_whole.py"
- }
+ },
+ "official_due": true
 }
