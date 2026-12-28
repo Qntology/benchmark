@@ -242,6 +242,12 @@ def same_day(value: Any, text: str) -> bool:
     return bool(iso and found) and found.group(3) == iso.group(1) and sorted(map(int, found.groups()[:2])) == sorted((int(iso.group(2)), int(iso.group(3))))
 
 
+def stars(text: str) -> float | None:
+    """``★★★★☆`` is a four. The truth says 4, so a page full of stars seemed to show no rating at all, and nobody asked where the 28 ratings had gone."""
+    signs = "".join(text.split())
+    return signs.count("★") + signs.count("⭐") + 0.5 * signs.count("½") if signs and not signs.strip("★☆⭐½") else None
+
+
 def scorer_of(repo: Path) -> Scorer:
     folder = str(repo / "SyntheticData" / "eval")
     if folder not in sys.path:
@@ -251,7 +257,7 @@ def scorer_of(repo: Path) -> Scorer:
 
     def contains(value: Any, text: Any) -> bool:
         shown = text_of(text)
-        if values.same_value(value, shown) or same_day(value, shown):
+        if values.same_value(value, shown) or same_day(value, shown) or stars(shown) is not None and stars(shown) == values.to_number(value):
             return True
         return len(values.fold(value)) > 3 and values.to_number(value) is None and values.fold(value) in values.fold(shown)
 

@@ -1,37 +1,37 @@
 {
   "schema": "benchmark_rust_pin_manifest_v1",
-  "reviewed_at": "2026-12-27",
+  "reviewed_at": "2026-12-28",
   "policy": "Pins are recorded as-is from each workspace Cargo.toml. Drift is a gate signal; it is never silently updated. Run scripts/verify_project_pins.py to refresh evidence.",
   "repo_heads": {
-    "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
-    "logis-center": "2ff6c9676caf57cf1c6da165509a4fea7e3967bb",
-    "louis-vision": "f73ad95c9cf4a9bcae52d7bd396154cd898083a5"
+    "premium-discount": "c104106d2f7f095d7601eaaa79e49b9697d9a1c6",
+    "logis-center": "e64c203c33f8ef45984e0f70adcc7e4c5e171c2c",
+    "louis-vision": "19ee78eceb951088fcac798e4b5b083a1d3dcdc0"
   },
   "effective_crate_pins": {
     "logis-center": {
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "louis-vision": "8a2977330d3731d5a9f26b411559a236d71d0187",
       "drift_commits": {
-        "premium-discount": 0,
-        "louis-vision": 1
+        "premium-discount": 4,
+        "louis-vision": 24
       }
     },
     "louis-vision": {
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "drift_commits": {
-        "premium-discount": 0
+        "premium-discount": 4
       }
     },
     "louis-vision/apps/vision": {
       "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
       "drift_commits": {
-        "premium-discount": 0
+        "premium-discount": 4
       }
     },
     "premium-discount/apps": {
-      "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6",
+      "louis-vision": "f73ad95c9cf4a9bcae52d7bd396154cd898083a5",
       "drift_commits": {
-        "louis-vision": 10
+        "louis-vision": 23
       }
     }
   },
@@ -68,8 +68,8 @@
   "pin_resolution_notes": {
     "logis-center": "Direct git revs are premium-discount e153760b and louis-vision 8a297733, which itself pins e153760b. No local patch is needed; the overlay block in Cargo.toml is commented out.",
     "louis-vision": "Root, apps/louis and apps/vision pin premium-discount e153760b.",
-    "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision 84b65a0e."
+    "premium-discount/apps": "Path patches keep one local premium-discount instance while lv-* is pinned to louis-vision f73ad95c."
   },
   "local_overlays": [],
-  "post_commit_note": "The heads are the merged main of each repository: premium-discount e153760b, louis-vision f73ad95c (pull request 58) and logis-center 2ff6c967 (pull request 124). The apps of premium-discount still name louis-vision 84b65a0e. Improvements of logis-center that are not merged (up to 18cdab02) are not in these heads: point BENCHLOOP_WORKSPACE at a folder with the three merged checkouts to verify, until the measured folder has taken main in. verify_project_pins.py checks this manifest against actual HEADs and drift."
+  "post_commit_note": "All three heads are commits of this machine, not pushed: premium-discount 81ca6afc (its apps name louis-vision f73ad95c), louis-vision 896d387d (things drawn on a screen, saved pages), logis-center 1f8e703a (the repairs of lap three with the merged main taken in). The merged mains are e153760b, f73ad95c and 2ff6c967. verify_project_pins.py checks this manifest against actual HEADs and drift."
 }

@@ -95,5 +95,17 @@ class OfficeDocumentTests(unittest.TestCase):
         self.assertFalse(any(steps["pair"].values()))
 
 
+class SavedPages(unittest.TestCase):
+    def test_a_record_outside_of_paragraphs_and_tables_is_in_the_world(self):
+        """The window let people choose html and mhtml files before anybody had asked what of them is read: nothing of a record laid out with labels or boxes."""
+        with tempfile.TemporaryDirectory() as folder:
+            pages = [document for document in docs.little_files(Path(folder)) if document.format.startswith("saved")]
+            self.assertEqual(sorted(page.path.suffix for page in pages), [".html"] * 3 + [".mhtml"] * 2)
+            plain = pages[0].path.read_text(encoding="utf-8")
+            self.assertNotIn("<p", plain)
+            packed = {page.name: page.path.read_bytes() for page in pages[3:]}
+            self.assertTrue(all("배송".encode() not in body for body in packed.values()), "a reader that does not unpack sees nothing of it")
+
+
 if __name__ == "__main__":
     unittest.main()

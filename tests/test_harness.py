@@ -51,6 +51,18 @@ class Harness(LoopWorld):
         (self.base / "src/test_it.py").write_text("x = 2\n", encoding="utf-8")
         self.assertIn("the harness changed since its tests ran", harness.wrong(self.world(), self.tracks)[0])
 
+    def test_a_slow_module_is_cut_into_its_tests_and_none_is_lost(self):
+        """The tests ran in four fixed parts, and the longest part kept everybody waiting for 103 seconds."""
+        one = "import unittest\n\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        pass\n\n    def test_b(self):\n        self.fail()\n"
+        for name, text in {"slow": one, "quick": one, "shared": one.replace("    def test_a", "    @classmethod\n    def setUpClass(cls):\n        pass\n\n    def test_a", 1), "none": ""}.items():
+            loop_state.save(self.base / "tests", "folder", {})
+            (self.base / f"tests/test_{name}.py").write_text(text, encoding="utf-8")
+        pieces = harness.test_pieces(self.base, {"test_slow": 30.0, "test_shared": 40.0, "test_quick": 1.0})
+        self.assertEqual(pieces[:4], [["tests.test_shared"], ["tests.test_slow.T.test_a"], ["tests.test_slow.T.test_b"], ["tests.test_quick"]])
+        loop_state.save(self.base / "harness", "tests", {"seconds": {"test_slow": 30.0}})
+        row = harness.run_tests(self.base)
+        self.assertEqual((row["ran"], len(row["failed"]), "test_b in tests.test_slow.T.test_b" in row["failed"]), (6, 3, True))
+
     def test_an_axis_without_a_loop_is_noticed(self):
         self.tracks.pop("louis-vision.find")
         self.assertIn("loop.py start louis-vision.find", harness.wrong(self.world(), self.tracks)[0])

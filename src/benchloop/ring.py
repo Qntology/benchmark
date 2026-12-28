@@ -196,8 +196,10 @@ def behind(world: World, known: Crates | None = None) -> list[tuple[str, str, li
 
 def main_lines(repo: Path) -> list[str]:
     """The main lines of the remotes as this checkout saw them last. In a fork the project it was forked from comes first: that one the manifests name."""
-    found = (_git(repo, "rev-parse", "--verify", "--quiet", f"{name}^{{commit}}") for name in ("upstream/main", "upstream/master", "origin/main", "origin/master"))
-    return [sha.strip() for sha in found if sha and sha.strip()]
+    names = [f"refs/remotes/{name}" for name in ("upstream/main", "upstream/master", "origin/main", "origin/master")]
+    said = _git(repo, "for-each-ref", "--format=%(refname) %(objectname)", *names) or ""  # one question for all four: every look at the ring asks it for every project
+    found = dict(line.split() for line in said.splitlines())
+    return [found[name] for name in names if name in found]
 
 
 def merged(repo: Path) -> str:

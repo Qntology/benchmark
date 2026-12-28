@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""ScreenSpot with the locator of louis-vision's own app: benchmark.screenspot.
+"""Screens and what a sentence names on them, asked of louis-vision's own app: the drawn world of louis-vision.find, and benchmark.screenspot.
 
+    python scripts/run_screens.py draw FOLDER [--seed N]                       # screens of ours: items.jsonl with the truth, asked.jsonl without it
     python scripts/run_screens.py ask ITEMS.jsonl PICTURES ASKED.jsonl          # without the boxes
-    python scripts/run_offline.py --repo LOUIS_VISION --log RUN.log -- locate_screens.exe MODEL_DIR HEAD_DIR ASKED.jsonl BESIDE.jsonl FOUND.jsonl app app+beside 560
+    python scripts/run_offline.py --repo LOUIS_VISION --log RUN.log -- locate_screens.exe MODEL_DIR HEAD_DIR ASKED.jsonl BESIDE.jsonl FOUND.jsonl screen560 tokens560
     python scripts/run_screens.py count ITEMS.jsonl FOUND.jsonl [--pieces app] [--run RUN.log] [--scores OUT.json]
 
-Evaluation only: the card of the set says that it is not for training. The names of the sentences and the pictures stay on this machine.
+ScreenSpot is for evaluation only: the card of the set says that it is not for training. The names of the sentences and the pictures stay on this machine.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import screen_world  # noqa: E402
+from benchloop import find_world, screen_world  # noqa: E402
 from benchloop.evidence import fails  # noqa: E402
 
 
@@ -28,12 +29,20 @@ def rows(file: Path) -> list[dict]:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["ask", "count"])
+    parser.add_argument("what", choices=["draw", "ask", "count"])
     parser.add_argument("files", type=Path, nargs="+")
     parser.add_argument("--pieces", default="app")
     parser.add_argument("--run", type=Path, help="the log of the run: what the program says of itself goes into the evidence")
     parser.add_argument("--scores", type=Path)
+    parser.add_argument("--seed", type=int, default=20261227)
     args = parser.parse_args()
+    if args.what == "draw":
+        folder = args.files[0]
+        drawn = find_world.items(folder, args.seed)
+        find_world.write(drawn, folder / "items.jsonl")
+        find_world.write(screen_world.ask(drawn, folder.as_posix()), folder / "asked.jsonl")
+        print(f"{len(drawn)} sentences on {len({row['img'] for row in drawn})} screens")
+        return 0
     items = rows(args.files[0])
     if args.what == "ask":
         args.files[2].write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in screen_world.ask(items, args.files[1].as_posix())), encoding="utf-8")

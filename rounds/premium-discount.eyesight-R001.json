@@ -3,7 +3,7 @@
  "project": "premium-discount",
  "axis": "eyesight",
  "nn": {
-  "log": "C:/Users/lp/bench/nn/pdlane_eyesight_R001.log",
+  "log": "C:/Users/lp/bench/nn/eyes_R001_before.log",
   "stages": {
    "문서 재기": {
     "passed": 7694,
@@ -51,5 +51,56 @@
   "command": "scripts/run_offline.py -- python scripts/run_eyes_world.py EVALUATOR WORLD ANSWERS",
   "models": []
  },
- "weakness": "문서 재기는 코드에 박힌 같은 글자를 저와 견주어 언제나 통과했다. 바깥의 답을 재는 명령이 없어 louis-vision의 답을 잰 적이 없었다"
+ "weakness": "판정기가 옳은 값을 표기가 다르다는 까닭으로 틀렸다고 한다. 아는 쌍에서는 28건이고, 아무도 보지 않은 쌍에서는 같은 값 288개 중 66개만 알아본다: 서류 번호의 낱말과 차례(\"Invoice no. 88213\", \"88213호\"), 분기와 달의 이름, 달을 먼저 적은 날짜",
+ "claim": "fix",
+ "change": {
+  "stage": "문서 재기",
+  "layer": "rule",
+  "base_commit": "3e414a76ee09af71ed77c577202b15e2ddd0777f",
+  "files": [
+   "crates/premium-discount-vision-eval/src/answers.rs"
+  ],
+  "what": "서류 번호는 번호와 둘레의 낱말로 갈라, 번호는 글자 하나하나 같고 낱말은 차례와 \"번호\"라는 말만 달라도 같다고 본다. 분기, 한 달, 달에서 달까지는 첫날과 마지막 날로 바꿔 견준다. 날을 먼저 읽을 수 없는 날짜만 달을 먼저 읽는다. 주소의 쉼표, 유로의 다른 이름. 줄임말을 넓게 받는 규칙은 넣지 않았다: 틀린 값을 맞다고 할 위험이 있다",
+  "tests": [
+   "the_same_value_may_be_written_another_way",
+   "a_value_that_is_nearly_right_is_wrong"
+  ],
+  "silent": "판정기는 판정만 낸다. 돌았다는 것은 전에 틀렸다고 한 쌍 열여섯이 맞다고 바뀐 것으로 안다"
+ },
+ "dev": {
+  "unaffected": "공개 벤치마크에는 이 판정기로 재는 것이 없다"
+ },
+ "nn_after": {
+  "log": "C:/Users/lp/bench/nn/eyes_R001_after.log",
+  "stages": {
+   "문서 재기": {
+    "passed": 7710,
+    "total": 7722,
+    "quote": "STAGE 문서 재기: 7710 of 7722 answers about documents were judged as the world knows them: right, wrong, missed or invented",
+    "fails": [
+     "pair same de address 32",
+     "pair same es address 56",
+     "pair same pt address 127",
+     "pair same it yes_no 223",
+     "pair same de paper_number 310",
+     "pair same es paper_number 333",
+     "pair same pt paper_number 404",
+     "pair same cs paper_number 452",
+     "pair same it quantity 477",
+     "pair same ko quantity 500",
+     "pair same nl quantity 524",
+     "pair same fr quantity 602"
+    ]
+   },
+   "화면 재기": {
+    "not_measured": "아직 바깥의 답을 받는 명령이 없다. 정해 둔 숫자로 저를 시험할 뿐이다"
+   },
+   "공간 재기": {
+    "not_measured": "아직 바깥의 답을 받는 명령이 없다"
+   }
+  },
+  "scenario": "louis-vision이 문서 200건에 낸 답 1,328개, 맞는 답마다 망친 답 넷과 다르게 적은 같은 값, 열두 언어의 값 쌍 754개(보조 모델이 짓고 읽어서 고름). 정답은 문서를 그린 세계가 안다. premium-discount 7bae4db",
+  "command": "scripts/run_offline.py -- python scripts/run_eyes_world.py EVALUATOR WORLD ANSWERS",
+  "models": []
+ }
 }

@@ -1,0 +1,82 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from benchloop import battle_world  # noqa: E402
+
+LOOKS = "[BATTLE LOOK] t60 signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2\n[BATTLE LOOK] t120 signs 5/6 people 0/0 things 1/1 open 0/0 sounds 0/3\n"
+GAME = LOOKS + "[BATTLE] none senses, step 900, 2 acts, runs 3/5, place 12, 1 kills, 7 points\n"
+
+
+class FakeApp:
+    def __init__(self):
+        self.asked = []
+
+    def call(self, command, **args):
+        self.asked.append((command, args))
+        if command == "battle_drill":
+            passed = args["level"] != "high"
+            return {"ok": True, "result": {"told": bool(args.get("told")), "end": {"passed": passed, "how": "so"}}}
+        end = {"points": 7, "kills": 1, "place": 12, "armed": True, "died_of": "shot"}
+        return {"ok": True, "result": {} if command == "world_new" else {"senses": "none", "told": bool(args.get("told")), "over": True, "result": end}}
+
+
+class BattleWorldTests(unittest.TestCase):
+    def games(self, count=2, told=()):
+        app = FakeApp()
+        return list(battle_world.play(app, battle_world.matches(5, count), told)), app
+
+    def test_every_seed_is_played_once_and_the_first_again(self):
+        games, app = self.games()
+        self.assertEqual([game["world"]["seed"] for game in games], [5, 6, 5])
+        self.assertEqual([command for command, _ in app.asked], ["world_new", "battle_play"] * 3)
+        self.assertNotIn("told", app.asked[1][1])
+
+    def test_senses_runs_and_places_are_counted_from_the_apps_own_words(self):
+        games, _ = self.games()
+        self.assertEqual(battle_world.judge(games, GAME * 3),
+                         {"signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "runs": (6, 10), "places": (13, 21)})
+
+    def test_the_bots_play_as_well_as_it_was_asked(self):
+        app = FakeApp()
+        list(battle_world.play(app, battle_world.matches(5, 1), bots="high"))
+        self.assertEqual({args["bots"] for command, args in app.asked if command == "battle_play"}, {"high"})
+
+    def test_every_drill_is_tried_at_every_level_on_the_same_seeds(self):
+        trials = list(battle_world.drill(FakeApp(), 9, 2))
+        self.assertEqual(len(trials), len(battle_world.DRILLS) * 3 * 2 + 1)
+        failed = []
+        found = battle_world.judge_drills(trials, failed)
+        self.assertEqual((found["duel", "low"], found["duel", "high"], found["again", ""]), ((2, 2), (0, 2), (1, 1)))
+        self.assertIn("source high 9", failed)
+
+    def test_a_drill_told_the_truth_or_not_tried_is_not_passed(self):
+        told = list(battle_world.drill(FakeApp(), 9, 1, ["sounds"]))
+        self.assertEqual(battle_world.judge_drills(told)["duel", "low"], (0, 1))
+        for trial in told:
+            trial["reply"] = {"ok": False, "error": "unknown command"}
+        self.assertEqual(battle_world.judge_drills(told)["zone", "middle"], (0, 1))
+
+    def test_a_first_match_that_goes_another_way_is_named(self):
+        games, _ = self.games()
+        failed = []
+        self.assertEqual(battle_world.judge(games, GAME.replace("t60", "t61") + GAME * 2, failed)["places"], (12, 21))
+        self.assertEqual(failed, ["the first match goes another way"])
+
+    def test_told_the_truth_or_not_played_to_its_end_a_match_earns_nothing(self):
+        told, _ = self.games(1, ["people"])
+        self.assertEqual(battle_world.judge(told, GAME * 2)["places"], (1, 11))
+        games, _ = self.games(1)
+        games[0]["reply"]["result"]["over"] = False
+        failed = []
+        self.assertEqual(battle_world.judge(games, GAME * 2, failed)["places"], (1, 11))
+        self.assertEqual(failed, ["match 5 without a point"])
+        nobody = [{**game, "reply": {"ok": False, "error": "unknown command"}} for game in games]
+        self.assertEqual(battle_world.judge(nobody, "")["places"], (0, 11))
+
+
+if __name__ == "__main__":
+    unittest.main()

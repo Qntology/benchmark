@@ -1,0 +1,17 @@
+{
+ "axis": "louis-vision.battle",
+ "step": "scenario",
+ "turn": null,
+ "seen": null,
+ "history": [],
+ "recheck": [],
+ "inbox": [],
+ "uncommitted": [],
+ "round": {
+  "id": "R001",
+  "card": "rounds/louis-vision.battle-R001.json",
+  "layer": "rule",
+  "tries": 0,
+  "sharpened": 0
+ }
+}

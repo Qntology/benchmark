@@ -1,13 +1,13 @@
 {
  "axis": "logis-center.fields",
  "step": "scenario",
- "turn": "2026-12-26T12:42:53.969116+00:00",
+ "turn": "2026-12-27T13:32:09.099497+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "파일 읽기": [
     2060,
-    2060
+    2090
    ],
    "틀 벗기기": [
     1035,
@@ -26,12 +26,12 @@
     19128
    ],
    "저장과 색인": [
-    2589,
-    2607
+    2621,
+    2635
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R006_fields_after.log",
-  "at": "2026-12-26T12:42:53.969116+00:00"
+  "log": "C:/Users/lp/bench/nn/R008_fields_after.log",
+  "at": "2026-12-27T13:32:09.099497+00:00"
  },
  "history": [
   {
@@ -95,14 +95,47 @@
     "파일 읽기",
     "필드에 배정"
    ]
-  }
- ],
- "recheck": [
+  },
   {
-   "because": "IL-064 in louis-vision.documents",
-   "since": "2026-12-26T05:32:30.318251+00:00"
+   "round": "R007",
+   "decision": "fix",
+   "loop_id": "IL-070",
+   "layer": "rule",
+   "stage": "저장과 색인",
+   "commits": [
+    "888c3d625698fa092e7aef6f3ac3da83a13e79f9",
+    "e7ad3a9459888172adc6dd89893b939e33f8b573"
+   ],
+   "new_answers": false,
+   "asked_by": [
+    "one-world.4"
+   ],
+   "held_by": "e7ad3a9459888172adc6dd89893b939e33f8b573",
+   "changed": [
+    "저장과 색인"
+   ]
+  },
+  {
+   "round": "R008",
+   "decision": "fix",
+   "loop_id": "IL-072",
+   "layer": "rule",
+   "stage": "저장과 색인",
+   "commits": [
+    "3f2ec1811a5a7fc859de608a1ded619f5180c697"
+   ],
+   "new_answers": false,
+   "asked_by": [
+    "logis-center.pages",
+    "one-world.4"
+   ],
+   "held_by": "1f8e703ad00028d7c555736fbe4c230bee43afcf",
+   "changed": [
+    "저장과 색인"
+   ]
   }
  ],
+ "recheck": [],
  "inbox": [
   {
    "from": "one-world.4",
@@ -111,6 +144,15 @@
    "check": null,
    "trail": [
     "one-world.4"
+   ]
+  },
+  {
+   "from": "logis-center.pages",
+   "what": "리뷰 목록이 별 다섯 개의 그림 글자로 적은 별점이 저장된 기록에 없다. 이어진 가게의 세계에서 리뷰 28건 모두 그렇고, 평소의 셈은 그 값을 묻지 않아 아무도 몰랐다",
+   "since": "2026-12-27T08:20:33.550092+00:00",
+   "check": null,
+   "trail": [
+    "logis-center.pages"
    ]
   }
  ],
@@ -161,8 +203,8 @@
   }
  ],
  "round": {
-  "id": "R007",
-  "card": "rounds/logis-center.fields-R007.json",
+  "id": "R009",
+  "card": "rounds/logis-center.fields-R009.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0

@@ -6,12 +6,16 @@ cycle, when each project had its turn, a *review* compares the numbers: at least
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -50,21 +54,45 @@ def code_of(base: Path) -> str:
     return digest.hexdigest() if any((base / "src") in file.parents for file in files) else ""
 
 
-def run_tests(base: Path, parts: int = 4, now: datetime | None = None) -> dict[str, Any]:
-    """Run the harness's own tests, a few modules side by side, and keep the result with the code it belongs to."""
-    code, names = code_of(base), sorted(file.stem for file in (base / "tests").glob("test_*.py"))
-    runs = [subprocess.Popen([sys.executable, "-X", "utf8", "-m", "unittest", *(f"tests.{name}" for name in names[part::parts])],
-                             cwd=base, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
-            for part in range(parts) if names[part::parts]]
+def test_pieces(base: Path, seconds: Mapping[str, float], most: float = 10.0) -> list[list[str]]:
+    """What one worker takes at a time, the longest first: a module, or a share of the tests of a module that took longer than ``most`` seconds."""
+    out: list[tuple[float, list[str]]] = []
+    for file in sorted((base / "tests").glob("test_*.py")):
+        name, took = f"tests.{file.stem}", seconds.get(file.stem, 0.0)
+        text = file.read_text(encoding="utf-8")
+        tests = [f"{name}.{kind.name}.{part.name}" for kind in ast.parse(text).body if isinstance(kind, ast.ClassDef)
+                 for part in kind.body if isinstance(part, ast.FunctionDef) and part.name.startswith("test")] if took > most else []
+        # what a class shares, takes over from another test class or makes up while it loads cannot be told from its text
+        shared = re.search(r"setUpClass|setUpModule|load_tests|setattr\(|^from tests\.test_|^from \.test_", text, re.MULTILINE)
+        parts = 1 if shared else min(len(tests), int(took // most) + 1)  # each share starts a program of its own, so one for every test would be slower again
+        out += [(took / parts, tests[part::parts]) for part in range(parts)] if parts > 1 else [(took, [name])]
+    return [piece for _, piece in sorted(out, key=lambda row: (-row[0], row[1]))]
+
+
+def run_tests(base: Path, workers: int = 0, now: datetime | None = None) -> dict[str, Any]:
+    """Run the harness's own tests, several side by side, and keep the result with the code it belongs to."""
+    code, file = code_of(base), base / "harness" / "tests.json"
+    seconds = (json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}).get("seconds", {})
+
+    def run(piece: list[str]) -> tuple[str, float, int, str]:
+        start = time.monotonic()
+        done = subprocess.run([sys.executable, "-X", "utf8", "-m", "unittest", *piece], cwd=base, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                              encoding="utf-8", errors="replace")
+        return piece[0].split(".")[1], time.monotonic() - start, done.returncode, done.stderr
+
+    with ThreadPoolExecutor(workers or max(2, (os.cpu_count() or 4) * 2 // 3)) as pool:
+        runs = list(pool.map(run, test_pieces(base, seconds)))
     failed: list[str] = []
     ran = skipped = 0
-    for run in runs:
-        out = run.communicate()[1]
+    took: dict[str, float] = {}
+    for module, spent, status, out in runs:
+        took[module] = round(took.get(module, 0.0) + spent, 1)
         bad = sorted(set(re.findall(r"^(?:FAIL|ERROR): (\w+ \([\w.]+)", out, re.MULTILINE)))
-        failed += [name.replace(" (", " in ") for name in bad] or (["a part of the tests stopped: " + out[-200:]] if run.returncode else [])
+        nothing = status == 5 and re.search(r"^Ran 0 tests", out, re.MULTILINE)  # a module that holds no test is not a red one
+        failed += [name.replace(" (", " in ") for name in bad] or (["a part of the tests stopped: " + out[-200:]] if status and not nothing else [])
         ran += sum(map(int, re.findall(r"^Ran (\d+) tests?", out, re.MULTILINE)))
         skipped += sum(map(int, re.findall(r"skipped=(\d+)", out)))
-    row = {"code": code, "at": (now or datetime.now(timezone.utc)).isoformat(), "ran": ran, "skipped": skipped, "failed": failed}
+    row = {"code": code, "at": (now or datetime.now(timezone.utc)).isoformat(), "ran": ran, "skipped": skipped, "failed": failed, "seconds": took}
     save(base / "harness", "tests", row)
     return row
 

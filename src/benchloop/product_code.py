@@ -27,6 +27,7 @@ TEST_MODULE = re.compile(r"#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([a-z
 ONLY_MENTIONS = re.compile(r"\s*(?://|/\*|\*\s|#|(?:pub(?:\([a-z]+\))? )?(?:use|mod) |[\w\s,:{}]+,?\s*$)")
 FUNCTION = re.compile(r"^[ \t]*(?:pub(?:\([a-z: ]+\))? )?(?:const |async |unsafe |extern \"C\" )*fn (\w+)", re.MULTILINE)
 TYPE = re.compile(r"^\s*(?:pub(?:\([a-z: ]+\))? (?:struct|enum|trait|type)|impl(?:<[^>\n]*>)?(?: [\w:<>, ']+ for)?) (\w+)", re.MULTILINE)
+IMPLEMENTS = re.compile(r"^\s*impl(?:<[^>\n]*>)? (\w+)(?:<[^>\n]*>)? for (\w+)", re.MULTILINE)
 
 ORDER = ("premium-discount", "louis-vision", "logis-center")  # whose turn comes first; who uses whom is read from the crates (ring.py)
 
@@ -124,7 +125,22 @@ class Products:
         text = self.text[caller]
         if self._names[home].search(text):
             return True
+        if self._by_trait(caller, home, name):
+            return True
         return f"::{name}" in text and sum(f"fn {name}(" in other or f"fn {name}<" in other for other in self.text.values()) == 1
+
+    def _by_trait(self, caller: tuple[str, str], home: tuple[str, str], name: str) -> bool:
+        """Whether the caller knows only a trait of our own that has the name, ``home`` implements it, and somebody else makes the type that does.
+        The player of the battleground calls ``dyn Senses`` and never learns whose eyes it has."""
+        for trait, kind in IMPLEMENTS.findall(self.text[home]):
+            if not re.search(rf"\b{trait}\b", self.text[caller]):
+                continue
+            ours = re.compile(rf"\btrait {trait}\b[^{{]*\{{.*?\bfn {re.escape(name)}\b.*?^\}}", re.MULTILINE | re.DOTALL)
+            if any(f"trait {trait}" in text and ours.search(text) for text in self.text.values()):
+                made = re.compile(rf"\b{kind}\b")
+                if any(file != home and self._may_call(file, home) and made.search(text) for file, text in self.text.items()):
+                    return True
+        return False
 
     def _may_call(self, caller: tuple[str, str], home: tuple[str, str]) -> bool:
         """The same crate, or one that depends on it."""
@@ -133,8 +149,10 @@ class Products:
     def _shape(self, name: str, home: tuple[str, str]) -> tuple[bool, str]:
         """Whether other files can use the name, and what a use looks like: ``x.name(`` for a method, ``name(`` or ``::name`` else."""
         text, open_, method, free = self.text[home], False, False, False
-        for found in re.finditer(rf"^([ \t]*)([^\n]*)\bfn {re.escape(name)}\b[^(]*\(([^)]*)", text, re.MULTILINE):
-            indent, before, arguments = found.groups()
+        for found in re.finditer(rf"\bfn {re.escape(name)}\b[^(]*\(([^)]*)", text):
+            line = text[text.rfind("\n", 0, found.start()) + 1:found.start()]  # looked for from every line on, this took half the time of a look at the projects
+            before, arguments = line.lstrip(" \t"), found.group(1)
+            indent = line[:len(line) - len(before)]
             method |= bool(re.search(r"\bself\b", arguments))
             free |= not re.search(r"\bself\b", arguments)
             block = text.rfind("\nimpl", 0, found.start()) if indent else -1
@@ -151,7 +169,7 @@ class Products:
         passes = re.compile(rf"^[ \t]*pub use [^;]*\b{re.escape(name)}\b[^;]*;", re.MULTILINE)
         found = [home]
         for door in found:
-            found += [file for file, text in self.text.items() if file not in found and name in text and passes.search(text)
+            found += [file for file, text in self.text.items() if file not in found and name in text and "pub use" in text and passes.search(text)
                       and self._may_call(file, door) and self._knows(file, door, name)]
         return found
 

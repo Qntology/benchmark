@@ -1,7 +1,7 @@
 {
  "axis": "logis-center.pages",
  "step": "scenario",
- "turn": "2026-12-25T05:14:29.387598+00:00",
+ "turn": "2026-12-27T09:00:39.022512+00:00",
  "seen": {
   "level": 3,
   "stages": {
@@ -26,8 +26,8 @@
     2698
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R039_pages_after.log",
-  "at": "2026-12-25T05:14:29.387598+00:00"
+  "log": "C:/Users/lp/bench/nn/R040_pages_after.log",
+  "at": "2026-12-27T09:00:39.022512+00:00"
  },
  "history": [
   {
@@ -74,9 +74,46 @@
    "layer": "rule",
    "stage": "행 나누기",
    "new_answers": false
+  },
+  {
+   "round": "R040",
+   "decision": "adopt",
+   "loop_id": "IL-067",
+   "layer": "distill",
+   "stage": "본문 고르기",
+   "commits": [
+    "eb3cb63ffaaffd14ff653d9fadc0eb8da9ca6f48",
+    "b351625e6f6cd6a13920f6b393ae1d7d94d072bf",
+    "61efaf7649adbef6bd0e1b2a574129dc9329fa47",
+    "5f87f9a8ad7e1f273377b0574c596c61f20c914b",
+    "b8d72773506d2aa3839cc27478fa9b5ca68bea0e",
+    "91bff2263ac9d6c82cf156b313a80de8b38e99f9",
+    "18cdab02e8db17f61d52e7533c1ff2c6bc7ed87a",
+    "e7ad3a9459888172adc6dd89893b939e33f8b573"
+   ],
+   "new_answers": true,
+   "asked_by": [
+    "logis-center.fields",
+    "logis-center.search",
+    "mind2web1-elements.3",
+    "webmainbench.3"
+   ],
+   "held_by": "e7ad3a9459888172adc6dd89893b939e33f8b573",
+   "changed": []
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-070 in logis-center.fields",
+   "since": "2026-12-27T10:41:54.654811+00:00",
+   "held_by": "e7ad3a9459888172adc6dd89893b939e33f8b573"
+  },
+  {
+   "because": "IL-072 in logis-center.fields",
+   "since": "2026-12-27T13:32:09.099497+00:00",
+   "held_by": "1f8e703ad00028d7c555736fbe4c230bee43afcf"
+  }
+ ],
  "inbox": [
   {
    "from": "webmainbench.3",
@@ -134,10 +171,13 @@
   }
  ],
  "round": {
-  "id": "R040",
-  "card": "rounds/logis-center.pages-R040.json",
+  "id": "R041",
+  "card": "rounds/logis-center.pages-R041.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0
- }
+ },
+ "around": [
+  "IL-070"
+ ]
 }
