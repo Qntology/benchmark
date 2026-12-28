@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from benchloop.aubg import adapter, games, mock, rules, worlds, ws  # noqa: E402
+from benchloop.aubg import adapter, games, mock, rules, video, worlds, ws  # noqa: E402
 
 OFFICIAL = Path(os.environ.get("AUBG_CLIENT", Path(__file__).resolve().parents[2] / "AUBG-main")) / "run" / "src" / "aubg"
 
@@ -548,11 +548,79 @@ class AsynchronousAdapterTest(unittest.TestCase):
         self.assertGreater(player.steps[0], 40)
 
     def test_a_codec_it_cannot_read_is_said_before_the_stream_is_opened(self) -> None:
-        coded = {**rules.session_rules("realtime")["realtime"], "video_codec": "h264"}
+        coded = {**rules.session_rules("realtime")["realtime"], "video_codec": "av1"}
         with mock.MockServer(worlds.Made, rules_over={"realtime": {"realtime": coded}}) as server:
             with self.assertRaises(NotImplementedError):
                 play(server, "realtime", Walker(), adapter.Running)
             self.assertFalse(any(session.game.shown for session in server.sessions.values()))
+
+
+@unittest.skipUnless(video.can_read(), "the package av is not on this machine")
+class VideoTest(unittest.TestCase):
+    """H.264 as the public document describes the stream."""
+
+    @staticmethod
+    def pictures(count: int) -> list[bytes]:
+        world, out = worlds.Made(), []
+        for _ in range(count):
+            out.append(world.picture())
+            world.play([{}])
+        return out
+
+    def test_the_stream_is_as_described_and_every_picture_comes_back_at_once(self) -> None:
+        encoder, decoder = video.Encoder(30), video.Decoder(30)
+        stream = [encoder.feed(picture) for picture in self.pictures(65)]
+        self.assertEqual([n for n, unit in enumerate(stream) if video.is_key(unit)], [0, 30, 60])
+        self.assertEqual(set(video.units(stream[1])), {1})
+        for n, unit in enumerate(stream):
+            self.assertEqual(worlds.step_shown(video.rgb(decoder.feed(unit, n))), n)
+        self.assertEqual((decoder.waited, decoder.faults), (0, 0))
+
+    def test_colours_come_back_though_the_stream_does_not_name_them(self) -> None:
+        for colour in ((255, 0, 0), (0, 255, 0), (0, 0, 255), (16, 16, 16), (235, 235, 235), (200, 120, 40)):
+            back = video.rgb(video.Decoder(30).feed(video.Encoder(30).feed(bytes(colour) * (1024 * 576)), 0))
+            middle = back[(288 * 1024 + 512) * 3:][:3]
+            self.assertLess(max(abs(a - b) for a, b in zip(colour, middle)), 6, f"{colour} came back as {tuple(middle)}")
+
+    def test_it_begins_at_a_key_frame_and_never_goes_on_over_a_gap_or_a_fault(self) -> None:
+        encoder = video.Encoder(30)
+        stream = [encoder.feed(picture) for picture in self.pictures(95)]
+        late = video.Decoder(30)
+        self.assertEqual([n for n in range(10, 40) if late.feed(stream[n], n) is not None], list(range(30, 40)))
+        gap = video.Decoder(30)
+        said = [n for n in range(95) if not 12 <= n < 20 and gap.feed(stream[n], n) is not None]
+        self.assertEqual(said, [*range(12), *range(30, 95)])
+        broken = video.Decoder(30)
+        said = [n for n in range(65) if (frame := broken.feed(stream[n] if n != 40 else b"\0\0\0\1\x65" + b"\xff" * 40, n)) is not None and worlds.step_shown(video.rgb(frame)) == n]
+        self.assertTrue(set(range(40)) <= set(said) and set(range(60, 65)) <= set(said))
+        wrong = [n for n in range(41, 60) if n not in said]
+        self.assertGreaterEqual(broken.faults + broken.waited + len(said), 60, wrong)
+
+    def test_a_whole_game_over_h264_sees_the_right_step(self) -> None:
+        with mock.MockServer(lambda: worlds.Made(150), codec="h264") as server:
+            player = Walker(takes_s=0.05)
+            game, rows, result, _ = play(server, "realtime", player, adapter.Running)
+        self.assertEqual((result["reason"], {row["answer"]["type"] for row in rows}, game.unread), ("died", {"act_ack"}, 0))
+        self.assertEqual([row["tick"] - 1 for row in rows], player.seen[:len(rows)])
+
+    def test_after_a_lost_line_and_after_left_out_pictures_it_waits_for_a_key_frame(self) -> None:
+        with mock.MockServer(lambda: worlds.Made(210), codec="h264") as server:
+            server.left_out = set(range(100, 108))
+            threading.Timer(1.5, lambda: [stream.socket.drop() for session in server.sessions.values() for stream in list(session.streams)]).start()
+            player = Walker()
+            game, rows, result, _ = play(server, "realtime", player, adapter.Running)
+        self.assertEqual((result["reason"], game.lost), ("died", 1))
+        self.assertEqual([row["tick"] - 1 for row in rows], player.seen[:len(rows)])  # not one picture that was put together wrongly
+        self.assertGreater(game.decoder.waited, 5)
+        self.assertGreater(rows[-1]["tick"], 180)
+
+    def test_the_official_decoder_sees_the_same(self) -> None:
+        theirs = official("video").VideoDecoder()
+        ours, encoder = video.Decoder(30), video.Encoder(30)
+        for n, picture in enumerate(self.pictures(35)):
+            unit = encoder.feed(picture)
+            tick, jpeg = theirs.decode(unit, "h264", n)
+            self.assertEqual((tick, worlds.step_shown(adapter.rgb_of(jpeg))), (n, worlds.step_shown(video.rgb(ours.feed(unit, n)))))
 
 
 class ServerTest(unittest.TestCase):

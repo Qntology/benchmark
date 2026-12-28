@@ -42,6 +42,7 @@ def main() -> int:
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--bots", default="high")
     parser.add_argument("--fps", type=int, default=15)
+    parser.add_argument("--codec", default="jpeg", choices=["jpeg", "h264"], help="realtime: how the pictures come; the official stream is h264")
     parser.add_argument("--one-way", type=float, default=0, help="ms")
     parser.add_argument("--check", action="store_true", help="standard: play the same match inside the app too, and compare what is really there at the end")
     parser.add_argument("--minutes", type=float, default=0, help="0: to the end")
@@ -52,7 +53,7 @@ def main() -> int:
     media = {"standard": {}, "realtime": {"realtime": {**mock.session_rules("realtime")["realtime"], "stream_fps": args.fps}}}
     print("MOCK of AUBG's wire on this machine, our own island. official: false")
     failed = 0
-    with mock.MockServer(lambda: worlds.Island(island, next(seeds), args.bots), games=args.count, one_way_s=args.one_way / 1000, rules_over=media) as server, args.games.open("w", encoding="utf-8") as out:
+    with mock.MockServer(lambda: worlds.Island(island, next(seeds), args.bots), games=args.count, one_way_s=args.one_way / 1000, rules_over=media, codec=args.codec) as server, args.games.open("w", encoding="utf-8") as out:
         api = adapter.Api(server.base_url, server.key)
         for seed in range(args.first, args.first + args.count):
             player, rows, begun = adapter.LouisVision(eyes), [], time.monotonic()
