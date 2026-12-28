@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from benchloop import battle_world  # noqa: E402
 
 LOOKS = "[BATTLE LOOK] t60 signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2\n[BATTLE LOOK] t120 signs 5/6 people 0/0 things 1/1 open 0/0 sounds 0/3\n"
-GAME = LOOKS + "[BATTLE] none senses, step 900, 2 acts, runs 3/5, place 12, 1 kills, 7 points\n"
+GAME = LOOKS + "[BATTLE] none senses, step 900, 2 acts, runs 3/5, place 12, 1 kills, 7 points\n[BATTLE TIME] in time 3/4, eyes 1.0 2.0 ms (4)\n"
 
 
 class FakeApp:
@@ -38,7 +38,20 @@ class BattleWorldTests(unittest.TestCase):
     def test_senses_runs_and_places_are_counted_from_the_apps_own_words(self):
         games, _ = self.games()
         self.assertEqual(battle_world.judge(games, GAME * 3),
-                         {"signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "runs": (6, 10), "places": (13, 21)})
+                         {"signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "time": (6, 8), "runs": (6, 10), "places": (13, 21)})
+
+    def test_a_game_that_does_not_wait_is_asked_for_by_name(self):
+        app = FakeApp()
+        list(battle_world.play(app, battle_world.matches(5, 1), setting="realtime", pace={"always": 33, "eyes": 9, "ear": 1}))
+        self.assertEqual((app.asked[1][1]["setting"], app.asked[1][1]["pace"]["eyes"]), ("realtime", 9))
+
+    def test_a_match_that_was_not_played_counts_in_the_mean(self):
+        games, _ = self.games()
+        games[1]["reply"] = {"ok": False, "error": "no"}
+        self.assertEqual(battle_world.mean_points(games), 3.5)
+
+    def test_a_sense_that_failed_is_heard(self):
+        self.assertEqual(battle_world.broken(GAME + "[BATTLE EYES] the picture could not be read: x\n"), ["[BATTLE EYES] the picture could not be read: x"])
 
     def test_the_bots_play_as_well_as_it_was_asked(self):
         app = FakeApp()
@@ -64,7 +77,15 @@ class BattleWorldTests(unittest.TestCase):
         games, _ = self.games()
         failed = []
         self.assertEqual(battle_world.judge(games, GAME.replace("t60", "t61") + GAME * 2, failed)["places"], (12, 21))
-        self.assertEqual(failed, ["the first match goes another way"])
+        self.assertEqual(failed[0], "the first match goes another way")
+
+    def test_every_point_that_was_not_earned_has_a_name(self):
+        games, _ = self.games(1)
+        games[0]["reply"]["result"]["bots"] = "high"
+        failed = []
+        right, total = battle_world.judge(games, GAME * 2, failed)["places"]
+        self.assertEqual(len(failed), total - right)
+        self.assertEqual(failed[0], "match 5 high: point 7 for the place")
 
     def test_told_the_truth_or_not_played_to_its_end_a_match_earns_nothing(self):
         told, _ = self.games(1, ["people"])
@@ -73,7 +94,7 @@ class BattleWorldTests(unittest.TestCase):
         games[0]["reply"]["result"]["over"] = False
         failed = []
         self.assertEqual(battle_world.judge(games, GAME * 2, failed)["places"], (1, 11))
-        self.assertEqual(failed, ["match 5 without a point"])
+        self.assertEqual((len(failed), failed[0]), (10, "match 5: point 1 for the place"))
         nobody = [{**game, "reply": {"ok": False, "error": "unknown command"}} for game in games]
         self.assertEqual(battle_world.judge(nobody, "")["places"], (0, 11))
 

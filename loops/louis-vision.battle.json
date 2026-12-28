@@ -1,8 +1,38 @@
 {
  "axis": "louis-vision.battle",
- "step": "scenario",
+ "step": "plan",
  "turn": null,
- "seen": null,
+ "seen": {
+  "level": 1,
+  "stages": {
+   "화면의 글자와 지도": [
+    39640,
+    39640
+   ],
+   "사람과 물건 보기": [
+    2966,
+    9972
+   ],
+   "걸어갈 쪽 보기": [
+    209819,
+    246464
+   ],
+   "소리 듣기": [
+    1970,
+    5450
+   ],
+   "길 찾아 가기": [
+    1392,
+    1543
+   ],
+   "싸우고 살아남기": [
+    50,
+    243
+   ]
+  },
+  "log": "C:/Users/lp/bench/nn/battle_R001_nn.log",
+  "at": "2026-12-28T02:35:44.313624+00:00"
+ },
  "history": [],
  "recheck": [],
  "inbox": [],
@@ -12,6 +42,11 @@
   "card": "rounds/louis-vision.battle-R001.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": []
+ },
+ "broken": [
+  "사람과 물건 보기",
+  "7006 of 9972 checks fail"
+ ]
 }

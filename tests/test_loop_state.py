@@ -426,6 +426,21 @@ class LoopState(LoopWorld):
         self.assertIn("below", say(score=0.9053, cases=7809))
         self.assertIn("ask the user", say(score=0.91, cases=7809))
 
+    def test_a_game_server_has_two_tracks_and_a_score_of_our_own_world_is_never_one_of_them(self):
+        board = {"checked": "2026-12-28", "cases": 10, "env_version": "0.1.0.dev0", "release": "v0.1", "metric_version": 225}
+        first = {"tracks": {"synchronous": {**board, "score": 4.30}, "asynchronous": {**board, "score": 2.40}}}
+
+        def say(today=date(2026, 12, 28), **mine):
+            return loop.official_state({"official": first, "official_score": mine, "official_due": True}, today)
+        good = {"track": "asynchronous", "env_version": "0.1.0.dev0", "release": "v0.1", "metric_version": 225, "score": 2.5, "cases": 10, "sessions": [f"s-{n}" for n in range(10)]}
+        self.assertEqual(say().count("not played"), 2)
+        self.assertIn("2.5 against the first place 2.4", say(asynchronous=good))
+        self.assertIn("another track", say(synchronous=good))
+        self.assertIn("another env_version", say(asynchronous={**good, "env_version": "0.2"}))
+        self.assertIn("no official score", say(asynchronous={**good, "sessions": good["sessions"][:9] + ["s-0"]}), "nine games, one of them twice")
+        self.assertIn("another track", say(asynchronous={"score": 4.1, "cases": 24}), "matches of our own island")
+        self.assertIn("look up", say(date(2027, 1, 20), asynchronous=good))
+
 
 if __name__ == "__main__":
     unittest.main()

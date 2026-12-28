@@ -497,7 +497,7 @@ def spread(tracks: Mapping[str, dict[str, Any]], world: World, key: str, now: da
     if last["decision"] not in ("adopt", "fix"):
         return []
     for name in world.axes[key].get("benchmarks") or []:
-        if last.get("new_answers") and world.benchmarks[name].get("official") and not world.benchmarks[name].get("resting"):
+        if last.get("new_answers") and world.benchmarks[name].get("official") and not world.benchmarks[name].get("resting") and not world.benchmarks[name]["official"].get("tracks"):  # those games are few and the user's
             world.benchmarks[name]["official_due"] = True
     # A relay is run again when the answers changed, when one of its legs did, or when it was the one that asked; an axis of a project also when a
     # defect of the ground is gone, or when it passed on what was repaired. That no public benchmark is touched says nothing of a relay over a world of our own.
@@ -590,11 +590,33 @@ def look_again(track: dict[str, Any], world: World) -> str:
     return track["step"]
 
 
+SAME_BOARD = ("track", "env_version", "release", "metric_version")
+
+
+def _track_state(track: str, first: Mapping[str, Any], mine: Mapping[str, Any] | None, today: date) -> str:
+    """One track of a benchmark that somebody else's server plays and scores. A result is official only with the server's own games behind it,
+    all of them, on the same track and the same version of the environment; a score of our own world never gets here."""
+    if not mine:
+        return f"{track}: not played; first place {first['score']} on {first['checked']}. Only the user can apply for the {first['cases']} games, and they count from the first one on"
+    other = [name for name in SAME_BOARD if (track if name == "track" else first.get(name)) != mine.get(name)]
+    if other:
+        return f"{track}: the score is of another {', '.join(other)} and cannot be set beside the first place"
+    games = mine.get("sessions") or []
+    if len(set(games)) != first["cases"] or mine.get("cases") != first["cases"]:
+        return f"{track}: {len(set(games))} of {first['cases']} games of the server are named; that is no official score"
+    if today - date.fromisoformat(first["checked"]) > CHECKED_WITHIN:
+        return f"{track}: look up the first place again (last on {first['checked']})"
+    return f"{track}: {mine['score']} against the first place {first['score']}"
+
+
 def official_state(benchmark: Mapping[str, Any], today: date) -> str:
     """What the project's own full official score allows to say. Never more than that."""
     first = benchmark.get("official")
     if not first:
         return "no official ranking"
+    if tracks := first.get("tracks"):
+        mine = benchmark.get("official_score") or {}
+        return "; ".join(_track_state(track, row, mine.get(track), today) for track, row in tracks.items())
     mine = benchmark.get("official_score")
     if not mine or benchmark.get("official_due"):
         return f"score all {first['cases']} cases with the project's program (first place: {first['score']})"

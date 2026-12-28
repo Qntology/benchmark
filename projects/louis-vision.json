@@ -370,6 +370,14 @@
      ]
     },
     {
+     "stage": "제때 답하기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn look_at_picture",
+     "does": "화면과 소리를 받아 결정할 때까지 게임의 세 걸음(100ms)을 넘기지 않는다. 기다리지 않는 판에서는 그동안 키가 풀린다",
+     "trace": [
+      "[BATTLE TIME]"
+     ]
+    },
+    {
      "stage": "길 찾아 가기",
      "code": "apps/vision/crates/sandbox-game/src/battleground/survivor.rs::fn plan",
      "does": "지도에서 집을 돌아가는 길을 찾고, 열린 쪽으로 달리고, 막힌 자리를 기억한다",
@@ -395,8 +403,8 @@
     "louis-vision.encode"
    ],
    "scenario": {
-    "family": "앱이 만드는 섬에서 세 층으로 잰다. 훈련 넷(소리 난 곳, 1대1, 집, 안전구역)을 하 · 중 · 상으로, 그리고 봇의 난이도마다 99명과 온전한 한 판. 화면이 쓰는 명령(world_new, battle_play, battle_drill)만 쓰고, 첫 판과 첫 훈련은 한 번 더 해 똑같이 가는지 본다. 느낀 것은 앱이 적은 기록에서 센다",
-    "command": "scripts/run_offline.py --repo louis-vision … -- python scripts/run_battle_world.py drill lines.exe TRIALS.jsonl; … run lines.exe GAMES.jsonl --bots low|middle|high; scripts/run_battle_world.py count-drills, count",
+    "family": "앱이 만드는 섬에서 세 층으로 잰다. 훈련 넷(소리 난 곳, 1대1, 집, 안전구역)을 하 · 중 · 상으로, 그리고 봇의 난이도마다 99명과 온전한 한 판(결정을 기다려 주는 판과 기다리지 않는 판). 화면이 쓰는 명령(world_new, battle_play, battle_drill)만 쓰고, 첫 판과 첫 훈련은 한 번 더 해 똑같이 가는지 본다. 느낀 것은 앱이 적은 기록에서 센다",
+    "command": "scripts/run_offline.py --repo louis-vision … -- python scripts/run_battle_world.py drill lines.exe TRIALS.jsonl; … run lines.exe GAMES.jsonl --bots low|middle|high; scripts/run_battle_world.py count-drills, count; … run … --setting realtime",
     "harder": [
      "다른 사람이 만든 소리와 메아리",
      "그림의 빛과 색을 바꾼 판",

@@ -155,7 +155,7 @@ def gather(out: Path, runs: Sequence[Path], counts: Sequence[str], wanted: Seque
         parts = shlex.split(command)
         done = subprocess.run([sys.executable, "-X", "utf8", *parts], cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", check=False, env={**os.environ, "BENCHLOOP_AXIS": axis})
         text += [f"$ {command}", done.stdout.rstrip()]
-        if done.returncode:
+        if done.returncode or re.search(r"(?m)^TOLD: ", done.stdout):  # what was told and not sensed is a diagnosis; its counts must not become a result
             failed.append(command)
             text.append(done.stderr.rstrip()[-2000:])
     for log in tests:

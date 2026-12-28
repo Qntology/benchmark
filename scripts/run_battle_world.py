@@ -5,6 +5,7 @@
     python scripts/run_battle_world.py count GAMES.jsonl RUN.log
     … run PROGRAM GAMES.jsonl --bots high              # how the bots play: old, low, middle, high, mixed
     … drill PROGRAM TRIALS.jsonl --first 920001 --count 12; … count-drills TRIALS.jsonl RUN.log
+    … run PROGRAM GAMES.jsonl --setting realtime       # the game does not wait while the player decides; --pace 33,270,9 (always, eyes, ear in ms)
     … run PROGRAM TOLD.jsonl --told people,sounds      # diagnosis: which sense holds how much of the score. Never a score.
 
 PROGRAM is the runtime without a window (``cargo build -p sandbox-runtime --bin lines``). It gets the commands of the app's screen.
@@ -29,7 +30,8 @@ STAGES = {"화면의 글자와 지도": ("signs", "signs of the screen (heading,
           "사람과 물건 보기": (("people", "things"), "people within 100 m and things within 25 m were seen in their place, none was invented"),
           "걸어갈 쪽 보기": ("open", "directions were known to be open or closed"),
           "소리 듣기": ("sounds", "foreign shots and steps were heard on their side, none was invented"),
-          "길 찾아 가기": ("runs", "runs came as far as they were meant to"),
+          "제때 답하기": ("time", "decisions took no more than three steps of the game (100 ms) on this machine"),
+          "길 찾아 가기": ("runs", "runs came more than half as far as they were meant to"),
           "싸우고 살아남기": ("places", "points for the place were earned with its own senses{again}")}
 
 
@@ -41,13 +43,16 @@ def main() -> int:
     parser.add_argument("--first", type=int, default=910001)
     parser.add_argument("--count", type=int, default=16)
     parser.add_argument("--bots", default="old", choices=["old", *battle_world.LEVELS, "mixed"])
+    parser.add_argument("--setting", default="standard", choices=battle_world.SETTINGS)
+    parser.add_argument("--pace", help="ALWAYS,EYES,EAR in ms, with --setting realtime; without it what the app measured on this machine")
     parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
     parser.add_argument("--told", default="", help="people, things, ways, sounds: senses exchanged for the truth")
     args = parser.parse_args()
     if args.what == "run":
+        pace = dict(zip(("always", "eyes", "ear"), map(int, args.pace.split(",")), strict=True)) if args.pace else None
         app = battle_world.App(args.files[0], os.environ)
         with args.files[1].open("w", encoding="utf-8") as out:
-            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots):
+            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots, args.setting, pace):
                 out.write(json.dumps(game, ensure_ascii=False) + "\n")
                 out.flush()
                 if not game["reply"].get("ok"):  # an app that cannot play says so itself
@@ -81,13 +86,16 @@ def main() -> int:
         return 0
     games = [json.loads(line) for line in args.files[0].read_text(encoding="utf-8").splitlines()]
     log = args.files[1].read_text(encoding="utf-8", errors="replace")
+    if faults := battle_world.broken(log):
+        print(f"STOP: a sense of the player failed {len(faults)} times, so this run says nothing about it: {faults[0][:200]}")
+        return 1
     own = [game for game in games if not game.get("again")]
     results = [game["reply"].get("result") or {} for game in own]
     ends = [result["result"] for result in results if result]
     if any(result.get("told") for result in results):
         print("TOLD: a diagnosis, not a score")
     if ends:
-        print(f"{len(own)} matches, senses {sorted({result['senses'] for result in results if result})}, {sum(game['seconds'] for game in games):.0f} s; points {statistics.mean(end['points'] for end in ends):.2f}, "
+        print(f"OUR OWN ISLAND, official: false; {len(own)} matches, {len(ends)} played, setting {sorted({result.get('setting', 'standard') for result in results if result})}, bots {sorted({str(result.get('bots')) for result in results if result})}, senses {sorted({result['senses'] for result in results if result})}, {sum(game['seconds'] for game in games):.0f} s; points {battle_world.mean_points(games):.2f}, "
               f"place {statistics.median(end['place'] for end in ends):.0f}, kills {statistics.mean(end['kills'] for end in ends):.2f}, armed {sum(end['armed'] for end in ends)}, dead by the zone {sum(end['died_of'] == 'zone' for end in ends)}")
     failed: list[str] = []
     found, played = battle_world.judge(games, log, failed), battle_world.games(log)[:len(own)]

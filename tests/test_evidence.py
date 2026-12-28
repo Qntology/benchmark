@@ -33,6 +33,13 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn("run.log was not started with scripts/run_offline.py", evidence.proof(run, ["[ROWS]"]))
 
 
+    def test_the_counts_of_a_run_that_was_told_the_truth_are_no_evidence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            place = Path(folder)
+            (place / "run.log").write_text(f"{HEADER} now app.exe\n", encoding="utf-8")
+            (place / "count.py").write_text("print('TOLD: a diagnosis, not a score\\nSTAGE rows: 5 of 5')\n", encoding="utf-8")
+            self.assertEqual(evidence.gather(place / "out.log", [place / "run.log"], ["count.py"], [], place), ["count.py"])
+
     def test_how_precisely_the_models_answered_is_counted_in_every_run(self):
         with tempfile.TemporaryDirectory() as folder:
             place = Path(folder)

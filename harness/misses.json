@@ -1020,5 +1020,47 @@
   "what": "공통 약속(trait)만 알고 부르는 감각은 앱이 닿는데도 닿지 않는다고 했다. 갈아 끼우는 부품은 모두 그렇게 보인다",
   "found_by": "harness",
   "guard": "tests/test_product_code.py::test_a_caller_that_knows_only_the_trait_is_a_way_in_once_somebody_makes_the_type"
+ },
+ {
+  "id": "M-147",
+  "date": "2026-12-28",
+  "what": "치르지 못한 판이 평균 점수에서 사라졌다. 한 판이 10점이고 한 판이 실패하면 \"2판 평균 10점\"이라고 적었다",
+  "found_by": "harness",
+  "guard": "tests/test_battle_world.py::test_a_match_that_was_not_played_counts_in_the_mean"
+ },
+ {
+  "id": "M-148",
+  "date": "2026-12-28",
+  "what": "눈이나 귀가 고장 나도 앱은 계속 놀고 스스로를 learned라고 불렀고, 세는 프로그램은 그 말을 읽지 않았다",
+  "found_by": "harness",
+  "guard": "tests/test_battle_world.py::test_a_sense_that_failed_is_heard"
+ },
+ {
+  "id": "M-149",
+  "date": "2026-12-28",
+  "what": "결정에 드는 시간을 아무도 재지 않았다. 결정 하나에 0.26초가 걸리는데 배틀그라운드의 점수는 모두 게임이 기다려 주는 판의 것이었다",
+  "found_by": "harness",
+  "guard": "tests/test_battle_world.py::test_a_game_that_does_not_wait_is_asked_for_by_name"
+ },
+ {
+  "id": "M-150",
+  "date": "2026-12-28",
+  "what": "정답을 알려 준 진단의 수가 갈래의 근거로 들어갈 수 있었다",
+  "found_by": "harness",
+  "guard": "tests/test_evidence.py::test_the_counts_of_a_run_that_was_told_the_truth_are_no_evidence"
+ },
+ {
+  "id": "M-151",
+  "date": "2026-12-28",
+  "what": "공식 트랙이 둘인 벤치마크의 1위와 점수를 하나로 적어, 다른 트랙이나 우리 섬의 점수와 견줄 수 있었다. 채택할 때마다 남의 서버에서 열 판을 다시 치르라고 할 뻔했다",
+  "found_by": "harness",
+  "guard": "tests/test_loop_state.py::test_a_game_server_has_two_tracks_and_a_score_of_our_own_world_is_never_one_of_them"
+ },
+ {
+  "id": "M-152",
+  "date": "2026-12-28",
+  "what": "순위 점수를 잃은 판의 이름만 적어, 조금 딴 판이 잃은 점수는 어디에도 이름이 없었다",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_every_point_that_was_not_earned_has_a_name"
  }
 ]
