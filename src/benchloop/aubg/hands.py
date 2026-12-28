@@ -40,6 +40,7 @@ class Place(Protocol):
     def look(self) -> tuple[bytes, bytes]: ...  # picture, and sound since the last look
     def hold(self, keys: Sequence[str], buttons: Sequence[str], dx: int, dy: int, scroll: int) -> None: ...  # for one step
     def signs(self) -> Mapping[str, Any]: ...  # what a watcher has to know: ``person``, and ``picture_at``, when the newest picture came
+    def age(self) -> int: ...  # so many steps were played since the picture that ``look`` would give
     @property
     def over(self) -> bool: ...
 
@@ -123,12 +124,18 @@ class Hands:
 
     def play(self, most_steps: int = 10**9) -> Report:
         """Until the match is over, somebody stops it, or so many steps have gone by. Whatever happens, no key stays down."""
-        since, self.due = 0, self.now()
+        since, self.due, acted = 0, self.now(), False
         try:
             while not self.place.over and self.report.steps < most_steps:
-                rgb, sound = self.place.look()
-                if not self.watch.allows(self.place):
+                # A picture from before the end of its own last act does not show what that act did: the player opened and shut the map for a whole flight
+                # and never jumped (2026-12-28, one picture in store). So it waits for the first one that does, as the adapter of the official game.
+                gap = 0
+                while acted and self.place.age() > gap and not self.place.over and self._step(None):
+                    gap += 1
+                    self.report.idle += 1
+                if self.place.over or not self.watch.allows(self.place):
                     break
+                rgb, sound = self.place.look()
                 begun, first = self.now(), self.report.steps
                 chunk, _ = self.player.answer(rgb, sound, first - since, first)
                 since = first
@@ -145,6 +152,7 @@ class Hands:
                 for entry in [None] * late + list(steps):
                     if self.place.over or not self._step(entry):
                         break
+                    acted = True
                 if self.watch.why:
                     break
         finally:
@@ -167,7 +175,7 @@ class Island:
         if fps < 1 or round(1 / STEP_S) % fps:
             raise ValueError(f"30 steps a second cannot be shown as {fps} pictures a second evenly")
         self.every, self.behind, self.played = round(1 / STEP_S) // fps, behind, 0
-        self.shown: list[tuple[bytes, float]] = []
+        self.shown: list[tuple[bytes, float, int]] = []
         self.world, self.now, self.sound, self.said = world, now, b"", {"person": False}
         self.stands_since: float | None = None  # for tests: the picture stands still
         self.down: set[str] = set()
@@ -190,7 +198,10 @@ class Island:
         return self.shown[0][0], sound
 
     def _show(self) -> None:
-        self.shown = [*self.shown, (self.world.picture(), self.now())][-1 - self.behind:]
+        self.shown = [*self.shown, (self.world.picture(), self.now(), self.played)][-1 - self.behind:]
+
+    def age(self) -> int:
+        return self.played - self.shown[0][2] if self.shown else 0
 
     def hold(self, keys: Sequence[str], buttons: Sequence[str], dx: int, dy: int, scroll: int) -> None:
         after = set(keys) | {f"button {b}" for b in buttons}

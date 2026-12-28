@@ -16,6 +16,8 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
 
+from . import battle_world
+
 PROFILES = Path(__file__).resolve().parents[2] / "projects"
 NOWHERE = "http://127.0.0.1:9"  # nobody listens there
 PROXIES = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
@@ -120,7 +122,12 @@ def run(command: Sequence[str], log: Path, *, env: Mapping[str, str] | None = No
         out.flush()
         code = subprocess.run([program, *command[1:]], cwd=cwd, env=alone({**os.environ, **fixed, **(env or {})}), stdout=out, stderr=subprocess.STDOUT).returncode
         out.write("".join(f"\nLEFT {size} MB in {name}\n" for name, size in left(env or {}).items()))
-        return code
+    # A player whose eyes fail plays on blind and still calls itself learned. The app says so in one line, and four of five scripts never looked for it.
+    if not code and (faults := battle_world.broken(log.read_text(encoding="utf-8", errors="replace"))):
+        with log.open("a", encoding="utf-8", newline="\n") as out:
+            out.write(f"\nSTOP: a sense failed {len(faults)} times, so this run says nothing about the player: {faults[0][:200]}\n")
+        return 1
+    return code
 
 
 def left(env: Mapping[str, str]) -> dict[str, int]:

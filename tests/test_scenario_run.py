@@ -35,6 +35,14 @@ class ScenarioRunTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scenario_run.run(["no-such-program-anywhere"], log)
 
+    def test_a_player_whose_eyes_failed_was_not_measured(self):
+        """The app plays on blind and calls itself learned. It says so in one line of its log, and only one of five scripts read it."""
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "run.log"
+            for line, code in (("[ISLAND EYES] shape mismatch", 1), ("saw [ISLAND EYES] in a book", 0)):
+                self.assertEqual(scenario_run.run([sys.executable, "-c", f"import sys; print({line!r}, file=sys.stderr)"], log), code, line)
+                self.assertEqual("STOP: a sense failed" in log.read_text(encoding="utf-8"), bool(code))
+
     def test_an_app_does_not_answer_from_an_earlier_run(self):
         with tempfile.TemporaryDirectory() as folder:
             place, log = Path(folder) / "app", Path(folder) / "run.log"

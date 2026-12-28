@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import battle_world  # noqa: E402
+from benchloop import battle_world, round_card, seeds  # noqa: E402
 from benchloop.evidence import fails  # noqa: E402
 
 STAGES = {"시작하기": ("begins", "steps of a beginning were made: down from the plane within 150 s, beside a house, a rifle within 90 s of landing"),
@@ -41,8 +41,8 @@ STAGES = {"시작하기": ("begins", "steps of a beginning were made: down from 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["run", "count", "drill", "count-drills", "curve"])
-    parser.add_argument("files", type=Path, nargs="+", help="run: PROGRAM GAMES, count: GAMES RUN.log, curve: PROGRAM")
+    parser.add_argument("what", choices=["run", "count", "scores", "drill", "count-drills", "curve"])
+    parser.add_argument("files", type=Path, nargs="+", help="run: PROGRAM GAMES, count: GAMES RUN.log, scores: GAMES… OUT.json (and OUT.groups.json), curve: PROGRAM")
     parser.add_argument("--first", type=int, default=910001)
     parser.add_argument("--count", type=int, default=16)
     parser.add_argument("--bots", choices=["old", *battle_world.LEVELS, "mixed", "calm"], help="left out: old on the island, high with --rules official_like")
@@ -51,7 +51,17 @@ def main() -> int:
     parser.add_argument("--pace", help="ALWAYS,EYES,EAR in ms, with --setting realtime; without it what the app measured on this machine")
     parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
     parser.add_argument("--told", default="", help="people, things, ways, sounds: senses exchanged for the truth")
+    parser.add_argument("--judge", default="", help="AXIS-ROUND of a frozen card: these seeds were kept for its decision")
     args = parser.parse_args()
+    if args.what in ("run", "drill"):
+        print(seeds.ask(ROOT, args.first, args.count, judge=args.judge, frozen=seeds.rounds(round_card._rows(round_card.FREEZES)), told=filter(None, args.told.split(","))), flush=True)
+    if args.what == "scores":
+        *games, target = args.files
+        found, groups = battle_world.scores(json.loads(line) for file in games for line in file.read_text(encoding="utf-8").splitlines() if line.strip())
+        target.write_text(json.dumps(found, indent=1), encoding="utf-8")
+        target.with_suffix(".groups.json").write_text(json.dumps(groups, indent=1), encoding="utf-8")
+        print(f"{len(found)} matches of {len(set(groups.values()))} seeds, {battle_world.HIGHEST * sum(found.values()) / max(len(found), 1):.2f} points a match")
+        return 0
     if args.what == "run":
         pace = dict(zip(("always", "eyes", "ear"), map(int, args.pace.split(",")), strict=True)) if args.pace else None
         app = battle_world.App(args.files[0], os.environ)

@@ -1090,5 +1090,26 @@
   "what": "사용자의 리서치가 옳게 적은 공식 규칙(늦은 행동은 지난 틱을 건너뛴다)을 우리가 틀렸다고 고쳐 적었고, 그 잘못된 이해로 모의 서버를 만들었다",
   "found_by": "user",
   "guard": "tests/test_aubg_wire.py::test_what_comes_too_late_to_the_game_is_skipped_and_the_end_stays"
+ },
+ {
+  "id": "M-157",
+  "date": "2026-12-28",
+  "what": "배포하는 눈의 장부에 그 앞의 눈이 받은 수를 적었고, 수가 글로 적혀 있어 채택하는 날 하네스가 멈출 뻔했다",
+  "found_by": "self",
+  "guard": "tests/test_learned_parts.py::test_other_weights_under_the_same_name_do_not_keep_the_numbers"
+ },
+ {
+  "id": "M-158",
+  "date": "2026-12-28",
+  "what": "같은 섬을 봇의 세 난이도로 논 판을 세 증인으로 세면 이득이 아닌 것이 이득이 되고(+0.026), 떼어 두려던 씨앗을 같은 날 다른 조사가 놀았다",
+  "found_by": "self",
+  "guard": "tests/test_seeds.py::test_kept_seeds_are_played_once_and_only_to_decide"
+ },
+ {
+  "id": "M-159",
+  "date": "2026-12-28",
+  "what": "그림 한 장이 늦게 오면 놀이꾼이 제 행동보다 앞선 그림을 보고 정해, 비행 내내 지도를 폈다 접으며 한 번도 뛰어내리지 않았다. 시험은 그 차례를 옳다고 적어 두었다",
+  "found_by": "self",
+  "guard": "tests/test_hands.py::test_at_fifteen_pictures_a_second_a_picture_stands_for_two_steps"
  }
 ]

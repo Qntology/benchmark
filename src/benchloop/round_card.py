@@ -513,6 +513,8 @@ def freeze(card: Mapping[str, Any], freezes: Path = FREEZES) -> dict[str, Any]:
 
 
 def _case(case: str) -> str:
+    if match := re.match(r"match \d+\b", case):  # the same island under another level of bots is not a new one
+        case = match.group()
     return hashlib.sha256(case.encode("utf-8")).hexdigest()[:12]
 
 

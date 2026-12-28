@@ -150,7 +150,7 @@
  {
   "file": "apps/vision/crates/sandbox-game/assets/battle_reader.safetensors",
   "stage": "사람과 물건 보기",
-  "read_by": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::pub fn own",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::pub fn patient",
   "without": "앱은 이것을 쓰지 않는다. 옛 눈과 견줄 때만 연다(Learned::patient)",
   "taught_by": "우리 섬의 그림 2,160장과 그 섬이 아는 정답(사람, 물건, 열린 쪽). EmbeddingGemma 2의 처음 8층이 낸 조각 벡터 위에서 배웠다",
   "apart": "가르친 섬(씨앗 51, 52, 61에서 이어진 판)과 물어본 섬(54, 55, 64, 65)과 겨루는 섬(910001부터)이 겹치지 않는다",
@@ -229,6 +229,6 @@
   "may_ship": true,
   "reaches": "only here",
   "scored_with": true,
-  "measured": "시험 그림 1,125장: 사람 252 → 368 / 498(지어냄 226 → 88), 물건 137 → 145 / 231(지어냄 282 → 21), 열린 쪽 0.915 → 0.927, 한 번 보는 데 270 → 25ms"
+  "seen_on": "이 파일(02deb03c)의 시험 그림 1,566장: 사람 461 / 637(지어냄 91), 물건 227 / 306(지어냄 14), 열린 쪽 0.951, 막힌 쪽 0.882, 죽은 몸과 상자를 사람으로 본 것 16 / 780. 그 앞의 눈(37775360)은 다른 1,125장에서 사람 368 / 498, 물건 145 / 231이었으므로 둘을 이 수로 견주지 않는다"
  }
 ]

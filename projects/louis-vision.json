@@ -363,23 +363,23 @@
     {
      "stage": "사람과 물건 보기",
      "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn people_and_things",
-     "does": "EmbeddingGemma 2의 앞 8개 층이 준 칸 벡터에서 작은 판독기가 사람과 물건의 자리를 찾는다",
+     "does": "작은 눈(island_eye, 25ms)이 화면의 칸마다 사람과 물건이 있는지 말하고, 이웃한 칸에서는 가장 뚜렷한 것만 남긴다",
      "trace": [
       "[BATTLE LOOK]"
      ]
     },
     {
      "stage": "걸어갈 쪽 보기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn said_and_ways",
-     "does": "같은 벡터에서 32개 방향이 몇 미터나 열렸는지 읽는다. 문을 찾아 집에서 나온다",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::fn say",
+     "does": "같은 눈이 32개 방향이 몇 미터나 열렸는지 말한다. 문을 찾아 집에서 나온다",
      "trace": [
       "[BATTLE LOOK]"
      ]
     },
     {
      "stage": "소리 듣기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/ears.rs::pub fn hear_piece",
-     "does": "머리가 멎은 조각마다 남의 총소리, 발소리, 장전, 핀 소리와 방향마다의 확률과 거리를 안다. 고개를 돌려 가며 세계의 방향으로 합치면 앞뒤가 갈린다(hearing.rs)",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/onsets.rs::pub fn hear_piece",
+     "does": "소리의 시작마다 총소리와 발소리의 쪽과 거리를 말한다(여럿이 쏘면 쏜 사람마다). 장전과 핀은 ears.rs가 듣는다. 고개를 돌려 가며 세계의 방향으로 합치면 앞뒤가 갈린다(hearing.rs)",
      "trace": [
       "[BATTLE LOOK]"
      ]
