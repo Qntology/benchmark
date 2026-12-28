@@ -12,10 +12,17 @@ from typing import Any
 
 from .meaning_world import App
 
-SENSED = ("signs", "people", "things", "open", "sounds")
-LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" for what in SENSED))
+SENSED = ("signs", "people", "things", "open", "sounds", "shooters")
+# Everybody who shoots where several do is counted since 2026-12-28; older records do not say it.
+LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" for what in SENSED[:-1]) + r"(?: shooters (\d+)/(\d+))?")
 OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
-PARTS = (*SENSED, "runs", "places")
+TIME = re.compile(r"^\[BATTLE TIME\] in time (\d+)/(\d+)")
+PARTS = ("begins", *SENSED, "time", "runs", "places")
+BROKEN = ("[BATTLE EYES]", "[BATTLE EARS]")  # written when a sense could not answer; the app plays on without it and still calls itself learned
+RULES = ("island", "official_like")  # official_like: plane, official keys, real bullets, bots that let a match last
+BEGINS = 3  # checks of a beginning: down from the plane within two and a half minutes, beside a house, a rifle within ninety seconds of landing
+LEFT = {850: 27}  # about so many are left in AUBG then: the middle place of its two best rows beside their middle survival (2026-12-28, not read again)
+SETTINGS = ("standard", "realtime")  # the game waits for the player, or it does not
 MOST = 10  # points for the best place
 LEVELS = ("low", "middle", "high")
 # A drill asks for one skill, and so belongs to one stage.
@@ -27,14 +34,15 @@ def matches(first: int, count: int) -> list[dict[str, Any]]:
     return [{"seed": seed, "size": 32, "profile": "battleground"} for seed in range(first, first + count)]
 
 
-def play(app: App, plan: Iterable[Mapping[str, Any]], told: Iterable[str] = (), bots: str = "old") -> Iterator[dict[str, Any]]:
+def play(app: App, plan: Iterable[Mapping[str, Any]], told: Iterable[str] = (), bots: str = "old", setting: str = "standard",
+         pace: Mapping[str, int] | None = None, rules: str = "island") -> Iterator[dict[str, Any]]:
     """Every match of the plan, then the first one ``again``: what is new after the start of an app must not decide how it plays."""
     plan, told = list(plan), list(told)
     for number, world in enumerate([*plan, plan[0]]):
         started = time.monotonic()
         made = app.call("world_new", **world)
-        reply = app.call("battle_play", trace=True, bots=bots, **({"told": told} if told else {})) if made.get("ok") else made
-        yield {"world": dict(world), "seconds": round(time.monotonic() - started, 1), "reply": reply, **({"again": True} if number == len(plan) else {})}
+        reply = app.call("battle_play", trace=True, **({"bots": bots} if bots else {}), **({"rules": rules} if rules != "island" else {}), **({"told": told} if told else {}), **({"setting": setting} if setting != "standard" else {}), **({"pace": dict(pace)} if pace else {})) if made.get("ok") else made
+        yield {"world": dict(world), **({"rules": rules} if rules != "island" else {}), "seconds": round(time.monotonic() - started, 1), "reply": reply, **({"again": True} if number == len(plan) else {})}
 
 
 def drill(app: App, first: int, times: int, told: Iterable[str] = (), drills: Iterable[str] = DRILLS, levels: Iterable[str] = LEVELS) -> Iterator[dict[str, Any]]:
@@ -74,13 +82,49 @@ def games(log: str) -> list[dict[str, Any]]:
     now: dict[str, Any] = {**dict.fromkeys(SENSED, (0, 0)), "words": []}
     for line in log.splitlines():
         if look := LOOK.match(line):
-            numbers = [int(number) for number in look.groups()]
+            numbers = [int(number or 0) for number in look.groups()]
             now.update({what: (now[what][0] + numbers[2 * i], now[what][1] + numbers[2 * i + 1]) for i, what in enumerate(SENSED)})
             now["words"].append(line.strip())
         elif over := OVER.match(line):
-            out.append({**now, "runs": (int(over[2]), int(over[3]))})
+            out.append({**now, "runs": (int(over[2]), int(over[3])), "time": (0, 0)})
             now = {**dict.fromkeys(SENSED, (0, 0)), "words": []}
+        elif (time_line := TIME.match(line)) and out:
+            out[-1]["time"] = (int(time_line[1]), int(time_line[2]))
     return out
+
+
+def curve(app: App, first: int, times: int, rules: str = "official_like", at: Iterable[int] = (60, 180, 300, 600, 850, 1200)) -> dict[int, float]:
+    """How many are left at every moment when only the bots play: whether the island is like the game it stands for."""
+    app.call("world_new", **matches(first, 1)[0])
+    reply = app.call("battle_curve", rules=rules, seed=first, times=times, at=list(at))
+    if not reply.get("ok"):
+        raise ValueError(f"the app gives no curve: {reply}")
+    found = reply.get("result") or reply
+    return {second: sum(row[k] for row in found["left"]) / len(found["left"]) for k, second in enumerate(found["at"])}
+
+
+def begins(answer: Mapping[str, Any]) -> tuple[int, int, list[str]]:
+    """The checks of a beginning that hold, all of them, and the names of the others. A match that begins on the ground has none."""
+    result = answer["reply"].get("result") or {}
+    if result.get("rules") != "official_like" and (answer.get("rules") != "official_like"):
+        return 0, 0, []
+    end = result.get("result") or {}
+    landed, house, rifle = end.get("landed_s"), end.get("landed_from_house_m"), end.get("rifle_s")
+    held = {"down within 150 s": landed is not None and landed <= 150, "beside a house": house is not None and house <= 25,
+            "a rifle within 90 s": rifle is not None and landed is not None and rifle - landed <= 90}
+    return sum(held.values()), BEGINS, [name for name, good in held.items() if not good]
+
+
+def broken(log: str) -> list[str]:
+    """What the app said of a sense that failed. Such a run says nothing about the player."""
+    return [line.strip() for line in log.splitlines() if line.startswith(BROKEN)]
+
+
+def mean_points(answers: Iterable[Mapping[str, Any]]) -> float:
+    """Points of our own mode a match. A match that could not be played or did not end counts, with none."""
+    own = [answer for answer in answers if not answer.get("again")]
+    earned = [points(answer) for answer in own]
+    return sum(sum(one) for one in earned if one) / len(own) if own else 0.0
 
 
 def points(answer: Mapping[str, Any]) -> tuple[int, int] | None:
@@ -95,7 +139,8 @@ def points(answer: Mapping[str, Any]) -> tuple[int, int] | None:
 
 def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | None = None) -> dict[str, tuple[int, int]]:
     """Part -> (right, all). A match that could not be played, was not played to its end or was told the truth earns nothing.
-    The first match played again only has to go as the first time. ``failed`` gets the names of the matches without a point."""
+    The first match played again only has to go as the first time. ``failed`` gets a name for every point that was not earned, so that
+    a match that lost points cannot hide behind one that won some."""
     answers, played = list(answers), games(log)
     count = dict.fromkeys(PARTS, (0, 0))
     own = [answer for answer in answers if not answer.get("again")]
@@ -105,12 +150,16 @@ def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | No
         if failed is not None and not same:
             failed.append("the first match goes another way")
     for game in played[:len(own)]:
-        for what in (*SENSED, "runs"):
+        for what in (*SENSED, "runs", "time"):
             count[what] = (count[what][0] + game[what][0], count[what][1] + game[what][1])
     for answer in own:
+        right, asked, _ = begins(answer)
+        count["begins"] = (count["begins"][0] + right, count["begins"][1] + asked)
         earned = points(answer)
         place = earned[0] if earned else 0
         count["places"] = (count["places"][0] + place, count["places"][1] + MOST)
-        if failed is not None and place == 0:
-            failed.append(f"match {(answer.get('world') or {}).get('seed')} without a point")
+        if failed is not None:
+            said = answer["reply"].get("result") or {}
+            name = " ".join(str(part) for part in ("match", (answer.get("world") or {}).get("seed"), said.get("bots"), said.get("setting")) if part is not None)
+            failed += [f"{name}: point {point} for the place" for point in range(place + 1, MOST + 1)]
     return count

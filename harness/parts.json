@@ -151,7 +151,7 @@
   "file": "apps/vision/crates/sandbox-game/assets/battle_reader.safetensors",
   "stage": "사람과 물건 보기",
   "read_by": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::pub fn own",
-  "without": "사람도 물건도 열린 쪽도 보지 않고 지도와 화면의 글자만으로 논다. 앱은 [BATTLE] none senses라고 적는다",
+  "without": "앱은 이것을 쓰지 않는다. 옛 눈과 견줄 때만 연다(Learned::patient)",
   "taught_by": "우리 섬의 그림 2,160장과 그 섬이 아는 정답(사람, 물건, 열린 쪽). EmbeddingGemma 2의 처음 8층이 낸 조각 벡터 위에서 배웠다",
   "apart": "가르친 섬(씨앗 51, 52, 61에서 이어진 판)과 물어본 섬(54, 55, 64, 65)과 겨루는 섬(910001부터)이 겹치지 않는다",
   "made_by": "louis-vision tools/distill/battle_reader.py, 그림은 sandbox-game examples/battle_sights.rs",
@@ -160,12 +160,12 @@
    "of_neighbours_only_the_surest_patch_is_someone"
   ],
   "axis": "louis-vision.battle",
-  "role": "main",
-  "decided": "후보",
+  "role": "helper",
+  "decided": "견주기용. 2026-12-28부터 앱은 battle_eye로 본다",
   "licence": "우리 세계",
   "may_ship": true,
   "reaches": "only here",
-  "scored_with": true
+  "scored_with": false
  },
  {
   "file": "apps/vision/crates/sandbox-game/assets/battle_ears.safetensors",
@@ -188,5 +188,47 @@
   "may_ship": true,
   "reaches": "only here",
   "scored_with": true
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/battle_onsets.safetensors",
+  "stage": "소리 듣기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/onsets.rs::pub fn own",
+  "without": "듣지 않는다",
+  "taught_by": "우리 섬의 소리 14,000초에서 잘라 낸 소리의 시작 597,146개와 그 섬이 아는 정답(무엇이, 어느 쪽에서, 얼마나 멀리, 위인가 아래인가)",
+  "apart": "가르친 섬(씨앗 181~185), 고른 섬(171), 물어본 섬(172, 다른 목소리 173)과 겨루는 섬(966001부터)이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/battle_onsets.py, 소리는 sandbox-game examples/battle_sounds.rs",
+  "sha256": "68a02230",
+  "tests": [
+   "two_who_shoot_at_once_are_two",
+   "one_is_one_and_the_wind_is_nobody"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "후보. 총소리와 발소리는 이것이, 장전과 핀은 battle_ears가 듣는다",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "only here",
+  "scored_with": true
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/battle_eye.safetensors",
+  "stage": "사람과 물건 보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::pub fn own",
+  "without": "사람도 물건도 열린 쪽도 보지 않고 지도와 화면의 글자만으로 논다. 앱은 [BATTLE] none senses라고 적는다",
+  "taught_by": "우리 섬에서 노는 동안의 화면 10,809장과 그 섬이 아는 정답(사람, 물건, 열린 쪽). 그림의 빛과 색을 바꿔 가며 배웠다. 그 위에 죽은 몸과 상자가 든 화면 9,950장으로 한 번 더 배웠다",
+  "apart": "가르친 판(씨앗 961001~963025, 971001~973030), 고른 판(964001~964206), 물어본 판(965001~965208)과 겨루는 판(950001~, 951001~)이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/battle_eye.py, battle_eye_export.py, 그림은 sandbox-game examples/battle_looks.rs",
+  "sha256": "02deb03c",
+  "tests": [
+   "it_says_what_the_net_said_that_was_taught"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "후보",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "only here",
+  "scored_with": true,
+  "measured": "시험 그림 1,125장: 사람 252 → 368 / 498(지어냄 226 → 88), 물건 137 → 145 / 231(지어냄 282 → 21), 열린 쪽 0.915 → 0.927, 한 번 보는 데 270 → 25ms"
  }
 ]
