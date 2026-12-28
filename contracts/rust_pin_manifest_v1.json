@@ -5,7 +5,7 @@
   "repo_heads": {
     "premium-discount": "5681a7babd6312a1a3c39218dc913c53bec66b20",
     "logis-center": "80fdba8b01e75d161e333dae4e12dacd0ce757dd",
-    "louis-vision": "19ee78eceb951088fcac798e4b5b083a1d3dcdc0"
+    "louis-vision": "4fe1d4213c6f0b21318f3e37d148895e1bbaed18"
   },
   "effective_crate_pins": {
     "logis-center": {
@@ -13,7 +13,7 @@
       "louis-vision": "19ee78eceb951088fcac798e4b5b083a1d3dcdc0",
       "drift_commits": {
         "premium-discount": 6,
-        "louis-vision": 0
+        "louis-vision": 18
       }
     },
     "louis-vision": {
@@ -31,7 +31,7 @@
     "premium-discount/apps": {
       "louis-vision": "19ee78eceb951088fcac798e4b5b083a1d3dcdc0",
       "drift_commits": {
-        "louis-vision": 0
+        "louis-vision": 18
       }
     }
   },
