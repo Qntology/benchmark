@@ -38,12 +38,24 @@ class BattleWorldTests(unittest.TestCase):
     def test_senses_runs_and_places_are_counted_from_the_apps_own_words(self):
         games, _ = self.games()
         self.assertEqual(battle_world.judge(games, GAME * 3),
-                         {"signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "time": (6, 8), "runs": (6, 10), "places": (13, 21)})
+                         {"begins": (0, 0), "signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "time": (6, 8), "runs": (6, 10), "places": (13, 21)})
 
     def test_a_game_that_does_not_wait_is_asked_for_by_name(self):
         app = FakeApp()
         list(battle_world.play(app, battle_world.matches(5, 1), setting="realtime", pace={"always": 33, "eyes": 9, "ear": 1}))
         self.assertEqual((app.asked[1][1]["setting"], app.asked[1][1]["pace"]["eyes"]), ("realtime", 9))
+
+    def test_a_beginning_is_counted_only_where_there_is_a_plane(self):
+        end = {"landed_s": 131.0, "landed_from_house_m": 40.0, "rifle_s": 180.0}
+        answer = {"reply": {"ok": True, "result": {"rules": "official_like", "result": end}}}
+        self.assertEqual(battle_world.begins(answer), (2, 3, ["beside a house"]))
+        self.assertEqual(battle_world.begins({"rules": "official_like", "reply": {"ok": False}})[:2], (0, 3), "not played: nothing of it was done")
+        self.assertEqual(battle_world.begins({"reply": {"ok": True, "result": {"result": end}}}), (0, 0, []))
+
+    def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
+        app = FakeApp()
+        list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))
+        self.assertEqual((app.asked[1][1]["rules"], "bots" in app.asked[1][1]), ("official_like", False))
 
     def test_a_match_that_was_not_played_counts_in_the_mean(self):
         games, _ = self.games()

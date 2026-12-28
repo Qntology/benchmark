@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.battle",
- "step": "plan",
+ "step": "compare",
  "turn": null,
  "seen": {
   "level": 1,
@@ -40,13 +40,13 @@
  "round": {
   "id": "R001",
   "card": "rounds/louis-vision.battle-R001.json",
-  "layer": "rule",
+  "layer": "distill",
   "tries": 0,
   "sharpened": 0,
   "for": []
  },
  "broken": [
-  "사람과 물건 보기",
-  "7006 of 9972 checks fail"
+  "",
+  "changed outside every round"
  ]
 }

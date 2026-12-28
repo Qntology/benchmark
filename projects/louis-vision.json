@@ -338,6 +338,14 @@
    "only_here": "보고 듣고 움직이는 고리가 한 놀이꾼 안에 있고, 감각을 하나씩 정답으로 바꿔 어디서 지는지 가를 수 있는 판이 이 저장소에만 있다",
    "flow": [
     {
+     "stage": "시작하기",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/survivor.rs::fn drop_in",
+     "does": "비행기에서 다음 안전구역의 집에 가까워지면 뛰고, 낙하산을 몰아 집 곁에 내려 총을 구한다",
+     "trace": [
+      "official-like"
+     ]
+    },
+    {
      "stage": "화면의 글자와 지도",
      "code": "apps/vision/crates/sandbox-game/src/battleground/player.rs::pub fn read_signs",
      "does": "체력, 탄약, 방향, 시계와, 펼친 지도에서 제 자리와 다음 안전구역과 집을 읽는다",
@@ -404,12 +412,13 @@
    ],
    "scenario": {
     "family": "앱이 만드는 섬에서 세 층으로 잰다. 훈련 넷(소리 난 곳, 1대1, 집, 안전구역)을 하 · 중 · 상으로, 그리고 봇의 난이도마다 99명과 온전한 한 판(결정을 기다려 주는 판과 기다리지 않는 판). 화면이 쓰는 명령(world_new, battle_play, battle_drill)만 쓰고, 첫 판과 첫 훈련은 한 번 더 해 똑같이 가는지 본다. 느낀 것은 앱이 적은 기록에서 센다",
-    "command": "scripts/run_offline.py --repo louis-vision … -- python scripts/run_battle_world.py drill lines.exe TRIALS.jsonl; … run lines.exe GAMES.jsonl --bots low|middle|high; scripts/run_battle_world.py count-drills, count; … run … --setting realtime",
+    "command": "scripts/run_offline.py --repo louis-vision … -- python scripts/run_battle_world.py drill lines.exe TRIALS.jsonl; … run lines.exe GAMES.jsonl --bots low|middle|high; scripts/run_battle_world.py count-drills, count; … run … --setting realtime; … run … --rules official_like; … curve",
     "harder": [
      "다른 사람이 만든 소리와 메아리",
      "그림의 빛과 색을 바꾼 판",
      "여럿이 한꺼번에 쏘는 소리를 갈라 기억하기",
-     "차, 위층, 배율경, 풀, 낙하산, 총알이 날아가는 시간"
+     "차, 위층, 배율경, 풀, 4km 섬",
+     "낯선 색과 압축된 화면에서 글자와 지도 읽기"
     ]
    },
    "benchmarks": [

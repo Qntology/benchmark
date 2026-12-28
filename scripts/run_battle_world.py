@@ -5,6 +5,8 @@
     python scripts/run_battle_world.py count GAMES.jsonl RUN.log
     … run PROGRAM GAMES.jsonl --bots high              # how the bots play: old, low, middle, high, mixed
     … drill PROGRAM TRIALS.jsonl --first 920001 --count 12; … count-drills TRIALS.jsonl RUN.log
+    … run PROGRAM GAMES.jsonl --rules official_like    # plane, official keys, real bullets, four kilometres, cars, two maps; up to 26 minutes
+    … curve PROGRAM --first 987001 --count 16          # how many bots are left over time, beside what the board of AUBG lets expect
     … run PROGRAM GAMES.jsonl --setting realtime       # the game does not wait while the player decides; --pace 33,270,9 (always, eyes, ear in ms)
     … run PROGRAM TOLD.jsonl --told people,sounds      # diagnosis: which sense holds how much of the score. Never a score.
 
@@ -26,7 +28,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from benchloop import battle_world  # noqa: E402
 from benchloop.evidence import fails  # noqa: E402
 
-STAGES = {"화면의 글자와 지도": ("signs", "signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are"),
+STAGES = {"시작하기": ("begins", "steps of a beginning were made: down from the plane within 150 s, beside a house, a rifle within 90 s of landing"),
+          "화면의 글자와 지도": ("signs", "signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are"),
           "사람과 물건 보기": (("people", "things"), "people within 100 m and things within 25 m were seen in their place, none was invented"),
           "걸어갈 쪽 보기": ("open", "directions were known to be open or closed"),
           "소리 듣기": ("sounds", "foreign shots and steps were heard on their side, none was invented"),
@@ -38,11 +41,12 @@ STAGES = {"화면의 글자와 지도": ("signs", "signs of the screen (heading,
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["run", "count", "drill", "count-drills"])
-    parser.add_argument("files", type=Path, nargs=2, help="run: PROGRAM GAMES, count: GAMES RUN.log")
+    parser.add_argument("what", choices=["run", "count", "drill", "count-drills", "curve"])
+    parser.add_argument("files", type=Path, nargs="+", help="run: PROGRAM GAMES, count: GAMES RUN.log, curve: PROGRAM")
     parser.add_argument("--first", type=int, default=910001)
     parser.add_argument("--count", type=int, default=16)
-    parser.add_argument("--bots", default="old", choices=["old", *battle_world.LEVELS, "mixed"])
+    parser.add_argument("--bots", choices=["old", *battle_world.LEVELS, "mixed", "calm"], help="left out: old on the island, high with --rules official_like")
+    parser.add_argument("--rules", default="island", choices=battle_world.RULES)
     parser.add_argument("--setting", default="standard", choices=battle_world.SETTINGS)
     parser.add_argument("--pace", help="ALWAYS,EYES,EAR in ms, with --setting realtime; without it what the app measured on this machine")
     parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
@@ -52,13 +56,20 @@ def main() -> int:
         pace = dict(zip(("always", "eyes", "ear"), map(int, args.pace.split(",")), strict=True)) if args.pace else None
         app = battle_world.App(args.files[0], os.environ)
         with args.files[1].open("w", encoding="utf-8") as out:
-            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots, args.setting, pace):
+            for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots or ("old" if args.rules == "island" else ""), args.setting, pace, args.rules):
                 out.write(json.dumps(game, ensure_ascii=False) + "\n")
                 out.flush()
                 if not game["reply"].get("ok"):  # an app that cannot play says so itself
                     print("battle_play", json.dumps(game["reply"], ensure_ascii=False)[:300], flush=True)
         app.close()
         print("BATTLE_WORLD_END")
+        return 0
+    if args.what == "curve":
+        app = battle_world.App(args.files[0], os.environ)
+        for second, left in battle_world.curve(app, args.first, args.count, args.rules).items():
+            wanted = battle_world.LEFT.get(second)
+            print(f"LEFT after {second} s: {left:.0f}" + (f", in AUBG about {wanted}" + ("" if abs(left - wanted) <= 10 else ": NOT LIKE IT, so places of this island say little") if wanted else ""))
+        app.close()
         return 0
     if args.what == "drill":
         app = battle_world.App(args.files[0], os.environ)
@@ -95,15 +106,20 @@ def main() -> int:
     if any(result.get("told") for result in results):
         print("TOLD: a diagnosis, not a score")
     if ends:
-        print(f"OUR OWN ISLAND, official: false; {len(own)} matches, {len(ends)} played, setting {sorted({result.get('setting', 'standard') for result in results if result})}, bots {sorted({str(result.get('bots')) for result in results if result})}, senses {sorted({result['senses'] for result in results if result})}, {sum(game['seconds'] for game in games):.0f} s; points {battle_world.mean_points(games):.2f}, "
+        print(f"OUR OWN ISLAND, official: false; {len(own)} matches, {len(ends)} played, rules {sorted({result.get('rules', 'island') for result in results if result})}, setting {sorted({result.get('setting', 'standard') for result in results if result})}, bots {sorted({str(result.get('bots')) for result in results if result})}, senses {sorted({result['senses'] for result in results if result})}, {sum(game['seconds'] for game in games):.0f} s; points {battle_world.mean_points(games):.2f}, "
               f"place {statistics.median(end['place'] for end in ends):.0f}, kills {statistics.mean(end['kills'] for end in ends):.2f}, armed {sum(end['armed'] for end in ends)}, dead by the zone {sum(end['died_of'] == 'zone' for end in ends)}")
     failed: list[str] = []
     found, played = battle_world.judge(games, log, failed), battle_world.games(log)[:len(own)]
     for stage, (parts, means) in STAGES.items():
         parts = (parts,) if isinstance(parts, str) else parts
         right, total = (sum(found[part][side] for part in parts) for side in (0, 1))
+        if "begins" in parts and not total:
+            continue  # these matches begin on the ground
         print(f"STAGE {stage}: {right} of {total} {means.format(again=', and the first match goes the same way again' if len(own) < len(games) else '')}")
-        if "places" in parts:
+        if "begins" in parts:
+            names = [f"{(game.get('world') or {}).get('seed')}: {name}" for game in own for name in battle_world.begins(game)[2]]
+            print(fails(stage, names))
+        elif "places" in parts:
             print(fails(stage, failed))
         else:  # where it goes decides what it meets, so every match is compared with itself
             print(f"EACH {stage}: " + " ".join(f"{sum(game[part][0] for part in parts)}/{sum(game[part][1] for part in parts)}" for game in played))
