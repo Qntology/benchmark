@@ -153,6 +153,7 @@ class Running(Game):
         super().__init__(world, rules, now)
         self.at = 0  # the current tick
         self.plan: list[dict[str, Any]] = []
+        self.on_the_way = 0  # ticks an accepted act needs from the server to the game: its steps for ticks that passed meanwhile are lost
         self.free_at, self.last_received, self.accepted, self.delays = 0, -1, {}, []
 
     def tick(self, picture: bool = True) -> tuple[int, bytes | None, bytes]:
@@ -190,7 +191,9 @@ class Running(Game):
             return {"type": "act_refused", "act_id": act_id if isinstance(act_id, str) else "", "code": error.code, "detail": error.detail, "end_tick": error.more.get("end_tick")}
         applied = self.at + 1
         self.last_received, self.free_at, self.acts = self.at, applied + steps, self.acts + 1
-        self.plan = steps_of(message["chunk"])
+        # The rest plays at its planned ticks and ``end_tick`` stays (api.md: "the steps whose ticks have passed are skipped").
+        late = min(self.on_the_way, steps)
+        self.plan = [NOTHING] * late + steps_of(message["chunk"])[late:]
         delay = (applied - seen) * STEP_S * 1000
         self.delays.append(delay)
         self.accepted[act_id] = {"type": "act_ack", "act_id": act_id, "seen_tick": seen, "received_tick": self.at, "applied_tick": applied, "delay_ms": delay, "end_tick": self.free_at}

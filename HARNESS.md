@@ -321,9 +321,9 @@
 |---|---|---|---|
 | `aubg.1` | louis-vision.battle · 시작하기 | 섬이 안다: 150초 안에 비행기에서 내렸는가, 집 곁인가, 90초 안에 총을 구했는가 (`--rules official_like`) | 앱 |
 | `aubg.2` | louis-vision.battle · 화면의 글자와 지도 | 화면을 그린 값과 견준다 | 앱 |
-| `aubg.3` | louis-vision.battle · 사람과 물건 보기 | 사람과 물건만 알려 주고 논다(`told` people, things) | 앱 |
-| `aubg.4` | louis-vision.battle · 걸어갈 쪽 보기 | 열린 쪽만 알려 주고 논다(`told` ways) | 앱 |
-| `aubg.5` | louis-vision.battle · 소리 듣기 | 소리만 알려 주고 논다(`told` sounds) | 앱 |
+| `aubg.3` | louis-vision.battle · 사람과 물건 보기 | 앱의 `[BATTLE LOOK]`: 그려진 사람과 물건을 제자리에서 보았는가 (`told`는 진단) | 앱 |
+| `aubg.4` | louis-vision.battle · 걸어갈 쪽 보기 | 앱의 `[BATTLE LOOK]`: 열린 쪽과 막힌 쪽을 알았는가 (`told`는 진단) | 앱 |
+| `aubg.5` | louis-vision.battle · 소리 듣기 | 앱의 `[BATTLE LOOK]`: 가장 큰 소리와, 여럿이 쏠 때 쏜 사람마다 어느 쪽인지 (`told`는 진단) | 앱 |
 | `aubg.6` | louis-vision.battle · 제때 답하기 | 앱이 적는 `[BATTLE TIME]`: 결정 하나가 게임의 세 걸음(100ms) 안에 끝났는가 | 앱 |
 | `aubg.7` | louis-vision.battle · 길 찾아 가기 | 앱이 적는 `[BATTLE]`의 runs: 가려던 만큼 갔는가 | 앱 |
 | `aubg.8` | louis-vision.battle · 싸우고 살아남기 | 모두 알려 주어도 잃은 점수는 싸움과 계획의 몫이다 | 앱 |

@@ -1083,5 +1083,12 @@
   "what": "정답 눈으로 잰 +2.54점이 제 눈으로 노는 판에서는 +0.21점(오차 0.81)이었다. 감각 하나를 정답으로 바꾸고 고른 행동 규칙을 제 감각으로 다시 재기 전에 채택했다",
   "found_by": "self",
   "guard": null
+ },
+ {
+  "id": "M-156",
+  "date": "2026-12-28",
+  "what": "사용자의 리서치가 옳게 적은 공식 규칙(늦은 행동은 지난 틱을 건너뛴다)을 우리가 틀렸다고 고쳐 적었고, 그 잘못된 이해로 모의 서버를 만들었다",
+  "found_by": "user",
+  "guard": "tests/test_aubg_wire.py::test_what_comes_too_late_to_the_game_is_skipped_and_the_end_stays"
  }
 ]

@@ -204,6 +204,16 @@ class RunningTest(unittest.TestCase):
         self.assertEqual(game.act(act("d", 21))["type"], "act_ack")
         self.assertEqual(sum(bool(held[0]) for held in world.held), 10)
 
+    def test_what_comes_too_late_to_the_game_is_skipped_and_the_end_stays(self) -> None:
+        world, game = running()
+        game.on_the_way = 4
+        answer = game.act({**act("a", 10), "chunk": [{"dx": n + 1} for n in range(10)]})
+        self.assertEqual((answer["applied_tick"], answer["end_tick"]), (11, 21))
+        for _ in range(11):
+            game.tick()
+        self.assertEqual([held[2] for held in world.held[10:]], [0, 0, 0, 0, 5, 6, 7, 8, 9, 10, 0])
+        self.assertEqual(game.act(act("b", 21))["type"], "act_ack")
+
     def test_the_same_act_id_is_answered_again_and_not_played_again(self) -> None:
         _, game = running()
         first = game.act(act("a", 10))
