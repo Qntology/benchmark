@@ -32,7 +32,7 @@ STAGES = {"시작하기": ("begins", "steps of a beginning were made: down from 
           "화면의 글자와 지도": ("signs", "signs of the screen (heading, health, kits, rounds, and place and zone on the open map) were read as they are"),
           "사람과 물건 보기": (("people", "things"), "people within 100 m and things within 25 m were seen in their place, none was invented"),
           "걸어갈 쪽 보기": ("open", "directions were known to be open or closed"),
-          "소리 듣기": ("sounds", "foreign shots and steps were heard on their side, none was invented"),
+          "소리 듣기": (("sounds", "shooters"), "foreign shots and steps were heard on their side, everybody who shot where several did, none was invented"),
           "제때 답하기": ("time", "decisions took no more than three steps of the game (100 ms) on this machine"),
           "길 찾아 가기": ("runs", "runs came more than half as far as they were meant to"),
           "싸우고 살아남기": ("places", "points for the place were earned with its own senses{again}")}
@@ -108,6 +108,8 @@ def main() -> int:
     if ends:
         print(f"OUR OWN ISLAND, official: false; {len(own)} matches, {len(ends)} played, rules {sorted({result.get('rules', 'island') for result in results if result})}, setting {sorted({result.get('setting', 'standard') for result in results if result})}, bots {sorted({str(result.get('bots')) for result in results if result})}, senses {sorted({result['senses'] for result in results if result})}, {sum(game['seconds'] for game in games):.0f} s; points {battle_world.mean_points(games):.2f}, "
               f"place {statistics.median(end['place'] for end in ends):.0f}, kills {statistics.mean(end['kills'] for end in ends):.2f}, armed {sum(end['armed'] for end in ends)}, dead by the zone {sum(end['died_of'] == 'zone' for end in ends)}")
+    if shots := sum(end["shots"] for end in ends if "shots_at_dead" in end):
+        print(f"SHOTS: {shots}, of them {sum(end.get('shots_at_dead', 0) for end in ends)} at somebody who was dead already, {sum(end['hits'] for end in ends)} hit")
     failed: list[str] = []
     found, played = battle_world.judge(games, log, failed), battle_world.games(log)[:len(own)]
     for stage, (parts, means) in STAGES.items():

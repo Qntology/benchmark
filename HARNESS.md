@@ -330,6 +330,8 @@
 
 알려 주는 판은 진단이다. 점수로 적지 않는다.
 
+공식 규칙대로 만든 모의 서버와 두 트랙의 어댑터가 있다(`src/benchloop/aubg/`, [docs/battleground_wire.md](docs/battleground_wire.md)). 놀이꾼은 전송으로 온 그림과 소리만 받고, 어댑터는 이 PC가 아닌 주소를 거부한다.
+
 <a id="mind2web1-elements"></a>
 #### mind2web1-elements — 부탁에 맞는 단추 찾기
 

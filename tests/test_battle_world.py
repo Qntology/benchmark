@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from benchloop import battle_world  # noqa: E402
 
-LOOKS = "[BATTLE LOOK] t60 signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2\n[BATTLE LOOK] t120 signs 5/6 people 0/0 things 1/1 open 0/0 sounds 0/3\n"
+LOOKS = "[BATTLE LOOK] t60 signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2\n[BATTLE LOOK] t120 signs 5/6 people 0/0 things 1/1 open 0/0 sounds 0/3 shooters 1/2\n"
 GAME = LOOKS + "[BATTLE] none senses, step 900, 2 acts, runs 3/5, place 12, 1 kills, 7 points\n[BATTLE TIME] in time 3/4, eyes 1.0 2.0 ms (4)\n"
 
 
@@ -38,7 +38,7 @@ class BattleWorldTests(unittest.TestCase):
     def test_senses_runs_and_places_are_counted_from_the_apps_own_words(self):
         games, _ = self.games()
         self.assertEqual(battle_world.judge(games, GAME * 3),
-                         {"begins": (0, 0), "signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "time": (6, 8), "runs": (6, 10), "places": (13, 21)})
+                         {"begins": (0, 0), "signs": (22, 24), "people": (2, 4), "things": (2, 4), "open": (60, 64), "sounds": (4, 10), "shooters": (2, 4), "time": (6, 8), "runs": (6, 10), "places": (13, 21)})
 
     def test_a_game_that_does_not_wait_is_asked_for_by_name(self):
         app = FakeApp()

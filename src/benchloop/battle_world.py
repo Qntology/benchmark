@@ -12,8 +12,9 @@ from typing import Any
 
 from .meaning_world import App
 
-SENSED = ("signs", "people", "things", "open", "sounds")
-LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" for what in SENSED))
+SENSED = ("signs", "people", "things", "open", "sounds", "shooters")
+# Everybody who shoots where several do is counted since 2026-12-28; older records do not say it.
+LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" for what in SENSED[:-1]) + r"(?: shooters (\d+)/(\d+))?")
 OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
 TIME = re.compile(r"^\[BATTLE TIME\] in time (\d+)/(\d+)")
 PARTS = ("begins", *SENSED, "time", "runs", "places")
@@ -81,7 +82,7 @@ def games(log: str) -> list[dict[str, Any]]:
     now: dict[str, Any] = {**dict.fromkeys(SENSED, (0, 0)), "words": []}
     for line in log.splitlines():
         if look := LOOK.match(line):
-            numbers = [int(number) for number in look.groups()]
+            numbers = [int(number or 0) for number in look.groups()]
             now.update({what: (now[what][0] + numbers[2 * i], now[what][1] + numbers[2 * i + 1]) for i, what in enumerate(SENSED)})
             now["words"].append(line.strip())
         elif over := OVER.match(line):
