@@ -14,6 +14,7 @@ import socket
 import threading
 import time
 import wave
+from collections import Counter
 from collections.abc import Callable
 from typing import Any, Protocol
 from urllib.parse import urljoin, urlsplit
@@ -481,7 +482,7 @@ class LouisVision:
     """Our player in a runtime of its own. It gets the picture and the sound and nothing else. ``app`` is a client as in ``meaning_world.App``."""
 
     def __init__(self, app: Any, rules: str = "official_like") -> None:
-        self.app, self.spent = app, []
+        self.app, self.spent, self.pictures, self.risks = app, [], None, Counter()
         reply = app.call("battle_guest", rules=rules)
         self.senses = (reply.get("result") or {}).get("senses", reply.get("error"))
 
@@ -491,6 +492,8 @@ class LouisVision:
             raise RuntimeError(f"battle_answer: {reply.get('error')}")
         said = reply["result"]
         self.spent.append(said["spent_ms"])
+        self.pictures = said.get("pictures")  # a second, by the danger it sees; an older program does not say
+        self.risks[said.get("risk")] += 1
         return tidy(said["chunk"]), in_words(said["chunk"])
 
 
