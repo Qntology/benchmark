@@ -1,6 +1,6 @@
 {
  "axis": "logis-center.pages",
- "step": "scenario",
+ "step": "decide",
  "turn": "2026-12-27T09:00:39.022512+00:00",
  "seen": {
   "level": 3,
@@ -173,11 +173,31 @@
  "round": {
   "id": "R041",
   "card": "rounds/logis-center.pages-R041.json",
-  "layer": "rule",
+  "layer": "distill",
   "tries": 0,
-  "sharpened": 0
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "webmainbench.3",
+    "trail": [
+     "webmainbench.3"
+    ]
+   },
+   {
+    "from": "logis-center.fields",
+    "trail": [
+     "mind2web1-elements.3",
+     "logis-center.search",
+     "logis-center.fields"
+    ]
+   }
+  ]
  },
  "around": [
   "IL-070"
+ ],
+ "broken": [
+  "본문 고르기",
+  "changed outside every round"
  ]
 }

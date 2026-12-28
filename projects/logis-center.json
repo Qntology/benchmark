@@ -97,8 +97,8 @@
     },
     {
      "stage": "본문 고르기",
-     "code": "crates/logis-pug/src/utils/main_content.rs::fn choose_main",
-     "does": "메뉴와 곁글을 빼고 본체가 든 상자를 고른다"
+     "code": "crates/logis-pug/src/utils/main_content.rs::fn choose_blocks",
+     "does": "메뉴와 곁글을 뺀다. 상자의 규칙이 먼저 고르고, 작은 순환망이 그것까지 보고 글 덩어리마다 정한다. 본문을 뽑을 때는 쪽마다 문턱을 정하고, 앱이 틀을 벗길 때는 0.1만 넘어도 본문일 수 있다고 보고 남긴다"
     },
     {
      "stage": "잡음 빼기",
