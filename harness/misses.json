@@ -1082,7 +1082,7 @@
   "date": "2026-12-28",
   "what": "정답 눈으로 잰 +2.54점이 제 눈으로 노는 판에서는 +0.21점(오차 0.81)이었다. 감각 하나를 정답으로 바꾸고 고른 행동 규칙을 제 감각으로 다시 재기 전에 채택했다",
   "found_by": "self",
-  "guard": null
+  "guard": "tests/test_round_card.py::test_a_rule_chosen_with_true_senses_has_to_win_with_its_own"
  },
  {
   "id": "M-156",

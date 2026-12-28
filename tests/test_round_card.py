@@ -249,6 +249,24 @@ class RoundCard(LoopWorld):
         made_up["stages"]["read"]["each"] = "90/100 50/60 70/80 40/40 0/0"
         self.assertStops(self.problems("compare", nn=before, nn_after=made_up, change__why_not_first_broken="split loses whole records"), "each must stand in the log and add up")
 
+    def test_a_rule_chosen_with_true_senses_has_to_win_with_its_own(self):
+        """+2.54 points with true eyes, +0.21 +- 0.81 with its own (2026-12-28): the rule was taken over before anyone looked."""
+        self.finished("fix")
+        before = self.walked("one.log", [(5, 10), (4, 10), (6, 10), (3, 10), (5, 10)])
+        self.edit_profile("logis-center", lambda profile: profile["axes"]["pages"].update(told={"senses": ["people", "sounds"], "earns": "read"}))
+
+        def compared(*worlds, **said):
+            return self.problems("compare", nn=before, nn_after=self.walked("two.log", worlds), change__why_not_first_broken="split loses whole records", **said)
+
+        better, same = [(7, 10), (6, 10), (7, 10), (5, 10), (6, 10)], [(7, 10), (3, 10), (6, 10), (2, 10), (6, 10)]
+        self.assertStops(compared(*better), "change.chosen_when_told: name the senses")
+        self.assertStops(compared(*better, change__chosen_when_told=["smell"]), "change.chosen_when_told: name the senses")
+        self.assertEqual(compared(*same, change__chosen_when_told=[]), [])
+        self.assertStops(compared(*same, change__chosen_when_told=["people"]), "chosen with the truth for people; with its own senses read moved by +0.0200 in the mean of 5 worlds")
+        self.assertEqual(compared(*better, change__chosen_when_told=["people"]), [])
+        summed = self.log("sum.log", read=(5, 5), split=(2, 2))
+        self.assertStops(self.problems("compare", nn_after=summed, change__chosen_when_told=["people"]), "read was not measured in the same worlds")
+
     def test_a_model_that_came_between_the_two_runs_is_not_the_change(self):
         """A download was finished between the run before and the run after: from then on the app used the larger model by itself."""
         self.edit_profile("logis-center", lambda profile: profile.update(models=[{"name": "Large", "original": "a/large", "seen": "[LARGE] opened"}, {"name": "Small", "original": "a/small"}]))

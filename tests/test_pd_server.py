@@ -45,6 +45,8 @@ class ProjectServerTests(unittest.TestCase):
         self.assertEqual([match["id"] for match in found], [first["id"]], "somebody else finds it, and the rude one is not there")
 
     def test_the_server_limits_one_person_until_a_minute_has_passed(self):
+        self.server.wait(0)
+        self.server.wait(pd_server.MINUTE - self.server.now % pd_server.MINUTE)  # the server counts by the minute of the clock; begun late in one, the texts fell into two (2026-12-28)
         for number in range(20):
             send(self.server, "/evaluations", text(number, f"text {number}"))
         with self.assertRaises(urllib.error.HTTPError) as error:
