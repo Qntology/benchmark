@@ -10,6 +10,7 @@ What the register does not say, or says and is not so, is a debt of the harness 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -76,10 +77,16 @@ def _faults(world: World, part: Mapping[str, Any], taken: set[str]) -> list[str]
         return [*out, f"{part.get('axis')} · {part.get('stage')} is not a stage of a profile"]
     if reaches != "only here" and not part.get("may_ship"):
         out.append(f"{part.get('licence')} does not allow to give away what was learned from it, so it cannot reach a user as {reaches}")
-    if candidate:
-        return out + (["it is not decided yet, so no user has it: reaches is 'only here'"] if reaches != "only here" else [])
     project = part["axis"].partition(".")[0]
     repo = Path(world.profiles[project]["repo"])
+    # The eye that was shipped stood here with the numbers of the eye before it (2026-12-28), and as they were a text, deciding the part would have stopped the harness.
+    if not isinstance(part.get("measured") or {}, Mapping):
+        out.append("measured is a table of rule, main and helper on the same cases; what else was seen belongs into seen_on")
+    inside = repo / str(part.get("file") or "?")
+    if part.get("sha256") and inside.is_file() and not hashlib.sha256(inside.read_bytes()).hexdigest().startswith(str(part["sha256"])):
+        out.append(f"the file in the project is another one than {part['sha256']}: say anew what taught it and what was measured with it")
+    if candidate:
+        return out + (["it is not decided yet, so no user has it: reaches is 'only here'"] if reaches != "only here" else [])
     out += place(repo, part.get("read_by"), "read_by")
     out += [f"role is {MAIN} or {HELPER}"] if part.get("role") not in (MAIN, HELPER) else []
     if reaches == "program" and not (repo / part["file"]).is_file():
@@ -93,7 +100,7 @@ def _faults(world: World, part: Mapping[str, Any], taken: set[str]) -> list[str]
         out += [f"the project has no test {name}" for name in tests if name not in found]
     decided = str(part.get("decided") or "")
     out += [f"decided: {decided} was not adopted in the ledger"] if re.fullmatch(r"IL-\d+", decided) and decided not in taken else ["say decided"] if not decided else []
-    measured = part.get("measured") or {}
+    measured = part.get("measured") if isinstance(part.get("measured"), Mapping) else {}
     if measured and part.get("role") in (MAIN, HELPER) and measured.get(part["role"], -1) < max(measured.values()):
         out.append(f"{max(measured, key=measured.get)} measured better than {part['role']}: let the better one decide")
     return out

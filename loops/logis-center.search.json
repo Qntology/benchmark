@@ -99,9 +99,24 @@
    "because": "IL-072 in logis-center.fields",
    "since": "2026-12-27T13:32:09.099497+00:00",
    "held_by": "1f8e703ad00028d7c555736fbe4c230bee43afcf"
+  },
+  {
+   "because": "IL-073 in logis-center.pages",
+   "since": "2026-12-28T16:49:18.095838+00:00",
+   "held_by": "34141ff53d3c6a56759533c9a0f7d8f16495bf23"
   }
  ],
- "inbox": [],
+ "inbox": [
+  {
+   "from": "mind2web1-elements.5",
+   "what": "순위 합치기: 여러 걸음으로 된 부탁에서 이미 한 일을 질문의 글로만 넣어, 방금 쓴 단추를 다시 앞에 세운다. 이미 한 일, 누를 수 있는 것인가, 방금 쓴 것의 뒤에 있는가, 아직 하지 않은 낱말을 저마다의 신호로 센다",
+   "since": "2026-12-28T12:55:42.329654+00:00",
+   "check": null,
+   "trail": [
+    "mind2web1-elements.5"
+   ]
+  }
+ ],
  "uncommitted": [
   {
    "loop_id": "IL-050",

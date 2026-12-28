@@ -324,6 +324,26 @@ def _summed(runs: Sequence[tuple[str, Mapping[str, Mapping[str, int]]]]) -> dict
     return out
 
 
+def _own_senses(card: Mapping[str, Any], base: Path, told: Mapping[str, Any]) -> list[str]:
+    """A rule chosen while a sense was exchanged for the truth is a rule for a player that does not exist. A way to fight earned +2.54 points with
+    true eyes and +0.21 +- 0.81 with its own (2026-12-28). ``gather_run.py`` takes no run that was told, so nn and nn_after are its own senses."""
+    if not told:
+        return []
+    chosen, names = (card.get("change") or {}).get("chosen_when_told"), told["senses"]
+    if not isinstance(chosen, list) or set(chosen) - set(names):
+        return [f"change.chosen_when_told: name the senses that were exchanged for the truth in the runs this change was chosen by ({', '.join(names)}), [] when there was none"]
+    if not chosen:
+        return []
+    before, after = (by_world(((card.get(run) or {}).get("stages") or {}).get(told["earns"]) or {}) for run in ("nn", "nn_after"))
+    if not before or len(before) != len(after):
+        return [f"change.chosen_when_told: {told['earns']} was not measured in the same worlds with its own senses, one by one (EACH)"]
+    gains = [now / total_now - was / total for (was, total), (now, total_now) in zip(before, after) if total and total_now]
+    if sum(gains) > 0 and by_chance([-gain for gain in gains]) < 0.16:
+        return []
+    return [f"change.chosen_when_told: chosen with the truth for {', '.join(chosen)}; with its own senses {told['earns']} moved by {sum(gains) / max(len(gains), 1):+.4f} "
+            f"in the mean of {len(gains)} worlds, and chance does that too. Do not take it over"]
+
+
 def _too_much_left(card: Mapping[str, Any], base: Path) -> list[str]:
     """Only some of the counters looked at what the app leaves on the disk, and not those of the papers, whose runs had filled it."""
     left = max(((int(size), name) for size, name in LEFT.findall(_log_of(card.get("nn_after"), base))), default=(0, ""))
@@ -413,6 +433,7 @@ def check(card: Mapping[str, Any], phase: str, *, axis: Mapping[str, Any], ways:
         problems += _check_worlds(card, base) + _newly_broken(card, base)
     problems += _red_tests(card, base) + _other_models(card, base, axis.get("answered_by") or {}) + _other_precision(card, base, axis.get("answered_by") or {}) + _too_much_left(card, base) + _tested_also(card, base, axis.get("tested_also") or {})
     problems += _check_fired(change, repo, _log_of(card.get("nn_after"), base))
+    problems += _own_senses(card, base, axis.get("told") or {})
     if change["layer"] == "distill":
         problems += learned_parts.check(change, base, _log_of(card.get("nn_after"), base))
     if claim == "fix":
@@ -492,6 +513,8 @@ def freeze(card: Mapping[str, Any], freezes: Path = FREEZES) -> dict[str, Any]:
 
 
 def _case(case: str) -> str:
+    if match := re.match(r"match \d+\b", case):  # the same island under another level of bots is not a new one
+        case = match.group()
     return hashlib.sha256(case.encode("utf-8")).hexdigest()[:12]
 
 

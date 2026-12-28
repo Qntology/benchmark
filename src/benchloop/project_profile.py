@@ -101,6 +101,9 @@ def problems(profiles: Mapping[str, Any], benchmarks: Mapping[str, Any]) -> list
             out += [f"{key}.learned: say on which day this was measured: {line[:60]}" for line in axis.get("learned") or [] if line.startswith(RECORDED) and not DAY.search(line)]
             if set(axis.get("levers") or {}) != set(LAYERS) or not layers(axis):
                 out.append(f"{key}.levers: say for each of {', '.join(LAYERS)} what it can do here, null when nothing")
+            told = axis.get("told")
+            if told is not None and (not told.get("senses") or told.get("earns") not in stages):
+                out.append(f"{key}.told: name the senses a run can exchange for the truth (senses) and the stage that shows what the player earns (earns)")
             out += [f"{key}.scenario.{part} is missing" for part in ("family", "command", "harder") if not (axis.get("scenario") or {}).get(part)]
             out += [f"{key}: there is no benchmarks/{b}.json" for b in axis.get("benchmarks") or [] if b not in benchmarks]
             # The projects use each other in a circle; the axes must not, and ring.problems looks at that with the crates at hand.

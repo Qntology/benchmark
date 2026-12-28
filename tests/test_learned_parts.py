@@ -67,6 +67,14 @@ class LearnedParts(LoopWorld):
         self.register(measured={"main": 0.7})
         self.assertIn("nobody has measured eye.f32 against the rule alone", "\n".join(learned_parts.blind_spots(self.world())))
 
+    def test_other_weights_under_the_same_name_do_not_keep_the_numbers(self):
+        """The eye that was shipped stood there with the numbers of the eye before it, and as a text they would have stopped the harness on the day it was decided."""
+        for decided, reaches in (("IL-001", "program"), ("후보", "only here")):
+            said = {"decided": decided, "reaches": reaches}
+            self.assertEqual(self.register(sha256="df3f6198", **said), "")
+            self.assertIn("the file in the project is another one than 02deb03c", self.register(sha256="02deb03c", **said))
+            self.assertIn("measured is a table", self.register(measured="people 368 of 498", **said))
+
     def test_a_candidate_only_says_what_taught_it(self):
         few = {key: PART[key] for key in ("file", "axis", "stage", "taught_by", "licence", "apart")}
         loop_state.save(self.base / "harness", "parts", [{**few, "decided": "후보", "reaches": "only here"}])

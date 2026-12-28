@@ -57,6 +57,16 @@ class BattleWorldTests(unittest.TestCase):
         list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))
         self.assertEqual((app.asked[1][1]["rules"], "bots" in app.asked[1][1]), ("official_like", False))
 
+    def test_levels_of_bots_on_one_island_are_one_witness(self):
+        games, _ = self.games()
+        for game, bots in zip(games, ("low", "high", "low")):
+            game["reply"]["result"].update(told=[], bots=bots, setting="realtime")
+        found, groups = battle_world.scores([*games, {"world": {"seed": 5}, "reply": {"ok": True, "result": {"bots": "high", "setting": "realtime", "over": False}}}])
+        self.assertEqual(found, {"match 5 island low realtime": 7 / 109, "match 6 island high realtime": 7 / 109, "match 5 island high realtime": 0.0})
+        self.assertEqual(sorted(groups.values()), ["5", "5", "6"])
+        with self.assertRaisesRegex(ValueError, "told the truth"):
+            battle_world.scores(self.games(told=["people"])[0])
+
     def test_a_match_that_was_not_played_counts_in_the_mean(self):
         games, _ = self.games()
         games[1]["reply"] = {"ok": False, "error": "no"}

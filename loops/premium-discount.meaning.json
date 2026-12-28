@@ -1,6 +1,6 @@
 {
  "axis": "premium-discount.meaning",
- "step": "scenario",
+ "step": "plan",
  "turn": "2026-12-25T17:22:59.477668+00:00",
  "seen": {
   "level": 1,
@@ -30,8 +30,8 @@
     699
    ]
   },
-  "log": "C:/Users/lp/bench/nn/R004_meaning_after.log",
-  "at": "2026-12-25T17:22:59.477668+00:00"
+  "log": "C:/Users/lp/bench/nn/R007_meaning_nn.log",
+  "at": "2026-12-28T19:11:34.732095+00:00"
  },
  "history": [
   {
@@ -102,26 +102,7 @@
   }
  ],
  "recheck": [],
- "inbox": [
-  {
-   "from": "belebele.3",
-   "what": "뜻 벡터: 같은 문단의 다른 언어 글 17,424개 가운데 1,552개(9%)를 벡터가 앞 열두 자리 밖에 둔다. 찾기가 잃는 것은 없고 막히는 문단도 이제 없으니 남은 몫은 모두 벡터의 것이다. 아랍어로 물을 때 가장 많다",
-   "since": "2026-12-25T18:02:33.136401+00:00",
-   "check": null,
-   "trail": [
-    "belebele.3"
-   ]
-  },
-  {
-   "from": "profanity-12.4",
-   "what": "욕설 점수: 거친 글을 가르는 힘이 모자란다. 보지 않은 실제 댓글에서 점잖은 글 99.9%를 지키며 막는 거친 글이 13%뿐이고, 일본어와 중국어는 1% 안팎이다. 고르기의 몫은 0.0008이라 거르개 자신의 몫이다",
-   "since": "2026-12-25T18:02:33.499388+00:00",
-   "check": null,
-   "trail": [
-    "profanity-12.4"
-   ]
-  }
- ],
+ "inbox": [],
  "uncommitted": [
   {
    "loop_id": "IL-047",
@@ -168,6 +149,24 @@
   "card": "rounds/premium-discount.meaning-R007.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "belebele.3",
+    "trail": [
+     "belebele.3"
+    ]
+   },
+   {
+    "from": "profanity-12.4",
+    "trail": [
+     "profanity-12.4"
+    ]
+   }
+  ]
+ },
+ "broken": [
+  "검사와 거르기",
+  "50 of 824 checks fail"
+ ]
 }

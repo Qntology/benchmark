@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from benchloop import seeds  # noqa: E402
 from benchloop.aubg import adapter, hands, worlds  # noqa: E402
 from benchloop.meaning_world import App  # noqa: E402
 
@@ -46,6 +47,7 @@ def main() -> int:
     parser.add_argument("--behind", type=int, default=0, help="pictures kept in store before one is shown")
     parser.add_argument("--think-ms", type=float, help="do not wait for the clock: every decision counts as so long. The same seed then plays the same")
     args = parser.parse_args()
+    print(seeds.ask(ROOT, args.seed, 1), flush=True)
     island = App(args.program, {name: value for name, value in os.environ.items() if name != "GEMMA2_DIR"})
     eyes = App(args.program, os.environ)
     player = adapter.LouisVision(eyes)
@@ -61,7 +63,7 @@ def main() -> int:
     print(f"OUR OWN ISLAND, official: false. {report.steps} steps, {report.decisions} decisions, {report.held_back} held back; a decision took {spent[len(spent) // 2] * 1000:.0f} ms (half), "
           f"{spent[int(len(spent) * .95)] * 1000:.0f} ms (95 %); steps without a key while it thought {report.idle}; at most {report.latest_s * 1000:.0f} ms behind the clock. Ended: {report.ended}. Keys down: {len(place.down)}")
     truth = place.world.truth()
-    print(f"SEED {args.seed} fps {args.fps} behind {args.behind} think {args.think_ms}: alive {truth['died_of'] is None}, place {truth['place']}, kills {truth['kills']}, walked {truth['walked_m']:.0f} m")
+    print(f"SEED {args.seed} fps {args.fps} behind {args.behind} think {args.think_ms}: alive {truth['died_of'] is None}, place {truth['place']}, kills {truth['kills']}, walked {truth['walked_m']:.0f} m, points {truth.get('points')}")
     for app in (island, eyes):
         app.close()
     return 0

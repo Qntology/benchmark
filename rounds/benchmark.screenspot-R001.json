@@ -2,21 +2,16 @@
  "round": "R001",
  "project": "benchmark",
  "axis": "screenspot",
- "weakness": "앱의 눈은 말로 부른 것을 화면에서 거의 찾지 못한다. 문장을 하나씩 물으면 1,272문항 중 30개(2.4%)로 운(2.1%)과 가를 수 없다. 정답의 가운데를 담은 조각이 앞 열 안에 드는 것도 68개로, 운이면 59개다. 조밀 패치 헤드가 이름을 거의 내지 못하고(같은 화면 200문항을 비슷한 그림 크기와 같은 보정으로 물으면 헤드 15개, 인코더의 조각 46개다(운이면 4개)), 앱이 그림을 작게 눌러 줄인다",
+ "weakness": "앱의 눈이 1,272문항 중 597개(46.9%)를 맞힌다. 글이 적힌 것은 67.6%인데 그림뿐인 단추는 21.9%다. 정답의 가운데를 담은 조각은 1,166개에 있는데 앞 열 안에 드는 것은 441개뿐이라, 이름과 조각을 견주는 데서 가장 크게 잃는다",
  "nn": {
   "scenario": "화면 그림 606장에서 말로 부른 것의 자리를 앱의 눈으로 찾는다(1,272문항). 프로그램은 그림과 말만 받고 정답 상자는 하네스만 안다",
-  "command": "scripts/run_screens.py ask ITEMS PICTURES ASKED; scripts/run_offline.py --repo louis-vision -- locate_screens.exe MODEL_DIR HEAD_DIR ASKED BESIDE FOUND app app+beside 560 560+beside; scripts/run_screens.py count ITEMS FOUND --pieces app",
-  "log": "C:/Users/lp/bench/nn/screenspot-R001.log",
+  "command": "scripts/run_offline.py --repo louis-vision -- locate_screens.exe MODEL_DIR HEAD_DIR ASKED BESIDE FOUND screen560; scripts/run_screens.py count ITEMS FOUND --pieces screen560. 앱의 창이 묻는 방식 그대로다. 앞서 R001b 이전에는 옛 방식(app: 조밀 패치 헤드)으로 물었으므로 고친 것과 묻는 방식이 함께 달라졌다",
+  "log": "C:/Users/lp/bench/nn/screenspot-R001b.log",
   "models": [
    {
     "name": "embeddinggemma-2",
     "path": "C:/Users/lp/AppData/Local/Qntology/models/embeddinggemma-2",
-    "seen": "space embeddinggemma-2-768-v1, eyes gemma2-dense-bank-neutral"
-   },
-   {
-    "name": "gemma_dense_patch_head",
-    "path": "C:/Users/lp/bench/models/embeddinggemma-2-distill-heads/gemma_dense_patch_head.safetensors",
-    "seen": "eyes gemma2-dense-bank-neutral"
+    "seen": "space embeddinggemma-2-768-v1, eyes gemma2-tokens-bank-neutral"
    }
   ],
   "stages": {
@@ -24,22 +19,22 @@
     "not_measured": "화면의 말에는 참값이 없다. 묻는 말을 바꾸어 견주는 검사를 만들어야 한다"
    },
    "그림의 조각": {
-    "passed": 875,
+    "passed": 1166,
     "total": 1272,
-    "quote": "STAGE 그림의 조각: 875 of 1272 targets hold the middle of at least one piece of the picture",
-    "fails_in_log": 397
+    "quote": "STAGE 그림의 조각: 1166 of 1272 targets hold the middle of at least one piece of the picture",
+    "fails_in_log": 106
    },
    "견주기": {
-    "passed": 68,
+    "passed": 441,
     "total": 1272,
-    "quote": "STAGE 견주기: 68 of 1272 targets have their piece among the 10 that fit the sentence best",
-    "fails_in_log": 1204
+    "quote": "STAGE 견주기: 441 of 1272 targets have their piece among the 10 that fit the sentence best",
+    "fails_in_log": 831
    },
    "자리 정하기": {
-    "passed": 30,
+    "passed": 597,
     "total": 1272,
-    "quote": "STAGE 자리 정하기: 30 of 1272 points lie inside the target",
-    "fails_in_log": 1242
+    "quote": "STAGE 자리 정하기: 597 of 1272 points lie inside the target",
+    "fails_in_log": 675
    }
   }
  }

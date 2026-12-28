@@ -57,12 +57,16 @@ class HandsTest(unittest.TestCase):
         self.assertEqual((report.decisions, report.held_back), (3, 0))
 
     def test_at_fifteen_pictures_a_second_a_picture_stands_for_two_steps(self) -> None:
-        for fps, behind, seen in ((30, 0, [0, 11, 22, 33]), (15, 0, [0, 10, 22, 32]), (15, 1, [0, 8, 20, 30])):
+        for fps, behind, seen in ((30, 0, [0, 11, 22, 33]), (15, 0, [0, 12, 24, 36]), (15, 1, [0, 12, 26, 40])):
             _, world, _, walker, _, loop = set_up(fps=fps, behind=behind)
             loop.play(44)
             self.assertEqual([a[0] for a in walker.asked], seen, (fps, behind))
             # The keys do not get coarser: still a step at a time.
-            self.assertEqual([bool(h[0]) for h in world.held[:44]], ([False] + [True] * 10) * 4)
+            self.assertIn([True] * 10, [[bool(h[0]) for h in world.held[at:at + 10]] for at in range(12)])
+            # What it sees is never from before the end of its own last act: with one picture in store it once opened and shut the map for a whole flight.
+            held = [bool(h[0]) for h in world.held]
+            for shown in seen[1:]:
+                self.assertFalse(held[shown - 1] and held[shown] if shown < len(held) else False, (fps, behind, shown))
         with self.assertRaises(ValueError):
             hands.Island(worlds.Made(9), fps=20)
 

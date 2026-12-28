@@ -330,7 +330,14 @@
     "두 눈의 차이로 거리를 재는 길(read_stereo)과 spot_mobs는 채택된 놀이꾼이 쓰지 않는다. 배운 눈이 칸과 높이와 몹을 그림에서 함께 읽는다",
     "IL-053: 제가 놓은 화로를 돌로 읽는 것은 눈의 문제가 아니라 기억의 문제였다. 놓은 자리를 아는 것만으로 언덕 세계 64곳 중 61곳에서 블록을 더 바르게 안다(90.5 → 93.6%). 몹은 여전히 셋 중 하나를 못 본다(대부분 보지 않은 쪽에 있다). 앱을 켠 뒤 첫 판만 켤 때마다 다르게 논다: 모델이 데워지는 몇 초가 시선마다의 생각한 시간에 섞인다",
     "IL-056: 앱을 켠 뒤 첫 판이 켤 때마다 달랐다(12번 중 5번). 모델을 처음 쓰는 몇 초가 시선마다의 생각한 시간에 평균으로 섞였기 때문이다. 놀기 전에 한 번 데우니 1번으로 줄었다. 생각한 시간이 곧 놀이의 시간이라, 기계가 바쁘면 지금도 달라질 수 있다. 견줄 때는 세계마다 짝지어야 한다"
-   ]
+   ],
+   "told": {
+    "senses": [
+     "blocks",
+     "mobs"
+    ],
+    "earns": "계획하고 움직이기"
+   }
   },
   "battle": {
    "name": "화면과 소리로 겨루기",
@@ -356,23 +363,23 @@
     {
      "stage": "사람과 물건 보기",
      "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn people_and_things",
-     "does": "EmbeddingGemma 2의 앞 8개 층이 준 칸 벡터에서 작은 판독기가 사람과 물건의 자리를 찾는다",
+     "does": "작은 눈(island_eye, 25ms)이 화면의 칸마다 사람과 물건이 있는지 말하고, 이웃한 칸에서는 가장 뚜렷한 것만 남긴다",
      "trace": [
       "[BATTLE LOOK]"
      ]
     },
     {
      "stage": "걸어갈 쪽 보기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn said_and_ways",
-     "does": "같은 벡터에서 32개 방향이 몇 미터나 열렸는지 읽는다. 문을 찾아 집에서 나온다",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::fn say",
+     "does": "같은 눈이 32개 방향이 몇 미터나 열렸는지 말한다. 문을 찾아 집에서 나온다",
      "trace": [
       "[BATTLE LOOK]"
      ]
     },
     {
      "stage": "소리 듣기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/ears.rs::pub fn hear_piece",
-     "does": "머리가 멎은 조각마다 남의 총소리, 발소리, 장전, 핀 소리와 방향마다의 확률과 거리를 안다. 고개를 돌려 가며 세계의 방향으로 합치면 앞뒤가 갈린다(hearing.rs)",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/onsets.rs::pub fn hear_piece",
+     "does": "소리의 시작마다 총소리와 발소리의 쪽과 거리를 말한다(여럿이 쏘면 쏜 사람마다). 장전과 핀은 ears.rs가 듣는다. 고개를 돌려 가며 세계의 방향으로 합치면 앞뒤가 갈린다(hearing.rs)",
      "trace": [
       "[BATTLE LOOK]"
      ]
@@ -444,7 +451,16 @@
     "전투의 1/30초가 비싸다. 비동기 경기처럼 생각하는 동안 게임이 흐르면 여럿과의 싸움에서 살아남는 비율이 53%에서 0.13초에 36%, 0.33초에 28%가 된다. 기다려 주는 경기의 점수로 비동기를 말하지 않는다",
     "안내서의 투척 규칙을 그대로 옮기면 진다. 위에서 보는 선생에게 먼저 물으면 던져서 얻을 것이 거의 없다는 것을 알 수 있었다",
     "공식 저장소를 먼저 읽었어야 했다. 비행기에서 시작하는 것, 키의 뜻, 행동 뒤에 키가 풀리는 것을 우리 섬이 틀리게 알고 있었다(docs/battleground_real.md)"
-   ]
+   ],
+   "told": {
+    "senses": [
+     "people",
+     "things",
+     "ways",
+     "sounds"
+    ],
+    "earns": "싸우고 살아남기"
+   }
   }
  },
  "lends": {

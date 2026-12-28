@@ -127,6 +127,25 @@ def mean_points(answers: Iterable[Mapping[str, Any]]) -> float:
     return sum(sum(one) for one in earned if one) / len(own) if own else 0.0
 
 
+HIGHEST = 109  # 10 for the place and 99 others
+
+
+def scores(answers: Iterable[Mapping[str, Any]]) -> tuple[dict[str, float], dict[str, str]]:
+    """Case -> points as a share of the highest, for the judge, and case -> seed: the same island under three levels of bots is one witness.
+    Single matches made +0.026 a gain that grouped by seed was none (hn1 against hn2, 2026-12-28)."""
+    out, groups = {}, {}
+    for answer in answers:
+        if answer.get("again"):
+            continue
+        said = answer["reply"].get("result") or {}
+        if said.get("told"):
+            raise ValueError("a match in this file was told the truth; it is a diagnosis and no score")
+        seed = str((answer.get("world") or {}).get("seed"))
+        case = " ".join(str(part) for part in ("match", seed, said.get("rules", "island"), said.get("bots"), said.get("setting", "standard")))
+        out[case], groups[case] = sum(points(answer) or (0, 0)) / HIGHEST, seed
+    return out, groups
+
+
 def points(answer: Mapping[str, Any]) -> tuple[int, int] | None:
     """Points for the place and kills of a match played to its end with the player's own senses. Told the truth, it earns nothing."""
     reply = answer["reply"]
