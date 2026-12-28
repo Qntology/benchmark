@@ -154,6 +154,15 @@
    "trail": [
     "logis-center.pages"
    ]
+  },
+  {
+   "from": "one-world.4",
+   "what": "저장과 색인: 주문이 산 둘째 상품과 이어지지 않는다(상품과 주문의 쌍 넷), 이벤트의 제목 하나가 틀린다",
+   "since": "2026-12-28T14:33:47.875526+00:00",
+   "check": null,
+   "trail": [
+    "one-world.4"
+   ]
   }
  ],
  "uncommitted": [

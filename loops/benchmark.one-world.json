@@ -1,7 +1,7 @@
 {
  "axis": "benchmark.one-world",
  "step": "scenario",
- "turn": "2026-12-26T14:58:50.798485+00:00",
+ "turn": "2026-12-28T14:33:47.875526+00:00",
  "seen": {
   "level": 2,
   "stages": {
@@ -18,8 +18,8 @@
     60
    ],
    "저장과 색인": [
-    2378,
-    2387
+    2410,
+    2415
    ],
    "후보 모으기": [
     356,
@@ -34,12 +34,12 @@
     108
    ]
   },
-  "log": "C:/Users/lp/bench/nn/one_S1_evidence.log",
-  "at": "2026-12-26T14:58:01.437351+00:00",
+  "log": "C:/Users/lp/bench/nn/one_X1_evidence.log",
+  "at": "2026-12-28T14:33:31.439710+00:00",
   "versions": {
-   "logis-center": "4643f6d86fe25a0fcd0190fa50bd495c60512836",
-   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8",
-   "louis-vision": "84b65a0ed54aec4dfbb5be69bb4360046aedc9b6"
+   "logis-center": "1f8e703ad00028d7c555736fbe4c230bee43afcf",
+   "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d",
+   "louis-vision": "8a2977330d3731d5a9f26b411559a236d71d0187"
   }
  },
  "history": [
@@ -48,35 +48,20 @@
    "decision": "handed down",
    "stage": "저장과 색인",
    "to": "logis-center.fields"
+  },
+  {
+   "round": "R002",
+   "decision": "handed down",
+   "stage": "저장과 색인",
+   "to": "logis-center.fields"
   }
  ],
- "recheck": [
-  {
-   "because": "IL-067 in logis-center.pages",
-   "since": "2026-12-27T09:00:39.022512+00:00",
-   "held_by": "e7ad3a9459888172adc6dd89893b939e33f8b573"
-  },
-  {
-   "because": "IL-068 in louis-vision.documents",
-   "since": "2026-12-27T09:02:07.750635+00:00",
-   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36"
-  },
-  {
-   "because": "IL-070 in logis-center.fields",
-   "since": "2026-12-27T10:41:54.654811+00:00",
-   "held_by": "e7ad3a9459888172adc6dd89893b939e33f8b573"
-  },
-  {
-   "because": "IL-072 in logis-center.fields",
-   "since": "2026-12-27T13:32:09.099497+00:00",
-   "held_by": "1f8e703ad00028d7c555736fbe4c230bee43afcf"
-  }
- ],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R002",
-  "card": "rounds/benchmark.one-world-R002.json",
+  "id": "R003",
+  "card": "rounds/benchmark.one-world-R003.json",
   "layer": "rule",
   "tries": 0,
   "sharpened": 0
