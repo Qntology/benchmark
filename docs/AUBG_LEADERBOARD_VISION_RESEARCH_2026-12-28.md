@@ -171,7 +171,7 @@ T1 1위 4.30점(AUBG-tuned)은 10판 합 43점이다. 2승(20점) + 킬 0.3×10(
 | 요청·규칙 | `battle_act`는 `chunk`만 받고 빈 `chunk`로 현재 화면을 볼 수 있다. 키 중복을 막지 않고, `LeftAlt`/`LeftControl`이 눌린 동안 `r/f/e/3`이 사라지는 공식 동작도 모델링하지 않는다. | 공식은 `obs_id` 필수, 빈 act 없음, 키 중복 금지, Alt/Ctrl 뒤 비이동 키 누락 규칙이 있다. 어댑터에서 반드시 보완해야 한다. |
 | 평가 | 자체 봇 99명, 자체 점수, 자체 시드. | 공식 봇·맵·원 시간표·점수·심사·환경 버전이 다르다. 로컬 점수는 공식 점수가 아니다. |
 
-구조적으로도 HUD/지도 파서(`read_signs`, `read_map`)는 학습된 `Senses`와 별개 경로다. `read_map`은 지도가 열렸을 때만 호출되고, `battle_eyes`가 읽는 사람·물건·길은 별도다. 실제 PUBG에서는 이 두 경로를 하나의 상태 추정으로 합쳐야 한다.
+구조적으로도 HUD/지도 파서(`read_signs`, `read_map`)는 학습된 `Senses`와 별개 경로다. `read_map`은 지도가 열렸을 때만 호출되고, `island_eyes`가 읽는 사람·물건·길은 별도다. 실제 PUBG에서는 이 두 경로를 하나의 상태 추정으로 합쳐야 한다.
 
 `battleground_tactics.md`의 4.1점은 **자체 섬에서 제 눈과 귀로 24판**의 점수다. 같은 24판 짝비교에서는 4.4→4.1이었고, 두 고침을 합친 개선은 +1.4(오차 1.2)로 아직 뚜렷하지 않았다. 8판 평균은 씨앗이 좌우하므로 이 값도 사후 표본으로 읽어야 한다. 자체 문서에는 told 진단으로 17.8(구 규칙, 99판)과 16.7(총 확보 99판) 같은 값이 있지만, 서로 다른 조건의 진단값이므로 공식 4.30과 비교할 수 없다. 자체 봇은 1분이면 9~30%가 쓰러질 정도로 실제보다 사납다. PUBG 공개 경기 봇 258,743명 통계에서는 10분 뒤 91%가 살아 있지만, **AUBG 봇이 이들과 같은지는 문서 어디에도 적혀 있지 않다.** ([battleground_tactics.md](../docs/battleground_tactics.md), [battleground_real.md](../docs/battleground_real.md))
 
@@ -552,7 +552,7 @@ T1 1위 4.30점(AUBG-tuned)은 10판 합 43점이다. 2승(20점) + 킬 0.3×10(
 - [`louis-vision` HARNESS.md](https://github.com/Qntology/louis-vision/blob/main/HARNESS.md)
 - [`battleground/mod.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/mod.rs)
 - [`battleground/player.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/player.rs)
-- [`battleground/battle_eyes.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs)
+- [`battleground/island_eyes.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs)
 - [`battleground/survivor.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/survivor.rs)
 - [`battleground/world.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/world.rs)
 - [`battleground/view.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/view.rs)

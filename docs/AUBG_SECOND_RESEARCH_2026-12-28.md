@@ -108,11 +108,11 @@
 
 | 닫은 것 | 남은 것 |
 |---|---|
-| 2층 집(확률 0.4)·계단(11단)·문·창, 창 넘기(24걸음)·유리 파괴·깊은 낙하 피해, 시체·상자, 죽은 자에게 쏜 탄 수, 사수별 소리 분리(`by`), 방 울림·문으로 나오는 소리, `onsets.rs`의 소리 시작별 분리, 32도 능동 회전·전술 실험장, `battle_eye.safetensors`·`battle_onsets.safetensors`, 공식_like 규칙, 외부 손님 경로 | 실제 HUD 글꼴·배치·화면 도메인(H.264, PUBG 아트), 실제 PUBG 오디오, 붕대·음료·회복 휠 선택, 차 인식·탑승, 배율경 원거리 조준·리드, 기울이기(q/e), 3층 건물, 두 자루 총, 차 소리, live 수류탄·연막. `tactics.rs`는 예제 전용이고 `Survivor.hides`·`throws`는 기본 꺼짐이다. |
+| 2층 집(확률 0.4)·계단(11단)·문·창, 창 넘기(24걸음)·유리 파괴·깊은 낙하 피해, 시체·상자, 죽은 자에게 쏜 탄 수, 사수별 소리 분리(`by`), 방 울림·문으로 나오는 소리, `onsets.rs`의 소리 시작별 분리, 32도 능동 회전·전술 실험장, `island_eye.safetensors`·`battle_onsets.safetensors`, 공식_like 규칙, 외부 손님 경로 | 실제 HUD 글꼴·배치·화면 도메인(H.264, PUBG 아트), 실제 PUBG 오디오, 붕대·음료·회복 휠 선택, 차 인식·탑승, 배율경 원거리 조준·리드, 기울이기(q/e), 3층 건물, 두 자루 총, 차 소리, live 수류탄·연막. `tactics.rs`는 예제 전용이고 `Survivor.hides`·`throws`는 기본 꺼짐이다. |
 
-`[확인]` 두 자산은 모두 우리 섬 자료로 학습됐다. `battle_eye`는 경기 화면 10,809장(씨앗 961001~963025, 971001~973030)과 뒤에 죽은 몸·상자가 든 9,950장, `battle_onsets`는 우리 믹서 소리 14,000초(씨앗 181~185)의 시작 597,146개다. AUBG·다른 참가자 자료는 쓰지 않았다. 추론은 눈 25ms(앱 95% 40ms), 귀 9ms 수준이고, 학습은 수십 분·수 GB 규모다.
+`[확인]` 두 자산은 모두 우리 섬 자료로 학습됐다. `island_eye`는 경기 화면 10,809장(씨앗 961001~963025, 971001~973030)과 뒤에 죽은 몸·상자가 든 9,950장, `battle_onsets`는 우리 믹서 소리 14,000초(씨앗 181~185)의 시작 597,146개다. AUBG·다른 참가자 자료는 쓰지 않았다. 추론은 눈 25ms(앱 95% 40ms), 귀 9ms 수준이고, 학습은 수십 분·수 GB 규모다.
 
-`[확인]` 현재 루프 상태는 닫히지 않았다. `loops/louis-vision.battle.json`은 `seen`이 R001 이전 값(글자 39,640/39,640, 사람·물건 2,966/9,972, 소리 1,970/5,450, `places` 50/243)이고, R001 카드의 `change.files`에는 눈뿐 아니라 `survivor.rs`, `bots.rs`, `cars.rs`, `land.rs` 등 20개 파일이 들어가 있다. `battle_eye` 해시는 `37775360`→`02deb03c`로 바뀌었고, `battle_onsets`는 어느 라운드에도 없다. 빨간 시험 둘(새 규칙과 맞지 않는 시험 하나, 씨앗 930113에서 원 밖에서 쓰러지는 판 하나)도 남아 있다. 현재 HEAD에서 R002를 새로 재기 전에는 R001의 `compare`를 다음 단계의 근거로 쓸 수 없다.
+`[확인]` 현재 루프 상태는 닫히지 않았다. `loops/louis-vision.battle.json`은 `seen`이 R001 이전 값(글자 39,640/39,640, 사람·물건 2,966/9,972, 소리 1,970/5,450, `places` 50/243)이고, R001 카드의 `change.files`에는 눈뿐 아니라 `survivor.rs`, `bots.rs`, `cars.rs`, `land.rs` 등 20개 파일이 들어가 있다. `island_eye` 해시는 `37775360`→`02deb03c`로 바뀌었고, `battle_onsets`는 어느 라운드에도 없다. 빨간 시험 둘(새 규칙과 맞지 않는 시험 하나, 씨앗 930113에서 원 밖에서 쓰러지는 판 하나)도 남아 있다. 현재 HEAD에서 R002를 새로 재기 전에는 R001의 `compare`를 다음 단계의 근거로 쓸 수 없다.
 
 ### 2.3 새 구현이 만든 위험
 
@@ -156,7 +156,7 @@
 
 | 계층 | 역할 | 현재 자산 | 제안 |
 |---|---|---|---|
-| System 1 | 매 관측마다 빠른 지각·제어. 언어 토큰 생성 없음 | `battle_eyes.rs`(QuickEye), `hearing.rs`·`onsets.rs`, `survivor.rs`, `tactics.rs`, `like.rs`, `cars.rs`, `lv-screen`의 이벤트 카메라·LumaThumb·WakeRule, `stereo_view.rs`·`lv-kernels`의 Census, `lv-planar` | Rust/Vulkan 상주. 눈·귀·깊이·길 찾기·조준·이동을 100ms 안에 완결. 목표 P99 ≤85ms는 제안 수치이고, 공식 `act_delay`는 모델+네트워크+틱 대기다. |
+| System 1 | 매 관측마다 빠른 지각·제어. 언어 토큰 생성 없음 | `island_eyes.rs`(QuickEye), `hearing.rs`·`onsets.rs`, `survivor.rs`, `tactics.rs`, `like.rs`, `cars.rs`, `lv-screen`의 이벤트 카메라·LumaThumb·WakeRule, `stereo_view.rs`·`lv-kernels`의 Census, `lv-planar` | Rust/Vulkan 상주. 눈·귀·깊이·길 찾기·조준·이동을 100ms 안에 완결. 목표 P99 ≤85ms는 제안 수치이고, 공식 `act_delay`는 모델+네트워크+틱 대기다. |
 | System 2 | 비행기 목표·원 회전·교전/회피·인벤토리 정비 | `Survivor.advice`, `knew`, `hurry`, `charts`, `hides`, `throws`, 로컬 VLM | 매치당 15~25회 수준의 희소 호출. 구조화 상태(위치·원·시간·무장·회복·방향)만 받는다. 로컬-only 원칙에 맞는 2B급 VLM/조언 헤드를 우선 검증. |
 | T1 정책 | 게임이 멈춤, 110초 결정 예산, 8시간 벽시계 | 1차 보고서 T1 경로 | 1~3스텝 짧은 청크로 매 프레임 보정. 안전 개활지에서만 12~18스텝. 16회 놓침은 서버가 센다. T1 프런티어 VLM은 별도 정책 결정. |
 | T2 정책 | 게임이 흐름, 1시간 벽시계, `action_end` | `Pace`·`official_like` | 적응형 청크. 개활지 30~45스텝, 실내 10~15스텝, 교전 4~6스텝 후보. think-ahead 허용. **청크 중첩·교체는 금지.** |
@@ -175,8 +175,8 @@
 
 | 제안 | 왜 | 현재 상태 | 다음 검증 |
 |---|---|---|---|
-| **288×192 중심와 크롭 + 원시 EmbeddingGemma-2 토큰 + CSLS/AnchorBank** | 18×12 전역 패치(패치당 56.89×48px)에서는 19~50m 표적이 패치 면적의 4.3~29.7%로 희석된다. 288×192 크롭은 패치당 16×16px로 면적 배율 10.67배다. 사용자 문서에 따르면 dense patch head는 의미 정렬이 무너지고 원시 토큰·CSLS가 더 낫다. | `battle_eyes.rs`는 QuickEye 합성곱(8층+2층+방향 MLP)을 쓴다. `gemma_vision`·`naflex`·CSLS·`AnchorBank`는 저장소에 있으나 **battle의 `QuickEye` 경로가 이를 쓰는지 이번 감사에서 확인하지 못했다.** | `official_like` held-out에서 표적 재현율(10~50m), `told` 대비 점수 손실, 추론 ms, GPU VRAM. clean→압축·조명 변형 하락 폭. |
-| **Census-SGBM OOD 파수꾼** | 로컬 조명 변형에서 학습 판독기가 막힌 장애물 0.174로 붕괴하고, 무가중치 SGBM은 0.651을 유지한다. 상시 혼합은 인-도메인 0.959→0.798~0.803으로 오히려 해롭다. | `stereo_view.rs`·`lv-kernels`의 `census_5x5_u32`가 있다. `battle_eyes.rs`와의 실시간 OOD 전환은 미구현·미검증. | 미학습 조명·수풀·벽면에서 `D_OOD`(0.22 초안), 막힘 정확도, 오탐으로 인한 불필요 후진·사격 중단. `ActiveReadabilityGate`는 `lv-planar`에 있으나 battle 연결 확인 필요. |
+| **288×192 중심와 크롭 + 원시 EmbeddingGemma-2 토큰 + CSLS/AnchorBank** | 18×12 전역 패치(패치당 56.89×48px)에서는 19~50m 표적이 패치 면적의 4.3~29.7%로 희석된다. 288×192 크롭은 패치당 16×16px로 면적 배율 10.67배다. 사용자 문서에 따르면 dense patch head는 의미 정렬이 무너지고 원시 토큰·CSLS가 더 낫다. | `island_eyes.rs`는 QuickEye 합성곱(8층+2층+방향 MLP)을 쓴다. `gemma_vision`·`naflex`·CSLS·`AnchorBank`는 저장소에 있으나 **battle의 `QuickEye` 경로가 이를 쓰는지 이번 감사에서 확인하지 못했다.** | `official_like` held-out에서 표적 재현율(10~50m), `told` 대비 점수 손실, 추론 ms, GPU VRAM. clean→압축·조명 변형 하락 폭. |
+| **Census-SGBM OOD 파수꾼** | 로컬 조명 변형에서 학습 판독기가 막힌 장애물 0.174로 붕괴하고, 무가중치 SGBM은 0.651을 유지한다. 상시 혼합은 인-도메인 0.959→0.798~0.803으로 오히려 해롭다. | `stereo_view.rs`·`lv-kernels`의 `census_5x5_u32`가 있다. `island_eyes.rs`와의 실시간 OOD 전환은 미구현·미검증. | 미학습 조명·수풀·벽면에서 `D_OOD`(0.22 초안), 막힘 정확도, 오탐으로 인한 불필요 후진·사격 중단. `ActiveReadabilityGate`는 `lv-planar`에 있으나 battle 연결 확인 필요. |
 | **32도 능동 청각 회전 + 초음속 파열음 분리** | 정지 청취는 전후방 대칭으로 총성 55%, 발소리 62%; 32도 회전 후 94~97%. 초음속 탄환의 crack과 총구 폭음은 도착 시각·방향이 다르다. | `hearing.rs`·`onsets.rs`·`SoundMap`·`Survivor.listens`가 있다. 다중 사수 분리(85%/68%)는 구현. **초음속 crack/총구 폭음 분리와 32도 자동 회전의 공식_like 검증은 아직 없다.** | 15° 이내 방위 정확도, crack 오인율, 100ms 미만 단발음 누락, 실내 LPF·다중 교전 혼합음. |
 | **HUD 휘도 정규화·형태학 파서** | 실제 HUD는 반투명 배경·H.264 색 변이·글꼴/배치 차이가 있다. 고정 RGB·픽셀 비교는 취약하다. | `read_signs`는 우리 HUD의 고정 픽셀·색. `official_like` 실시간만 압축 근사를 한다. | HUD 필드 정확도, `armed` 비율, 원·지도·탄약·발사 모드·나침반, 오탐이 행동에 준 영향. |
 

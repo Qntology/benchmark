@@ -60,8 +60,8 @@ def main() -> int:
             if player.senses != "learned":
                 print(f"STOP: the player has no eyes: {player.senses}")
                 return 1
-            game = (adapter.Paused if args.setting == "standard" else adapter.Running)(api, player, rows.append, "battle_eye")
-            session = api.start(args.setting, "battle_eye", "louis-vision", adapter.VERSION)
+            game = (adapter.Paused if args.setting == "standard" else adapter.Running)(api, player, rows.append, "island_eye")
+            session = api.start(args.setting, "island_eye", "louis-vision", adapter.VERSION)
             timer = threading.Timer(args.minutes * 60, lambda one=session: api.call("POST", f"/sessions/{one}/end", b"{}"))
             timer.daemon = True
             if args.minutes:

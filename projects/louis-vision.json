@@ -355,7 +355,7 @@
     },
     {
      "stage": "사람과 물건 보기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn people_and_things",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn people_and_things",
      "does": "EmbeddingGemma 2의 앞 8개 층이 준 칸 벡터에서 작은 판독기가 사람과 물건의 자리를 찾는다",
      "trace": [
       "[BATTLE LOOK]"
@@ -363,7 +363,7 @@
     },
     {
      "stage": "걸어갈 쪽 보기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn said_and_ways",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn said_and_ways",
      "does": "같은 벡터에서 32개 방향이 몇 미터나 열렸는지 읽는다. 문을 찾아 집에서 나온다",
      "trace": [
       "[BATTLE LOOK]"
@@ -379,7 +379,7 @@
     },
     {
      "stage": "제때 답하기",
-     "code": "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs::fn look_at_picture",
+     "code": "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs::fn look_at_picture",
      "does": "화면과 소리를 받아 결정할 때까지 게임의 세 걸음(100ms)을 넘기지 않는다. 기다리지 않는 판에서는 그동안 키가 풀린다",
      "trace": [
       "[BATTLE TIME]"
