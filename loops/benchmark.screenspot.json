@@ -1,52 +1,48 @@
 {
  "axis": "benchmark.screenspot",
- "step": "plan",
- "turn": null,
+ "step": "scenario",
+ "turn": "2026-12-28T13:40:17.187986+00:00",
  "seen": {
   "level": 1,
   "stages": {
    "그림의 조각": [
-    875,
+    1166,
     1272
    ],
    "견주기": [
-    68,
+    441,
     1272
    ],
    "자리 정하기": [
-    30,
+    597,
     1272
    ]
   },
-  "log": "C:/Users/lp/bench/nn/screenspot-R001.log",
-  "at": "2026-12-26T23:13:02.587143+00:00",
+  "log": "C:/Users/lp/bench/nn/screenspot-R001b.log",
+  "at": "2026-12-28T13:40:03.865101+00:00",
   "versions": {
-   "louis-vision": "baf40d4a9852fcd27af03e3f6ae5ce40e47548ed",
-   "premium-discount": "d8b84a52c46fdd3f83db2149125f157bc7d870f8"
+   "louis-vision": "4fe1d4213c6f0b21318f3e37d148895e1bbaed18",
+   "premium-discount": "e153760bcf681fdf55b4e59f555132c9e8334b3d"
   }
  },
- "history": [],
- "recheck": [
+ "history": [
   {
-   "because": "IL-069 in louis-vision.find",
-   "since": "2026-12-27T09:29:02.608996+00:00",
-   "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36"
+   "round": "R001",
+   "decision": "handed down",
+   "stage": "이름의 뜻",
+   "to": "louis-vision.find"
   }
  ],
+ "recheck": [],
  "inbox": [],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/benchmark.screenspot-R001.json",
+  "id": "R002",
+  "card": "rounds/benchmark.screenspot-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
+  "sharpened": 0
  },
- "broken": [
-  "이름의 뜻",
-  "no app gets there"
- ],
  "around": [
   "IL-069"
  ]
