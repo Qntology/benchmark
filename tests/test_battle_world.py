@@ -63,7 +63,7 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(battle_world.mean_points(games), 3.5)
 
     def test_a_sense_that_failed_is_heard(self):
-        self.assertEqual(battle_world.broken(GAME + "[BATTLE EYES] the picture could not be read: x\n"), ["[BATTLE EYES] the picture could not be read: x"])
+        self.assertEqual(battle_world.broken(GAME + "[ISLAND EYES] the picture could not be read: x\n"), ["[ISLAND EYES] the picture could not be read: x"])
 
     def test_the_bots_play_as_well_as_it_was_asked(self):
         app = FakeApp()

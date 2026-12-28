@@ -16,8 +16,8 @@
 |---|---|
 | 클라이언트 v0.1.4가 기준 | 본문의 시점에 이미 v0.1.5였다(문서 커밋 `34be6a5`). 통신 형식과 키, 점수는 그대로다 |
 | 다음 청크는 앞 청크가 끝난 뒤에만 **결정**할 수 있다 (4.2의 2) | 틀렸다. **보내기만** 기다린다. 행동하는 동안 미리 생각해도 된다("think-ahead"). `end_tick` 뒤의 그림 번호를 `seen_tick`으로 보내면 된다 |
-| 모델이 생각하는 동안 입력이 풀린다 | 행동이 **끝나면** 풀린다. 행동하는 동안의 생각은 값이 없다 |
-| 늦은 행동은 지난 틱을 건너뛴다 | 늦어도 온전히 실행되고 지연만 기록된다 |
+| 모델이 생각하는 동안 입력이 풀린다 | 행동이 **끝나면** 풀린다. 행동하는 동안 미리 생각하는 데는 시간이 들지 않는다 |
+| 늦은 행동은 지난 틱을 건너뛴다 | **본문이 맞다** (2026-12-28 저녁에 이 칸을 고침). 받은 틱의 다음부터 온전히 재생되지만, 게임에 닿았을 때 첫 틱이 이미 지났으면 지난 틱의 걸음은 건너뛰고 `end_tick`은 그대로다 (api.md) |
 | 16번 놓치면 끝 (두 트랙) | 서버가 세는 것은 Synchronous뿐이다. Asynchronous에서는 우리 하네스가 센다 |
 | 우리 키 `7`, `6`, `8` 대 공식 회복 휠 | 휠을 몇 걸음 누르는지, 무엇으로 고르는지는 공식 문서에 없다. 정한 척하지 않는다 |
 | 2~4번 마디는 `told` 진단이다 (2.2) | 아니다. 앱이 적은 `[BATTLE LOOK]`에서 센다. `told`는 따로 도는 진단이다 |
@@ -171,7 +171,7 @@ T1 1위 4.30점(AUBG-tuned)은 10판 합 43점이다. 2승(20점) + 킬 0.3×10(
 | 요청·규칙 | `battle_act`는 `chunk`만 받고 빈 `chunk`로 현재 화면을 볼 수 있다. 키 중복을 막지 않고, `LeftAlt`/`LeftControl`이 눌린 동안 `r/f/e/3`이 사라지는 공식 동작도 모델링하지 않는다. | 공식은 `obs_id` 필수, 빈 act 없음, 키 중복 금지, Alt/Ctrl 뒤 비이동 키 누락 규칙이 있다. 어댑터에서 반드시 보완해야 한다. |
 | 평가 | 자체 봇 99명, 자체 점수, 자체 시드. | 공식 봇·맵·원 시간표·점수·심사·환경 버전이 다르다. 로컬 점수는 공식 점수가 아니다. |
 
-구조적으로도 HUD/지도 파서(`read_signs`, `read_map`)는 학습된 `Senses`와 별개 경로다. `read_map`은 지도가 열렸을 때만 호출되고, `battle_eyes`가 읽는 사람·물건·길은 별도다. 실제 PUBG에서는 이 두 경로를 하나의 상태 추정으로 합쳐야 한다.
+구조적으로도 HUD/지도 파서(`read_signs`, `read_map`)는 학습된 `Senses`와 별개 경로다. `read_map`은 지도가 열렸을 때만 호출되고, `island_eyes`가 읽는 사람·물건·길은 별도다. 실제 PUBG에서는 이 두 경로를 하나의 상태 추정으로 합쳐야 한다.
 
 `battleground_tactics.md`의 4.1점은 **자체 섬에서 제 눈과 귀로 24판**의 점수다. 같은 24판 짝비교에서는 4.4→4.1이었고, 두 고침을 합친 개선은 +1.4(오차 1.2)로 아직 뚜렷하지 않았다. 8판 평균은 씨앗이 좌우하므로 이 값도 사후 표본으로 읽어야 한다. 자체 문서에는 told 진단으로 17.8(구 규칙, 99판)과 16.7(총 확보 99판) 같은 값이 있지만, 서로 다른 조건의 진단값이므로 공식 4.30과 비교할 수 없다. 자체 봇은 1분이면 9~30%가 쓰러질 정도로 실제보다 사납다. PUBG 공개 경기 봇 258,743명 통계에서는 10분 뒤 91%가 살아 있지만, **AUBG 봇이 이들과 같은지는 문서 어디에도 적혀 있지 않다.** ([battleground_tactics.md](../docs/battleground_tactics.md), [battleground_real.md](../docs/battleground_real.md))
 
@@ -552,7 +552,7 @@ T1 1위 4.30점(AUBG-tuned)은 10판 합 43점이다. 2승(20점) + 킬 0.3×10(
 - [`louis-vision` HARNESS.md](https://github.com/Qntology/louis-vision/blob/main/HARNESS.md)
 - [`battleground/mod.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/mod.rs)
 - [`battleground/player.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/player.rs)
-- [`battleground/battle_eyes.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs)
+- [`battleground/island_eyes.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs)
 - [`battleground/survivor.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/survivor.rs)
 - [`battleground/world.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/world.rs)
 - [`battleground/view.rs`](https://github.com/Qntology/louis-vision/blob/main/apps/vision/crates/sandbox-game/src/battleground/view.rs)

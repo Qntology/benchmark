@@ -1,7 +1,9 @@
 """A mock of the AUBG server on this machine: the HTTP calls and the stream over the games of ``games``. It says of itself that it is a mock
 (``release`` 0.0.0.mock), plays on our own island, and its results are nobody's score.
 
-Not mocked, as nothing public says how they behave: H.264 (the stream is JPEG, which ``rules.realtime.video_codec`` announces), waiting for a
+The stream is JPEG or, with ``codec="h264"``, what the document describes; ``rules.realtime.video_codec`` announces it.
+
+Not mocked, as nothing public says how they behave: waiting for a
 machine beyond ``queue_s``, maintenance, applications, and the refunds of games.
 """
 from __future__ import annotations
@@ -25,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image
 
-from . import ws
+from . import video, ws
 from .games import Paused, Running
 from .rules import HIGH, MOST_BODY, RATE, STEP_S, WIDE, Refused, samples, session_rules
 from .worlds import World
@@ -75,6 +77,8 @@ class Session:
         self.server, self.asked, self.id = server, asked, "s-mock-" + secrets.token_hex(8)
         self.setting, self.created, self.lock = asked.get("setting", "standard"), utc(), threading.RLock()
         self.rules = session_rules(self.setting, **server.rules_over.get(self.setting, {}))
+        if self.setting == "realtime" and server.codec != "jpeg":
+            self.rules["realtime"] = {**self.rules["realtime"], "video_codec": server.codec}
         if self.setting == "standard" and (asked.get("media") or {}).get("step_frames"):
             self.rules["media"] = {**self.rules["media"], "step_frames": asked["media"]["step_frames"]}
         self.files: dict[str, tuple[str, bytes]] = {}
@@ -171,7 +175,9 @@ class Session:
     def _clock(self) -> None:
         game, every, begun = self.game, max(round(30 / self.rules["realtime"]["stream_fps"]), 1), time.monotonic()
         assert isinstance(game, Running)
-        said, pinged = begun, begun
+        # One encoder for the whole game: who connects in between begins in the middle of a second, before the next key frame.
+        encoder = video.Encoder(self.rules["realtime"]["stream_fps"]) if self.rules["realtime"]["video_codec"] == "h264" else None
+        said, pinged, sent = begun, begun, 0
         while True:
             due = begun + (game.at + 1) * STEP_S / self.server.speed
             if (early := due - time.monotonic()) > 0:
@@ -182,7 +188,9 @@ class Session:
                 tick, picture, sound = game.tick((game.at + 1) % every == 0)
                 self.behind = max(getattr(self, "behind", 0.0), time.monotonic() - due)
                 streams = list(self.streams)
-            shown = struct.pack("!BI", 1, tick) + coded(picture, "JPEG", self.server.quality) if picture and streams else None
+            unit = encoder.feed(picture) if picture and encoder else coded(picture, "JPEG", self.server.quality) if picture and streams else None
+            sent += picture is not None
+            shown = struct.pack("!BI", 1, tick) + unit if unit and sent not in self.server.left_out else None
             now = time.monotonic()
             for stream in streams:
                 if shown:
@@ -291,8 +299,8 @@ class MockServer:
     ``faults``: a list of (part of a path, status, times): so many calls fail that way before one is answered. ``one_way_s``: the network."""
 
     def __init__(self, make_world: Callable[[], World], *, games: int = 10, queue_s: float = 0.0, speed: float = 1.0, one_way_s: float = 0.0, quality: int = 80,
-                 settings: tuple[str, ...] = ("standard", "realtime"), rules_over: dict[str, dict[str, Any]] | None = None, port: int = 0, base: str = "/v0") -> None:
-        self.make_world, self.queue_s, self.speed, self.one_way_s, self.quality, self.rules_over = make_world, queue_s, speed, one_way_s, quality, rules_over or {}
+                 settings: tuple[str, ...] = ("standard", "realtime"), rules_over: dict[str, dict[str, Any]] | None = None, port: int = 0, base: str = "/v0", codec: str = "jpeg") -> None:
+        self.make_world, self.queue_s, self.speed, self.one_way_s, self.quality, self.rules_over, self.codec = make_world, queue_s, speed, one_way_s, quality, rules_over or {}, codec
         self.key, self.settings, self.games_left, self.revoked = "mock-" + secrets.token_hex(12), settings, games, False
         self.sessions: dict[str, Session] = {}
         self.by_token: dict[str, Session] = {}
@@ -300,6 +308,7 @@ class MockServer:
         self.closes: list[tuple[int, str]] = []  # how the next streams close right after the upgrade
         self.unconfirmed = 0  # how often a result first reads "not available", while it is confirmed
         self.base = base
+        self.left_out: set[int] = set()  # pictures of the stream that are not sent, by their number from 1
         self.calls: list[tuple[str, str, int]] = []
         self.rate, self.lock = Bucket(20, 200), threading.RLock()
         self.recent: deque[float] = deque()  # the calls of the last five minutes

@@ -3,7 +3,7 @@
  "data": "battle-island",
  "probe": "battle-island",
  "cases": {
-  "development": "우리 섬의 판. 씨앗 5000~5039, 910001~, 920001~, 930001~, 940001~, 950001~950008, 960001~965208은 이미 보았다",
+  "development": "우리 섬의 판. 씨앗 5000~5039, 910001~, 920001~, 930001~, 940001~, 950001~954016, 960001~973030, 985001~985006, 987001~, 991001~991006과 짧은 장면(tactics) 1~3200은 이미 보았다",
   "held_out": "우리 섬의 처음 보는 씨앗. 공식 판은 여기에 들지 않는다: 열쇠 하나에 10판이고 연습 판이 없어, 사용자가 신청한 뒤 한 번만 치른다"
  },
  "moves_together": "match",
@@ -16,7 +16,7 @@
    "놀이꾼이 차를 알아보고 타기",
    "배율경으로 멀리 쏘기",
    "붕대와 음료",
-   "진짜 게임의 글꼴과 자리",
+   "공식 판의 글꼴과 자리",
    "다른 사람이 만든 소리"
   ]
  },
@@ -41,19 +41,19 @@
   {
    "axis": "louis-vision.battle",
    "stage": "사람과 물건 보기",
-   "truth": "사람과 물건만 알려 주고 논다(told people, things)",
+   "truth": "앱의 [BATTLE LOOK]이 센다: 그려진 사람과 물건을 제자리에서 보았는가. 그 감각만 정답으로 바꾼 판(told)은 진단이다",
    "state": "앱"
   },
   {
    "axis": "louis-vision.battle",
    "stage": "걸어갈 쪽 보기",
-   "truth": "열린 쪽만 알려 주고 논다(told ways)",
+   "truth": "앱의 [BATTLE LOOK]이 센다: 열린 쪽과 막힌 쪽을 알았는가. 그 감각만 정답으로 바꾼 판(told)은 진단이다",
    "state": "앱"
   },
   {
    "axis": "louis-vision.battle",
    "stage": "소리 듣기",
-   "truth": "소리만 알려 주고 논다(told sounds)",
+   "truth": "앱의 [BATTLE LOOK]이 센다: 가장 큰 소리와, 여럿이 쏠 때 쏜 사람마다 어느 쪽인지 알았는가. 그 감각만 정답으로 바꾼 판(told)은 진단이다",
    "state": "앱"
   },
   {
@@ -84,8 +84,8 @@
     "checked": "2026-12-28",
     "env_version": "0.1.0.dev0",
     "release": "AUBG v0.1",
-    "metric_version": 225,
-    "generated_at": "2026-12-28T00:54:58Z",
+    "metric_version": 226,
+    "generated_at": "2026-12-28T08:08:19Z",
     "url": "https://aubg.krafton.ai/leaderboard/",
     "score": 4.3,
     "interval": [
@@ -101,8 +101,8 @@
     "checked": "2026-12-28",
     "env_version": "0.1.0.dev0",
     "release": "AUBG v0.1",
-    "metric_version": 225,
-    "generated_at": "2026-12-28T00:54:58Z",
+    "metric_version": 226,
+    "generated_at": "2026-12-28T08:08:19Z",
     "url": "https://aubg.krafton.ai/leaderboard/",
     "score": 2.4,
     "interval": [
@@ -114,7 +114,7 @@
     "small_model_best": 1.6
    }
   },
-  "read_by": "docs/AUBG_LEADERBOARD_VISION_RESEARCH_2026-12-28.md. 2026-12-28의 교차 검증은 순위표를 열지 못했다(403). 신청하기 전에 사람이 순위표를 다시 연다"
+  "read_by": "docs/AUBG_LEADERBOARD_VISION_RESEARCH_2026-12-28.md. 2026-12-28의 교차 검증은 순위표를 열지 못했다(403). 신청하기 전에 사람이 순위표를 다시 연다 226판의 시각과 수는 docs/AUBG_SECOND_RESEARCH_2026-12-28.md가 읽은 것이고, 이 PC에서 다시 확인하지는 못했다. 두 트랙의 1위 점수는 225판과 같다"
  },
  "learned": [
   "행동이 진행되는 동안 미리 생각하는 것은 공식 규칙이 허용한다(2026-12-28의 api.md). 보내기만 end_tick 뒤에 한다",

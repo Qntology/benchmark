@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlsplit
 
 from PIL import Image
 
-from . import ws
+from . import video, ws
 from .rules import HIGH, WIDE, Refused, check_chunk, samples
 
 HERE = ("127.0.0.1", "localhost", "::1")
@@ -262,7 +262,7 @@ class Newest:
     """What the reader of the stream has: the newest picture with its tick, and all sound that was not used yet, tick by tick."""
 
     def __init__(self) -> None:
-        self.ready, self.picture, self.tick, self.sound = threading.Condition(), b"", -1, {}
+        self.ready, self.picture, self.tick, self.sound = threading.Condition(), b"", -1, {}  # the picture: a JPEG, or one that came out of the decoder
         self.answers: dict[str, dict[str, Any]] = {}
         self.over: dict[str, Any] | None = None
         self.broken: Exception | None = None  # why the reader gave up while the game may go on
@@ -287,6 +287,7 @@ class Running(Game):
     socket: ws.Socket | None = None
     wall_s = WALL_S
     silence_s = 15.0
+    decoder: video.Decoder | None = None
 
     def connect(self, session: str) -> ws.Socket:
         self.api.pace()  # an upgrade is a call like any other
@@ -327,9 +328,11 @@ class Running(Game):
         try:
             if kind == ws.BINARY:
                 medium, tick = data[0], int.from_bytes(data[1:5], "big")
+                # Every picture of H.264 has to be read, also while the player decides: the next ones build on it.
+                shown = data[5:] if medium == 1 and self.decoder is None else self.decoder.feed(data[5:], tick) if medium == 1 and self.decoder else None
                 with newest.ready:
-                    if medium == 1 and tick > newest.tick:
-                        newest.picture, newest.tick = data[5:], tick
+                    if shown is not None and tick > newest.tick:
+                        newest.picture, newest.tick = shown, tick
                     elif medium == 2:
                         newest.sound[tick] = data[5:]
                     newest.ready.notify_all()
@@ -358,6 +361,8 @@ class Running(Game):
                 self.greeted, line = False, None
                 try:
                     line = self.connect(session)
+                    if self.decoder:
+                        self.decoder.forget()
                     self.socket = line
                     while not newest.over:
                         self.hear(line, newest)
@@ -395,8 +400,10 @@ class Running(Game):
         if view.get("setting") != "realtime":
             raise ValueError("this game waits for its acts: it is played over HTTP")
         # Before the stream is opened: a game nobody ever connected to is given back, one whose stream was opened is not.
-        if (codec := self.rules["realtime"]["video_codec"]) != "jpeg":
-            raise NotImplementedError(f"the stream is {codec}: reading it needs a decoder (the package av), which is not on this machine")
+        codec = self.rules["realtime"]["video_codec"]
+        if codec != "jpeg" and not (codec == "h264" and video.can_read()):
+            raise NotImplementedError(f"the stream is {codec}: reading it needs a decoder (the package av for h264), which is not on this machine")
+        self.decoder = video.Decoder(self.rules["realtime"]["stream_fps"], self.rules["realtime"]["tick_hz"]) if codec == "h264" else None
         self.silence_s = max(3 * (self.rules["realtime"].get("ping_interval_s") or 5.0), 1.0)
         self.stop, self.lost, self.unread, newest = threading.Event(), 0, 0, Newest()
         reader = threading.Thread(target=self.read, args=(session, newest), daemon=True)
@@ -426,7 +433,7 @@ class Running(Game):
             # The picture of a tick is as it stands when the tick begins: what sounded before it belongs to it.
             heard = newest.begun if heard is None else heard
             sound, gone, begun = newest.sound_until(heard, tick), tick - heard, time.monotonic()
-            chunk, why, usage = self.ask(self.rules, rgb_of(picture), sound, gone, tick)
+            chunk, why, usage = self.ask(self.rules, rgb_of(picture) if isinstance(picture, bytes) else video.rgb(picture), sound, gone, tick)
             heard = tick
             if time.monotonic() - begun > self.rules["decision_budget_s"]:
                 misses += 1
