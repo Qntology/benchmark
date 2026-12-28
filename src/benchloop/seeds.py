@@ -40,7 +40,8 @@ def ask(base: Path, first: int, count: int, *, judge: str = "", frozen: Iterable
     if kept:
         raise ValueError(f"seeds {kept[0][0]} to {kept[0][1]} are kept for a decision (--judge AXIS-ROUND of a frozen card); take others")
     seen = _in(bands.get("seen") or [], first, last)
-    return f"SEEDS {first} to {last}: " + (f"looked at before ({seen[0][2]})" if seen else "not in the list of those looked at; add them")
+    open_ = _in(bands.get("choose") or [], first, last)
+    return f"SEEDS {first} to {last}: " + (f"looked at before ({seen[0][2]})" if seen else f"for choosing ({open_[0][2]})" if open_ else "not in the list of those looked at; add them")
 
 
 def rounds(rows: Iterable[Mapping[str, Any]]) -> set[str]:
