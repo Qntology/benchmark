@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.battle",
- "step": "compare",
+ "step": "plan",
  "turn": null,
  "seen": {
   "level": 1,
@@ -33,7 +33,19 @@
   "log": "C:/Users/lp/bench/nn/battle_R001_nn.log",
   "at": "2026-12-28T02:35:44.313624+00:00"
  },
- "history": [],
+ "history": [
+  {
+   "round": "R001",
+   "decision": "dropped in development",
+   "layer": "distill",
+   "stage": "사람과 물건 보기",
+   "commits": [
+    "850f8e90361cca8fd19d45cb8592e7d320ca7313",
+    "b7262213953c5bacee8691ac03bdab3748ee688b"
+   ],
+   "why": "빠른 눈의 전후를 같은 조건으로 잰 적이 없다: 앞은 그림 270ms, 뒤는 40ms이고 판도 다르다. 소리 듣기는 48세계 평균에서 0.034 낮다. 눈은 이미 프로그램에 들어 있고 맞게 본 비율은 27 → 52%지만, 판의 이득으로는 증명하지 못한 채 닫는다"
+  }
+ ],
  "recheck": [],
  "inbox": [],
  "uncommitted": [],
@@ -41,7 +53,7 @@
   "id": "R001",
   "card": "rounds/louis-vision.battle-R001.json",
   "layer": "distill",
-  "tries": 0,
+  "tries": 1,
   "sharpened": 0,
   "for": []
  },

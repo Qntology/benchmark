@@ -666,15 +666,15 @@
    }
   }
  },
- "claim": "gain",
+ "claim": "fix",
  "change": {
   "stage": "사람과 물건 보기",
   "layer": "distill",
   "files": [
-   "apps/vision/crates/sandbox-game/src/battleground/battle_eyes.rs",
+   "apps/vision/crates/sandbox-game/src/battleground/island_eyes.rs",
    "apps/vision/crates/sandbox-game/src/battleground/survivor.rs",
    "apps/vision/crates/sandbox-runtime/src/battle.rs",
-   "apps/vision/crates/sandbox-game/assets/battle_eye.safetensors",
+   "apps/vision/crates/sandbox-game/assets/island_eye.safetensors",
    "apps/vision/crates/sandbox-game/src/battleground/bots.rs",
    "apps/vision/crates/sandbox-game/src/battleground/cars.rs",
    "apps/vision/crates/sandbox-game/src/battleground/land.rs",
@@ -705,7 +705,8 @@
   "fires": [
    "[BATTLE SEES] the quick eye"
   ],
-  "part": "apps/vision/crates/sandbox-game/assets/battle_eye.safetensors"
+  "part": "apps/vision/crates/sandbox-game/assets/island_eye.safetensors",
+  "renamed": "2026-12-28에 이름을 바꿨다: battle_eyes.rs → island_eyes.rs, battle_eye.safetensors → island_eye.safetensors (louis-vision 4fe1d421)"
  },
  "benchmark": "battle-island",
  "data": "battle-island",
@@ -1331,5 +1332,6 @@
    }
   },
   "log": "C:/Users/lp/bench/nn/battle_R001_after.log"
- }
+ },
+ "why_fix": "기다리지 않는 판에서 결정의 80%가 늦고 사람과 물건의 27%만 보던 결함을 없앤 것이다. 판의 점수가 올랐다고는 주장하지 않는다: 쓰지 않은 씨앗으로 판정한 적이 없다"
 }
