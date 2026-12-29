@@ -103,7 +103,8 @@ class Hands:
     two acts, and what is not decided in time is a step without a key."""
 
     def __init__(self, place: Place, player: Any, watch: Watch, *, sleep: Callable[[float], None] = time.sleep, now: Callable[[], float] = time.monotonic,
-                 speed: float = 1.0) -> None:
+                 speed: float = 1.0, by_risk: bool = False) -> None:
+        self.by_risk = by_risk
         self.place, self.player, self.watch, self.sleep, self.now, self.step_s = place, player, watch, sleep, now, STEP_S / speed
         self.rules, self.report = session_rules("realtime"), Report()
 
@@ -138,6 +139,9 @@ class Hands:
                 rgb, sound = self.place.look()
                 begun, first = self.now(), self.report.steps
                 chunk, _ = self.player.answer(rgb, sound, first - since, first)
+                # As many pictures as the danger it sees asks for, where the place can change it.
+                if self.by_risk and (wanted := getattr(self.player, "pictures", None)):
+                    self.place.asks(wanted)
                 since = first
                 self.report.decisions += 1
                 self.report.spent_s.append(self.now() - begun)
@@ -166,20 +170,29 @@ class Hands:
 class Island:
     """A world of ``worlds`` as a place for the hands. The match does not wait: a step is played for every step of the clock.
 
-    ``fps``: how many new pictures there are in a second. A game held at 15 shows each for two steps. ``behind``: so many pictures wait before one is
+    ``fps``: how many new pictures there are in a second, as evenly as 30 steps can hold them: 15 shows each for two steps, 24 has a new one
+    in four of five. ``asks`` changes it in the middle of a match. ``behind``: so many pictures wait before one is
     shown, as a frame limiter does that keeps one in store. The keys are still held step by step, 30 times a second."""
 
     name = "our island"
 
     def __init__(self, world: Any, now: Callable[[], float] = time.monotonic, fps: int = 30, behind: int = 0) -> None:
-        if fps < 1 or round(1 / STEP_S) % fps:
-            raise ValueError(f"30 steps a second cannot be shown as {fps} pictures a second evenly")
-        self.every, self.behind, self.played = round(1 / STEP_S) // fps, behind, 0
+        self.behind, self.played, self.pictures = behind, 0, 0
+        self.asks(fps)
         self.shown: list[tuple[bytes, float, int]] = []
         self.world, self.now, self.sound, self.said = world, now, b"", {"person": False}
         self.stands_since: float | None = None  # for tests: the picture stands still
         self.down: set[str] = set()
         self.log: list[tuple[list[str], list[str]]] = []
+
+    def asks(self, fps: int) -> None:
+        if not 1 <= fps <= round(1 / STEP_S):
+            raise ValueError(f"30 steps a second cannot be shown as {fps} pictures a second")
+        self.fps = fps
+
+    def _new(self) -> bool:
+        """Whether the step just played has a picture of its own."""
+        return self.played * self.fps // round(1 / STEP_S) > (self.played - 1) * self.fps // round(1 / STEP_S)
 
     @property
     def over(self) -> bool:
@@ -191,7 +204,8 @@ class Island:
     def look(self) -> tuple[bytes, bytes]:
         sound, self.sound = self.sound, b""
         # With a picture for every step the newest is asked for only when it is looked at.
-        if self.every == 1 and not self.behind:
+        if self.fps == round(1 / STEP_S) and not self.behind:
+            self.shown = []
             return self.world.picture(), sound
         if not self.shown:
             self._show()
@@ -210,7 +224,8 @@ class Island:
         if not self.world.over:
             self.sound += self.world.play([{"keys": list(keys), "buttons": list(buttons), "dx": dx, "dy": dy, "scroll": scroll, "repeat": 1}])
             self.played += 1
-            if (self.every > 1 or self.behind) and self.played % self.every == 0 and not self.world.over:
+            self.pictures += self._new()
+            if (self.fps < round(1 / STEP_S) or self.behind) and self._new() and not self.world.over:
                 self._show()
 
 

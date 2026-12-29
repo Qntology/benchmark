@@ -67,8 +67,22 @@ class HandsTest(unittest.TestCase):
             held = [bool(h[0]) for h in world.held]
             for shown in seen[1:]:
                 self.assertFalse(held[shown - 1] and held[shown] if shown < len(held) else False, (fps, behind, shown))
-        with self.assertRaises(ValueError):
-            hands.Island(worlds.Made(9), fps=20)
+        for fps in (0, 31):
+            with self.assertRaises(ValueError):
+                hands.Island(worlds.Made(9), fps=fps)
+
+    def test_pictures_come_as_often_as_the_danger_asks(self) -> None:
+        for fps in (15, 24, 30):
+            _, _, place, _, _, loop = set_up(fps=fps)
+            loop.play(300)
+            self.assertEqual(place.pictures, place.played * fps // 30)
+        _, _, place, walker, watch, _ = set_up(fps=15)
+        walker.pictures = 15
+        walker.then = lambda asked: setattr(walker, "pictures", 15 if asked < 4 else 24 if asked < 8 else 30)
+        loop = hands.Hands(place, walker, watch, sleep=walker.clock.sleep, now=walker.clock, by_risk=True)
+        loop.play(120)
+        self.assertEqual(place.fps, 30)
+        self.assertTrue(60 < place.pictures < 120, place.pictures)
 
     def test_while_it_thinks_the_game_goes_on_without_a_key(self) -> None:
         _, world, _, _, _, loop = set_up(takes_s=0.21)
