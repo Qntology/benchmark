@@ -37,10 +37,11 @@ class WhatIsLeftBehindAStream(unittest.TestCase):
         self.assertEqual((count["zone asked"], count["place right"]), (0, 1))
 
     def test_a_sight_answers_for_one_and_the_rest_is_invented(self) -> None:
-        truth = {"map_open": False, "aloft": None, "armed": True, "people": [[0.1, 0.0], [0.12, 0.0]], "things": []}
+        truth = {"map_open": False, "aloft": None, "armed": True, "mag": 12, "health": 99.6, "people": [[0.1, 0.0], [0.12, 0.0]], "things": []}
         count: Counter = Counter()
         tell(truth, said(), said(people=[[0.1, 0.01], [0.6, 0.0]]), count)
         armed_wrong(truth, said(mag=None), count)
+        self.assertEqual((count["mag right"], count["health right"]), (0, 1), "the island knows it better than the clear picture")
         self.assertEqual((count["people there"], count["people seen"], count["people invented"]), (2, 1, 1))
         self.assertEqual((count["rifle asked"], count["rifle missed"], count["rifle invented"]), (1, 1, 0))
 

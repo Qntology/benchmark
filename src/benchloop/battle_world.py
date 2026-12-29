@@ -106,7 +106,7 @@ def curve(app: App, first: int, times: int, rules: str = "official_like", at: It
 def begins(answer: Mapping[str, Any]) -> tuple[int, int, list[str]]:
     """The checks of a beginning that hold, all of them, and the names of the others. A match that begins on the ground has none."""
     result = answer["reply"].get("result") or {}
-    if result.get("rules") != "official_like" and (answer.get("rules") != "official_like"):
+    if not {result.get("rules"), answer.get("rules")} & set(RULES[1:]):  # all of them begin in the plane
         return 0, 0, []
     end = result.get("result") or {}
     landed, house, rifle = end.get("landed_s"), end.get("landed_from_house_m"), end.get("rifle_s")

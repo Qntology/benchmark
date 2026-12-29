@@ -27,8 +27,9 @@ NEAR = 0.045  # radians between where somebody is and where the eye says: SAME_P
 
 
 def tell(truth: dict | None, clean: dict, said: dict, count: Counter) -> None:
-    """Adds how this answer compares: signs with the clean picture's, sights with the island's."""
-    for name, value in clean["signs"].items():
+    """Adds how this answer compares: signs with the clean picture's where the island tells nothing, sights with the island's."""
+    known = {} if truth is None else {"health": truth["health"], **({"mag": truth["mag"]} if truth["armed"] and truth["aloft"] is None else {})}
+    for name, value in {**clean["signs"], **known}.items():
         if name == "map_open" or value in (None, False, 0) and said["signs"][name] == value:
             if name == "map_open":
                 count["map_open asked"] += 1
@@ -67,6 +68,7 @@ def armed_wrong(truth: dict, said: dict, count: Counter) -> None:
 
 
 def main() -> int:
+    from benchloop import battle_world  # noqa: PLC0415
     from benchloop.aubg.video import Decoder, Encoder, rgb  # noqa: PLC0415 — needs av
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -74,7 +76,7 @@ def main() -> int:
     parser.add_argument("reader", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--rules", default="official_like")
+    parser.add_argument("--rules", default="official_like", choices=("official_like",), help="the eye speaks of a picture 80 degrees wide; the official screen is wider")
     parser.add_argument("--steps", type=int, default=9000)
     parser.add_argument("--first", type=int, default=2400, help="the step the stream begins with; before it the player is in the air")
     parser.add_argument("--every", type=int, default=10)
@@ -84,8 +86,8 @@ def main() -> int:
     ways = ["clean", "ours", *(f"h264 {k}" for k in args.kbps)]
     with tempfile.TemporaryDirectory() as folder:
         told = Path(folder) / "truth.jsonl"
-        film = subprocess.Popen([str(args.film), str(args.seed), args.rules, "high"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={**os.environ, "BATTLE_VIEWS": "0", "BATTLE_TRUTH": str(told)})
-        reader = subprocess.Popen([str(args.reader)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={**os.environ, **({"BATTLE_EYE": str(args.eye)} if args.eye else {})})
+        film = subprocess.Popen([str(args.film), str(args.seed), args.rules, "high"], stdout=subprocess.PIPE, stderr=(Path(folder) / "film.txt").open("wb"), env={**os.environ, "BATTLE_VIEWS": "0", "BATTLE_TRUTH": str(told)})
+        reader = subprocess.Popen([str(args.reader)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=(Path(folder) / "reader.txt").open("wb"), env={**os.environ, **({"BATTLE_EYE": str(args.eye)} if args.eye else {})})
         answers: list[dict] = []
         listener = threading.Thread(target=lambda: answers.extend(json.loads(line) for line in reader.stdout))
         listener.start()
@@ -108,11 +110,19 @@ def main() -> int:
                     reader.stdin.write(bytes([how]) + shown)
                 asked.append(step - 1)
         film.stdout.close()
-        if film.poll() is None:
+        stopped = step >= args.steps
+        if stopped and film.poll() is None:
             film.kill()
-        film.wait()
+        ended = film.wait()
         reader.stdin.close()
         listener.join()
+        said = (Path(folder) / "reader.txt").read_text(encoding="utf-8", errors="replace")
+        if broken := battle_world.broken(said):
+            raise SystemExit(f"the eye failed: {broken[0]}")
+        if reader.wait() or not stopped and ended:
+            raise SystemExit(f"a program failed: {said[-400:]} {(Path(folder) / 'film.txt').read_text(encoding='utf-8', errors='replace')[-400:]}")
+        if not asked:
+            raise SystemExit(f"the match ended at step {step}, before anything was read")
         # A film that was stopped may have left half a line.
         truths = [json.loads(line) for line in told.read_text(encoding="utf-8").splitlines(keepends=True) if line.endswith("}\n")]
     if len(answers) != len(asked) * len(ways):

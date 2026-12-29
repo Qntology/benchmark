@@ -1,6 +1,6 @@
 """Films a match of our own island from its first step to its last.
 
-    python scripts/film_match.py PROGRAM OUT.mp4 --seed 996091 [--rules official_like] [--bots high] [--try settle] [--expect-place 1 --expect-points 18]
+    python scripts/film_match.py PROGRAM OUT.mp4 --seed 996091 [--rules official_like] [--bots high] [--try no-settle] [--expect-place 1 --expect-points 18]
 
 PROGRAM is ``battle_film`` (an example of sandbox-game). It plays the seed again as the app does; the same program gives the same match, and
 ``--expect-*`` stops when it did not. Picture and sound are what the player gets, before the stream takes its part. Not an official match.
@@ -19,8 +19,8 @@ from pathlib import Path
 WIDE, HIGH, STEPS, RATE = 1024, 576, 30, 32000
 
 
-def film(program: Path, out: Path, seed: int, rules: str, bots: str, rule: str, after_s: float = 4.0) -> tuple[str, int]:
-    """The line in which the program says how the match ended, and how many steps were filmed."""
+def film(program: Path, out: Path, seed: int, rules: str, bots: str, rule: str, after_s: float = 4.0, *, place: int | None = None, points: int | None = None) -> tuple[str, int]:
+    """A film of another match than the counted one stays beside OUT and does not take its place. The line in which the program says how the match ended, and how many steps were filmed."""
     import av  # noqa: PLC0415 — only for filming
     import numpy as np  # noqa: PLC0415
 
@@ -67,7 +67,8 @@ def film(program: Path, out: Path, seed: int, rules: str, bots: str, rule: str, 
     if run.returncode or not ended:
         part.unlink(missing_ok=True)
         raise RuntimeError(f"the match did not come to its end: {text[-600:]}")
-    os.replace(part, out)
+    if not unlike(ended, place, points):
+        os.replace(part, out)
     return ended, played
 
 
@@ -90,11 +91,12 @@ def main() -> int:
     parser.add_argument("--expect-place", type=int)
     parser.add_argument("--expect-points", type=int)
     args = parser.parse_args()
-    ended, steps = film(args.program, args.out, args.seed, args.rules, args.bots, args.rule)
-    print(f"{ended}\n{steps} steps, {steps / STEPS / 60:.1f} minutes, {args.out.stat().st_size / 1e6:.0f} MB: {args.out}")
+    ended, steps = film(args.program, args.out, args.seed, args.rules, args.bots, args.rule, place=args.expect_place, points=args.expect_points)
+    print(ended)
     if why := unlike(ended, args.expect_place, args.expect_points):
         print(f"STOP: this is another match than the one that was counted: {why}")
         return 1
+    print(f"{steps} steps, {steps / STEPS / 60:.1f} minutes, {args.out.stat().st_size / 1e6:.0f} MB: {args.out}")
     return 0
 
 
