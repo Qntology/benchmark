@@ -51,6 +51,8 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(battle_world.begins(answer), (2, 3, ["beside a house"]))
         self.assertEqual(battle_world.begins({"rules": "official_like", "reply": {"ok": False}})[:2], (0, 3), "not played: nothing of it was done")
         self.assertEqual(battle_world.begins({"reply": {"ok": True, "result": {"result": end}}}), (0, 0, []))
+        for rules in battle_world.RULES[1:]:
+            self.assertEqual(battle_world.begins({"reply": {"ok": True, "result": {"rules": rules, "result": end}}})[:2], (2, 3), rules)
 
     def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
         app = FakeApp()

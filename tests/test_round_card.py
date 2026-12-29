@@ -1,6 +1,7 @@
 import copy
 import json
 import math
+import random
 import os
 import subprocess
 import sys
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from loop_world import ROOT, LoopWorld, git  # noqa: E402
 
 from benchloop import loop_state  # noqa: E402
-from benchloop.round_card import by_chance, check, first_broken, freeze, frozen, mark_used, measured_stages, used_before  # noqa: E402
+from benchloop.round_card import by_chance, check, first_broken, freeze, frozen, mark_used, measured_stages, used_before, weighed  # noqa: E402
 
 KEY, FILE = "logis-center.pages", "crates/lc-read/src/lib.rs"
 
@@ -248,6 +249,30 @@ class RoundCard(LoopWorld):
         made_up = self.walked("two.log", [(90, 100), (50, 60), (70, 80), (30, 40), (0, 0)])
         made_up["stages"]["read"]["each"] = "90/100 50/60 70/80 40/40 0/0"
         self.assertStops(self.problems("compare", nn=before, nn_after=made_up, change__why_not_first_broken="split loses whole records"), "each must stand in the log and add up")
+
+    def test_a_world_says_as_much_as_it_has_seen(self):
+        # Three sounds in one match do not outweigh a thousand in another.
+        few_worse = [(2, 3)] * 6 + [(300, 1000)] * 12, [(0, 3)] * 6 + [(330, 1000)] * 12
+        self.assertLess(sum(now / n - was / m for (was, m), (now, n) in zip(*few_worse)), 0)
+        self.assertGreater(sum(weighed(*few_worse)), 0)
+        self.assertAlmostEqual(sum(weighed([(5, 10)] * 3, [(4, 10)] * 3)), -0.3, 9)
+
+    def test_ears_that_got_worse_are_found_and_ears_nobody_touched_seldom_blamed(self):
+        dice = random.Random(5)
+
+        def worlds(share: float, own: list[float]) -> list[tuple[int, int]]:
+            sizes = [dice.choice((3, 8, 40, 200, 900)) for _ in own]
+            return [(sum(dice.random() < min(max(share + off, 0), 1) for _ in range(size)), size) for size, off in zip(sizes, own)]
+        blamed, found, found_before = 0, 0, 0
+        for _ in range(200):
+            own = [dice.gauss(0, 0.06) for _ in range(40)]
+            first, same, worse = worlds(0.33, own), worlds(0.33, own), worlds(0.29, own)
+            blamed += by_chance(weighed(first, same)) < 0.16
+            found += by_chance(weighed(first, worse)) < 0.16
+            found_before += by_chance([b / n - a / m for (a, m), (b, n) in zip(first, worse)]) < 0.16
+        self.assertLess(blamed, 52)
+        self.assertGreater(found, 150)
+        self.assertGreater(found, found_before + 40)
 
     def test_a_rule_chosen_with_true_senses_has_to_win_with_its_own(self):
         """+2.54 points with true eyes, +0.21 +- 0.81 with its own (2026-12-28): the rule was taken over before anyone looked."""

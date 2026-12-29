@@ -130,8 +130,13 @@ def main() -> int:
         print(f"STAGE {stage}: {right} of {total} {means.format(again=', and the first match goes the same way again' if len(own) < len(games) else '')}")
         if "begins" in parts:
             names = [f"{(game.get('world') or {}).get('seed')}: {name}" for game in own for name in battle_world.begins(game)[2]]
+            # Behind its stage, before the names: there it is looked for.
+            print(f"EACH {stage}: " + " ".join(f"{right}/{asked}" for right, asked, _ in map(battle_world.begins, own)))
             print(fails(stage, names))
         elif "places" in parts:
+            earned = [(battle_world.points(game) or (0, 0))[0] for game in own]
+            again = [f"{right - sum(earned)}/1"] if total > len(own) * battle_world.MOST else []
+            print(f"EACH {stage}: " + " ".join([*(f"{one}/{battle_world.MOST}" for one in earned), *again]))
             print(fails(stage, failed))
         else:  # where it goes decides what it meets, so every match is compared with itself
             print(f"EACH {stage}: " + " ".join(f"{sum(game[part][0] for part in parts)}/{sum(game[part][1] for part in parts)}" for game in played))

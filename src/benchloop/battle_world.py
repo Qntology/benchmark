@@ -19,7 +19,7 @@ OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
 TIME = re.compile(r"^\[BATTLE TIME\] in time (\d+)/(\d+)")
 PARTS = ("begins", *SENSED, "time", "runs", "places")
 BROKEN = ("[ISLAND EYES]", "[BATTLE EARS]")  # written when a sense could not answer; the app plays on without it and still calls itself learned
-RULES = ("island", "official_like", "official_green")  # official_like: plane, official keys, real bullets, bots that let a match last
+RULES = ("island", "official_like", "official_screen", "official_green")  # official_like: plane, official keys, real bullets, bots that let a match last
 BEGINS = 3  # checks of a beginning: down from the plane within two and a half minutes, beside a house, a rifle within ninety seconds of landing
 LEFT = {850: 27}  # about so many are left in AUBG then: the middle place of its two best rows beside their middle survival (2026-12-28, not read again)
 SETTINGS = ("standard", "realtime")  # the game waits for the player, or it does not
@@ -106,7 +106,7 @@ def curve(app: App, first: int, times: int, rules: str = "official_like", at: It
 def begins(answer: Mapping[str, Any]) -> tuple[int, int, list[str]]:
     """The checks of a beginning that hold, all of them, and the names of the others. A match that begins on the ground has none."""
     result = answer["reply"].get("result") or {}
-    if result.get("rules") != "official_like" and (answer.get("rules") != "official_like"):
+    if not {result.get("rules"), answer.get("rules")} & set(RULES[1:]):  # all of them begin in the plane
         return 0, 0, []
     end = result.get("result") or {}
     landed, house, rifle = end.get("landed_s"), end.get("landed_from_house_m"), end.get("rifle_s")
