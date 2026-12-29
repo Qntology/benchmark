@@ -52,6 +52,11 @@
    "because": "IL-069 in louis-vision.find",
    "since": "2026-12-27T09:29:02.608996+00:00",
    "held_by": "896d387dfe1322410a5dd80a0cff47d811c04f36"
+  },
+  {
+   "because": "IL-074 in louis-vision.battle",
+   "since": "2026-12-29T10:56:24.941670+00:00",
+   "held_by": "7fe6969ccf5d2e714550f7d1472e73743ecc9091"
   }
  ],
  "inbox": [

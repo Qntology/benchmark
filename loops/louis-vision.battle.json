@@ -1,37 +1,45 @@
 {
  "axis": "louis-vision.battle",
- "step": "decide",
- "turn": null,
+ "step": "scenario",
+ "turn": "2026-12-29T10:56:24.941670+00:00",
  "seen": {
   "level": 1,
   "stages": {
+   "시작하기": [
+    234,
+    252
+   ],
    "화면의 글자와 지도": [
-    39640,
-    39640
+    480733,
+    481366
    ],
    "사람과 물건 보기": [
-    2966,
-    9972
+    15199,
+    21580
    ],
    "걸어갈 쪽 보기": [
-    209819,
-    246464
+    2363352,
+    2497024
    ],
    "소리 듣기": [
-    1970,
-    5450
+    6290,
+    19875
+   ],
+   "제때 답하기": [
+    92695,
+    93233
    ],
    "길 찾아 가기": [
-    1392,
-    1543
+    9158,
+    9548
    ],
    "싸우고 살아남기": [
-    50,
-    243
+    285,
+    854
    ]
   },
-  "log": "C:/Users/lp/bench/nn/battle_R001_nn.log",
-  "at": "2026-12-28T02:35:44.313624+00:00"
+  "log": "C:/Users/lp/bench/nn/battle_R001b_after.log",
+  "at": "2026-12-29T10:56:24.941670+00:00"
  },
  "history": [
   {
@@ -44,21 +52,65 @@
     "b7262213953c5bacee8691ac03bdab3748ee688b"
    ],
    "why": "빠른 눈의 전후를 같은 조건으로 잰 적이 없다: 앞은 그림 270ms, 뒤는 40ms이고 판도 다르다. 소리 듣기는 48세계 평균에서 0.034 낮다. 눈은 이미 프로그램에 들어 있고 맞게 본 비율은 27 → 52%지만, 판의 이득으로는 증명하지 못한 채 닫는다"
+  },
+  {
+   "round": "R001",
+   "decision": "adopt",
+   "loop_id": "IL-074",
+   "layer": "rule",
+   "stage": "싸우고 살아남기",
+   "broken": "시작하기",
+   "commits": [
+    "6405af9ac29359e61ff2eb3fc09232bb8a480319",
+    "c512ac2078c67156f6f4fb90e093d0a579348af5",
+    "87c3f2d81645be1a5e9915707ba18d621dc25d57",
+    "d534d2c005baa4b6b99d87902cb3db2db4e0989b",
+    "d81d6e999e94e52b996c218589784a9d5ff7ee8e",
+    "7326a285b2d0c8f58bb959937b82f576035bad72",
+    "e183e7f9d80501cf76a0f67de5dafa4153fae0ae",
+    "7fe6969ccf5d2e714550f7d1472e73743ecc9091"
+   ],
+   "new_answers": true,
+   "held_by": "7fe6969ccf5d2e714550f7d1472e73743ecc9091",
+   "changed": [
+    "걸어갈 쪽 보기",
+    "길 찾아 가기",
+    "사람과 물건 보기",
+    "소리 듣기",
+    "시작하기",
+    "싸우고 살아남기",
+    "제때 답하기",
+    "화면의 글자와 지도"
+   ]
   }
  ],
  "recheck": [],
- "inbox": [],
+ "inbox": [
+  {
+   "from": "louis-vision.battle",
+   "what": "시작하기: IL-074 broke what had been right and left it for later: 84판에서 착륙 뒤 90초 안에 총을 구한 판은 63 → 66, 끝내 구한 판은 69 → 75다. 여섯 판은 늦어졌고 다른 아홉 판은 빨라졌다. 새 눈이 물건을 더 보면서 먼저 집는 것이 달라져 판이 갈린다",
+   "since": "2026-12-29T10:56:24.941670+00:00",
+   "check": null,
+   "trail": [
+    "louis-vision.battle"
+   ]
+  },
+  {
+   "from": "louis-vision.battle",
+   "what": "싸우고 살아남기: IL-074 broke what had been right and left it for later: 판이 다르게 흘러 어떤 판은 자리 점수를 잃고 더 많은 판이 얻는다. 84판의 자리 점수를 판마다 견준 것이 EACH에 있다",
+   "since": "2026-12-29T10:56:24.941670+00:00",
+   "check": null,
+   "trail": [
+    "louis-vision.battle"
+   ]
+  }
+ ],
  "uncommitted": [],
  "round": {
-  "id": "R001",
-  "card": "rounds/louis-vision.battle-R001.json",
+  "id": "R002",
+  "card": "rounds/louis-vision.battle-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0,
-  "for": []
- },
- "broken": [
-  "시작하기",
-  "12 of 108 checks fail"
- ]
+  "sharpened": 0
+ }
 }

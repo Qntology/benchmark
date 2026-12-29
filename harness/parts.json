@@ -225,10 +225,10 @@
   ],
   "axis": "louis-vision.battle",
   "role": "main",
-  "decided": "후보",
+  "decided": "IL-074",
   "licence": "우리 세계",
   "may_ship": true,
-  "reaches": "only here",
+  "reaches": "program",
   "scored_with": true,
   "seen_on": "압축된 새 화면 765장: 물건 320개 중 164 → 238(지어냄 240 → 17), 사람 50 중 8 → 16, 열린 쪽 0.912 → 0.925. 진짜 H.264를 거친 세 판 900장: 물건 362개 중 188 → 331(지어냄 0 → 18). 압축하지 않은 옛 시험 그림에서는 사람 F1 0.77 → 0.76, 물건 0.83 → 0.71로 못하다"
  }

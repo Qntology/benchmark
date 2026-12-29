@@ -41,7 +41,13 @@
    ]
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "because": "IL-074 in louis-vision.battle",
+   "since": "2026-12-29T10:56:24.941670+00:00",
+   "held_by": "7fe6969ccf5d2e714550f7d1472e73743ecc9091"
+  }
+ ],
  "inbox": [
   {
    "from": "screenspot.3",
@@ -69,5 +75,8 @@
   "layer": "rule",
   "tries": 0,
   "sharpened": 0
- }
+ },
+ "around": [
+  "IL-074"
+ ]
 }
