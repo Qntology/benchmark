@@ -1111,5 +1111,12 @@
   "what": "그림 한 장이 늦게 오면 놀이꾼이 제 행동보다 앞선 그림을 보고 정해, 비행 내내 지도를 폈다 접으며 한 번도 뛰어내리지 않았다. 시험은 그 차례를 옳다고 적어 두었다",
   "found_by": "self",
   "guard": "tests/test_hands.py::test_at_fifteen_pictures_a_second_a_picture_stands_for_two_steps"
+ },
+ {
+  "id": "M-160",
+  "date": "2026-12-29",
+  "what": "원의 시계는 압축된 화면에서 300번 중 60번 읽지 못했는데 아무도 세지 않았다. 앱의 기록은 체력, 탄약, 방향, 회복품만 셌고, 압축 시험은 판의 시작(흰 시계)만 물었다. 놀이꾼은 못 읽은 시계를 0초로 안다",
+  "found_by": "self",
+  "guard": "tests/test_real_stream.py::test_every_sign_counts_also_the_clock_nobody_asked_for"
  }
 ]
