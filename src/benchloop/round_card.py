@@ -96,6 +96,25 @@ def by_chance(gains: list[float]) -> float:
     return sum(s <= total + 1e-12 for s in sums) / len(sums)
 
 
+def weighed(before: list[tuple[int, int]], after: list[tuple[int, int]]) -> list[float]:
+    """The change of every world's share, as much of it as that world can witness. A match with three sounds in it says little of the ears, and counted
+    like one with a thousand it called ears worse that had not been touched (-0.047 in 36 matches; all sounds together 0.32 to 0.37; 2026-12-29).
+    The weights are those for studies of different sizes (DerSimonian and Laird): one over the chance in the small number and what the worlds differ
+    by themselves, so that a long match does not count for all of them either. They come to 1 in the mean."""
+    pairs = [(now / total_now - was / total, 1 / total + 1 / total_now) for (was, total), (now, total_now) in zip(before, after) if total and total_now]
+    if len(pairs) < 2:
+        return [gain for gain, _ in pairs]
+    right, asked = (sum(world[side] for world in (*before, *after) if world[1]) for side in (0, 1))
+    share = min(max(right / asked, 0.5 / asked), 1 - 0.5 / asked)
+    chance = [share * (1 - share) * small for _, small in pairs]
+    fixed = [1 / one for one in chance]
+    mean = sum(w * gain for w, (gain, _) in zip(fixed, pairs)) / sum(fixed)
+    apart = sum(w * (gain - mean) ** 2 for w, (gain, _) in zip(fixed, pairs)) - (len(pairs) - 1)
+    between = max(0.0, apart / (sum(fixed) - sum(w * w for w in fixed) / sum(fixed)))
+    weights = [1 / (one + between) for one in chance]
+    return [gain * weight * len(pairs) / sum(weights) for weight, (gain, _) in zip(weights, pairs)]
+
+
 def _lost_by_world(before: list[tuple[int, int]], after: list[tuple[int, int]]) -> str:
     """An app that walks by itself sees other things as soon as it acts otherwise, so two runs never have the same checks. Every world is
     compared with itself, by its share. A loss is a sum that chance would seldom make so low (one standard error, as for development
@@ -104,7 +123,7 @@ def _lost_by_world(before: list[tuple[int, int]], after: list[tuple[int, int]]) 
         return "was not measured in the same worlds"
     if sum(total for _, total in after) < 0.8 * sum(total for _, total in before):
         return "was looked at much less"
-    gains = [now / total_now - was / total for (was, total), (now, total_now) in zip(before, after) if total and total_now]
+    gains = weighed(before, after)
     return f"got worse by {-sum(gains) / len(gains):.4f} in the mean of {len(gains)} worlds" if by_chance(gains) < 0.16 else ""
 
 

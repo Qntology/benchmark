@@ -1118,5 +1118,12 @@
   "what": "원의 시계는 압축된 화면에서 300번 중 60번 읽지 못했는데 아무도 세지 않았다. 앱의 기록은 체력, 탄약, 방향, 회복품만 셌고, 압축 시험은 판의 시작(흰 시계)만 물었다. 놀이꾼은 못 읽은 시계를 0초로 안다",
   "found_by": "self",
   "guard": "tests/test_real_stream.py::test_every_sign_counts_also_the_clock_nobody_asked_for"
+ },
+ {
+  "id": "M-161",
+  "date": "2026-12-29",
+  "what": "세계마다 견주는 자가 소리 세 번뿐인 판과 천 번인 판을 같은 무게로 세어, 손대지 않은 귀가 나빠졌다고 했다. 나빠진 귀(0.33 → 0.29)는 400번 중 257번만 찾았다. 시작하기와 싸우고 살아남기는 판마다의 수(EACH)를 적지 않아 여섯 판 묶음 하나의 운으로 막았다",
+  "found_by": "harness",
+  "guard": "tests/test_round_card.py::test_ears_that_got_worse_are_found_and_ears_nobody_touched_seldom_blamed"
  }
 ]
