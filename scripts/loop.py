@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from benchloop import checkouts, harness, journey, judge, known_bugs, loop_state, project_profile, relay, ring, round_card  # noqa: E402
+from benchloop import checkouts, ci, harness, journey, judge, known_bugs, loop_state, project_profile, relay, ring, round_card  # noqa: E402
 from benchloop.improvement_loop import fixed, record_loop  # noqa: E402
 from benchloop.loop_state import Blocked  # noqa: E402
 
@@ -129,10 +129,12 @@ def main() -> int:
         elif args.what == "test":
             row = harness.run_tests(ROOT, now=now)
             print(f"{row['ran']} tests, {row['skipped']} skipped, {len(row['failed'])} failed", *row["failed"], sep="\n  ")
+            if row["red_beside_others"]:
+                print("red beside the others and green alone, so the machine was too busy for them; look closer if one stays on this list:", *row["red_beside_others"], sep="\n  ")
             return 1 if row["failed"] else 0
         elif args.what == "health":
             print(json.dumps(harness.numbers(world, tracks)))
-            print("\n".join(harness.blind_spots(world, tracks)))
+            print("\n".join([*harness.blind_spots(world, tracks), *ci.lines({name: str(one["repo"]) for name, one in world.profiles.items()})]))
         elif args.what == "review":
             print(json.dumps(harness.review(world, tracks, args.learned, now), ensure_ascii=False))
         elif args.what in ("miss", "guard"):

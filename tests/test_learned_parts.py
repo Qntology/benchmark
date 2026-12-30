@@ -1,7 +1,9 @@
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -74,6 +76,13 @@ class LearnedParts(LoopWorld):
             self.assertEqual(self.register(sha256="df3f6198", **said), "")
             self.assertIn("the file in the project is another one than 02deb03c", self.register(sha256="02deb03c", **said))
             self.assertIn("measured is a table", self.register(measured="people 368 of 498", **said))
+
+    def test_a_sense_is_measured_in_the_matches_of_the_one_who_uses_it(self):
+        """In the looks it was taught with the marks lay on somebody, as the teacher knew where to look. In its own matches nine of ten people it named were none."""
+        with mock.patch.multiple(learned_parts, CHOOSES_ITS_LOOKS=(PAGES,), SENSES=re.compile("read")):
+            self.assertIn("say own_play", self.register(scored_with=True))
+            self.assertEqual(self.register(scored_with=True, own_play="339 of 1447 people in 32 matches"), "")
+            self.assertEqual(self.register(scored_with=True, role="helper", measured={"rule": 0.5, "helper": 0.6}), "", "it decides nothing by itself")
 
     def test_a_candidate_only_says_what_taught_it(self):
         few = {key: PART[key] for key in ("file", "axis", "stage", "taught_by", "licence", "apart")}

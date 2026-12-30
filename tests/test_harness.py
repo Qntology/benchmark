@@ -51,6 +51,13 @@ class Harness(LoopWorld):
         (self.base / "src/test_it.py").write_text("x = 2\n", encoding="utf-8")
         self.assertIn("the harness changed since its tests ran", harness.wrong(self.world(), self.tracks)[0])
 
+    def test_a_test_that_is_red_only_beside_others_is_named_and_does_not_stop_the_harness(self):
+        (self.base / "tests").mkdir()
+        (self.base / "tests/test_it.py").write_text("import pathlib\nimport unittest\n\n\nclass T(unittest.TestCase):\n    def test_busy(self):\n        was = pathlib.Path('was')\n        first = not was.exists()\n"
+                                                    "        was.touch()\n        self.assertFalse(first)\n\n    def test_wrong(self):\n        self.fail()\n", encoding="utf-8")
+        row = harness.run_tests(self.base)
+        self.assertEqual((row["failed"], row["red_beside_others"]), (["test_wrong in tests.test_it.T.test_wrong"], ["test_busy in tests.test_it.T.test_busy"]))
+
     def test_a_slow_module_is_cut_into_its_tests_and_none_is_lost(self):
         """The tests ran in four fixed parts, and the longest part kept everybody waiting for 103 seconds."""
         one = "import unittest\n\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        pass\n\n    def test_b(self):\n        self.fail()\n"
