@@ -1174,5 +1174,12 @@
   "what": "louis-vision의 CI가 적어도 2026-12-25부터 main에서 계속 빨갰는데 하네스가 한 번도 말하지 않았다. 까닭은 코드가 아니라 얕은 복사본과 뒤처진 경로 규칙이었고, 그래서 아무도 진짜 실패를 볼 수 없었다",
   "found_by": "self",
   "guard": "tests/test_ci.py::test_a_main_branch_that_stays_red_is_said"
+ },
+ {
+  "id": "M-169",
+  "date": "2026-12-31",
+  "what": "빌드가 실패한 뒤 옛 프로그램이 새 이름으로 복사되었다. 복사한 날짜가 새것이라 '고친 소스보다 오래된 프로그램' 검사를 지나칠 뻔했다. 고친 것이 들지 않은 프로그램이 고친 뒤의 점수를 냈을 것이다 (louis-vision, 어두운 곳을 보는 눈)",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_copy_of_an_old_program_is_as_old_as_the_program"
  }
 ]
