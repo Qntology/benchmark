@@ -111,6 +111,17 @@ class BattleWorldTests(unittest.TestCase):
         games[1]["reply"]["result"]["told"] = True
         self.assertEqual(battle_world.loaded(games[1]), (0, 1), "told the truth it earns nothing")
 
+    def test_a_player_caught_for_minutes_is_named_and_not_lost_in_the_mean(self):
+        games, _ = self.games()
+        before = battle_world.judge(games, GAME * 3)["runs"]
+        for game, stuck in zip(games, (539.0, 12.0, 539.0)):
+            game["reply"]["result"]["result"] = {**game["reply"]["result"]["result"], "stuck_s": stuck}
+        failed = []
+        self.assertEqual(battle_world.judge(games, GAME * 3, failed)["runs"], (before[0] + 1, before[1] + 2))
+        self.assertEqual([name for name in failed if "caught" in name], ["match 5: caught for 539 s"])
+        same, dumb = battle_world.alike(games, self.games()[0])
+        self.assertEqual((battle_world.judge(same, GAME * 3)["runs"], dumb), (before, ["stuck_s"]))
+
     def test_the_compass_is_counted_by_itself(self):
         said = GAME.replace("signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2", "signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2 shooters 0/0 heading 1/1 compass 0/1").replace("shooters 1/2", "shooters 1/2 heading 0/1 compass 0/1")
         self.assertEqual(battle_world.games(said)[0]["heading"], (1, 2))

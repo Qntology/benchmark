@@ -27,6 +27,7 @@ LEFT = {850: 27}  # about so many are left in AUBG then: the middle place of its
 SETTINGS = ("standard", "realtime")  # the game waits for the player, or it does not
 MOST = 10  # points for the best place
 EMPTY = 0.05  # of its life: longer with an empty rifle and rounds beside it is a rifle forgotten, not one being loaded
+STUCK_S = 60  # seconds of a match: longer with the keys of its feet down and no step made is a player that does not know that it is caught
 MAP_OPEN = 0.25  # of the way down from the plane: longer with the open map before it is a way down on which the eye saw nothing
 # What the island lets it do and an app says how often it did. Windows to climb through and doors to open were there for days, and nobody saw that it never used them.
 ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s")
@@ -133,7 +134,7 @@ def used(answers: Iterable[Mapping[str, Any]]) -> dict[str, float]:
     return {what: sum(end[what] for end in ends) for what in ABILITIES if ends and all(end.get(what) is not None for end in ends)}
 
 
-LATER = ("flight_s", "flight_map_open_s", "empty_s", *ABILITIES)  # what programs began to say one after the other
+LATER = ("flight_s", "flight_map_open_s", "empty_s", "stuck_s", *ABILITIES)  # what programs began to say one after the other
 
 
 def alike(answers: list[dict[str, Any]], beside: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
@@ -201,6 +202,15 @@ def loaded(answer: Mapping[str, Any]) -> tuple[int, int]:
     return int(points(answer) is not None and end["empty_s"] <= EMPTY * max(end["survival_s"], 1)), 1
 
 
+def came_away(answer: Mapping[str, Any]) -> tuple[int, int]:
+    """Whether it was not caught for long at one thing. One player walked at the post of a door for 539 s with the room open beside it; the mean of
+    48 matches made 31 s of that, and nobody looked (977214, 2026-12-31)."""
+    end = (answer["reply"].get("result") or {}).get("result") or {}
+    if end.get("stuck_s") is None:
+        return 0, 0
+    return int(points(answer) is not None and end["stuck_s"] <= STUCK_S), 1
+
+
 def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | None = None) -> dict[str, tuple[int, int]]:
     """Part -> (right, all). A match that could not be played, was not played to its end or was told the truth earns nothing.
     The first match played again only has to go as the first time. ``failed`` gets a name for every point that was not earned, so that
@@ -222,6 +232,8 @@ def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | No
         earned = points(answer)
         place = earned[0] if earned else 0
         full, held = loaded(answer)
+        free, walked = came_away(answer)
+        count["runs"] = (count["runs"][0] + free, count["runs"][1] + walked)
         count["places"] = (count["places"][0] + place + full, count["places"][1] + MOST + held)
         if failed is not None:
             said = answer["reply"].get("result") or {}
@@ -229,6 +241,8 @@ def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | No
             failed += [f"{name}: point {point} for the place" for point in range(place + 1, MOST + 1)]
             if full < held:
                 failed.append(f"{name}: an empty rifle for {answer['reply']['result']['result']['empty_s']:.0f} s")
+            if free < walked:
+                failed.append(f"{name}: caught for {answer['reply']['result']['result']['stuck_s']:.0f} s")
     if len(own) >= USED_IN and (did := used(own)):
         count["runs"] = (count["runs"][0] + sum(much > 0 for much in did.values()), count["runs"][1] + len(did))
     return count
