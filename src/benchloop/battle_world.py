@@ -159,6 +159,8 @@ def scores(answers: Iterable[Mapping[str, Any]]) -> tuple[dict[str, float], dict
             raise ValueError("a match in this file was told the truth; it is a diagnosis and no score")
         seed = str((answer.get("world") or {}).get("seed"))
         case = " ".join(str(part) for part in ("match", seed, said.get("rules", "island"), said.get("bots"), said.get("setting", "standard")))
+        if ground := said.get("map"):  # one seed makes two worlds on two maps; the first map has no name in the records
+            case, seed = f"{case} {ground}", f"{ground} {seed}"
         out[case], groups[case] = sum(points(answer) or (0, 0)) / HIGHEST, seed
     return out, groups
 

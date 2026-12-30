@@ -45,7 +45,8 @@ def tell(truth: dict | None, clean: dict, said: dict, count: Counter) -> None:
         if clean[name] is not None and (name == "place" or clean["signs"]["tile"] is None):
             count[f"{name} asked"] += 1
             count[f"{name} right"] += said[name] is not None and max(abs(a - b) for a, b in zip(clean[name], said[name], strict=True)) <= 2.0
-    if truth is None or truth["map_open"] or truth["aloft"] is not None:
+    # Through the sights the picture is magnified, and the reader, who has nothing but the picture, does not know it.
+    if truth is None or truth["map_open"] or truth["aloft"] is not None or truth.get("aiming"):
         return
     for name in ("people", "things"):
         left = list(said[name])
@@ -81,7 +82,7 @@ def main() -> int:
     parser.add_argument("reader", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--rules", default="official_like", choices=("official_like",), help="the eye speaks of a picture 80 degrees wide; the official screen is wider")
+    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_close"), help="how the match is drawn")
     parser.add_argument("--steps", type=int, default=9000)
     parser.add_argument("--first", type=int, default=2400, help="the step the stream begins with; before it the player is in the air")
     parser.add_argument("--every", type=int, default=10)
@@ -92,7 +93,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         told = Path(folder) / "truth.jsonl"
         film = subprocess.Popen([str(args.film), str(args.seed), args.rules, "high"], stdout=subprocess.PIPE, stderr=(Path(folder) / "film.txt").open("wb"), env=surroundings(told))
-        reader = subprocess.Popen([str(args.reader)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=(Path(folder) / "reader.txt").open("wb"), env={**os.environ, **({"BATTLE_EYE": str(args.eye)} if args.eye else {})})
+        reader = subprocess.Popen([str(args.reader), args.rules], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=(Path(folder) / "reader.txt").open("wb"), env={**os.environ, **({"BATTLE_EYE": str(args.eye)} if args.eye else {})})
         answers: list[dict] = []
         listener = threading.Thread(target=lambda: answers.extend(json.loads(line) for line in reader.stdout))
         listener.start()

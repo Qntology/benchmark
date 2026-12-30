@@ -82,6 +82,15 @@ class BattleWorldTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "told the truth"):
             battle_world.scores(self.games(told=["people"])[0])
 
+    def test_two_maps_of_one_seed_are_two_worlds(self):
+        games, _ = self.games(count=1)
+        for game, ground in zip(games, ("archipelago", None)):
+            game.pop("again", None)
+            game["reply"]["result"].update(told=[], bots="high", setting="realtime", **({"map": ground} if ground else {}))
+        found, groups = battle_world.scores(games)
+        self.assertEqual(sorted(found), ["match 5 island high realtime", "match 5 island high realtime archipelago"])
+        self.assertEqual(sorted(groups.values()), ["5", "archipelago 5"])
+
     def test_a_rifle_forgotten_empty_is_a_check_that_fails(self):
         games, _ = self.games()
         for game, empty in zip(games, (705.0, 12.0, 705.0)):
