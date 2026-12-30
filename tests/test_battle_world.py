@@ -54,6 +54,19 @@ class BattleWorldTests(unittest.TestCase):
         for rules in battle_world.RULES[1:]:
             self.assertEqual(battle_world.begins({"reply": {"ok": True, "result": {"rules": rules, "result": end}}})[:2], (2, 3), rules)
 
+    def test_what_the_island_offers_and_nobody_uses_is_said(self):
+        end = {"landed_s": 131.0, "landed_from_house_m": 4.0, "rifle_s": 180.0, "flight_s": 54.0, "flight_map_open_s": 54.0}
+        answer = {"reply": {"ok": True, "result": {"rules": "official_close", "result": end}}}
+        self.assertEqual(battle_world.begins(answer), (3, 4, ["the map shut for most of the way down"]))
+        end["flight_map_open_s"] = 2.0
+        self.assertEqual(battle_world.begins(answer), (4, 4, []))
+        games = [{"reply": {"ok": True, "result": {"result": {"doors_opened": k % 2, "vaults": 0, "points": 0, "kills": 0, "survival_s": 9.0}}}} for k in range(8)]
+        self.assertEqual(battle_world.used(games), {"doors_opened": 4, "vaults": 0})
+        self.assertEqual(battle_world.judge(games, "")["runs"], (1, 2), "windows were there for days and never climbed through")
+        self.assertEqual(battle_world.judge(games[:3], "")["runs"], (0, 0), "too few matches to say it")
+        del games[0]["reply"]["result"]["result"]["vaults"]
+        self.assertEqual(battle_world.used(games), {"doors_opened": 4}, "an app that does not say it is not asked")
+
     def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
         app = FakeApp()
         list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))
@@ -68,6 +81,22 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(sorted(groups.values()), ["5", "5", "6"])
         with self.assertRaisesRegex(ValueError, "told the truth"):
             battle_world.scores(self.games(told=["people"])[0])
+
+    def test_a_rifle_forgotten_empty_is_a_check_that_fails(self):
+        games, _ = self.games()
+        for game, empty in zip(games, (705.0, 12.0, 705.0)):
+            game["reply"]["result"]["result"] = {**game["reply"]["result"]["result"], "empty_s": empty, "survival_s": 1248.0}
+        failed = []
+        self.assertEqual(battle_world.judge(games, GAME * 3, failed)["places"], (14, 23))
+        self.assertEqual([name for name in failed if "empty" in name], ["match 5: an empty rifle for 705 s"])
+        games[1]["reply"]["result"]["told"] = True
+        self.assertEqual(battle_world.loaded(games[1]), (0, 1), "told the truth it earns nothing")
+
+    def test_the_compass_is_counted_by_itself(self):
+        said = GAME.replace("signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2", "signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2 shooters 0/0 heading 1/1 compass 0/1").replace("shooters 1/2", "shooters 1/2 heading 0/1 compass 0/1")
+        self.assertEqual(battle_world.games(said)[0]["heading"], (1, 2))
+        self.assertEqual(battle_world.games(said)[0]["compass"], (0, 2), "misread, though the player knew better")
+        self.assertNotIn("heading", battle_world.games(GAME)[0], "an older app does not say it")
 
     def test_a_match_that_was_not_played_counts_in_the_mean(self):
         games, _ = self.games()

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
+from unittest import mock
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "film_match.py"
@@ -19,6 +20,13 @@ class FilmTest(unittest.TestCase):
         self.assertEqual(film_match.unlike(ENDED, None, None), "")
         self.assertIn("points 18 and not 14", film_match.unlike(ENDED, 1, 14))
         self.assertIn("place None and not 1", film_match.unlike("", 1, None))
+
+    def test_the_player_chooses_from_where_it_looks(self) -> None:
+        with mock.patch.dict("os.environ", {"BATTLE_VIEWS": "0", "BATTLE_EYE": "another"}):
+            env = film_match.surroundings("kneel")
+        self.assertNotIn("BATTLE_VIEWS", env)
+        self.assertNotIn("BATTLE_EYE", env)
+        self.assertEqual(env["BATTLE_TRY"], "kneel")
 
 
 if __name__ == "__main__":

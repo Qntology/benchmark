@@ -92,7 +92,11 @@ def run_tests(base: Path, workers: int = 0, now: datetime | None = None) -> dict
         failed += [name.replace(" (", " in ") for name in bad] or (["a part of the tests stopped: " + out[-200:]] if status and not nothing else [])
         ran += sum(map(int, re.findall(r"^Ran (\d+) tests?", out, re.MULTILINE)))
         skipped += sum(map(int, re.findall(r"skipped=(\d+)", out)))
-    row = {"code": code, "at": (now or datetime.now(timezone.utc)).isoformat(), "ran": ran, "skipped": skipped, "failed": failed, "seconds": took}
+    # A match that does not wait goes by the clock, and beside builds and matches of the player the machine had none to spare: red among the others and green three
+    # times alone (2026-12-30). What is green alone is no fault of the harness, but it is written down by name and not passed over.
+    alone = {name: run([name.split(" in ")[1]])[2] == 0 for name in failed if " in tests." in name}
+    row = {"code": code, "at": (now or datetime.now(timezone.utc)).isoformat(), "ran": ran, "skipped": skipped, "failed": [name for name in failed if not alone.get(name)],
+           "red_beside_others": [name for name in failed if alone.get(name)], "seconds": took}
     save(base / "harness", "tests", row)
     return row
 

@@ -34,8 +34,8 @@ STAGES = {"시작하기": ("begins", "steps of a beginning were made: down from 
           "걸어갈 쪽 보기": ("open", "directions were known to be open or closed"),
           "소리 듣기": (("sounds", "shooters"), "foreign shots and steps were heard on their side, everybody who shot where several did, none was invented"),
           "제때 답하기": ("time", "decisions took no more than three steps of the game (100 ms) on this machine"),
-          "길 찾아 가기": ("runs", "runs came more than half as far as they were meant to"),
-          "싸우고 살아남기": ("places", "points for the place were earned with its own senses{again}")}
+          "길 찾아 가기": ("runs", "runs came more than half as far as they were meant to, and what the island lets it do was done at least once"),
+          "싸우고 살아남기": ("places", "points for the place were earned with its own senses, and rifles with rounds beside them were loaded{again}")}
 
 
 def main() -> int:
@@ -120,8 +120,17 @@ def main() -> int:
               f"place {statistics.median(end['place'] for end in ends):.0f}, kills {statistics.mean(end['kills'] for end in ends):.2f}, armed {sum(end['armed'] for end in ends)}, dead by the zone {sum(end['died_of'] == 'zone' for end in ends)}")
     if shots := sum(end["shots"] for end in ends if "shots_at_dead" in end):
         print(f"SHOTS: {shots}, of them {sum(end.get('shots_at_dead', 0) for end in ends)} at somebody who was dead already, {sum(end['hits'] for end in ends)} hit")
+    if any(end.get("empty_s") is not None for end in ends):
+        print(f"EMPTY RIFLE with rounds beside it: {sum(end.get('empty_s') or 0 for end in ends):.0f} of {sum(end['survival_s'] for end in ends):.0f} s alive, longest {max(end.get('empty_s') or 0 for end in ends):.0f} s")
     failed: list[str] = []
     found, played = battle_world.judge(games, log, failed), battle_world.games(log)[:len(own)]
+    if compass := [game["heading"] for game in played if "heading" in game]:
+        print(f"COMPASS: known right {sum(right for right, _ in compass)} of {sum(asked for _, asked in compass)} times")
+    if compass := [game["compass"] for game in played if "compass" in game]:
+        print(f"COMPASS: read right {sum(right for right, _ in compass)} of {sum(asked for _, asked in compass)} times, before the player set it right by what it had turned")
+    if did := battle_world.used(own):
+        never = [what for what, much in did.items() if not much]
+        print("USED: " + ", ".join(f"{what} {much:.0f}" for what, much in did.items()) + (f"; NEVER USED though the island has it: {', '.join(never)}" if never and len(own) >= battle_world.USED_IN else ""))
     for stage, (parts, means) in STAGES.items():
         parts = (parts,) if isinstance(parts, str) else parts
         right, total = (sum(found[part][side] for part in parts) for side in (0, 1))
@@ -134,9 +143,10 @@ def main() -> int:
             print(f"EACH {stage}: " + " ".join(f"{right}/{asked}" for right, asked, _ in map(battle_world.begins, own)))
             print(fails(stage, names))
         elif "places" in parts:
-            earned = [(battle_world.points(game) or (0, 0))[0] for game in own]
-            again = [f"{right - sum(earned)}/1"] if total > len(own) * battle_world.MOST else []
-            print(f"EACH {stage}: " + " ".join([*(f"{one}/{battle_world.MOST}" for one in earned), *again]))
+            # The points alone: an app that does not say how long its rifle was empty has a check less, and its shares could not be set beside those of one that does.
+            each = [((battle_world.points(game) or (0, 0))[0], battle_world.MOST) for game in own]
+            again = [f"{right - sum(one for one, _ in each)}/1"] if total > sum(most for _, most in each) else []
+            print(f"EACH {stage}: " + " ".join([*(f"{one}/{most}" for one, most in each), *again]))
             print(fails(stage, failed))
         else:  # where it goes decides what it meets, so every match is compared with itself
             print(f"EACH {stage}: " + " ".join(f"{sum(game[part][0] for part in parts)}/{sum(game[part][1] for part in parts)}" for game in played))

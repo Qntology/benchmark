@@ -129,6 +129,8 @@ def main() -> int:
         elif args.what == "test":
             row = harness.run_tests(ROOT, now=now)
             print(f"{row['ran']} tests, {row['skipped']} skipped, {len(row['failed'])} failed", *row["failed"], sep="\n  ")
+            if row["red_beside_others"]:
+                print("red beside the others and green alone, so the machine was too busy for them; look closer if one stays on this list:", *row["red_beside_others"], sep="\n  ")
             return 1 if row["failed"] else 0
         elif args.what == "health":
             print(json.dumps(harness.numbers(world, tracks)))

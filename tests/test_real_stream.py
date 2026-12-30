@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import sys
 import unittest
+from unittest import mock
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from real_stream import armed_wrong, tell  # noqa: E402
+from real_stream import armed_wrong, surroundings, tell  # noqa: E402
 
 SIGNS = {"heading": 90.0, "health": 100.0, "mag": 30, "clock": [42, True], "map_open": False, "can_pick": False, "tile": None}
 
@@ -18,6 +19,10 @@ def said(**other: object) -> dict:
 
 
 class WhatIsLeftBehindAStream(unittest.TestCase):
+    def test_the_player_chooses_from_where_it_looks(self) -> None:
+        with mock.patch.dict("os.environ", {"BATTLE_VIEWS": "0"}):
+            self.assertNotIn("BATTLE_VIEWS", surroundings(Path("truth.jsonl")))
+
     def test_every_sign_counts_also_the_clock_nobody_asked_for(self) -> None:
         count: Counter = Counter()
         tell(None, said(), said(clock=None, heading=91.0), count)

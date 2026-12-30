@@ -1125,5 +1125,40 @@
   "what": "세계마다 견주는 자가 소리 세 번뿐인 판과 천 번인 판을 같은 무게로 세어, 손대지 않은 귀가 나빠졌다고 했다. 나빠진 귀(0.33 → 0.29)는 400번 중 257번만 찾았다. 시작하기와 싸우고 살아남기는 판마다의 수(EACH)를 적지 않아 여섯 판 묶음 하나의 운으로 막았다",
   "found_by": "harness",
   "guard": "tests/test_round_card.py::test_ears_that_got_worse_are_found_and_ears_nobody_touched_seldom_blamed"
+ },
+ {
+  "id": "M-162",
+  "date": "2026-12-30",
+  "what": "촬영 도구와 화면 연결 도구가 시점을 1인칭으로 고정(BATTLE_VIEWS=0)해, 앱이 어깨 너머로 보게 된 뒤에도 영상은 줄곧 1인칭이었다. 사용자가 3인칭이 동작한 것인지 영상에서 빠진 것인지 물어 드러났다. 놀이꾼의 설정을 덮어쓰는 도구의 결과는 앱의 결과가 아니다",
+  "found_by": "user",
+  "guard": "tests/test_film_match.py::test_the_player_chooses_from_where_it_looks"
+ },
+ {
+  "id": "M-163",
+  "date": "2026-12-30",
+  "what": "두 판의 영상에서 놀이꾼이 경기의 60%를 빈 탄창으로 보냈다(예비 탄 130발을 두고 705초). 구역으로 서두르거나 돌아보는 규칙이 장전 규칙보다 먼저 답했다. 결과는 등수와 킬만 적어 아무도 몰랐다. 이제 결과에 빈 총으로 보낸 시간(empty_s)을 적는다. 세는 프로그램이 그것을 검사로 세어야 막힌다",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_a_rifle_forgotten_empty_is_a_check_that_fails"
+ },
+ {
+  "id": "M-164",
+  "date": "2026-12-30",
+  "what": "나침반의 앞자리가 구름에 묻히면 219를 19로 읽고 한자리에서 1,100걸음 넘게 뒤돌기를 했다. 새 그림에서 120번 중 30번을 못 읽고 5번은 틀리게 읽었다. 화면 글자의 몫은 전체로만 세어(93%) 어느 글자가 틀리는지 보이지 않았다",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_the_compass_is_counted_by_itself"
+ },
+ {
+  "id": "M-165",
+  "date": "2026-12-30",
+  "what": "놀이꾼이 비행기에서 땅까지 54초 내내 큰 지도를 펴 두어 그동안 눈은 아무것도 보지 못했다. 창문을 넘거나 깨는 열쇠는 섬에 있는데 놀이꾼은 한 번도 누르지 않았고, 문은 처음부터 늘 열려 있었다. 사용자가 영상을 보고 물어 드러났다. 섬에 있는 능력을 놀이꾼이 쓰는지 아무도 세지 않았다",
+  "found_by": "user",
+  "guard": "tests/test_battle_world.py::test_what_the_island_offers_and_nobody_uses_is_said"
+ },
+ {
+  "id": "M-166",
+  "date": "2026-12-30",
+  "what": "눈이 사람이라고 한 것의 91%가 헛것인데, 가르친 그림에서 고른 시험에서는 그렇게 나쁘지 않았다. 가르친 그림은 정답을 아는 놀이꾼의 판이라 조준점이 늘 사람 위에 있었다. 배운 부품은 그것을 쓰는 놀이꾼이 스스로 논 판의 그림으로도 재야 한다",
+  "found_by": "self",
+  "guard": "tests/test_learned_parts.py::test_a_sense_is_measured_in_the_matches_of_the_one_who_uses_it"
  }
 ]

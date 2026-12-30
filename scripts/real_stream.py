@@ -67,6 +67,11 @@ def armed_wrong(truth: dict, said: dict, count: Counter) -> None:
     count["rifle invented"] += not truth["armed"] and said["signs"]["mag"] is not None
 
 
+def surroundings(told: Path) -> dict[str, str]:
+    """What the match is played with. From where it looks is the player's own choice, as in the app."""
+    return {**{name: value for name, value in os.environ.items() if name != "BATTLE_VIEWS"}, "BATTLE_TRUTH": str(told)}
+
+
 def main() -> int:
     from benchloop import battle_world  # noqa: PLC0415
     from benchloop.aubg.video import Decoder, Encoder, rgb  # noqa: PLC0415 — needs av
@@ -86,7 +91,7 @@ def main() -> int:
     ways = ["clean", "ours", *(f"h264 {k}" for k in args.kbps)]
     with tempfile.TemporaryDirectory() as folder:
         told = Path(folder) / "truth.jsonl"
-        film = subprocess.Popen([str(args.film), str(args.seed), args.rules, "high"], stdout=subprocess.PIPE, stderr=(Path(folder) / "film.txt").open("wb"), env={**os.environ, "BATTLE_VIEWS": "0", "BATTLE_TRUTH": str(told)})
+        film = subprocess.Popen([str(args.film), str(args.seed), args.rules, "high"], stdout=subprocess.PIPE, stderr=(Path(folder) / "film.txt").open("wb"), env=surroundings(told))
         reader = subprocess.Popen([str(args.reader)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=(Path(folder) / "reader.txt").open("wb"), env={**os.environ, **({"BATTLE_EYE": str(args.eye)} if args.eye else {})})
         answers: list[dict] = []
         listener = threading.Thread(target=lambda: answers.extend(json.loads(line) for line in reader.stdout))

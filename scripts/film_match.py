@@ -19,13 +19,18 @@ from pathlib import Path
 WIDE, HIGH, STEPS, RATE = 1024, 576, 30, 32000
 
 
+def surroundings(rule: str) -> dict[str, str]:
+    """What the program is started with. From where it looks and with which eye is the player's own choice, as in the app: a film once showed the
+    first person in every match because this said so."""
+    return {**{name: value for name, value in os.environ.items() if name not in ("BATTLE_VIEWS", "BATTLE_EYE")}, "BATTLE_TRY": rule}
+
+
 def film(program: Path, out: Path, seed: int, rules: str, bots: str, rule: str, after_s: float = 4.0, *, place: int | None = None, points: int | None = None) -> tuple[str, int]:
     """A film of another match than the counted one stays beside OUT and does not take its place. The line in which the program says how the match ended, and how many steps were filmed."""
     import av  # noqa: PLC0415 — only for filming
     import numpy as np  # noqa: PLC0415
 
-    env = {**os.environ, "BATTLE_VIEWS": "0", "BATTLE_TRY": rule}
-    run = subprocess.Popen([str(program), str(seed), rules, bots], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, bufsize=1 << 22)
+    run = subprocess.Popen([str(program), str(seed), rules, bots], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=surroundings(rule), bufsize=1 << 22)
     said: list[bytes] = []
     listener = threading.Thread(target=lambda: said.extend(run.stderr), daemon=True)
     listener.start()
@@ -85,13 +90,13 @@ def main() -> int:
     parser.add_argument("program", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_screen"))
+    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_screen", "official_close"))
     parser.add_argument("--bots", default="high", choices=("low", "middle", "high"))
     parser.add_argument("--try", dest="rule", default="", help="rules on trial, as in BATTLE_TRY")
     parser.add_argument("--expect-place", type=int)
     parser.add_argument("--expect-points", type=int)
     args = parser.parse_args()
-    ended, steps = film(args.program, args.out, args.seed, args.rules, args.bots, args.rule, place=args.expect_place, points=args.expect_points)
+    ended, steps = film(args.program.resolve(), args.out, args.seed, args.rules, args.bots, args.rule, place=args.expect_place, points=args.expect_points)
     print(ended)
     if why := unlike(ended, args.expect_place, args.expect_points):
         print(f"STOP: this is another match than the one that was counted: {why}")

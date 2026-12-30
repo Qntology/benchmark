@@ -30,6 +30,10 @@ REACHES = ("program", "download", "only here")
 CANDIDATE = "후보"  # not decided yet: only what taught it has to be known, before the time for teaching is spent
 SAID = ("axis", "stage", "taught_by", "licence", "apart")
 DECIDED = (*SAID, "read_by", "role", "without", "made_by", "tests")
+# Whoever uses these parts chooses by himself where he looks. In the looks they were taught with somebody who knew the answers chose, and an eye that seemed good
+# there called 91 of 100 things a person that were none in the matches it played itself (2026-12-30).
+CHOOSES_ITS_LOOKS = ("louis-vision.battle",)
+SENSES = re.compile("보기|듣기")
 INSIDE = re.compile(r'include_bytes!\(\s*"([^"]+\.(?:f32|safetensors|npz|kpm2|onnx))"')
 NAMED = re.compile(r'"([\w-]*(?:head|reader)[\w-]*\.(?:f32|safetensors|npz|kpm2))"')
 
@@ -82,6 +86,8 @@ def _faults(world: World, part: Mapping[str, Any], taken: set[str]) -> list[str]
     # The eye that was shipped stood here with the numbers of the eye before it (2026-12-28), and as they were a text, deciding the part would have stopped the harness.
     if not isinstance(part.get("measured") or {}, Mapping):
         out.append("measured is a table of rule, main and helper on the same cases; what else was seen belongs into seen_on")
+    if part["axis"] in CHOOSES_ITS_LOOKS and SENSES.search(part["stage"]) and part.get("role") == MAIN and part.get("scored_with") and not part.get("own_play"):
+        out.append("say own_play: how much of what it named was there, and how much of what was there it named, in matches that the player played with it")
     inside = repo / str(part.get("file") or "?")
     if part.get("sha256") and inside.is_file() and not hashlib.sha256(inside.read_bytes()).hexdigest().startswith(str(part["sha256"])):
         out.append(f"the file in the project is another one than {part['sha256']}: say anew what taught it and what was measured with it")

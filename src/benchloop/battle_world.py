@@ -15,15 +15,21 @@ from .meaning_world import App
 SENSED = ("signs", "people", "things", "open", "sounds", "shooters")
 # Everybody who shoots where several do is counted since 2026-12-28; older records do not say it.
 LOOK = re.compile(r"^\[BATTLE LOOK\] t\d+ " + " ".join(rf"{what} (\d+)/(\d+)" for what in SENSED[:-1]) + r"(?: shooters (\d+)/(\d+))?")
+COMPASS = re.compile(r" (heading|compass) (\d+)/(\d+)")  # the compass by itself, since 2026-12-30: among five signs a misread one was hidden
 OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
 TIME = re.compile(r"^\[BATTLE TIME\] in time (\d+)/(\d+)")
 PARTS = ("begins", *SENSED, "time", "runs", "places")
 BROKEN = ("[ISLAND EYES]", "[BATTLE EARS]")  # written when a sense could not answer; the app plays on without it and still calls itself learned
-RULES = ("island", "official_like", "official_screen", "official_green")  # official_like: plane, official keys, real bullets, bots that let a match last
+RULES = ("island", "official_like", "official_screen", "official_green", "official_close")  # official_like: plane, official keys, real bullets, bots that let a match last
 BEGINS = 3  # checks of a beginning: down from the plane within two and a half minutes, beside a house, a rifle within ninety seconds of landing
 LEFT = {850: 27}  # about so many are left in AUBG then: the middle place of its two best rows beside their middle survival (2026-12-28, not read again)
 SETTINGS = ("standard", "realtime")  # the game waits for the player, or it does not
 MOST = 10  # points for the best place
+EMPTY = 0.05  # of its life: longer with an empty rifle and rounds beside it is a rifle forgotten, not one being loaded
+MAP_OPEN = 0.25  # of the way down from the plane: longer with the open map before it is a way down on which the eye saw nothing
+# What the island lets it do and an app says how often it did. Windows to climb through and doors to open were there for days, and nobody saw that it never used them.
+ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s")
+USED_IN = 8  # matches: in fewer, one that is not used says little
 LEVELS = ("low", "middle", "high")
 # A drill asks for one skill, and so belongs to one stage.
 DRILLS = {"source": "sounds", "house": "runs", "zone": "runs", "duel": "places"}
@@ -82,6 +88,8 @@ def games(log: str) -> list[dict[str, Any]]:
     now: dict[str, Any] = {**dict.fromkeys(SENSED, (0, 0)), "words": []}
     for line in log.splitlines():
         if look := LOOK.match(line):
+            for what, right, asked in COMPASS.findall(line):  # what it goes by, and what was read before it set that right
+                now[what] = (now.get(what, (0, 0))[0] + int(right), now.get(what, (0, 0))[1] + int(asked))
             numbers = [int(number or 0) for number in look.groups()]
             now.update({what: (now[what][0] + numbers[2 * i], now[what][1] + numbers[2 * i + 1]) for i, what in enumerate(SENSED)})
             now["words"].append(line.strip())
@@ -112,7 +120,16 @@ def begins(answer: Mapping[str, Any]) -> tuple[int, int, list[str]]:
     landed, house, rifle = end.get("landed_s"), end.get("landed_from_house_m"), end.get("rifle_s")
     held = {"down within 150 s": landed is not None and landed <= 150, "beside a house": house is not None and house <= 25,
             "a rifle within 90 s": rifle is not None and landed is not None and rifle - landed <= 90}
-    return sum(held.values()), BEGINS, [name for name, good in held.items() if not good]
+    if end.get("flight_s"):  # an app that does not say it is not asked
+        held["the map shut for most of the way down"] = end.get("flight_map_open_s", 0) <= MAP_OPEN * end["flight_s"]
+    return sum(held.values()), len(held), [name for name, good in held.items() if not good]
+
+
+def used(answers: Iterable[Mapping[str, Any]]) -> dict[str, float]:
+    """How much it made of each thing the island lets it do, in all matches together; only what the app says in every one of them."""
+    ends = [((answer["reply"].get("result") or {}).get("result") or {}) for answer in answers if not answer.get("again")]
+    ends = [end for end in ends if end]
+    return {what: sum(end[what] for end in ends) for what in ABILITIES if ends and all(end.get(what) is not None for end in ends)}
 
 
 def broken(log: str) -> list[str]:
@@ -156,6 +173,15 @@ def points(answer: Mapping[str, Any]) -> tuple[int, int] | None:
     return end["points"] - end["kills"], end["kills"]
 
 
+def loaded(answer: Mapping[str, Any]) -> tuple[int, int]:
+    """Whether it did not go about with an empty rifle while it had rounds for it; nothing is asked of an app that does not say how long it did.
+    Two of the best matches spent 705 of 1,248 s so, and place and kills told nobody (seen in their films, 2026-12-30)."""
+    end = (answer["reply"].get("result") or {}).get("result") or {}
+    if end.get("empty_s") is None:
+        return 0, 0
+    return int(points(answer) is not None and end["empty_s"] <= EMPTY * max(end["survival_s"], 1)), 1
+
+
 def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | None = None) -> dict[str, tuple[int, int]]:
     """Part -> (right, all). A match that could not be played, was not played to its end or was told the truth earns nothing.
     The first match played again only has to go as the first time. ``failed`` gets a name for every point that was not earned, so that
@@ -176,9 +202,14 @@ def judge(answers: Iterable[Mapping[str, Any]], log: str, failed: list[str] | No
         count["begins"] = (count["begins"][0] + right, count["begins"][1] + asked)
         earned = points(answer)
         place = earned[0] if earned else 0
-        count["places"] = (count["places"][0] + place, count["places"][1] + MOST)
+        full, held = loaded(answer)
+        count["places"] = (count["places"][0] + place + full, count["places"][1] + MOST + held)
         if failed is not None:
             said = answer["reply"].get("result") or {}
             name = " ".join(str(part) for part in ("match", (answer.get("world") or {}).get("seed"), said.get("bots"), said.get("setting")) if part is not None)
             failed += [f"{name}: point {point} for the place" for point in range(place + 1, MOST + 1)]
+            if full < held:
+                failed.append(f"{name}: an empty rifle for {answer['reply']['result']['result']['empty_s']:.0f} s")
+    if len(own) >= USED_IN and (did := used(own)):
+        count["runs"] = (count["runs"][0] + sum(much > 0 for much in did.values()), count["runs"][1] + len(did))
     return count
