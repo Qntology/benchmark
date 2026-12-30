@@ -51,6 +51,7 @@ def main() -> int:
     parser.add_argument("--pace", help="ALWAYS,EYES,EAR in ms, with --setting realtime; without it what the app measured on this machine")
     parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
     parser.add_argument("--told", default="", help="people, things, ways, sounds: senses exchanged for the truth")
+    parser.add_argument("--beside", type=Path, help="count: the matches of the other program that these are compared with; what that one does not say is not asked here either")
     parser.add_argument("--judge", default="", help="AXIS-ROUND of a frozen card: these seeds were kept for its decision")
     args = parser.parse_args()
     if args.what in ("run", "drill"):
@@ -110,6 +111,10 @@ def main() -> int:
     if faults := battle_world.broken(log):
         print(f"STOP: a sense of the player failed {len(faults)} times, so this run says nothing about it: {faults[0][:200]}")
         return 1
+    if args.beside:
+        games, dumb = battle_world.alike(games, [json.loads(line) for line in args.beside.read_text(encoding="utf-8").splitlines()])
+        if dumb:
+            print(f"NOT ASKED, for the program beside this one does not say it: {', '.join(dumb)}")
     own = [game for game in games if not game.get("again")]
     results = [game["reply"].get("result") or {} for game in own]
     ends = [result["result"] for result in results if result]

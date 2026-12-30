@@ -67,6 +67,16 @@ class BattleWorldTests(unittest.TestCase):
         del games[0]["reply"]["result"]["result"]["vaults"]
         self.assertEqual(battle_world.used(games), {"doors_opened": 4}, "an app that does not say it is not asked")
 
+    def test_a_check_that_only_the_newer_program_can_be_asked_is_no_loss(self):
+        end = {"landed_s": 131.0, "landed_from_house_m": 4.0, "rifle_s": 180.0}
+        match = lambda **more: {"reply": {"ok": True, "result": {"rules": "official_like", "result": {**end, **more}}}}
+        old, new = [match()], [match(flight_s=54.0, flight_map_open_s=54.0, vaults=0)]
+        self.assertEqual((battle_world.begins(old[0])[:2], battle_world.begins(new[0])[:2]), ((3, 3), (3, 4)))
+        same, dumb = battle_world.alike(new, old)
+        self.assertEqual((battle_world.begins(same[0])[:2], dumb), ((3, 3), ["flight_s", "flight_map_open_s", "vaults"]))
+        self.assertEqual(battle_world.begins(new[0])[1], 4, "what was given stays as it was")
+        self.assertEqual(battle_world.alike(new, new), (new, []))
+
     def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
         app = FakeApp()
         list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))

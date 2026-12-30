@@ -5,6 +5,7 @@ Built like ``play_world`` (the Minecraft-like worlds). Only commands of the app'
 """
 from __future__ import annotations
 
+import json
 import re
 import time
 from collections.abc import Iterable, Iterator, Mapping
@@ -130,6 +131,22 @@ def used(answers: Iterable[Mapping[str, Any]]) -> dict[str, float]:
     ends = [((answer["reply"].get("result") or {}).get("result") or {}) for answer in answers if not answer.get("again")]
     ends = [end for end in ends if end]
     return {what: sum(end[what] for end in ends) for what in ABILITIES if ends and all(end.get(what) is not None for end in ends)}
+
+
+LATER = ("flight_s", "flight_map_open_s", "empty_s", *ABILITIES)  # what programs began to say one after the other
+
+
+def alike(answers: list[dict[str, Any]], beside: Iterable[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """The matches without what the program they are set beside does not say, and what that is. A check that only the newer one can be asked
+    was taken for a loss: the three checks of a beginning held 78 times of 84 in both, and 78 of 112 stood against it (2026-12-30)."""
+    ends = [end for answer in beside if (end := (answer["reply"].get("result") or {}).get("result"))]
+    dumb = [what for what in LATER if ends and any(end.get(what) is None for end in ends)]
+    answers = json.loads(json.dumps(answers))
+    said = set()
+    for answer in answers:
+        end = (answer["reply"].get("result") or {}).get("result") or {}
+        said |= {what for what in dumb if end.pop(what, None) is not None}
+    return answers, [what for what in dumb if what in said]
 
 
 def broken(log: str) -> list[str]:

@@ -240,20 +240,21 @@
   "stage": "사람과 물건 보기",
   "read_by": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::pub fn own",
   "without": "새 그림(official_close)의 판도 옛 눈(island_eye)으로 본다. 그 눈은 새 그림에서 거의 보지 못한다",
-  "taught_by": "island_eye(fe2e96bf)에서 이어, 우리 섬의 새 그림 9,900장과 그 섬이 아는 정답(사람, 물건, 열린 쪽)으로 48분 더 배웠다. 1인칭과 어깨 너머를 섞었다",
-  "apart": "가르친 판과 문턱을 고른 판(씨앗 974001~974901, 975001~975425)이 물어본 판과 겹치지 않는다. 겨루는 판(955001~, 999001~, 995001~)과도 겹치지 않는다",
+  "taught_by": "그전의 새 그림 눈(7bcf4ade)에서 이어, 제가 논 판에서 남긴 그림 17,018장과 우리 섬이 아는 정답(사람, 물건, 열린 쪽)으로 45분 더 배웠다. 1인칭과 어깨 너머를 섞었다",
+  "apart": "가르친 판과 문턱을 고른 판(씨앗 974001~975425, 978001~978999)이 견준 판(999033~999096)과 겹치지 않는다",
   "made_by": "louis-vision tools/distill/island_eye.py, island_eye_export.py, 그림은 sandbox-game examples/battle_looks.rs",
-  "sha256": "7bcf4ade",
+  "sha256": "9dc2fd04",
   "tests": [
    "it_says_what_the_net_said_that_was_taught"
   ],
   "axis": "louis-vision.battle",
   "role": "main",
-  "decided": "후보",
+  "decided": "2026-12-30 제 판 32쌍에서 골랐다(씨앗 999033~999064, 1.44 → 4.03점, +2.59 ± 0.73). 고르는 판이며 원장의 판정은 아니다",
   "licence": "우리 세계",
   "may_ship": true,
-  "reaches": "only here",
-  "scored_with": false,
-  "seen_on": "아무도 고를 때 쓰지 않은 새 그림: 물건 374개 중 27 → 201(지어냄 764 → 45), 사람 376명 중 83 → 167(지어냄 960 → 144). 낯선 빛: 물건 285개 중 21 → 166(지어냄 808 → 38), 사람 319명 중 31 → 59(지어냄 534 → 37). 60m 밖의 사람은 낯선 빛에서 114명 중 5명만 본다. 한 시간 더 가르친 눈은 나아지지 않았다"
+  "reaches": "program",
+  "scored_with": true,
+  "seen_on": "한 시간 더 가르친 다음 눈(own2)은 그림에서는 사람을 더 찾았지만(285명 중 96 → 111) 판에서는 못해(-0.44 ± 0.67) 쓰지 않는다. 낯선 빛에서는 사람 319명 중 57명 안팎만 찾는다. 해 질 녘과 밤의 그림에서는 거의 찾지 못한다",
+  "own_play": "새 규칙의 섬 32판(씨앗 999065~999096)에서, 거기 있던 것과 지어낸 것을 합친 가운데 맞힌 것: 사람 221/1450, 물건 2280/4416"
  }
 ]

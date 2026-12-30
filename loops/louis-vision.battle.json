@@ -1,6 +1,6 @@
 {
  "axis": "louis-vision.battle",
- "step": "scenario",
+ "step": "compare",
  "turn": "2026-12-29T10:56:24.941670+00:00",
  "seen": {
   "level": 1,
@@ -111,6 +111,24 @@
   "card": "rounds/louis-vision.battle-R002.json",
   "layer": "rule",
   "tries": 0,
-  "sharpened": 0
- }
+  "sharpened": 0,
+  "for": [
+   {
+    "from": "louis-vision.battle",
+    "trail": [
+     "louis-vision.battle"
+    ]
+   },
+   {
+    "from": "louis-vision.battle",
+    "trail": [
+     "louis-vision.battle"
+    ]
+   }
+  ]
+ },
+ "broken": [
+  "",
+  "changed outside every round"
+ ]
 }

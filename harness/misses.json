@@ -1160,5 +1160,19 @@
   "what": "눈이 사람이라고 한 것의 91%가 헛것인데, 가르친 그림에서 고른 시험에서는 그렇게 나쁘지 않았다. 가르친 그림은 정답을 아는 놀이꾼의 판이라 조준점이 늘 사람 위에 있었다. 배운 부품은 그것을 쓰는 놀이꾼이 스스로 논 판의 그림으로도 재야 한다",
   "found_by": "self",
   "guard": "tests/test_learned_parts.py::test_a_sense_is_measured_in_the_matches_of_the_one_who_uses_it"
+ },
+ {
+  "id": "M-167",
+  "date": "2026-12-30",
+  "what": "새 프로그램만 말하는 검사(내려오며 지도를 편 시간)가 늘면, 옛 프로그램에는 묻지 않은 것인데도 앞뒤를 견줄 때 '나빠졌다'고 한다. 셋 있던 검사는 78/84로 같은데 78/112로 세었다. 둘 다 말한 검사끼리만 견주고, 한쪽만 말한 것은 따로 보여야 한다 (louis-vision.battle R002)",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_a_check_that_only_the_newer_program_can_be_asked_is_no_loss"
+ },
+ {
+  "id": "M-168",
+  "date": "2026-12-30",
+  "what": "louis-vision의 CI가 적어도 2026-12-25부터 main에서 계속 빨갰는데 하네스가 한 번도 말하지 않았다. 까닭은 코드가 아니라 얕은 복사본과 뒤처진 경로 규칙이었고, 그래서 아무도 진짜 실패를 볼 수 없었다",
+  "found_by": "self",
+  "guard": "tests/test_ci.py::test_a_main_branch_that_stays_red_is_said"
  }
 ]
