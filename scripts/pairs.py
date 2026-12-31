@@ -16,9 +16,10 @@ def main() -> int:
     parser.add_argument("after", type=Path)
     parser.add_argument("field")
     parser.add_argument("--missing", type=float, help="counts where a row has none")
+    parser.add_argument("--booked", help="the words by which harness/seeds.json set exactly these places aside for this comparison")
     args = parser.parse_args()
     known = [span for part in json.loads((ROOT / "harness" / "seeds.json").read_text(encoding="utf-8")).values() for span in part]
-    found = pairs.compare(*(pairs.rows(file.read_text(encoding="utf-8")) for file in (args.before, args.after)), args.field, args.missing, known)
+    found = pairs.compare(*(pairs.rows(file.read_text(encoding="utf-8")) for file in (args.before, args.after)), args.field, args.missing, known, args.booked)
     print(pairs.says(found, args.field))
     return 0
 

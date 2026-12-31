@@ -28,8 +28,11 @@ def value(row: Mapping[str, Any], field: str, missing: float | None) -> float | 
 
 
 def compare(before: Mapping[int, Mapping[str, Any]], after: Mapping[int, Mapping[str, Any]], field: str, missing: float | None = None,
-            known: Iterable[Iterable[Any]] = ()) -> dict[str, Any]:
+            known: Iterable[Iterable[Any]] = (), booked: str | None = None) -> dict[str, Any]:
+    """``booked``: the words in harness/seeds.json by which exactly these places were set aside for this comparison before it ran. A row of places that is
+    longer or shorter than those compared was not booked for them."""
     seeds = sorted(set(before) & set(after))
+    known = [span for span in map(list, known) if not (booked and seeds and span[2:] == [booked] and span[:2] == [seeds[0], seeds[-1]])]
     both = [(value(before[s], field, missing), value(after[s], field, missing)) for s in seeds]
     both = [(a, b) for a, b in both if a is not None and b is not None]
     if len(both) < 2:
