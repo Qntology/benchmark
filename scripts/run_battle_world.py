@@ -139,6 +139,9 @@ def main() -> int:
         print(f"COMPASS: known right {sum(right for right, _ in compass)} of {sum(asked for _, asked in compass)} times")
     if compass := [game["compass"] for game in played if "compass" in game]:
         print(f"COMPASS: read right {sum(right for right, _ in compass)} of {sum(asked for _, asked in compass)} times, before the player set it right by what it had turned")
+    away, asked, middle = battle_world.lost(log)
+    if asked:
+        print(f"PLACE: off by {middle:.1f} m in the middle, and more than {battle_world.LOST_M:.0f} m {away} of {asked} times" + ("; IT DOES NOT KNOW WHERE IT IS: look at its reading of the map before anything else" if away * 20 > asked else ""))
     if did := battle_world.used(own):
         never = [what for what, much in did.items() if not much]
         print("USED: " + ", ".join(f"{what} {much:.0f}" for what, much in did.items()) + (f"; NEVER USED though the island has it: {', '.join(never)}" if never and len(own) >= battle_world.USED_IN else ""))

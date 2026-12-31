@@ -256,5 +256,47 @@
   "scored_with": true,
   "seen_on": "한 시간 더 가르친 다음 눈(own2)은 그림에서는 사람을 더 찾았지만(285명 중 96 → 111) 판에서는 못해(-0.44 ± 0.67) 쓰지 않는다. 낯선 빛에서는 사람 319명 중 57명 안팎만 찾는다. 해 질 녘과 밤의 그림에서는 거의 찾지 못한다",
   "own_play": "새 규칙의 섬 32판(씨앗 999065~999096)에서, 거기 있던 것과 지어낸 것을 합친 가운데 맞힌 것: 사람 221/1450, 물건 2280/4416"
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/assets/second_look.safetensors",
+  "stage": "사람과 물건 보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/second_look.rs::pub fn own",
+  "without": "첫 눈이 문턱을 넘은 곳을 그대로 사람으로 본다. 쏜 것 셋 가운데 둘이 아무도 없는 곳이었다",
+  "taught_by": "첫 눈이 의심한 자리 10만 9천 곳을 두 배율로 오린 것과 우리 섬이 아는 정답. 사람을 여러 거리와 자세로 세운 그림 6,747장과 예전 가르침의 그림",
+  "apart": "가르친 씨앗(979001~979184 등)이 문턱을 고른 그림(978301~978312)과 견준 판(977901~977932)과 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/second_look.py, 그림은 sandbox-game examples/battle_looks.rs (NOW, CROWD)",
+  "sha256": "a87e6847",
+  "tests": [
+   "it_says_what_the_net_said_that_was_taught"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "2026-12-31 제 판 32쌍(977901~977932), 벽 엄폐와 지도 읽기 등 다른 고침과 묶어서: 2.06 → 3.09점, +1.03 ± 0.65. 원장의 판정은 아니다",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "program",
+  "scored_with": true,
+  "seen_on": "처음 보는 판의 그림에서 사람 366명 중 138명, 지어낸 것 80. 첫 눈만으로는 112명에 74. 제가 논 판의 그림에서는 문턱이 낮아 지어낸 것이 많다",
+  "own_play": "32판(씨앗 977941~977972)에서 거기 있던 것과 지어낸 것을 합친 가운데 맞힌 것: 사람 348/1768"
+ },
+ {
+  "file": "apps/vision/crates/sandbox-game/src/battleground/cover_sense.rs",
+  "stage": "사람과 물건 보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/cover_sense.rs::fn is_solid",
+  "without": "막는 것(줄기, 바위, 벽)과 못 막는 것(수풀)을 가르지 못한다. 수는 코드 안에 있어 없을 수 없다",
+  "taught_by": "우리 섬의 그림 800장에서 SGBM이 찾은 9,900개와 섬이 아는 정답(씨앗 7000~7799)으로 맞춘 무게 열 개씩 둘",
+  "apart": "3분의 2로 맞추고 3분의 1로 확인했다. 결투는 다른 씨앗(986101~986820)",
+  "made_by": "louis-vision battleground/cover_drills.rs, cover_sense.rs의 시험이 남기는 수",
+  "tests": [
+   "most_of_what_stands_about_is_found_and_little_else"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "2026-12-31 결투에서 골랐다. 판 32쌍에서는 이득이 보이지 않았다(-0.34 ± 0.63점)",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "program",
+  "scored_with": true,
+  "own_play": "제 판 32판(977941~977972)에서 막는 것이라고 한 1,336개 가운데 1,204개가 정말 총알을 막았다. 놓친 것은 세지 않는다"
  }
 ]
