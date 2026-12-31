@@ -77,6 +77,18 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(battle_world.begins(new[0])[1], 4, "what was given stays as it was")
         self.assertEqual(battle_world.alike(new, new), (new, []))
 
+    def test_two_players_are_compared_on_one_island(self):
+        plain, soft = "ready\n", "ISLAND WITH no-lean night\nready\n"
+        self.assertEqual(battle_world.another_island(soft, plain), ["night", "no-lean"], "the bots did not lean there either")
+        self.assertEqual(battle_world.another_island(soft, soft), [])
+        self.assertEqual(battle_world.another_island(plain, plain), [])
+        self.assertNotIn("no-leans-out", battle_world.ISLAND_WORDS, "that is the player's own way to fight")
+
+    def test_a_key_that_the_island_takes_and_does_nothing_with_is_named(self):
+        games = [{"reply": {"ok": True, "result": {"result": {"leaned_s": 0.0}}}} for _ in range(battle_world.USED_IN)]
+        self.assertEqual(battle_world.used(games), {"leaned_s": 0.0})
+        self.assertEqual(battle_world.judge(games, "")["runs"], (0, 1), "q and e were taken for days, and nobody leaned")
+
     def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
         app = FakeApp()
         list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))

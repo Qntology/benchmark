@@ -30,7 +30,9 @@ EMPTY = 0.05  # of its life: longer with an empty rifle and rounds beside it is 
 STUCK_S = 60  # seconds of a match: longer with the keys of its feet down and no step made is a player that does not know that it is caught
 MAP_OPEN = 0.25  # of the way down from the plane: longer with the open map before it is a way down on which the eye saw nothing
 # What the island lets it do and an app says how often it did. Windows to climb through and doors to open were there for days, and nobody saw that it never used them.
-ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s")
+ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s", "leaned_s")
+# Words on trial that change the island for everybody on it, the bots too. A player that is set beside another on another island is not measured.
+ISLAND_WORDS = ("no-lean", "no-parts", "no-lamp", "one-gun", "one-recoil", "bright-rooms", "dusk", "night", "fresh-arms", "fresh-legs")
 USED_IN = 8  # matches: in fewer, one that is not used says little
 LEVELS = ("low", "middle", "high")
 # A drill asks for one skill, and so belongs to one stage.
@@ -148,6 +150,13 @@ def alike(answers: list[dict[str, Any]], beside: Iterable[Mapping[str, Any]]) ->
         end = (answer["reply"].get("result") or {}).get("result") or {}
         said |= {what for what in dumb if end.pop(what, None) is not None}
     return answers, [what for what in dumb if what in said]
+
+
+def another_island(log: str, beside: str) -> list[str]:
+    """The words that make the islands of two runs different ones. Without leaning for the player its bots did not lean either, and the
+    old way looked 86 s better on that easier island (2026-12-31)."""
+    words = [set("".join(re.findall(r"^ISLAND WITH (.*)$", text, re.M)).split()) for text in (log, beside)]
+    return sorted(words[0] ^ words[1])
 
 
 def broken(log: str) -> list[str]:

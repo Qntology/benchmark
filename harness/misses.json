@@ -1188,5 +1188,19 @@
   "what": "한 판이 문설주에 걸려 539초를 제자리에서 걸었는데, 48판의 평균(31초)에 묻혀 아무 검사도 틀리지 않았다. 막힌 시간은 기록에 있었지만 세는 프로그램이 판마다 묻지 않았다 (louis-vision.battle, 977214)",
   "found_by": "self",
   "guard": "tests/test_battle_world.py::test_a_player_caught_for_minutes_is_named_and_not_lost_in_the_mean"
+ },
+ {
+  "id": "M-171",
+  "date": "2026-12-31",
+  "what": "섬이 q와 e(기울이기)를 받기만 하고 아무 일도 하지 않았다. 놀이꾼은 엄폐물을 끼고 쏘지 못하고 트인 곳에서 싸웠는데, 하네스는 트인 곳의 싸움만 견주고 있었다. 사용자가 프로의 영상과 견주어 짚었다 (louis-vision.battle)",
+  "found_by": "user",
+  "guard": "tests/test_battle_world.py::test_a_key_that_the_island_takes_and_does_nothing_with_is_named"
+ },
+ {
+  "id": "M-172",
+  "date": "2026-12-31",
+  "what": "엄폐를 끈 쪽을 no-lean으로 돌렸는데, 그 말은 봇의 기울이기까지 껐다. 옛 방식이 더 쉬운 섬에서 놀아 86초 더 산 것으로 보였다. 21쌍을 버리고 다시 돌렸다 (louis-vision.battle)",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_two_players_are_compared_on_one_island"
  }
 ]
