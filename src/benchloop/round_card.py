@@ -30,7 +30,7 @@ from . import learned_parts
 from .evidence import failed_checks, precise
 from .manifest import REPO_ROOT
 from .project_profile import PROJECTS, layers
-from .scenario_run import LEFT, TOO_MUCH, sha256
+from .scenario_run import LEFT, TOO_MUCH, built_at, sha256
 
 PARENT = "benchmark"  # the level above the projects, see relay.py
 
@@ -477,7 +477,7 @@ def _check_program(answers: Mapping[str, Any], repo: Path, base: Path, files: li
         problems.append("answers.program: the program of the project that gave the answers is missing")
     else:
         newest = max(((repo / f).stat().st_mtime for f in files if (repo / f).is_file()), default=0)
-        if program.stat().st_mtime < newest:
+        if built_at(program) < newest:
             problems.append("answers.program is older than the changed files; build it again")
         if answers.get("sha256") != sha256(program):
             problems.append("answers.sha256 does not match the program")

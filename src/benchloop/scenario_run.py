@@ -40,11 +40,26 @@ def alone(env: Mapping[str, str]) -> dict[str, str]:
     return {**kept, **dict.fromkeys(PROXIES, NOWHERE), "NO_PROXY": "127.0.0.1,localhost", "HF_HUB_OFFLINE": "1", "CARGO_NET_OFFLINE": "true"}
 
 
+def built_at(program: Path) -> float:
+    """When a program was linked, by its own word: a copy of an old one has the date of the copying. Without a believable word (another system, or a linker
+    that writes a checksum there) the date of the file."""
+    written = program.stat().st_mtime
+    with program.open("rb") as file:
+        head = file.read(4096)
+    if head[:2] != b"MZ" or len(head) < 64:
+        return written
+    at = int.from_bytes(head[60:64], "little")
+    if head[at:at + 4] != b"PE\0\0" or len(head) < at + 12:
+        return written
+    linked = int.from_bytes(head[at + 8:at + 12], "little")
+    return float(linked) if written - 366 * 86400 < linked <= written else written
+
+
 def changed_since(program: Path, repo: Path) -> list[str]:
     """The source files of the checkout that are newer than the program: it does not contain them. Committed ones count as well:
     after a merge nothing is left uncommitted, and the program is as old as before."""
     listed = subprocess.run(["git", "-C", str(repo), "ls-files", "--cached", "--others", "--exclude-standard"], capture_output=True, encoding="utf-8", check=True).stdout.splitlines()
-    built = program.stat().st_mtime
+    built = built_at(program)
     return sorted(file for file in set(listed) if file.endswith((".rs", ".toml")) and "/tests/" not in file and "/examples/" not in file
                   and (repo / file).is_file() and (repo / file).stat().st_mtime > built)
 

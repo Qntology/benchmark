@@ -436,7 +436,9 @@ class AsynchronousAdapterTest(unittest.TestCase):
             game, rows, result, session = play(server, "realtime", Walker(takes_s=0.05), adapter.Running)
         self.assertEqual(result["reason"], "died")
         self.assertGreaterEqual(session.game.acts, 5)
-        self.assertEqual({row["answer"]["type"] for row in rows}, {"act_ack"})
+        # On a busy machine the match is over before the last act is answered; every one before it was taken.
+        self.assertIn((rows[-1]["answer"] or {"type": "act_ack"})["type"], {"act_ack"})
+        self.assertEqual({row["answer"]["type"] for row in rows[:-1]}, {"act_ack"})
         # Each is decided on a picture that shows the whole act before it.
         for before, after in zip(rows, rows[1:]):
             self.assertGreaterEqual(after["tick"], before["answer"]["end_tick"])

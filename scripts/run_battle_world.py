@@ -52,6 +52,7 @@ def main() -> int:
     parser.add_argument("--drills", default=",".join(battle_world.DRILLS))
     parser.add_argument("--told", default="", help="people, things, ways, sounds: senses exchanged for the truth")
     parser.add_argument("--beside", type=Path, help="count: the matches of the other program that these are compared with; what that one does not say is not asked here either")
+    parser.add_argument("--beside-log", type=Path, help="count: the RUN.log of the other program; the islands of the two must be the same one")
     parser.add_argument("--judge", default="", help="AXIS-ROUND of a frozen card: these seeds were kept for its decision")
     args = parser.parse_args()
     if args.what in ("run", "drill"):
@@ -65,6 +66,8 @@ def main() -> int:
         return 0
     if args.what == "run":
         pace = dict(zip(("always", "eyes", "ear"), map(int, args.pace.split(",")), strict=True)) if args.pace else None
+        if words := [word for word in os.environ.get("BATTLE_TRY", "").replace(",", " ").split() if word in battle_world.ISLAND_WORDS]:
+            print("ISLAND WITH " + " ".join(words), flush=True)  # for the bots too
         app = battle_world.App(args.files[0], os.environ)
         with args.files[1].open("w", encoding="utf-8") as out:
             for game in battle_world.play(app, battle_world.matches(args.first, args.count), filter(None, args.told.split(",")), args.bots or ("old" if args.rules == "island" else ""), args.setting, pace, args.rules):
@@ -110,6 +113,9 @@ def main() -> int:
     log = args.files[1].read_text(encoding="utf-8", errors="replace")
     if faults := battle_world.broken(log):
         print(f"STOP: a sense of the player failed {len(faults)} times, so this run says nothing about it: {faults[0][:200]}")
+        return 1
+    if args.beside_log and (words := battle_world.another_island(log, args.beside_log.read_text(encoding="utf-8", errors="replace"))):
+        print(f"STOP: these two runs were played on different islands ({', '.join(words)} changes it for the bots too), so they say nothing about the player")
         return 1
     if args.beside:
         games, dumb = battle_world.alike(games, [json.loads(line) for line in args.beside.read_text(encoding="utf-8").splitlines()])

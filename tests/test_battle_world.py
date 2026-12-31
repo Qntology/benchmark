@@ -77,6 +77,18 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(battle_world.begins(new[0])[1], 4, "what was given stays as it was")
         self.assertEqual(battle_world.alike(new, new), (new, []))
 
+    def test_two_players_are_compared_on_one_island(self):
+        plain, soft = "ready\n", "ISLAND WITH no-lean night\nready\n"
+        self.assertEqual(battle_world.another_island(soft, plain), ["night", "no-lean"], "the bots did not lean there either")
+        self.assertEqual(battle_world.another_island(soft, soft), [])
+        self.assertEqual(battle_world.another_island(plain, plain), [])
+        self.assertNotIn("no-leans-out", battle_world.ISLAND_WORDS, "that is the player's own way to fight")
+
+    def test_a_key_that_the_island_takes_and_does_nothing_with_is_named(self):
+        games = [{"reply": {"ok": True, "result": {"result": {"leaned_s": 0.0}}}} for _ in range(battle_world.USED_IN)]
+        self.assertEqual(battle_world.used(games), {"leaned_s": 0.0})
+        self.assertEqual(battle_world.judge(games, "")["runs"], (0, 1), "q and e were taken for days, and nobody leaned")
+
     def test_the_rules_of_the_official_game_are_asked_for_by_name(self):
         app = FakeApp()
         list(battle_world.play(app, battle_world.matches(5, 1), bots="", rules="official_like"))
@@ -110,6 +122,17 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual([name for name in failed if "empty" in name], ["match 5: an empty rifle for 705 s"])
         games[1]["reply"]["result"]["told"] = True
         self.assertEqual(battle_world.loaded(games[1]), (0, 1), "told the truth it earns nothing")
+
+    def test_a_player_caught_for_minutes_is_named_and_not_lost_in_the_mean(self):
+        games, _ = self.games()
+        before = battle_world.judge(games, GAME * 3)["runs"]
+        for game, stuck in zip(games, (539.0, 12.0, 539.0)):
+            game["reply"]["result"]["result"] = {**game["reply"]["result"]["result"], "stuck_s": stuck}
+        failed = []
+        self.assertEqual(battle_world.judge(games, GAME * 3, failed)["runs"], (before[0] + 1, before[1] + 2))
+        self.assertEqual([name for name in failed if "caught" in name], ["match 5: caught for 539 s"])
+        same, dumb = battle_world.alike(games, self.games()[0])
+        self.assertEqual((battle_world.judge(same, GAME * 3)["runs"], dumb), (before, ["stuck_s"]))
 
     def test_the_compass_is_counted_by_itself(self):
         said = GAME.replace("signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2", "signs 6/6 people 1/2 things 0/1 open 30/32 sounds 2/2 shooters 0/0 heading 1/1 compass 0/1").replace("shooters 1/2", "shooters 1/2 heading 0/1 compass 0/1")

@@ -152,6 +152,20 @@ class ScenarioRunTests(unittest.TestCase):
             os.utime(file, (later, later))
         return repo
 
+    def test_a_copy_of_an_old_program_is_as_old_as_the_program(self):
+        with tempfile.TemporaryDirectory() as folder:
+            program, now = Path(folder) / "app.exe", 1_800_000_000
+            def lies_there(linked):
+                program.write_bytes(b"MZ" + b"\0" * 58 + (128).to_bytes(4, "little") + b"\0" * 64 + b"PE\0\0" + b"\0" * 4 + linked.to_bytes(4, "little") + b"\0" * 200)
+                os.utime(program, (now, now))
+                return scenario_run.built_at(program)
+            self.assertEqual(lies_there(now - 25_000), now - 25_000, "copied today, linked seven hours ago")
+            for no_date in (0, now + 9_000, 7):
+                self.assertEqual(lies_there(no_date), now)
+            program.write_text("#!/bin/sh")
+            os.utime(program, (now, now))
+            self.assertEqual(scenario_run.built_at(program), now)
+
     def test_a_model_that_was_fetched_meanwhile_spoils_the_run(self):
         started = f"{scenario_run.HEADER} 2026-12-24 21:36:00 abc app.exe\n"
         self.assertIsNone(scenario_run.doubt(started + "Loading embeddinggemma-2\ndownload failed: error sending request\n"))

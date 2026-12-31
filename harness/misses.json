@@ -1174,5 +1174,33 @@
   "what": "louis-vision의 CI가 적어도 2026-12-25부터 main에서 계속 빨갰는데 하네스가 한 번도 말하지 않았다. 까닭은 코드가 아니라 얕은 복사본과 뒤처진 경로 규칙이었고, 그래서 아무도 진짜 실패를 볼 수 없었다",
   "found_by": "self",
   "guard": "tests/test_ci.py::test_a_main_branch_that_stays_red_is_said"
+ },
+ {
+  "id": "M-169",
+  "date": "2026-12-31",
+  "what": "빌드가 실패한 뒤 옛 프로그램이 새 이름으로 복사되었다. 복사한 날짜가 새것이라 '고친 소스보다 오래된 프로그램' 검사를 지나칠 뻔했다. 고친 것이 들지 않은 프로그램이 고친 뒤의 점수를 냈을 것이다 (louis-vision, 어두운 곳을 보는 눈)",
+  "found_by": "self",
+  "guard": "tests/test_scenario_run.py::test_a_copy_of_an_old_program_is_as_old_as_the_program"
+ },
+ {
+  "id": "M-170",
+  "date": "2026-12-31",
+  "what": "한 판이 문설주에 걸려 539초를 제자리에서 걸었는데, 48판의 평균(31초)에 묻혀 아무 검사도 틀리지 않았다. 막힌 시간은 기록에 있었지만 세는 프로그램이 판마다 묻지 않았다 (louis-vision.battle, 977214)",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_a_player_caught_for_minutes_is_named_and_not_lost_in_the_mean"
+ },
+ {
+  "id": "M-171",
+  "date": "2026-12-31",
+  "what": "섬이 q와 e(기울이기)를 받기만 하고 아무 일도 하지 않았다. 놀이꾼은 엄폐물을 끼고 쏘지 못하고 트인 곳에서 싸웠는데, 하네스는 트인 곳의 싸움만 견주고 있었다. 사용자가 프로의 영상과 견주어 짚었다 (louis-vision.battle)",
+  "found_by": "user",
+  "guard": "tests/test_battle_world.py::test_a_key_that_the_island_takes_and_does_nothing_with_is_named"
+ },
+ {
+  "id": "M-172",
+  "date": "2026-12-31",
+  "what": "엄폐를 끈 쪽을 no-lean으로 돌렸는데, 그 말은 봇의 기울이기까지 껐다. 옛 방식이 더 쉬운 섬에서 놀아 86초 더 산 것으로 보였다. 21쌍을 버리고 다시 돌렸다 (louis-vision.battle)",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_two_players_are_compared_on_one_island"
  }
 ]
