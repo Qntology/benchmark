@@ -77,6 +77,12 @@ class BattleWorldTests(unittest.TestCase):
         self.assertEqual(battle_world.begins(new[0])[1], 4, "what was given stays as it was")
         self.assertEqual(battle_world.alike(new, new), (new, []))
 
+    def test_a_player_that_does_not_know_where_it_is_is_named(self):
+        line = "[BATTLE AREAS] t{} worst 0/1 elsewhere 0/3 empty 0/7 off {} m\n"
+        log = line.format(300, 150.0) + "".join(line.format(1900 + k, 480.0 if k % 2 else 1.5) for k in range(10))
+        self.assertEqual(battle_world.lost(log), (5, 10, 480.0), "in the air nobody asks; on land every other time")
+        self.assertEqual(battle_world.lost("ready\n"), (0, 0, 0.0))
+
     def test_two_players_are_compared_on_one_island(self):
         plain, soft = "ready\n", "ISLAND WITH no-lean night\nready\n"
         self.assertEqual(battle_world.another_island(soft, plain), ["night", "no-lean"], "the bots did not lean there either")

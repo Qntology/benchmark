@@ -1202,5 +1202,19 @@
   "what": "엄폐를 끈 쪽을 no-lean으로 돌렸는데, 그 말은 봇의 기울이기까지 껐다. 옛 방식이 더 쉬운 섬에서 놀아 86초 더 산 것으로 보였다. 21쌍을 버리고 다시 돌렸다 (louis-vision.battle)",
   "found_by": "self",
   "guard": "tests/test_battle_world.py::test_two_players_are_compared_on_one_island"
+ },
+ {
+  "id": "M-173",
+  "date": "2026-12-31",
+  "what": "놀이꾼이 지도에서 제 자리를 집들 사이에서 열 번에 한 번 10m, 심하면 490m 틀리게 읽었다. 한 판은 집과 엉뚱한 곳 사이를 100초 넘게 오갔다. 자리 읽기가 여섯 표시 가운데 하나로 함께 세어져 98%로 보였다 (louis-vision.battle, 977509)",
+  "found_by": "self",
+  "guard": "tests/test_battle_world.py::test_a_player_that_does_not_know_where_it_is_is_named"
+ },
+ {
+  "id": "M-174",
+  "date": "2026-12-31",
+  "what": "고치면서 본 16판으로 첫 총이 17초 빨라졌다고 말했다. 처음 보는 16판에서는 15초 늦었다. 견주는 스크립트가 그 판들을 전에 보았는지 묻지 않았다 (louis-vision.battle)",
+  "found_by": "self",
+  "guard": "tests/test_pairs.py::test_a_gain_on_places_one_has_looked_at_is_no_result"
  }
 ]

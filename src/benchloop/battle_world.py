@@ -159,6 +159,18 @@ def another_island(log: str, beside: str) -> list[str]:
     return sorted(words[0] ^ words[1])
 
 
+OFF = re.compile(r"^\[BATTLE AREAS\] t(\d+) .* off ([\d.]+) m", re.M)
+LOST_M = 15.0
+ON_LAND = 1800  # steps: before, it is still in the air
+
+
+def lost(log: str) -> tuple[int, int, float]:
+    """How often the player took itself to be somewhere else on the island, of how many times asked, and by how many metres it is off in the middle.
+    Its place was read 400 m wrong every other look at the map, and was one of six signs that were counted together: the stage said 98 %."""
+    off = sorted(float(metres) for step, metres in OFF.findall(log) if int(step) > ON_LAND)
+    return sum(metres > LOST_M for metres in off), len(off), off[len(off) // 2] if off else 0.0
+
+
 def broken(log: str) -> list[str]:
     """What the app said of a sense that failed. Such a run says nothing about the player."""
     return [line.strip() for line in log.splitlines() if line.startswith(BROKEN)]
