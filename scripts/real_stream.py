@@ -82,7 +82,7 @@ def main() -> int:
     parser.add_argument("reader", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_close"), help="how the match is drawn")
+    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_close", "official_graded", "field"), help="how the match is drawn")
     parser.add_argument("--steps", type=int, default=9000)
     parser.add_argument("--first", type=int, default=2400, help="the step the stream begins with; before it the player is in the air")
     parser.add_argument("--every", type=int, default=10)

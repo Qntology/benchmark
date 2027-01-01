@@ -21,7 +21,7 @@ OVER = re.compile(r"^\[BATTLE\] (\w+) senses, .* runs (\d+)/(\d+), place")
 TIME = re.compile(r"^\[BATTLE TIME\] in time (\d+)/(\d+)")
 PARTS = ("begins", *SENSED, "time", "runs", "places")
 BROKEN = ("[ISLAND EYES]", "[BATTLE EARS]")  # written when a sense could not answer; the app plays on without it and still calls itself learned
-RULES = ("island", "official_like", "official_screen", "official_green", "official_close")  # official_like: plane, official keys, real bullets, bots that let a match last
+RULES = ("island", "official_like", "official_screen", "official_green", "official_close", "official_graded", "field")  # official_like: plane, official keys, real bullets, bots that let a match last
 BEGINS = 3  # checks of a beginning: down from the plane within two and a half minutes, beside a house, a rifle within ninety seconds of landing
 LEFT = {850: 27}  # about so many are left in AUBG then: the middle place of its two best rows beside their middle survival (2026-12-28, not read again)
 SETTINGS = ("standard", "realtime")  # the game waits for the player, or it does not
@@ -32,7 +32,7 @@ MAP_OPEN = 0.25  # of the way down from the plane: longer with the open map befo
 # What the island lets it do and an app says how often it did. Windows to climb through and doors to open were there for days, and nobody saw that it never used them.
 ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s", "leaned_s")
 # Words on trial that change the island for everybody on it, the bots too. A player that is set beside another on another island is not measured.
-ISLAND_WORDS = ("no-lean", "no-parts", "no-lamp", "one-gun", "one-recoil", "bright-rooms", "dusk", "night", "fresh-arms", "fresh-legs")
+ISLAND_WORDS = ("no-lean", "no-parts", "no-lamp", "one-gun", "one-recoil", "bright-rooms", "dusk", "night", "graded", "fresh-arms", "fresh-legs")
 USED_IN = 8  # matches: in fewer, one that is not used says little
 LEVELS = ("low", "middle", "high")
 # A drill asks for one skill, and so belongs to one stage.
