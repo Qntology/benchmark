@@ -1223,5 +1223,12 @@
   "what": "우리 섬의 기관단총에 고배율 조준경이 달렸다. 부품 규칙이 총의 종류와 구경을 보지 않았고, 배율이 있는 조준경마다 4배율 경통을 겹쳐 그렸다 (louis-vision.battle)",
   "found_by": "user",
   "guard": "tests/test_battle_world.py::test_a_submachine_gun_with_a_high_power_sight_is_named"
+ },
+ {
+  "id": "M-176",
+  "date": "2027-01-01",
+  "what": "정답을 들려주는 판과 눈을 가르치는 그림의 정답이 제 총과 팔에 가린 사람까지 보인다고 했다. 그림을 그리지 않을 때는 팔을 건너뛰었기 때문이다. 어둡거나 하얗게 날아가 그림에 남지 않은 사람도 정답에 있었다. 방에 들어가기의 표는 그 프로그램으로 잰 것이다 (louis-vision.battle)",
+  "found_by": "self",
+  "guard": "tests/test_lessons.py::test_people_where_the_picture_shows_nothing_are_no_lesson"
  }
 ]
