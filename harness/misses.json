@@ -1222,6 +1222,6 @@
   "date": "2027-01-01",
   "what": "우리 섬의 기관단총에 고배율 조준경이 달렸다. 부품 규칙이 총의 종류와 구경을 보지 않았고, 배율이 있는 조준경마다 4배율 경통을 겹쳐 그렸다 (louis-vision.battle)",
   "found_by": "user",
-  "guard": null
+  "guard": "tests/test_battle_world.py::test_a_submachine_gun_with_a_high_power_sight_is_named"
  }
 ]

@@ -25,6 +25,14 @@ class FakeApp:
 
 
 class BattleWorldTests(unittest.TestCase):
+    def test_a_submachine_gun_with_a_high_power_sight_is_named(self):
+        good = "[BATTLE FIT] t60 0:6,1,1,1,1 1:5,2,0,1,0 2:2,3,1,2,1 3:6,2,0,1,1\n[BATTLE FIT] t120 \n"
+        self.assertEqual(battle_world.misfits(good), [])
+        wrong = good + "[BATTLE FIT] t180 2:5,0,0,0,0 1:6,0,0,0,0\n[BATTLE FIT] t240 2:5,0,0,0,0\n"
+        self.assertEqual(battle_world.misfits(wrong), ["7.62x39 rifle with sight 6, first at step 180", "submachine gun with sight 5, first at step 180"])
+        self.assertEqual(battle_world.misfits("ISLAND WITH official-parts\n" + wrong), [])
+        self.assertIn("official-parts", battle_world.ISLAND_WORDS)
+
     def games(self, count=2, told=()):
         app = FakeApp()
         return list(battle_world.play(app, battle_world.matches(5, count), told)), app

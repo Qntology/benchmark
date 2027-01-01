@@ -32,7 +32,7 @@ MAP_OPEN = 0.25  # of the way down from the plane: longer with the open map befo
 # What the island lets it do and an app says how often it did. Windows to climb through and doors to open were there for days, and nobody saw that it never used them.
 ABILITIES = ("doors_opened", "vaults", "panes_broken", "drops", "free_look_s", "leaned_s")
 # Words on trial that change the island for everybody on it, the bots too. A player that is set beside another on another island is not measured.
-ISLAND_WORDS = ("no-lean", "no-parts", "no-lamp", "one-gun", "one-recoil", "bright-rooms", "dusk", "night", "graded", "fresh-arms", "fresh-legs")
+ISLAND_WORDS = ("no-lean", "no-parts", "no-lamp", "one-gun", "one-recoil", "bright-rooms", "dusk", "night", "graded", "fresh-arms", "fresh-legs", "official-parts")
 USED_IN = 8  # matches: in fewer, one that is not used says little
 LEVELS = ("low", "middle", "high")
 # A drill asks for one skill, and so belongs to one stage.
@@ -157,6 +157,27 @@ def another_island(log: str, beside: str) -> list[str]:
     old way looked 86 s better on that easier island (2026-12-31)."""
     words = [set("".join(re.findall(r"^ISLAND WITH (.*)$", text, re.M)).split()) for text in (log, beside)]
     return sorted(words[0] ^ words[1])
+
+
+FIT = re.compile(r"^\[BATTLE FIT\] t(\d+) (.*)$", re.M)
+# What does not go on a gun in the field, kept here and not asked of the app: a sight that magnifies on a submachine gun that is good for 65 m,
+# six powers on the 7.62x39, a muzzle of another calibre, a grip where there is no rail. Slots: sight, muzzle, grip, magazine, rail.
+GUNS = ("carbine", "7.62x39 rifle", "submachine gun", "battle rifle")
+NEVER = {(1, 0): {6}, (2, 0): {3, 4, 5, 6}, (2, 1): {1, 2}, (2, 3): {1}, (3, 2): {1, 2, 3}}
+
+
+def misfits(log: str) -> list[str]:
+    """Parts on guns that do not take them, by the app's own record. A submachine gun went about with a high power sight, and the user
+    had to say so (2027-01-01). Runs that ask for the parts of the official game say it in ISLAND WITH and are not held to this."""
+    if "official-parts" in " ".join(re.findall(r"^ISLAND WITH (.*)$", log, re.M)).split():
+        return []
+    found = {}
+    for step, carried in FIT.findall(log):
+        for gun, parts in (one.split(":") for one in carried.split()):
+            for slot, kind in enumerate(map(int, parts.split(","))):
+                if kind in NEVER.get((int(gun), slot), ()):
+                    found.setdefault((int(gun), slot, kind), step)
+    return [f"{GUNS[gun]} with {('sight', 'muzzle', 'grip', 'magazine', 'rail')[slot]} {kind}, first at step {step}" for (gun, slot, kind), step in sorted(found.items())]
 
 
 OFF = re.compile(r"^\[BATTLE AREAS\] t(\d+) .* off ([\d.]+) m", re.M)
