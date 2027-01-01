@@ -43,7 +43,9 @@
 - `louis-vision.battle` R002의 전후 비교와 판정
 - 배운 귀(`battle_onsets.safetensors`)가 이 PC에만 있다. 앱에 넣어야 한다
 
-## 4. 익스트랙션
+## 4. 두 모드를 하나의 게임으로, 그리고 익스트랙션
+
+게임 구성은 모두 합치고 이기는 방법만 다르게 한다. 표와 순서는 [게임은 하나, 모드는 둘](ONE_GAME_TWO_MODES_2027-01-01.md). 이것이 남은 다섯 맵보다 먼저다.
 
 - Foundry의 남은 것: 두목과 호위, 벽등, 놀이꾼이 제 눈과 귀로 놀기(지금은 정답을 듣는다)
 - 남은 다섯 맵: BorderCorridor, Undercroft, Galleria, Garrison, CivicGrid
