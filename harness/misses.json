@@ -1216,5 +1216,12 @@
   "what": "고치면서 본 16판으로 첫 총이 17초 빨라졌다고 말했다. 처음 보는 16판에서는 15초 늦었다. 견주는 스크립트가 그 판들을 전에 보았는지 묻지 않았다 (louis-vision.battle)",
   "found_by": "self",
   "guard": "tests/test_pairs.py::test_a_gain_on_places_one_has_looked_at_is_no_result"
+ },
+ {
+  "id": "M-175",
+  "date": "2027-01-01",
+  "what": "우리 섬의 기관단총에 고배율 조준경이 달렸다. 부품 규칙이 총의 종류와 구경을 보지 않았고, 배율이 있는 조준경마다 4배율 경통을 겹쳐 그렸다 (louis-vision.battle)",
+  "found_by": "user",
+  "guard": "tests/test_battle_world.py::test_a_submachine_gun_with_a_high_power_sight_is_named"
  }
 ]

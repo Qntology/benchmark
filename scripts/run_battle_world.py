@@ -114,6 +114,9 @@ def main() -> int:
     if faults := battle_world.broken(log):
         print(f"STOP: a sense of the player failed {len(faults)} times, so this run says nothing about it: {faults[0][:200]}")
         return 1
+    if wrong := battle_world.misfits(log):
+        print(f"STOP: guns carried parts that do not go on them, so this is not the field we mean: {'; '.join(wrong[:5])}")
+        return 1
     if args.beside_log and (words := battle_world.another_island(log, args.beside_log.read_text(encoding="utf-8", errors="replace"))):
         print(f"STOP: these two runs were played on different islands ({', '.join(words)} changes it for the bots too), so they say nothing about the player")
         return 1

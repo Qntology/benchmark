@@ -90,7 +90,7 @@ def main() -> int:
     parser.add_argument("program", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_screen", "official_close"))
+    parser.add_argument("--rules", default="official_like", choices=("official_like", "official_screen", "official_close", "official_graded", "field"))
     parser.add_argument("--bots", default="high", choices=("low", "middle", "high"))
     parser.add_argument("--try", dest="rule", default="", help="rules on trial, as in BATTLE_TRY")
     parser.add_argument("--expect-place", type=int)

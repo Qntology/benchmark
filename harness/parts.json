@@ -258,14 +258,35 @@
   "own_play": "새 규칙의 섬 32판(씨앗 999065~999096)에서, 거기 있던 것과 지어낸 것을 합친 가운데 맞힌 것: 사람 221/1450, 물건 2280/4416"
  },
  {
+  "file": "apps/vision/crates/sandbox-game/assets/graded_eye.safetensors",
+  "stage": "사람과 물건 보기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::pub fn own",
+  "without": "실제에 가까운 명암으로 그린 판(official_graded, field)도 closer_eye로 본다. 그 눈은 그런 그림에서 사람을 열에 하나만 찾는다",
+  "taught_by": "우리 섬이 실제에 가까운 명암으로 그린 그림과 섬이 아는 정답. 낮, 해 질 녘, 밤, 선글라스와 야투경. 압축된 그림을 섞었다",
+  "apart": "가르친 씨앗 983401~983670, 문턱 983101~983150, 시험 983201~983250이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/island_eye.py, island_eye_export.py, 그림은 sandbox-game examples/battle_looks.rs",
+  "sha256": "86330f80",
+  "tests": [
+   "it_says_what_the_net_said_that_was_taught"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "2027-01-01 그림에서만 골랐다: closer_eye의 열에 하나에서 .54(있던 것과 지어낸 것을 함께 센 값)로. 판에서는 아직 견주지 않았고 원장의 판정도 아니다",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "program",
+  "scored_with": false,
+  "seen_on": "처음 보는 압축된 그림 955장: 사람 1,410명 중 860명을 찾고 176명을 지어냈다. 이 뒤에 총, 사람, 집, 식물과 명암을 새로 그려서 지금 그림에서는 다시 재야 한다. 가슴 카메라 그림은 배우지 않았다"
+ },
+ {
   "file": "apps/vision/crates/sandbox-game/assets/second_look.safetensors",
   "stage": "사람과 물건 보기",
   "read_by": "apps/vision/crates/sandbox-game/src/battleground/second_look.rs::pub fn own",
   "without": "첫 눈이 문턱을 넘은 곳을 그대로 사람으로 본다. 쏜 것 셋 가운데 둘이 아무도 없는 곳이었다",
-  "taught_by": "첫 눈이 의심한 자리 10만 9천 곳을 두 배율로 오린 것과 우리 섬이 아는 정답. 사람을 여러 거리와 자세로 세운 그림 6,747장과 예전 가르침의 그림",
+  "taught_by": "첫 눈이 의심한 자리 10만 9천 곳을 두 배율로 오린 것과 우리 섬이 아는 정답. 사람을 여러 거리와 자세로 세운 그림 6,747장과 예전 가르침의 그림. 그 뒤 제가 논 판에서 틀린 자리로 더 가르쳤다",
   "apart": "가르친 씨앗(979001~979184 등)이 문턱을 고른 그림(978301~978312)과 견준 판(977901~977932)과 겹치지 않는다",
   "made_by": "louis-vision tools/distill/second_look.py, 그림은 sandbox-game examples/battle_looks.rs (NOW, CROWD)",
-  "sha256": "a87e6847",
+  "sha256": "68ab7051",
   "tests": [
    "it_says_what_the_net_said_that_was_taught"
   ],
