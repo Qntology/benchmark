@@ -214,6 +214,27 @@
   "own_play": "두 귀가 함께, 스스로 논 새 그림의 판(co_own 32판의 기록): 소리 1,900 / 6,446, 여럿이 쏠 때 쏜 사람 23 / 39. 옛 그림의 98판에서는 6,971 / 22,432. 분모는 있던 것과 지어낸 것을 더한 수"
  },
  {
+  "file": "apps/vision/crates/sandbox-game/assets/field_onsets.safetensors",
+  "stage": "소리 듣기",
+  "read_by": "apps/vision/crates/sandbox-game/src/battleground/onsets.rs::pub fn field",
+  "without": "듣지 않는다",
+  "taught_by": "새 규칙 field의 우리 섬 소리 1초짜리 15,000조각과 그 섬이 아는 정답(무엇이, 어느 쪽에서, 얼마나 멀리, 위인가 아래인가, 열두 바닥 가운데 무엇을 밟았나)",
+  "apart": "가르친 섬(씨앗 7101~7106), 고른 섬(7107), 물어본 섬(7108, 다른 목소리 7109)과 지도와 함께 잰 섬(985201~985500)이 겹치지 않는다",
+  "made_by": "louis-vision tools/distill/battle_onsets.py, 소리는 sandbox-game examples/battle_sounds.rs",
+  "sha256": "478f6f19",
+  "tests": [
+   "with_the_map_it_knows_better_where_somebody_walks",
+   "planks_are_heard_in_the_house_and_not_in_the_field_before_it"
+  ],
+  "axis": "louis-vision.battle",
+  "role": "main",
+  "decided": "후보. field 규칙의 섬에서 battle_onsets 대신 듣는다. 지도와 함께 쓰면 걷는 사람의 자리가 20m에서 12.9m → 9.9m 어긋난다(섬 300곳). 이기는 데 도움이 되는지는 재지 않았다. 여섯 맵의 소리와 목소리로는 아직 배우지 않았다",
+  "licence": "우리 세계",
+  "may_ship": true,
+  "reaches": "only here",
+  "scored_with": false
+ },
+ {
   "file": "apps/vision/crates/sandbox-game/assets/island_eye.safetensors",
   "stage": "사람과 물건 보기",
   "read_by": "apps/vision/crates/sandbox-game/src/battleground/quick_eye.rs::pub fn own",
