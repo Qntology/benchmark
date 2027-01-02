@@ -40,6 +40,9 @@ def nobody_there(name: Path) -> tuple[int, int]:
             if len(picture) < size:
                 break
             for x, y, metres in people:
+                # Above the rows that are kept there is no picture to learn from: who teaches skips him too.
+                if y < SKY:
+                    continue
                 asked += 1
                 flat += spread(picture, x, y, metres) < FLAT
             if asked >= ASKED:
@@ -55,3 +58,25 @@ def unfit(names: list[Path]) -> list[str]:
         if flat > max(1, MOST * asked):
             found.append(f"{name.name}: {flat} of {asked} people stand where the picture shows nothing")
     return found
+
+
+def sets_aside(name: Path) -> int:
+    """Takes the people whom nobody can see out of a lesson and keeps them as ``faint``: the eye is told neither that somebody is there nor that nobody is.
+    Returns how many. The file is replaced only when all of it has been written."""
+    size, taken = WIDE * HIGH * 3, 0
+    told = name.with_suffix(".jsonl")
+    beside = told.with_suffix(".part")
+    with told.open(encoding="utf-8") as old, name.with_suffix(".rgb").open("rb") as pictures, beside.open("w", encoding="utf-8", newline="\n") as new:
+        for k, line in enumerate(old):
+            look = json.loads(line)
+            if look["people"]:
+                pictures.seek(k * size)
+                picture = pictures.read(size)
+                faint = [p for p in look["people"] if p[1] < SKY or len(picture) == size and spread(picture, *p) < FLAT]
+                if faint:
+                    look["people"] = [p for p in look["people"] if p not in faint]
+                    look["faint"] = look.get("faint", []) + faint
+                    taken += len(faint)
+            new.write(json.dumps(look) + "\n")
+    beside.replace(told)
+    return taken

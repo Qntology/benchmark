@@ -29,6 +29,16 @@ class Lessons(unittest.TestCase):
             self.assertEqual(lessons.nobody_there(wrong), (4, 8))
             self.assertEqual(len(lessons.unfit([wrong])), 1)
 
+    def test_whom_nobody_can_see_is_set_aside_and_neither_there_nor_not(self):
+        with tempfile.TemporaryDirectory() as folder:
+            name = self.lesson(folder, [[200, 300, 10], [800, 300, 10], [500, 40, 30]])
+            # He over the rows that are kept is no mistake of the lesson, but he is nobody to learn from either.
+            self.assertEqual(lessons.nobody_there(name), (4, 8))
+            self.assertEqual(lessons.sets_aside(name), 8)
+            look = json.loads(name.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual((look["people"], look["faint"]), ([[200, 300, 10]], [[800, 300, 10], [500, 40, 30]]))
+            self.assertEqual((lessons.unfit([name]), lessons.sets_aside(name)), ([], 0))
+
 
 if __name__ == "__main__":
     unittest.main()
